@@ -1,6 +1,6 @@
 /*
  * Gera curriculo-vitor-alves-pt.pdf e curriculo-vitor-alves-en.pdf a partir do layout de impressão do site.
- * Uso (na raiz do repositório): npm i --no-save playwright && node scripts/build-pdf.js
+ * Uso (na raiz do repositório): npm i --no-save playwright && pip install pikepdf && node scripts/build-pdf.js
  * Rode de novo sempre que o conteúdo do site mudar.
  */
 const { chromium } = require('playwright');
@@ -30,9 +30,11 @@ const server = http.createServer((req, res) => {
         await page.goto(url, { waitUntil: 'load' });
         await page.evaluate(() => document.fonts.ready);
         await page.emulateMedia({ media: 'print' });
-        await page.pdf({ path: path.join(root, `curriculo-vitor-alves-${lang}.pdf`), format: 'A4', printBackground: true });
+        await page.pdf({ path: path.join(root, `curriculo-vitor-alves-${lang}.pdf`), format: 'A4', printBackground: true, tagged: true, outline: true });
         await ctx.close();
     }
     await browser.close();
     server.close();
+    /* Metadados (autor, assunto, palavras-chave, idioma) para leitores de currículo e IA. */
+    require('child_process').execFileSync('python3', [path.join(__dirname, 'pdf-metadata.py')], { stdio: 'inherit', cwd: root });
 })();
