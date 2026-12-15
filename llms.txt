@@ -43,13 +43,14 @@ Este arquivo resume o currículo para leitores automáticos (ATS e ferramentas d
 - COBIT 2019: Princípios e Estrutura; Lei Geral de Proteção de Dados (LGPD).
 - Gestão de Projetos (60h); Modelos de Gestão (60h).
 - English Farm – Stage 1 (Sistema CNA/Senar, 50h).
+- EF SET Certificate: 60/100, B2 Upper Intermediate (CEFR), 15/12/2026; leitura C2, compreensão oral B2, escrita B2, conversação B1 (https://cert.efset.org/Ssk2cB).
 
 ## Competências
 
 Redes e segurança: Sophos XGS, Cisco, VPN, DNS, VoIP, cabeamento estruturado, segurança da informação e cibernética.
 Sistemas e servidores: VMware vCenter/ESXi, Windows Server, Active Directory, Hyper-V, PowerShell, Linux.
 Governança: Governança de TI (COBIT), Termos de Referência, licitações, LGPD, gestão de incidentes e de infraestrutura.
-Idiomas: português (nativo); inglês com leitura e escrita técnicas autônomas e conversação intermediária.
+Idiomas: português (nativo); inglês nível B2 (EF SET 60/100, 15/12/2026).
 
 ## English summary
 
