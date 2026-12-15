@@ -1,0 +1,59 @@
+# Vitor Ivo Santiago Alves (Vitor Alves)
+
+> Analista de infraestrutura de TI no Senar-MT, em Cuiabá (MT), Brasil. Bacharel em Engenharia da Computação, com mais de 5 anos de experiência em VMware vCenter e ESXi, firewall Sophos XGS, redes Cisco, Windows Server, Active Directory, Hyper-V, PowerShell e governança de TI (Termos de Referência para licitações no Sistema S).
+>
+> IT infrastructure analyst at Senar-MT in Cuiabá (MT), Brazil. Bachelor in Computer Engineering with over 5 years of experience in VMware vCenter and ESXi, Sophos XGS firewall, Cisco networking, Windows Server, Active Directory, Hyper-V, PowerShell and IT governance (Terms of Reference for public tenders within the S System).
+
+Este arquivo resume o currículo para leitores automáticos (ATS e ferramentas de IA). A versão completa está no site e nos PDFs abaixo. / This file summarizes the resume for automated readers (ATS and AI tools). The full version is on the site and in the PDFs below.
+
+## Links
+
+- [Site e currículo (PT-BR)](https://vitorivoalves.github.io/)
+- [Currículo em PDF (PT-BR)](https://vitorivoalves.github.io/curriculo-vitor-alves-pt.pdf)
+- [Resume PDF (English)](https://vitorivoalves.github.io/curriculo-vitor-alves-en.pdf)
+- [LinkedIn](https://www.linkedin.com/in/vitorivoalves/)
+- [Currículo Lattes](https://busca-cv-lattes.cnpq.br/curriculo/4177372591123932)
+- [Certificados e badges (Credly)](https://www.credly.com/users/vitor.ivoalves)
+- E-mail: vitorivo2000@gmail.com
+
+## Experiência profissional
+
+### Senar-MT, Cuiabá (MT)
+- Analista de Infraestrutura de TI, abril de 2026 até o momento: administração do datacenter virtualizado (VMware vCenter e ESXi) e servidores Windows Server; firewall Sophos XGS, switches Cisco e controladoras wireless (WLC); elaboração técnica de Termos de Referência (TR) para licitações e gestão de contratos de TI no Sistema S; acompanhamento técnico de expansões de rede e cabeamento estruturado.
+- Assistente de TI, setembro de 2021 a março de 2026: suporte técnico de níveis 1 e 2 (help desk e service desk); manutenção preventiva e corretiva de computadores, impressoras e periféricos; contas, permissões e acessos via Active Directory; instalação, configuração e atualização de softwares e sistemas operacionais. Experiência adquirida: VMware, Sophos, redes Cisco, Termos de Referência e PowerShell.
+- Estagiário de Suporte, outubro de 2020 a setembro de 2021.
+
+### Tecnomapas, Cuiabá (MT)
+- Estagiário de Apoio Técnico, março a julho de 2020.
+
+### Carvalima Transportes, Cuiabá (MT)
+- Aprendiz de Auxiliar Administrativo, janeiro a dezembro de 2017.
+
+## Projetos
+
+- Automação de laboratórios de informática: script em PowerShell que padroniza estações Windows 10 Pro (instalação silenciosa de software, restrições de usuário, otimizações e tarefas agendadas).
+- Termo de Referência para outsourcing de impressão: especificações técnicas para contratação de multifunções em pregão eletrônico (equipamentos A4 e A3, bilhetagem, liberação segura de impressão, LGPD, análise técnica das propostas).
+
+## Formação e certificados
+
+- Bacharelado em Engenharia da Computação, Universidade de Cuiabá (UNIC), concluído em dezembro de 2025.
+- Cisco: Introdução à Cibersegurança.
+- Sophos: Curso Prático de Sophos Firewall (XGS).
+- Microsoft: Implantação e Administração de Windows Server; Configuração e Gerenciamento de Hyper-V.
+- COBIT 2019: Princípios e Estrutura; Lei Geral de Proteção de Dados (LGPD).
+- Trilha de Carreira: Gestão de Projetos (60h) e Modelos de Gestão (60h).
+
+## Competências
+
+Redes e segurança: Sophos XGS, Cisco, VPN, DNS, VoIP, cabeamento estruturado, segurança da informação e cibernética.
+Sistemas e servidores: VMware vCenter/ESXi, Windows Server, Active Directory, Hyper-V, PowerShell, Linux.
+Governança: Governança de TI (COBIT), Termos de Referência, licitações, LGPD, gestão de incidentes e de infraestrutura.
+Idiomas: português (nativo); inglês com leitura e escrita técnicas autônomas e conversação intermediária.
+
+## English summary
+
+- IT Infrastructure Analyst, Senar-MT (April 2026 to present): virtualized datacenter (VMware vCenter and ESXi), Windows Server, Sophos XGS firewall, Cisco switches and WLC, drafting of Terms of Reference (ToR) for public tenders and IT contract management in the S System.
+- IT Assistant, Senar-MT (September 2021 to March 2026): level 1 and 2 support, Active Directory administration, software deployment. Experience gained: VMware, Sophos, Cisco networking, Terms of Reference and PowerShell.
+- IT Support Intern, Senar-MT (October 2020 to September 2021).
+- Education: Bachelor in Computer Engineering, Universidade de Cuiabá (UNIC), December 2025.
+- Skills: VMware, Sophos XGS, Cisco, Windows Server, Active Directory, Hyper-V, PowerShell, IT governance (COBIT), public procurement, LGPD.
