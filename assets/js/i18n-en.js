@@ -55,6 +55,7 @@ window.I18N_EN = {
     'exp.senar2.b2': 'Preventive and corrective maintenance of computers, printers and peripherals.',
     'exp.senar2.b3': 'User account, permission and access management through Active Directory.',
     'exp.senar2.b4': 'Installation, configuration and updating of corporate software and operating systems.',
+    'exp.senar2.b5': '<strong>Experience gained:</strong> VMware, Sophos, Cisco networking, Terms of Reference and PowerShell.',
     'exp.senar1.t': 'IT Support Intern',
     'exp.senar1.p': 'October 2020 to September 2021',
     'exp.senar1.b1': 'Assisted users with the Office suite and internet usage.',
