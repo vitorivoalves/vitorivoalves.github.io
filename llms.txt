@@ -37,11 +37,12 @@ Este arquivo resume o currículo para leitores automáticos (ATS e ferramentas d
 ## Formação e certificados
 
 - Bacharelado em Engenharia da Computação, Universidade de Cuiabá (UNIC), concluído em dezembro de 2025.
-- Cisco: Introdução à Cibersegurança.
+- Cisco: Introdução à Cibersegurança; Defesa de Rede (Network Defense); Linux Essentials.
 - Sophos: Curso Prático de Sophos Firewall (XGS).
 - Microsoft: Implantação e Administração de Windows Server; Configuração e Gerenciamento de Hyper-V.
 - COBIT 2019: Princípios e Estrutura; Lei Geral de Proteção de Dados (LGPD).
-- Trilha de Carreira: Gestão de Projetos (60h) e Modelos de Gestão (60h).
+- Gestão de Projetos (60h); Modelos de Gestão (60h).
+- English Farm – Stage 1 (Sistema CNA/Senar, 50h).
 
 ## Competências
 
