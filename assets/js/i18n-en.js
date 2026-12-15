@@ -106,8 +106,8 @@ window.I18N_EN = {
     'edu.g2.i2': 'COBIT 2019: Principles and Structure',
     'edu.g2.i3': 'LGPD (Brazilian General Data Protection Law)',
     'edu.g3.t': 'Languages',
-    'edu.g3.i1': '<strong>English:</strong> level B2 (upper intermediate, CEFR), certified by EF SET; used in technical meetings with vendors such as Cisco.',
-    'edu.g3.i2': 'English Farm – Stage 1 (Sistema CNA/Senar, 50h)',
+    'edu.g3.i1': '<strong>English:</strong> level B2 (upper intermediate, CEFR); used in technical meetings with vendors such as Cisco.',
+    'edu.g3.i2': 'EF SET English Certificate – B2 (Upper Intermediate)',
     'edu.certs': 'View certificates',
     'edu.credly': 'Credly profile',
 
