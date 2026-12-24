@@ -1,0 +1,149 @@
+{
+ "intro": {
+  "about": "Trilha de preparação para o concurso do TRT-23 (Mato Grosso), cargo de Analista Judiciário, área Apoio Especializado, especialidade Tecnologia da Informação, com banca FCC e edital nº 01/2026. O conteúdo está organizado em 16 módulos que seguem o programa de conhecimentos básicos e específicos: banco de dados, nuvem, DevOps, Java e Spring, sistemas operacionais, redes, segurança, normativos do CNJ, Português, raciocínio lógico e legislação. A plataforma não substitui a leitura do edital e das normas oficiais.",
+  "objectives": [
+   "Resolver questões de banco de dados (modelagem, SQL, transações e isolamento) no estilo da FCC.",
+   "Explicar conceitos de nuvem, contêineres, Kubernetes, DevOps e DevSecOps e relacioná-los a cenários de tribunal.",
+   "Descrever a arquitetura da PDPJ-Br e os fundamentos de Java, Spring Boot, REST e mensageria.",
+   "Dominar redes, serviços de rede, sistemas operacionais (Linux e Windows Server/AD), virtualização, backup e monitoramento.",
+   "Aplicar segurança da informação, LGPD e os normativos do CNJ citados no programa.",
+   "Treinar Português, raciocínio lógico, matemática e legislação com os conteúdos básicos cobrados no edital."
+  ],
+  "how": [
+   "Faça a lição de cada mapa e, em seguida, a verificação para fixar o conceito antes de seguir para o próximo.",
+   "Feche cada módulo com a prova do capítulo, sem consulta, e anote os mapas em que errou.",
+   "Use o simulado para treinar o ritmo de 60 questões e o estilo da banca; faça-o só depois de cobrir parte relevante dos módulos.",
+   "Consulte o relatório para priorizar módulos com mais peso no programa e menor acerto.",
+   "Quando uma lição citar uma norma ou documentação oficial, abra a fonte (veja a aba de links) e confira o texto atual."
+  ],
+  "exam": [
+   {
+    "label": "Banca",
+    "value": "FCC (Fundação Carlos Chagas)"
+   },
+   {
+    "label": "Edital",
+    "value": "nº 01/2026 do TRT-23; a versão da FCC é de 15/12/2026 e o ato foi publicado no DOU de 16/12/2026"
+   },
+   {
+    "label": "Cargo",
+    "value": "Analista Judiciário, Área Apoio Especializado, Tecnologia da Informação (cargo 07)"
+   },
+   {
+    "label": "Inscrições",
+    "value": "de 11/01/2027 a 12/02/2027, até 23h59 (horário de Brasília), somente pela internet"
+   },
+   {
+    "label": "Data da prova",
+    "value": "16/05/2027, em Cuiabá/MT, no período da tarde para o cargo 07; o edital prevê que datas podem mudar"
+   },
+   {
+    "label": "Questões",
+    "value": "60 objetivas: 20 de conhecimentos básicos e 40 de específicos"
+   },
+   {
+    "label": "Duração",
+    "value": "o edital indica 4h30min para o conjunto de provas do cargo; duração só da objetiva: conferir no edital"
+   },
+   {
+    "label": "Prova discursiva e pesos",
+    "value": "conferir no edital"
+   },
+   {
+    "label": "Critérios de aprovação e nota mínima",
+    "value": "conferir no edital"
+   },
+   {
+    "label": "Vagas",
+    "value": "conferir no edital (fontes consultadas divergem sobre o número e sobre cadastro de reserva)"
+   }
+  ],
+  "plan": [
+   "Leia o edital completo e o programa do cargo 07 antes de tudo, marcando o que a plataforma ainda não cobre.",
+   "Percorra primeiro os módulos de maior peso (redes, Java e Spring, banco de dados, segurança) e depois os demais específicos.",
+   "Reserve blocos recorrentes para Português e raciocínio lógico, que valem para todos os candidatos e treinam melhor com prática frequente.",
+   "Intercale revisões das provas de capítulo com simulados cronometrados, ajustando o foco pelo relatório.",
+   "Nas últimas semanas, releia as normas do CNJ e a LGPD e confira no site da banca eventuais retificações do edital."
+  ]
+ },
+ "links": [
+  {
+   "group": "Documentos oficiais",
+   "title": "Edital nº 01/2026 do TRT-23 (cópia em PDF)",
+   "url": "https://jcconcursos.com.br/media/uploads/anexos/concurso-trt-mt-edital-1-2026.pdf",
+   "desc": "Cópia do edital hospedada por um portal de concursos; o texto oficial fica no site da FCC (concursosfcc.com.br), que não foi aberto aqui."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "LGPD, Lei nº 13.709/2018 (texto compilado, Planalto)",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm",
+   "desc": "Texto compilado da Lei Geral de Proteção de Dados Pessoais."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "CNJ, Resolução nº 335/2020 (Atos Normativos)",
+   "url": "https://atos.cnj.jus.br/atos/detalhar/3496",
+   "desc": "Ato do CNJ sobre a Plataforma Digital do Poder Judiciário (PDPJ-Br), no repositório oficial de atos do CNJ."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "CNJ, Justiça 4.0: legislação e normativos",
+   "url": "https://www.cnj.jus.br/tecnologia-da-informacao-e-comunicacao/justica-4-0/legislacao-e-normativos/",
+   "desc": "Página do CNJ que reúne normativos de tecnologia do Poder Judiciário."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "CNJ, Cartilha da PDPJ-Br (2021)",
+   "url": "https://www.cnj.jus.br/wp-content/uploads/2021/10/cartilha-pdpj-30-09-2021.pdf",
+   "desc": "Material do CNJ que apresenta a Plataforma Digital do Poder Judiciário."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Manual de Redação da Presidência da República (gov.br)",
+   "url": "https://www.gov.br/pt-br/servicos/consultar-o-manual-de-redacao-da-presidencia-da-republica",
+   "desc": "Página do governo que leva ao manual usado como referência de redação oficial."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "PostgreSQL 16: Transaction Isolation",
+   "url": "https://www.postgresql.org/docs/16/transaction-iso.html",
+   "desc": "Documentação oficial dos níveis de isolamento de transação (versão 16 da documentação)."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Kubernetes: Pods",
+   "url": "https://kubernetes.io/docs/concepts/workloads/pods",
+   "desc": "Conceito de Pod na documentação oficial do Kubernetes."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Docker Docs: Get started",
+   "url": "https://docs.docker.com/get-started",
+   "desc": "Porta de entrada da documentação oficial do Docker para contêineres."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Spring Boot Reference (versão 3.4)",
+   "url": "https://docs.spring.io/spring-boot/3.4/reference/",
+   "desc": "Referência oficial do Spring Boot; confira a versão mais recente no mesmo site."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "RFC 2328: OSPF Version 2",
+   "url": "https://www.rfc-editor.org/info/rfc2328",
+   "desc": "Especificação do OSPFv2 (Internet Standard) no RFC Editor."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "RFC 4291: IP Version 6 Addressing Architecture",
+   "url": "https://www.rfc-editor.org/info/rfc4291",
+   "desc": "Arquitetura de endereçamento IPv6, referência para o módulo de redes."
+  },
+  {
+   "group": "Ferramentas",
+   "title": "Resumo do concurso TRT-23 (edital 1/2026)",
+   "url": "https://valorfinal.com.br/concursos/edital/tribunal-regional-do-trabalho-da-23-regiao__1-2026",
+   "desc": "Página de terceiros que resume cargos, datas e banca; use só para localizar o edital e sempre confirme no texto oficial."
+  }
+ ]
+}

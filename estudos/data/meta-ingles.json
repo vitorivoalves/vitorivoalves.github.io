@@ -1,0 +1,127 @@
+{
+ "intro": {
+  "about": "Trilha de inglês técnico para profissionais de TI, do nível B2 ao C1 do CEFR, com 13 módulos de gramática, vocabulário de infraestrutura, redes, nuvem e segurança, leitura de documentação e escrita profissional. O simulado é interno, com questões originais, e não equivale a nenhum exame oficial nem certifica nível.",
+  "objectives": [
+   "Usar com precisão tempos verbais, modais, condicionais, voz passiva e discurso indireto.",
+   "Construir orações relativas e usar conectores para dar coesão a textos técnicos.",
+   "Reconhecer e usar phrasal verbs, collocations e vocabulário de infraestrutura, redes, nuvem e segurança.",
+   "Evitar falsos cognatos e erros típicos de falantes de português.",
+   "Ler documentação técnica e linguagem de requisitos e escrever e-mails e relatos profissionais claros.",
+   "Participar de reuniões e entrevistas técnicas com vocabulário e estruturas adequados."
+  ],
+  "how": [
+   "Leia a lição e faça a verificação em seguida, anotando em um caderno as estruturas que errou.",
+   "Depois de cada capítulo, faça a prova do capítulo sem consulta e revise as respostas comentadas.",
+   "Use o simulado de 40 questões e 50 minutos para medir o ritmo; ele é de estudo e não prevê o resultado de um exame oficial.",
+   "Leia o relatório para ver quais módulos precisam de revisão e pratique escrita e fala fora da plataforma com textos reais, como documentação e e-mails.",
+   "Complemente com os links de referência para ver mais exemplos e fazer exercícios extras."
+  ],
+  "exam": [
+   {
+    "label": "Natureza",
+    "value": "simulado interno de estudo, sem equivalência com EF SET, Cambridge, TOEFL ou IELTS"
+   },
+   {
+    "label": "Questões",
+    "value": "40"
+   },
+   {
+    "label": "Duração",
+    "value": "50 minutos"
+   },
+   {
+    "label": "Aprovação",
+    "value": "70% de acerto, critério interno da plataforma"
+   },
+   {
+    "label": "Referência de nível",
+    "value": "descritores B2 e C1 do CEFR, do Conselho da Europa"
+   },
+   {
+    "label": "Exames oficiais de referência",
+    "value": "EF SET: teste gratuito de 4 habilidades (90 min) ou 2 habilidades (50 min); Cambridge C1 Advanced: Listening cerca de 40 min, Reading and Use of English 1h30 e Writing 1h30, conforme a página de preparação; Speaking não informado pela fonte"
+   }
+  ],
+  "plan": [
+   "Comece pelos módulos de gramática (tempos verbais a voz passiva) e consolide com a prova de cada capítulo.",
+   "Passe aos módulos de vocabulário técnico e falsos cognatos, lendo documentação real em inglês no seu dia a dia.",
+   "Dedique sessões regulares à escrita e a reuniões e entrevistas, praticando em voz alta e relendo seus textos.",
+   "Faça o simulado e use o relatório para decidir o que revisar; repita o ciclo.",
+   "Se quiser um parecer externo de nível, faça um teste gratuito como o EF SET e compare com os descritores do CEFR."
+  ]
+ },
+ "links": [
+  {
+   "group": "Documentos oficiais",
+   "title": "CEFR: escala de níveis comuns de referência (Conselho da Europa)",
+   "url": "https://rm.coe.int/168045bc7b",
+   "desc": "Tabela com os descritores de A1 a C2, base para B2 e C1."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Cambridge English: preparação para o C1 Advanced",
+   "url": "https://www.cambridgeenglish.org/exams-and-tests/advanced/preparation/",
+   "desc": "Provas de amostra gratuitas, formato do exame e a ferramenta Write & Improve."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Cambridge English: preparação para o B2 First",
+   "url": "https://www.cambridgeenglish.org/exams-and-tests/first/how-to-prepare/",
+   "desc": "Materiais de preparação e formato do B2 First."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "British Council LearnEnglish: Passives (B1-B2)",
+   "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives?page=0",
+   "desc": "Explicações e exercícios sobre voz passiva."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "British Council LearnEnglish: Contrasting ideas (C1)",
+   "url": "https://learnenglish.britishcouncil.org/grammar/c1-grammar/contrasting-ideas",
+   "desc": "Conectores para contrastar ideias, nível C1."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "British Council LearnEnglish: An email request (C1)",
+   "url": "https://learnenglish.britishcouncil.org/free-resources/writing/c1/email-request",
+   "desc": "Modelo e prática de escrita de e-mail profissional."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Cambridge Dictionary blog: common false friends",
+   "url": "https://dictionaryblog.cambridge.org/2019/02/06/library-or-bookshop-fabric-or-factory-avoiding-common-false-friends/",
+   "desc": "Artigo sobre falsos cognatos comuns."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Oxford Learner's Dictionaries: back up (phrasal verb)",
+   "url": "https://www.oxfordlearnersdictionaries.com/definition/english/back-up",
+   "desc": "Exemplo de verbete de dicionário para consultar phrasal verbs de TI."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Google SRE Book: Postmortem Culture",
+   "url": "https://sre.google/sre-book/postmortem-culture/",
+   "desc": "Texto técnico autêntico para treinar leitura e vocabulário de operações."
+  },
+  {
+   "group": "Ferramentas",
+   "title": "Google developer documentation style guide",
+   "url": "https://developers.google.com/style",
+   "desc": "Guia de estilo para escrever documentação técnica em inglês."
+  },
+  {
+   "group": "Ferramentas",
+   "title": "Microsoft Style Guide: Verbs",
+   "url": "https://learn.microsoft.com/en-us/style-guide/grammar/verbs",
+   "desc": "Orientação sobre uso de verbos e tempos em texto técnico."
+  },
+  {
+   "group": "Ferramentas",
+   "title": "EF SET: teste de inglês gratuito",
+   "url": "https://efset.org/",
+   "desc": "Teste gratuito, alinhado ao CEFR, para uma estimativa externa de nível."
+  }
+ ]
+}
