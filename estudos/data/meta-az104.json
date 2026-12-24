@@ -1,0 +1,146 @@
+{
+ "intro": {
+  "about": "Trilha de preparação para o exame AZ-104, Microsoft Azure Administrator, voltado a quem administra assinaturas, identidades, armazenamento, computação e redes no Azure. Os cinco módulos seguem as áreas do guia de estudo (habilidades medidas a partir de 17/04/2026). Pressupõe familiaridade com conceitos de nuvem, como os do AZ-900.",
+  "objectives": [
+   "Gerenciar identidades, grupos, RBAC, Azure Policy, grupos de gerenciamento e assinaturas.",
+   "Implementar e proteger contas de armazenamento, blobs, arquivos e redundância.",
+   "Implantar e gerenciar máquinas virtuais, App Service, contêineres e modelos ARM ou Bicep.",
+   "Configurar redes virtuais, peering, NSG, DNS, balanceadores e conectividade privada.",
+   "Monitorar com Azure Monitor e Network Watcher e proteger dados com backup e recuperação de site."
+  ],
+  "how": [
+   "Faça a lição do módulo com calma e, logo depois, a verificação: errar ali custa pouco e mostra o que reler.",
+   "Ao fechar um módulo, faça a prova do capítulo sem consulta; use o resultado para decidir o que revisar antes de avançar.",
+   "Use o simulado apenas depois de passar por vários módulos, em uma sessão corrida, respeitando o tempo da prova.",
+   "Leia o relatório de desempenho para achar os módulos mais fracos e volte a eles, em vez de refazer o que já domina.",
+   "Pratique cada tópico no portal e no Azure CLI, com a conta gratuita ou o ambiente de laboratório, e depois volte à lição."
+  ],
+  "exam": [
+   {
+    "label": "Exame",
+    "value": "AZ-104: Microsoft Azure Administrator"
+   },
+   {
+    "label": "Duração",
+    "value": "100 minutos (página da certificação Azure Administrator)"
+   },
+   {
+    "label": "Número de questões",
+    "value": "não informado pela fonte"
+   },
+   {
+    "label": "Nota de aprovação",
+    "value": "700 em escala de 1 a 1000; pode não equivaler a 70% dos pontos"
+   },
+   {
+    "label": "Pesos do guia de estudo (a partir de 17/04/2026)",
+    "value": "identidades e governança 20 a 25%; armazenamento 15 a 20%; computação 20 a 25%; redes 15 a 20%; monitoramento e manutenção 10 a 15%"
+   },
+   {
+    "label": "Idiomas",
+    "value": "a página da certificação lista, entre outros, inglês e português (Brasil)"
+   },
+   {
+    "label": "Reaplicação",
+    "value": "24 horas após a primeira reprovação e 14 dias entre as seguintes, com no máximo 5 tentativas em 12 meses"
+   },
+   {
+    "label": "Preço",
+    "value": "varia conforme o país ou a região; conferir na página do exame"
+   }
+  ],
+  "plan": [
+   "Leia o guia de estudo e liste os tópicos que você ainda não praticou no portal do Azure.",
+   "Comece por identidades e governança, que sustentam os demais módulos, e siga para armazenamento, computação e redes.",
+   "Para cada módulo, faça um laboratório prático e depois a prova do capítulo.",
+   "Deixe monitoramento e manutenção para o final e use o simulado e o relatório para revisar as áreas de maior peso.",
+   "Faça a avaliação prática oficial e o exame sandbox antes de agendar, e confira preço e idioma na página do exame."
+  ]
+ },
+ "links": [
+  {
+   "group": "Documentos oficiais",
+   "title": "Guia de estudo do exame AZ-104",
+   "url": "https://learn.microsoft.com/en-us/certifications/resources/study-guides/az-104",
+   "desc": "Habilidades medidas, pesos e links de documentação por tópico."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Certificação Azure Administrator",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator",
+   "desc": "Página da certificação, com duração, idiomas e preparação."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Duração e experiência do exame",
+   "url": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience",
+   "desc": "Como a Microsoft trata duração e experiência de aplicação das provas."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Política de reaplicação de exames",
+   "url": "https://learn.microsoft.com/en-us/credentials/support/retake-policy",
+   "desc": "Regras de espera e limite de tentativas."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Curso AZ-104T00-A: Microsoft Azure Administrator",
+   "url": "https://learn.microsoft.com/training/courses/az-104t00",
+   "desc": "Curso oficial que cobre as áreas do exame."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Laboratórios do AZ-104 (instruções hospedadas)",
+   "url": "https://microsoftlearning.github.io/AZ-104-MicrosoftAzureAdministrator/",
+   "desc": "Diretório de laboratórios práticos por módulo."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "O que é o Azure RBAC",
+   "url": "https://learn.microsoft.com/azure/role-based-access-control/overview",
+   "desc": "Documentação oficial de controle de acesso baseado em função."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Visão geral da Rede Virtual do Azure",
+   "url": "https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview",
+   "desc": "Base para o módulo de redes."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "O que é o Bicep",
+   "url": "https://learn.microsoft.com/azure/azure-resource-manager/bicep/overview",
+   "desc": "Infraestrutura como código no Azure."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Documentação de modelos ARM",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/templates/",
+   "desc": "Referência de modelos Azure Resource Manager."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Documentação do Azure Monitor",
+   "url": "https://learn.microsoft.com/en-us/azure/azure-monitor/",
+   "desc": "Métricas, logs e alertas, do módulo de monitoramento."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Documentação do Network Watcher",
+   "url": "https://learn.microsoft.com/en-us/azure/network-watcher/",
+   "desc": "Diagnóstico e monitoramento de rede."
+  },
+  {
+   "group": "Ferramentas",
+   "title": "Conta gratuita do Azure",
+   "url": "https://azure.microsoft.com/Free",
+   "desc": "Página de criação da conta gratuita; confira no site o crédito e as condições vigentes."
+  },
+  {
+   "group": "Comunidade",
+   "title": "Microsoft Q&A",
+   "url": "https://learn.microsoft.com/en-us/answers/products/",
+   "desc": "Fórum oficial de perguntas e respostas técnicas da Microsoft."
+  }
+ ]
+}

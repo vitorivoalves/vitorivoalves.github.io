@@ -1,0 +1,142 @@
+{
+ "intro": {
+  "about": "Trilha de preparação para o exame AZ-900, Microsoft Azure Fundamentals, voltado a quem quer entender conceitos de nuvem e o básico dos serviços, da segurança e da governança do Azure. Os três módulos seguem as áreas do guia de estudo da Microsoft. Não exige experiência prévia com Azure.",
+  "objectives": [
+   "Explicar conceitos de nuvem: modelos de implantação, IaaS, PaaS, SaaS, modelo de consumo e responsabilidade compartilhada.",
+   "Descrever benefícios da nuvem como alta disponibilidade, escalabilidade, confiabilidade e gerenciabilidade.",
+   "Identificar a arquitetura do Azure: regiões, zonas de disponibilidade, assinaturas e grupos de recursos.",
+   "Reconhecer serviços de computação, rede, armazenamento e identidade e quando usar cada um.",
+   "Descrever ferramentas de gerenciamento, custo e governança, como Azure Policy, RBAC e calculadora de preços."
+  ],
+  "how": [
+   "Faça a lição do módulo com calma e, logo depois, a verificação: errar ali custa pouco e mostra o que reler.",
+   "Ao fechar um módulo, faça a prova do capítulo sem consulta; use o resultado para decidir o que revisar antes de avançar.",
+   "Use o simulado apenas depois de passar por vários módulos, em uma sessão corrida, respeitando o tempo da prova.",
+   "Leia o relatório de desempenho para achar os módulos mais fracos e volte a eles, em vez de refazer o que já domina.",
+   "Crie uma conta gratuita do Azure e repita no portal o que as lições descrevem (grupo de recursos, conta de armazenamento, máquina virtual)."
+  ],
+  "exam": [
+   {
+    "label": "Exame",
+    "value": "AZ-900: Microsoft Azure Fundamentals"
+   },
+   {
+    "label": "Duração",
+    "value": "45 minutos de questões (página do exame no Microsoft Learn)"
+   },
+   {
+    "label": "Número de questões",
+    "value": "não informado pela fonte para este exame; a Microsoft cita que a maioria dos exames tem entre 35 e 50 questões"
+   },
+   {
+    "label": "Nota de aprovação",
+    "value": "700 em escala de 1 a 1000; pode não equivaler a 70% dos pontos"
+   },
+   {
+    "label": "Pesos do guia de estudo",
+    "value": "conceitos de nuvem 25 a 30%; arquitetura e serviços do Azure 35 a 40%; gerenciamento e governança 30 a 35%"
+   },
+   {
+    "label": "Reaplicação",
+    "value": "24 horas após a primeira reprovação e 14 dias entre as seguintes, com no máximo 5 tentativas em 12 meses (política de reaplicação da Microsoft)"
+   },
+   {
+    "label": "Preço, idiomas e formato de aplicação",
+    "value": "conferir na página do exame"
+   }
+  ],
+  "plan": [
+   "Leia o guia de estudo e anote os pesos das três áreas para distribuir o esforço.",
+   "Estude o módulo de conceitos de nuvem e depois o de arquitetura e serviços, fazendo a prova de cada capítulo.",
+   "Dedique mais tempo ao módulo de gerenciamento e governança e aos serviços do Azure, que concentram a maior parte do peso.",
+   "Faça a avaliação prática oficial e o simulado da plataforma, e revise os pontos fracos apontados pelo relatório.",
+   "Antes de agendar, abra a página do exame para conferir preço, idiomas e formato de aplicação."
+  ]
+ },
+ "links": [
+  {
+   "group": "Documentos oficiais",
+   "title": "Guia de estudo do exame AZ-900",
+   "url": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900",
+   "desc": "Lista das habilidades medidas e dos pesos por área."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Certificação Azure Fundamentals",
+   "url": "https://learn.microsoft.com/credentials/certifications/azure-fundamentals/",
+   "desc": "Página da certificação, com preparação e agendamento."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Página do exame AZ-900",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/az-900",
+   "desc": "Página oficial do exame no Microsoft Learn."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Duração e experiência do exame",
+   "url": "https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience",
+   "desc": "Explica como a Microsoft trata duração e experiência de aplicação das provas."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Política de reaplicação de exames",
+   "url": "https://learn.microsoft.com/en-us/credentials/support/retake-policy",
+   "desc": "Regras de espera e limite de tentativas."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Avaliação prática oficial do AZ-900",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/practice/assessment?assessment-type=practice&assessmentId=23&practice-assessment-type=certification",
+   "desc": "Página de avaliação prática da Microsoft; a página também indica uma versão nova no AI Skills Navigator."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Training for Azure (Microsoft Learn)",
+   "url": "https://learn.microsoft.com/en-us/training/azure/",
+   "desc": "Porta de entrada para os caminhos de aprendizagem gratuitos do Azure."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Responsabilidade compartilhada na nuvem",
+   "url": "https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility",
+   "desc": "Documentação do modelo de responsabilidade compartilhada, tema central do módulo 1."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Redundância de dados no Azure Storage",
+   "url": "https://learn.microsoft.com/azure/storage/common/storage-redundancy",
+   "desc": "Explica LRS, ZRS, GRS e variações, muito cobradas no exame."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Visão geral do Azure Policy",
+   "url": "https://learn.microsoft.com/azure/governance/policy/overview",
+   "desc": "Conceito de governança por políticas, do módulo 3."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Cloud Adoption Framework for Azure",
+   "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/",
+   "desc": "Orientação da Microsoft para adoção de nuvem, citada no guia de estudo."
+  },
+  {
+   "group": "Ferramentas",
+   "title": "Conta gratuita do Azure",
+   "url": "https://azure.microsoft.com/Free",
+   "desc": "Página de criação da conta gratuita; confira no site o crédito e as condições vigentes."
+  },
+  {
+   "group": "Ferramentas",
+   "title": "Calculadora de preços do Azure (documentação)",
+   "url": "https://learn.microsoft.com/azure/cost-management-billing/costs/pricing-calculator",
+   "desc": "Explica como estimar custos com a calculadora de preços."
+  },
+  {
+   "group": "Comunidade",
+   "title": "Microsoft Q&A",
+   "url": "https://learn.microsoft.com/en-us/answers/products/",
+   "desc": "Fórum oficial de perguntas e respostas técnicas da Microsoft."
+  }
+ ]
+}

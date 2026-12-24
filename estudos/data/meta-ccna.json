@@ -1,0 +1,151 @@
+{
+  "intro": {
+    "about": "Trilha de preparação para o exame Cisco CCNA 200-301 (Implementing and Administering Cisco Solutions), seguindo o blueprint v2.0, válido a partir de 03/02/2027: infraestrutura e conectividade de rede, comutação e acesso, roteamento IP, serviços e segurança de rede e IA com operações e gerenciamento. Confronte sempre o conteúdo com a lista oficial de tópicos da versão em que fizer a prova.",
+    "objectives": [
+      "Diagnosticar interfaces, cabos, endereçamento IPv4 e IPv6, DHCPv4 e conectividade de clientes com e sem fio.",
+      "Configurar comutação e acesso: VLANs, trunks 802.1Q, EtherChannel, SVI, portas de borda e Rapid PVST+ com PortFast, BPDU guard, root guard e loop guard.",
+      "Interpretar tabelas de roteamento e configurar rotas estáticas IPv4 e IPv6, OSPFv2 e OSPFv3 de área única, HSRP e VRRP.",
+      "Configurar serviços e segurança: AAA com TACACS+ e RADIUS, SCP e SFTP, NAT e PAT, DNS, IPsec, ACLs IPv4 e recursos de camada 2 (DHCP snooping, DAI, storm control, RA guard, port security).",
+      "Descrever IA agêntica, escolher prompts de IA generativa e reconhecer abordagens de gerenciamento (dispositivo, nuvem, controlador, automação e infraestrutura como código).",
+      "Usar SNMP, Ansible e interpretar mensagens de syslog em operações de rede."
+    ],
+    "how": [
+      "Faça a lição do módulo com calma e, logo depois, a verificação: errar ali custa pouco e mostra o que reler.",
+      "Ao fechar um módulo, faça a prova do capítulo sem consulta; use o resultado para decidir o que revisar antes de avançar.",
+      "Use o simulado apenas depois de passar por vários módulos, em uma sessão corrida, respeitando o tempo da prova.",
+      "Leia o relatório de desempenho para achar os módulos mais fracos e volte a eles, em vez de refazer o que já domina.",
+      "Monte cada topologia no Packet Tracer ou no CML e digite os comandos de IOS XE em vez de só ler, repetindo até conseguir sem consulta."
+    ],
+    "exam": [
+      {
+        "label": "Exame",
+        "value": "200-301 CCNA v2.0: Implementing and Administering Cisco Solutions (código 200-301 confirmado no PDF oficial de tópicos)"
+      },
+      {
+        "label": "Duração",
+        "value": "120 minutos (confirmado no PDF oficial da v2.0)"
+      },
+      {
+        "label": "Número de questões",
+        "value": "não informado no PDF oficial"
+      },
+      {
+        "label": "Nota de aprovação",
+        "value": "não informado no PDF oficial; 70% é apenas meta de estudo desta trilha"
+      },
+      {
+        "label": "Preço",
+        "value": "US$ 300 ou Cisco Learning Credits, segundo a página do exame (conferir valor atual e impostos no agendamento)"
+      },
+      {
+        "label": "Idiomas",
+        "value": "inglês e japonês, segundo a página do exame"
+      },
+      {
+        "label": "Versão atual e transição",
+        "value": "v1.1 (6 domínios) testa até 02/02/2027; v2.0 (5 domínios) vale a partir de 03/02/2027, conforme o blog oficial da Cisco. Esta trilha segue a v2.0"
+      },
+      {
+        "label": "Domínios da v2.0 e pesos",
+        "value": "1.0 Network Infrastructure and Connectivity 25%; 2.0 Switching and Network Access 25%; 3.0 IP Routing 20%; 4.0 Network Services and Security 20%; 5.0 AI, and Network Operations and Management 10% (PDF oficial v2.0)"
+      },
+      {
+        "label": "Agendamento",
+        "value": "pelo CertMetrics, segundo a Cisco; formato de aplicação não especificado na página"
+      }
+    ],
+    "plan": [
+      "Se a prova for a partir de 03/02/2027, siga esta trilha (v2.0); se for até 02/02/2027, use a lista de tópicos da v1.1, que difere (inclui, por exemplo, NTP, QoS e REST/JSON).",
+      "Estude endereçamento IPv4 e IPv6 e diagnóstico de interfaces antes de comutação e roteamento, pois sustentam todo o resto.",
+      "Pratique no Packet Tracer ou no CML ao final de cada módulo: VLANs, trunks, SVI, Rapid PVST+, OSPFv2 e OSPFv3, HSRP e VRRP.",
+      "Dê atenção aos pesos: Infraestrutura e Comutação somam 50% da prova, e o domínio 5 (IA e operações) vale 10%.",
+      "Use simulados e o relatório para revisar os pontos fracos e confirme preço, idioma e agendamento na página oficial."
+    ]
+  },
+  "links": [
+    {
+      "group": "Documentos oficiais",
+      "title": "Página do exame 200-301 CCNA (Cisco)",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccna.html",
+      "desc": "Duração, preço, idiomas, tópicos e agendamento do exame."
+    },
+    {
+      "group": "Documentos oficiais",
+      "title": "Certificação CCNA (Cisco)",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+      "desc": "Página da certificação com exame, aprendizado e comunidade."
+    },
+    {
+      "group": "Documentos oficiais",
+      "title": "CCNA v2.0: exam topics (PDF)",
+      "url": "https://learningcontent.cisco.com/documents/marketing/exam-topics/200-301_CCNA_v2.0_Exam_Topics_PDF.pdf",
+      "desc": "Lista oficial de tópicos e pesos da v2.0."
+    },
+    {
+      "group": "Documentos oficiais",
+      "title": "Cisco Learning Blog: antes da atualização do CCNA",
+      "url": "https://blogs.cisco.com/learning/stay-on-track-get-certified-before-the-ccna-refresh",
+      "desc": "Datas de encerramento da v1.1 e de início da v2.0."
+    },
+    {
+      "group": "Documentos oficiais",
+      "title": "Cisco IOS XE 17: guias de configuração",
+      "url": "https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/products-installation-and-configuration-guides-list.html",
+      "desc": "Lista de guias de configuração por plataforma, incluindo Catalyst 9200."
+    },
+    {
+      "group": "Documentos oficiais",
+      "title": "RFC 1918: Address Allocation for Private Internets",
+      "url": "https://www.rfc-editor.org/info/rfc1918",
+      "desc": "Faixas de endereços IPv4 privados."
+    },
+    {
+      "group": "Documentos oficiais",
+      "title": "RFC 2328: OSPF Version 2",
+      "url": "https://www.rfc-editor.org/info/rfc2328",
+      "desc": "Especificação do OSPFv2."
+    },
+    {
+      "group": "Documentos oficiais",
+      "title": "RFC 4291: IP Version 6 Addressing Architecture",
+      "url": "https://www.rfc-editor.org/info/rfc4291",
+      "desc": "Arquitetura de endereçamento IPv6."
+    },
+    {
+      "group": "Documentos oficiais",
+      "title": "RFC 826: Address Resolution Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc826/",
+      "desc": "Especificação original do ARP."
+    },
+    {
+      "group": "Documentos oficiais",
+      "title": "RFC 8200: IPv6 Specification",
+      "url": "https://rfc-editor.org/info/rfc8200",
+      "desc": "Especificação do protocolo IPv6."
+    },
+    {
+      "group": "Estudo e prática",
+      "title": "Curso Implementing and Administering Cisco Solutions (CCNA)",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/courses/ccna.html",
+      "desc": "Descrição do curso oficial de preparação da Cisco."
+    },
+    {
+      "group": "Ferramentas",
+      "title": "Packet Tracer (Cisco Networking Academy)",
+      "url": "https://www.cisco.com/web/learning/netacad/course_catalog/PacketTracer.html",
+      "desc": "Página oficial de acesso ao Packet Tracer; redireciona para o Netacad, onde é preciso criar conta."
+    },
+    {
+      "group": "Ferramentas",
+      "title": "Cisco Modeling Labs",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/training/modeling-labs/index.html",
+      "desc": "Simulador de redes com versão de avaliação gratuita limitada a cinco nós, segundo a Cisco."
+    },
+    {
+      "group": "Comunidade",
+      "title": "Comunidade CCNA (Cisco Learning Network)",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/community.html",
+      "desc": "Discussões, eventos e materiais de estudo da comunidade."
+    }
+  ]
+}

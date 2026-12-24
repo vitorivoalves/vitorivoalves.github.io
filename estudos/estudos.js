@@ -5,6 +5,7 @@
 
   var TRACKS = [
     { id: 'trt23', file: 'data/trt23.json' },
+    { id: 'ccna', file: 'data/ccna.json' },
     { id: 'az900', file: 'data/az900.json' },
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
@@ -14,6 +15,8 @@
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
   var run = null;     // sessão de prova em andamento
+  var curTrack = null, curH = [];  // trilha e rota atuais (para a linha do tempo)
+  var PASS_CHAP = 70, CHAP_Q = 15;
 
   /* ---------- utilidades ---------- */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -59,7 +62,9 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* armazenamento indisponível */ } }
   function ts(id) {
     var s = load();
-    if (!s.tracks[id]) s.tracks[id] = { done: {}, att: {}, sims: [] };
+    if (!s.tracks[id]) s.tracks[id] = { done: {}, att: {}, sims: [], chap: {}, labs: {} };
+    if (!s.tracks[id].labs) s.tracks[id].labs = {};
+    if (!s.tracks[id].chap) s.tracks[id].chap = {};
     return s.tracks[id];
   }
   function record(id, q, ok, mode, ms) {
@@ -74,7 +79,12 @@
     var f = TRACKS.filter(function (t) { return t.id === id; })[0];
     if (!f) return Promise.resolve(null);
     return fetch(f.file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-      cache[id] = d; index(d); return d;
+      return fetch('data/meta-' + id + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (x) {
+        d.x = x || {};
+        return fetch('data/labs-' + id + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (lb) {
+          if (lb && lb.length) d.labs = lb; cache[id] = d; index(d); return d;
+        });
+      });
     }).catch(function () { cache[id] = null; return null; });
   }
   function index(d) {
@@ -122,16 +132,20 @@
 
   /* ---------- roteamento ---------- */
   function route() {
-    var h = (location.hash || '#/').replace(/^#/, '').split('/').filter(Boolean).map(decodeURIComponent);
+    var h = (location.hash || '#/').replace(/^#/, '').split('#')[0].split('/').filter(Boolean).map(decodeURIComponent);
     if (run) { if (run.timer) clearInterval(run.timer); run = null; }
-    nav(h);
+    nav(h); curTrack = null; curH = h;
     if (!h.length) return viewHome();
     if (h[0] === 'relatorio') return viewGlobalReport();
     if (h[0] === 't' && h[1]) {
       return fetchTrack(h[1]).then(function (d) {
         if (!d) return setApp('<p class="empty">Esta trilha ainda não está disponível.</p><p><a href="#/">Voltar</a></p>');
-        var sub = h[2];
-        if (!sub) return viewTrack(d);
+        var sub = h[2]; curTrack = d;
+        if (!sub) return viewIntro(d);
+        if (sub === 'links') return viewLinks(d);
+        if (sub === 'lab') return viewLab(d, h[3]);
+        if (sub === 'm' && h[3]) return viewChapter(d, h[3]);
+        if (sub === 'prova' && h[3]) return startChapterExam(d, h[3]);
         if (sub === 'u' && h[3]) return viewUnit(d, h[3]);
         if (sub === 'quiz' && h[3]) return viewQuiz(d, h[3]);
         if (sub === 'sim') return viewSimSetup(d);
@@ -139,12 +153,25 @@
         if (sub === 'erros') return startErrors(d);
         if (sub === 'relatorio') return viewReport(d);
         if (sub === 'fontes') return viewSources(d);
-        viewTrack(d);
+        viewIntro(d);
       });
     }
     viewHome();
   }
-  function setApp(html) { app.innerHTML = html; window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
+  function setApp(html, focus) {
+    var shell = curTrack && !focus;
+    app.className = shell ? 'wide' : '';
+    if (shell) {
+      app.innerHTML = '<div class="course">' + sidebar(curTrack) + '<div class="content"><button type="button" class="side-toggle noprint" id="stg" aria-expanded="false" aria-controls="side">Conteúdo do curso</button>' + html + '</div></div><div class="scrim" id="scrim"></div>';
+      var side = document.getElementById('side'), tg = document.getElementById('stg');
+      function shut() { side.classList.remove('open'); document.body.classList.remove('lock'); tg.setAttribute('aria-expanded', 'false'); }
+      tg.addEventListener('click', function () { var o = side.classList.toggle('open'); document.body.classList.toggle('lock', o); tg.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+      document.getElementById('scrim').addEventListener('click', shut);
+      side.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) shut(); });
+      var on = side.querySelector('[aria-current]'); if (on && side.scrollTo) side.scrollTop = Math.max(0, on.offsetTop - 120);
+    } else { app.innerHTML = html; document.body.classList.remove('lock'); }
+    window.scrollTo(0, 0); app.focus({ preventScroll: true });
+  }
   function nav(h) {
     var el = document.getElementById('topnav'); if (!el) return;
     el.innerHTML = TRACKS.map(function (t) {
@@ -152,7 +179,7 @@
       return '<a href="#/t/' + t.id + '"' + (h[0] === 't' && h[1] === t.id ? ' class="on"' : '') + '>' + esc(navName(t.id, title)) + '</a>';
     }).join('') + '<a href="#/relatorio"' + (h[0] === 'relatorio' ? ' class="on"' : '') + '>Relatório geral</a>';
   }
-  function navName(id, title) { return { trt23: 'TRT-23', az900: 'AZ-900', az104: 'AZ-104', ingles: 'Inglês' }[id] || title; }
+  function navName(id, title) { return { trt23: 'TRT-23', ccna: 'CCNA', az900: 'AZ-900', az104: 'AZ-104', ingles: 'Inglês' }[id] || title; }
 
   /* ---------- telas ---------- */
   function viewHome() {
@@ -183,55 +210,176 @@
   }
   function kindName(k) { return { concurso: 'Concurso público', certificacao: 'Certificação', idioma: 'Idioma' }[k] || k; }
 
-  function viewTrack(d) {
-    var s = trackSummary(d), st = modStats(d), t = ts(d.id);
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / ' + esc(navName(d.id)) + '</div><h1>' + esc(d.title) + '</h1><p class="muted">' + esc(d.subtitle || '') + '</p>';
-    if (d.exam) html += '<p class="sm muted">' + esc(d.exam.note || '') + (d.exam.sourceUrl ? ' <a href="' + esc(d.exam.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Fonte</a>' : '') + '</p>';
-    html += '<div class="stat"><div><b>' + pct(s.done, s.units) + '%</b><span>' + s.done + ' de ' + s.units + ' unidades</span></div><div><b>' + s.qs + '</b><span>questões no banco</span></div><div><b>' + (s.acc == null ? '-' : s.acc + '%') + '</b><span>acerto nas questões vistas</span></div><div><b>' + s.sims + '</b><span>simulados feitos</span></div></div>';
-    html += '<div class="row noprint"><a class="btn pri" href="#/t/' + d.id + '/sim">Fazer simulado</a><a class="btn" href="#/t/' + d.id + '/reforco">Treino dos pontos fracos</a><a class="btn" href="#/t/' + d.id + '/erros">Caderno de erros</a><a class="btn" href="#/t/' + d.id + '/relatorio">Relatório</a><a class="btn" href="#/t/' + d.id + '/fontes">Fontes</a></div>';
-    var next = meta[d.id].order.filter(function (u) { return !t.done[u]; })[0];
-    if (next) html += '<p style="margin-top:1rem"><a class="btn" href="#/t/' + d.id + '/u/' + next + '">Continuar de onde parou: ' + esc(meta[d.id].units[next].title) + '</a></p>';
-    html += '<h2>Conteúdo</h2><div class="field"><label for="busca">Buscar unidade</label><input id="busca" type="search" placeholder="Digite parte do título" style="font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)"></div><div id="mods">';
-    st.forEach(function (x) {
-      html += '<details class="mod"' + (st.length <= 4 ? ' open' : '') + '><summary><span><b>' + esc(x.mod.title) + '</b>' + (x.mod.weight ? ' <span class="tag">' + esc(x.mod.weight) + '</span>' : '') + '<br><span class="muted sm">' + esc(x.mod.summary || '') + '</span></span>' +
-        '<span class="row" style="flex:none"><span class="muted sm">' + x.done + '/' + x.units + '</span><span class="pill ' + x.cls + '">' + LABEL[x.cls] + (x.acc != null ? ' ' + x.acc + '%' : '') + '</span></span></summary><div class="units">';
-      x.mod.units.forEach(function (u) {
-        html += '<a class="unit" data-t="' + esc(u.title.toLowerCase()) + '" href="#/t/' + d.id + '/u/' + u.id + '"><span class="dot' + (t.done[u.id] ? ' done' : '') + '">' + (t.done[u.id] ? '✓' : '') + '</span><span style="flex:1">' + esc(u.title) + '</span><span class="muted sm">' + (u.minutes || '') + (u.minutes ? ' min' : '') + '</span></a>';
-      });
-      html += '<div style="padding:.6rem 1rem" class="noprint"><a class="btn sm" href="#/t/' + d.id + '/quiz/' + x.mod.id + '">Verificação do módulo (' + x.total + ' questões)</a></div></div></details>';
+  function viewTrack(d) { return viewIntro(d); }
+
+
+  /* ---------- estrutura do curso (linha do tempo) ---------- */
+  function chapState(d, mod) {
+    var t = ts(d.id), done = mod.units.filter(function (u) { return t.done[u.id]; }).length, c = t.chap[mod.id] || null;
+    return { done: done, units: mod.units.length, exam: c, passed: !!(c && c.best >= PASS_CHAP), complete: done === mod.units.length && mod.units.length > 0 };
+  }
+  function activeKey() {
+    var d = curTrack, h = curH, sub = h[2]; if (!d) return '';
+    if (!sub) return 'intro';
+    if (sub === 'm' || sub === 'prova' || sub === 'quiz') return sub === 'prova' ? 'prova:' + h[3] : 'm:' + h[3];
+    if (sub === 'u') return 'u:' + h[3];
+    if (sub === 'lab') return h[3] ? 'lab:' + h[3] : 'lab';
+    return sub;
+  }
+  function sidebar(d) {
+    var base = '#/t/' + d.id, key = activeKey(), m = meta[d.id], t = ts(d.id), s = trackSummary(d);
+    var curMod = key.indexOf('u:') === 0 ? m.modOf[key.slice(2)] : (/^(m|prova):/.test(key) ? key.split(':')[1] : null);
+    function item(href, label, k, extra) { return '<li class="tl-i' + (key === k ? ' on' : '') + '"><a href="' + href + '"' + (key === k ? ' aria-current="page"' : '') + '><span class="nd"></span><span class="lb">' + label + '</span>' + (extra || '') + '</a></li>'; }
+    var h = '<aside class="side" id="side" aria-label="Navegação do curso"><div class="side-in"><div class="tl-head"><a class="tl-title" href="' + base + '">' + esc(d.title) + '</a><div class="bar" aria-hidden="true"><i style="width:' + pct(s.done, s.units) + '%"></i></div><span class="muted sm">' + pct(s.done, s.units) + '% concluído · ' + s.done + ' de ' + s.units + ' lições</span></div><ol class="tl">';
+    h += item(base, 'Introdução', 'intro') + item(base + '/links', 'Links úteis', 'links');
+    d.modules.forEach(function (mod, i) {
+      var cs = chapState(d, mod), open = curMod === mod.id, cls = 'tl-i chap' + (open ? ' open' : '') + (cs.passed ? ' passed' : (cs.complete ? ' complete' : ''));
+      h += '<li class="' + cls + '"><a href="' + base + '/m/' + mod.id + '"' + (key === 'm:' + mod.id ? ' aria-current="page"' : '') + (key === 'm:' + mod.id ? ' class="cur"' : '') + '><span class="nd">' + (cs.passed ? '✓' : (i + 1)) + '</span><span class="lb">' + esc(mod.title.replace(/\s*\([^)]*\)\s*$/, '')) + '</span><span class="cnt">' + cs.done + '/' + cs.units + '</span></a>';
+      if (open) {
+        h += '<ol class="sub">' + mod.units.map(function (u) {
+          var on = key === 'u:' + u.id;
+          return '<li class="su' + (t.done[u.id] ? ' dn' : '') + (on ? ' on' : '') + '"><a href="' + base + '/u/' + u.id + '"' + (on ? ' aria-current="page"' : '') + '><span class="dt"></span>' + esc(u.title) + '</a></li>';
+        }).join('') + '<li class="su ex' + (cs.passed ? ' dn' : '') + (key === 'prova:' + mod.id ? ' on' : '') + '"><a href="' + base + '/m/' + mod.id + '#prova"><span class="dt"></span>Prova do capítulo' + (cs.exam ? ' <b>' + cs.exam.best + '%</b>' : '') + '</a></li></ol>';
+      }
+      h += '</li>';
     });
-    html += '</div>';
+    if (d.labs && d.labs.length) {
+      var ld = d.labs.filter(function (l) { return t.labs[l.id] && t.labs[l.id].done; }).length;
+      h += '<li class="tl-i chap' + (key.indexOf('lab:') === 0 || key === 'lab' ? ' open' : '') + (ld === d.labs.length ? ' passed' : '') + '"><a href="' + base + '/lab"' + (key === 'lab' ? ' aria-current="page" class="cur"' : '') + '><span class="nd">' + (ld === d.labs.length ? '✓' : 'L') + '</span><span class="lb">Laboratórios</span><span class="cnt">' + ld + '/' + d.labs.length + '</span></a>';
+      if (key.indexOf('lab') === 0) h += '<ol class="sub">' + d.labs.map(function (l) { var on = key === 'lab:' + l.id; return '<li class="su' + (t.labs[l.id] && t.labs[l.id].done ? ' dn' : '') + (on ? ' on' : '') + '"><a href="' + base + '/lab/' + l.id + '"' + (on ? ' aria-current="page"' : '') + '><span class="dt"></span>' + esc(l.title) + '</a></li>'; }).join('') + '</ol>';
+      h += '</li>';
+    }
+    h += item(base + '/sim', 'Simulado final', 'sim') + item(base + '/relatorio', 'Relatório de desempenho', 'relatorio');
+    h += '</ol><div class="tl-tools"><b class="muted sm">Ferramentas</b><a href="' + base + '/reforco">Treino dos pontos fracos</a><a href="' + base + '/erros">Caderno de erros</a><a href="' + base + '/fontes">Fontes e limites</a></div></div></aside>';
+    return h;
+  }
+  function nextUnit(d) { var t = ts(d.id); return meta[d.id].order.filter(function (u) { return !t.done[u]; })[0] || null; }
+  function chapMinutes(mod) { return mod.units.reduce(function (a, u) { return a + (u.minutes || 0); }, 0); }
+  function fmtMin(n) { return n >= 60 ? Math.floor(n / 60) + ' h ' + (n % 60 ? (n % 60) + ' min' : '') : n + ' min'; }
+
+  /* ---------- introdução ---------- */
+  function viewIntro(d) {
+    var s = trackSummary(d), x = d.x || {}, intro = x.intro || {}, nu = nextUnit(d), t = ts(d.id);
+    var mins = d.modules.reduce(function (a, mod) { return a + chapMinutes(mod); }, 0);
+    var html = '<div class="crumbs"><a href="#/">Estudos</a> / ' + esc(navName(d.id)) + '</div><div class="hero"><span class="tag">' + esc(kindName(d.kind)) + '</span><h1>' + esc(d.title) + '</h1><p class="lead">' + esc(intro.about || d.subtitle || '') + '</p>' +
+      '<div class="row noprint"><a class="btn pri big" href="' + (nu ? '#/t/' + d.id + '/u/' + nu : '#/t/' + d.id + '/sim') + '">' + (s.done ? (nu ? 'Continuar o curso' : 'Fazer o simulado final') : 'Começar o curso') + '</a><a class="btn big" href="#/t/' + d.id + '/links">Links úteis</a></div></div>';
+    html += '<div class="stat"><div><b>' + d.modules.length + '</b><span>capítulos</span></div><div><b>' + s.units + '</b><span>lições' + (mins ? ' · cerca de ' + fmtMin(mins) : '') + '</span></div><div><b>' + s.qs + '</b><span>questões no banco</span></div><div><b>' + pct(s.done, s.units) + '%</b><span>seu progresso</span></div></div>';
+    if (d.labs && d.labs.length) html += '<div class="card" style="margin:1rem 0"><b>' + d.labs.length + ' laboratórios práticos</b><p class="sm muted" style="margin:.2rem 0 .6rem">Terminal Cisco IOS simulado no navegador, com tarefas verificadas automaticamente.</p><a class="btn" href="#/t/' + d.id + '/lab">Abrir laboratórios</a></div>';
+    var obj = intro.objectives && intro.objectives.length ? intro.objectives : d.modules.map(function (mod) { return mod.title; });
+    html += '<h2>O que você vai aprender</h2><ul class="objs">' + obj.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>';
+    html += '<h2>Estrutura do curso</h2><div class="syl">' + d.modules.map(function (mod, i) {
+      var cs = chapState(d, mod);
+      return '<a class="syl-r" href="#/t/' + d.id + '/m/' + mod.id + '"><span class="nd' + (cs.passed ? ' ok' : '') + '">' + (cs.passed ? '✓' : (i + 1)) + '</span><span class="syl-t"><b>' + esc(mod.title) + '</b><span class="muted sm">' + cs.units + ' lições · ' + fmtMin(chapMinutes(mod)) + (mod.weight ? ' · ' + esc(mod.weight) : '') + '</span></span><span class="muted sm">' + cs.done + '/' + cs.units + (cs.exam ? ' · prova ' + cs.exam.best + '%' : '') + '</span></a>';
+    }).join('') + '</div>';
+    var ex = intro.exam || [];
+    if (ex.length || (d.exam && d.exam.note)) {
+      html += '<h2>Sobre a prova</h2>';
+      if (ex.length) html += '<table class="rep">' + ex.map(function (e) { return '<tr><th style="width:11rem">' + esc(e.label) + '</th><td>' + esc(e.value) + '</td></tr>'; }).join('') + '</table>';
+      if (d.exam && d.exam.note) html += '<p class="sm muted">' + esc(d.exam.note) + (d.exam.sourceUrl ? ' <a href="' + esc(d.exam.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Fonte oficial</a>' : '') + '</p>';
+    }
+    var how = intro.how && intro.how.length ? intro.how : ['Leia a lição, resolva a verificação de conhecimento no fim dela e marque como concluída.', 'Ao terminar o capítulo, faça a prova do capítulo (meta de ' + PASS_CHAP + '%).', 'Faça simulados completos e use o relatório para ver pontos fortes e fracos.'];
+    html += '<h2>Como estudar aqui</h2><ol>' + how.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol>';
+    if (intro.plan && intro.plan.length) html += '<h2>Roteiro sugerido</h2><ol>' + intro.plan.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol>';
+    html += '<p class="sm muted" style="margin-top:1.5rem">As questões são autorais. O conteúdo foi conferido nas fontes citadas em cada lição. <a href="#/t/' + d.id + '/fontes">Fontes e limites</a>.</p>';
     setApp(html);
-    var b = document.getElementById('busca');
-    if (b) b.addEventListener('input', function () {
-      var v = b.value.toLowerCase();
-      Array.prototype.forEach.call(document.querySelectorAll('.unit'), function (a) { a.style.display = !v || a.getAttribute('data-t').indexOf(v) >= 0 ? '' : 'none'; });
-      if (v) Array.prototype.forEach.call(document.querySelectorAll('details.mod'), function (x) { x.open = true; });
-    });
   }
 
+  /* ---------- links úteis ---------- */
+  function viewLinks(d) {
+    var x = d.x || {}, links = x.links || [];
+    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Links úteis</h1><p class="muted">Documentos oficiais e materiais de apoio para ' + esc(navName(d.id)) + '. Os links abrem em outra aba.</p>';
+    if (!links.length) html += '<p class="empty">Ainda não há links cadastrados. Veja as páginas consultadas em <a href="#/t/' + d.id + '/fontes">Fontes e limites</a>.</p>';
+    else {
+      var groups = [], by = {};
+      links.forEach(function (l) { var g = l.group || 'Outros'; if (!by[g]) { by[g] = []; groups.push(g); } by[g].push(l); });
+      groups.forEach(function (g) {
+        html += '<h2>' + esc(g) + '</h2><div class="grid">' + by[g].map(function (l) {
+          return '<a class="card" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer"><h3>' + esc(l.title) + '</h3><p class="sm muted" style="margin:.2rem 0 .5rem">' + esc(l.desc || '') + '</p><span class="sm muted">' + esc(l.url.replace(/^https?:\/\//, '').split('/')[0]) + '</span></a>';
+        }).join('') + '</div>';
+      });
+    }
+    html += '<p class="sm muted" style="margin-top:1.4rem">Todas as páginas usadas para escrever as lições estão em <a href="#/t/' + d.id + '/fontes">Fontes e limites</a>.</p>';
+    setApp(html);
+  }
+
+  /* ---------- laboratórios ---------- */
+  function viewLab(d, lid) {
+    var labs = d.labs || [], t = ts(d.id);
+    if (!lid) {
+      var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Laboratórios</h1><p class="lead">Pratique configuração em um terminal Cisco IOS simulado, direto no navegador. Cada laboratório tem tarefas que são verificadas automaticamente.</p>';
+      if (!labs.length) return setApp(html + '<p class="empty">Esta trilha ainda não tem laboratórios.</p>');
+      html += '<div class="syl">' + labs.map(function (l, i) { var st = t.labs[l.id], mod = l.module && d.modules.filter(function (x) { return x.id === l.module; })[0]; return '<a class="syl-r" href="#/t/' + d.id + '/lab/' + l.id + '"><span class="nd' + (st && st.done ? ' ok' : '') + '">' + (st && st.done ? '✓' : (i + 1)) + '</span><span class="syl-t"><b>' + esc(l.title) + '</b><span class="muted sm">' + (mod ? esc(mod.title) + ' · ' : '') + (l.minutes ? l.minutes + ' min · ' : '') + l.tasks.length + ' tarefas</span></span><span class="muted sm">' + (st && st.done ? (st.helped ? 'concluído com ajuda' : 'concluído') : '') + '</span></a>'; }).join('') + '</div>' +
+        '<p class="sm muted" style="margin-top:1rem">O simulador cobre um subconjunto de comandos IOS e confere a configuração, não o tráfego real. Não substitui o Packet Tracer nem equipamento físico. Verifique sempre a sintaxe na documentação da Cisco.</p>';
+      return setApp(html);
+    }
+    var lab = labs.filter(function (l) { return l.id === lid; })[0]; if (!lab) return viewLab(d);
+    var ix = labs.indexOf(lab), nx = labs[ix + 1], st = t.labs[lab.id] || (t.labs[lab.id] = {});
+    var html2 = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / <a href="#/t/' + d.id + '/lab">Laboratórios</a></div><span class="tag">Laboratório ' + (ix + 1) + ' de ' + labs.length + '</span><h1>' + esc(lab.title) + '</h1>' +
+      '<div class="lesson">' + safe(lab.briefing || '') + (lab.topology ? safe(lab.topology) : '') + '</div>' +
+      '<h2>Tarefas <span class="muted sm" id="lcount"></span></h2><ol class="tasks">' + lab.tasks.map(function (k, i) { return '<li id="lt' + i + '"><span class="bx" aria-hidden="true"></span><span>' + esc(k.text) + '</span></li>'; }).join('') + '</ol>' +
+      '<h2>Terminal</h2><div id="labhost"></div>';
+    if (lab.sources && lab.sources.length) html2 += '<p class="sm muted"><b>Fontes:</b> ' + lab.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title || s.url) + '</a>'; }).join(' · ') + '</p>';
+    html2 += '<div class="unitnav noprint"><a class="btn" href="#/t/' + d.id + '/lab">Todos os laboratórios</a>' + (nx ? '<a class="btn" href="#/t/' + d.id + '/lab/' + nx.id + '">Próximo laboratório</a>' : '') + '</div>';
+    setApp(html2);
+    if (!window.Labs) return;
+    window.Labs.mount(document.getElementById('labhost'), lab, st, { onDone: function () { save(); } });
+    window.__lab = null;
+  }
+
+  /* ---------- capítulo ---------- */
+  function viewChapter(d, mid) {
+    var m = meta[d.id], mod = d.modules.filter(function (x) { return x.id === mid; })[0]; if (!mod) return viewIntro(d);
+    var ix = d.modules.indexOf(mod), prev = d.modules[ix - 1], nxt = d.modules[ix + 1], t = ts(d.id), cs = chapState(d, mod), qn = m.byMod[mid].length;
+    var nu = mod.units.filter(function (u) { return !t.done[u.id]; })[0];
+    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / Capítulo ' + (ix + 1) + '</div><span class="tag">Capítulo ' + (ix + 1) + ' de ' + d.modules.length + '</span><h1>' + esc(mod.title) + '</h1>' + (mod.summary ? '<p class="lead">' + esc(mod.summary) + '</p>' : '');
+    html += '<div class="stat"><div><b>' + cs.done + '/' + cs.units + '</b><span>lições concluídas</span></div><div><b>' + fmtMin(chapMinutes(mod)) + '</b><span>tempo estimado</span></div><div><b>' + qn + '</b><span>questões do capítulo</span></div><div><b>' + (cs.exam ? cs.exam.best + '%' : '-') + '</b><span>melhor nota na prova</span></div></div>';
+    html += '<div class="row noprint"><a class="btn pri big" href="#/t/' + d.id + '/u/' + (nu || mod.units[0].id) + '">' + (cs.done ? (nu ? 'Continuar o capítulo' : 'Rever a primeira lição') : 'Começar o capítulo') + '</a></div>';
+    html += '<h2>Lições</h2><div class="syl">' + mod.units.map(function (u, i) {
+      var dn = !!t.done[u.id];
+      return '<a class="syl-r" href="#/t/' + d.id + '/u/' + u.id + '"><span class="nd' + (dn ? ' ok' : '') + '">' + (dn ? '✓' : (i + 1)) + '</span><span class="syl-t"><b>' + esc(u.title) + '</b></span><span class="muted sm">' + (u.minutes ? u.minutes + ' min' : '') + '</span></a>';
+    }).join('') + '</div>';
+    var n = Math.min(CHAP_Q, qn);
+    html += '<h2 id="prova">Prova do capítulo</h2><div class="card"><p style="margin-top:0">' + n + ' questões sorteadas deste capítulo, sem correção durante a prova e com revisão completa no fim. Meta de ' + PASS_CHAP + '% para concluir o capítulo.' + (cs.complete ? '' : ' Recomendado depois de concluir todas as lições.') + '</p>' +
+      (cs.exam ? '<p class="sm muted">Tentativas: ' + cs.exam.tries + ' · última nota: ' + cs.exam.last + '% · melhor nota: ' + cs.exam.best + '%' + (cs.passed ? ' · <b style="color:var(--ok)">capítulo aprovado</b>' : '') + '</p>' : '') +
+      '<div class="row noprint"><a class="btn pri" href="#/t/' + d.id + '/prova/' + mid + '">' + (cs.exam ? 'Refazer a prova' : 'Fazer a prova do capítulo') + '</a><a class="btn" href="#/t/' + d.id + '/quiz/' + mid + '">Praticar com correção imediata</a></div></div>';
+    html += '<div class="row spread noprint" style="margin-top:1.4rem"><span>' + (prev ? '<a class="btn" href="#/t/' + d.id + '/m/' + prev.id + '">Capítulo anterior</a>' : '') + '</span><span>' + (nxt ? '<a class="btn" href="#/t/' + d.id + '/m/' + nxt.id + '">Próximo capítulo</a>' : '<a class="btn" href="#/t/' + d.id + '/sim">Simulado final</a>') + '</span></div>';
+    setApp(html);
+    if (location.hash.indexOf('#prova') > -1) { var e = document.getElementById('prova'); if (e) e.scrollIntoView(); }
+  }
+  function startChapterExam(d, mid) {
+    var m = meta[d.id], mod = d.modules.filter(function (x) { return x.id === mid; })[0]; if (!mod) return viewIntro(d);
+    var qs = shuffle(m.byMod[mid]).slice(0, CHAP_Q);
+    if (!qs.length) return setApp('<p class="empty">Este capítulo ainda não tem questões.</p>');
+    startRun(d, qs, 0, { title: 'Prova do capítulo: ' + mod.title, chapter: mid });
+  }
   function viewUnit(d, uid) {
-    var m = meta[d.id], u = m.units[uid]; if (!u) return viewTrack(d);
-    var i = m.order.indexOf(uid), prev = m.order[i - 1], nxt = m.order[i + 1], t = ts(d.id), mod = d.modules.filter(function (x) { return x.id === m.modOf[uid]; })[0];
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / ' + esc(mod.title) + '</div><h1>' + esc(u.title) + '</h1>' +
+    var m = meta[d.id], u = m.units[uid]; if (!u) return viewIntro(d);
+    var t = ts(d.id), mod = d.modules.filter(function (x) { return x.id === m.modOf[uid]; })[0], ix = d.modules.indexOf(mod);
+    var k = mod.units.indexOf(u), prevU = mod.units[k - 1], nextU = mod.units[k + 1], nxtMod = d.modules[ix + 1];
+    var prevHref = prevU ? '#/t/' + d.id + '/u/' + prevU.id : '#/t/' + d.id + '/m/' + mod.id;
+    var nextHref = nextU ? '#/t/' + d.id + '/u/' + nextU.id : '#/t/' + d.id + '/m/' + mod.id + '#prova';
+    var nextLabel = nextU ? 'Próxima lição' : 'Ir para a prova do capítulo';
+    var cs = chapState(d, mod);
+    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / <a href="#/t/' + d.id + '/m/' + mod.id + '">Capítulo ' + (ix + 1) + ': ' + esc(mod.title) + '</a></div>' +
+      '<p class="sm muted" style="margin:0 0 .3rem">Lição ' + (k + 1) + ' de ' + mod.units.length + (u.minutes ? ' · ' + u.minutes + ' min' : '') + '</p><div class="bar" style="max-width:260px;margin-bottom:.8rem" aria-hidden="true"><i style="width:' + pct(cs.done, cs.units) + '%"></i></div><h1>' + esc(u.title) + '</h1>' +
       '<div class="lesson">' + safe(u.html) + '</div>';
     var src = '';
     if (u.basis) src += '<p class="sm muted"><b>Base:</b> ' + esc(u.basis) + '</p>';
     if (u.sources && u.sources.length) src += '<p class="sm muted"><b>Fontes:</b> ' + u.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title || s.url) + '</a>'; }).join(' · ') + '</p>';
     html += src;
     var qs = m.byUnit[uid];
-    if (qs.length) {
-      html += '<h2>Verificação de conhecimento</h2><div id="uq"></div>';
-    }
-    html += '<div class="row spread noprint" style="margin-top:1.2rem"><span>' + (prev ? '<a class="btn" href="#/t/' + d.id + '/u/' + prev + '">Anterior</a>' : '') + '</span>' +
-      '<button id="mark" class="' + (t.done[uid] ? '' : 'pri') + '" type="button">' + (t.done[uid] ? 'Desmarcar como concluída' : 'Marcar como concluída') + '</button>' +
-      '<span>' + (nxt ? '<a class="btn" href="#/t/' + d.id + '/u/' + nxt + '">Próxima</a>' : '<a class="btn" href="#/t/' + d.id + '">Voltar ao conteúdo</a>') + '</span></div>';
+    if (qs.length) html += '<h2>Verificação de conhecimento</h2><div id="uq"></div>';
+    html += '<div class="unitnav noprint"><a class="btn" href="' + prevHref + '">' + (prevU ? 'Lição anterior' : 'Voltar ao capítulo') + '</a>' +
+      '<button id="mark" class="pri" type="button">' + (t.done[uid] ? 'Próxima: ' + nextLabel.toLowerCase() : 'Concluir e continuar') + '</button>' +
+      (t.done[uid] ? '<button id="unmark" type="button" class="ghost">Desmarcar como concluída</button>' : '') + '</div>';
     setApp(html);
     document.getElementById('mark').addEventListener('click', function () {
-      if (t.done[uid]) delete t.done[uid]; else t.done[uid] = Date.now();
-      save(); viewUnit(d, uid);
+      if (!t.done[uid]) { t.done[uid] = Date.now(); save(); }
+      location.hash = nextHref;
     });
-    if (qs.length) { var host = document.getElementById('uq'); qs.forEach(function (q, k) { host.appendChild(questionEl(d, q, k + 1, { feedback: true, mode: 'unit' })); }); }
+    var um = document.getElementById('unmark');
+    if (um) um.addEventListener('click', function () { delete t.done[uid]; save(); viewUnit(d, uid); });
+    if (qs.length) { var host = document.getElementById('uq'); qs.forEach(function (q, kk) { host.appendChild(questionEl(d, q, kk + 1, { feedback: true, mode: 'unit' })); }); }
   }
 
   /* ---------- questões ---------- */
@@ -333,8 +481,9 @@
       startRun(d, shuffle(pick), mins * 60);
     });
   }
-  function startRun(d, qs, secs) {
-    run = { d: d, items: qs.map(prepare), ans: qs.map(function () { return []; }), flags: {}, cur: 0, secs: secs, left: secs, start: Date.now(), times: qs.map(function () { return 0; }), mark: Date.now() };
+  function startRun(d, qs, secs, opts) {
+    opts = opts || {};
+    run = { title: opts.title, chapter: opts.chapter, d: d, items: qs.map(prepare), ans: qs.map(function () { return []; }), flags: {}, cur: 0, secs: secs, left: secs, start: Date.now(), times: qs.map(function () { return 0; }), mark: Date.now() };
     renderRun();
     if (secs) run.timer = setInterval(function () {
       run.left = Math.max(0, run.secs - Math.round((Date.now() - run.start) / 1000));
@@ -344,12 +493,12 @@
   }
   function renderRun() {
     var r = run, it = r.items[r.cur], q = it.q, multi = q.type === 'multi', sel = r.ans[r.cur];
-    var html = '<div class="row spread"><b>Simulado: ' + esc(navName(r.d.id)) + '</b><span>' + (r.secs ? 'Tempo restante <span class="timer" id="tm">' + fmtTime(r.left) + '</span>' : 'Sem limite de tempo') + '</span></div>' +
+    var html = '<div class="row spread"><b>' + esc(r.title || ('Simulado: ' + navName(r.d.id))) + '</b><span>' + (r.secs ? 'Tempo restante <span class="timer" id="tm">' + fmtTime(r.left) + '</span>' : 'Sem limite de tempo') + '</span></div>' +
       '<div class="nav" role="navigation" aria-label="Questões">' + r.items.map(function (_, i) { return '<button type="button" data-i="' + i + '" class="' + (i === r.cur ? 'cur ' : '') + (r.ans[i].length ? 'ans ' : '') + (r.flags[i] ? 'flag' : '') + '">' + (i + 1) + '</button>'; }).join('') + '</div>' +
       '<div class="q"><div class="muted sm">Questão ' + (r.cur + 1) + ' de ' + r.items.length + (multi ? ' · selecione todas as corretas' : '') + '</div><div class="stem">' + safe(q.q) + '</div>' +
       it.order.map(function (oi) { return '<label class="opt' + (sel.indexOf(oi) >= 0 ? ' sel' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="rq" value="' + oi + '"' + (sel.indexOf(oi) >= 0 ? ' checked' : '') + '><span>' + safe(q.options[oi]) + '</span></label>'; }).join('') + '</div>' +
       '<div class="row spread"><span class="row"><button type="button" id="pv"' + (r.cur ? '' : ' disabled') + '>Anterior</button><button type="button" id="nx"' + (r.cur < r.items.length - 1 ? '' : ' disabled') + '>Próxima</button><button type="button" id="fl">' + (r.flags[r.cur] ? 'Desmarcar revisão' : 'Marcar para revisar') + '</button></span><button type="button" class="pri" id="fin">Finalizar</button></div>';
-    setApp(html);
+    setApp(html, true);
     Array.prototype.forEach.call(app.querySelectorAll('.nav button'), function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-i')); }); });
     Array.prototype.forEach.call(app.querySelectorAll('input[name=rq]'), function (inp) {
       inp.addEventListener('change', function () {
@@ -374,29 +523,46 @@
   function finishRun(timeout) {
     var r = run; if (!r) return; if (r.timer) { clearInterval(r.timer); r.timer = null; }
     r.times[r.cur] += (Date.now() - r.mark) / 1000;
-    var d = r.d, by = {}, correct = 0, wrong = [], t = ts(d.id), m = meta[d.id];
+    var d = r.d, by = {}, byU = {}, correct = 0, wrong = [], t = ts(d.id), m = meta[d.id];
     r.items.forEach(function (it, i) {
       var q = it.q, ok = isRight(q, r.ans[i]); if (ok) correct++; else wrong.push(q.id);
       var b = by[q.module] || (by[q.module] = [0, 0]); b[1]++; if (ok) b[0]++;
+      var bu = byU[q.unit] || (byU[q.unit] = [0, 0]); bu[1]++; if (ok) bu[0]++;
       if (r.ans[i].length || true) record(d.id, q, ok, 'sim', r.times[i] * 1000);
     });
     var secs = Math.round((Date.now() - r.start) / 1000);
     var rec = { ts: Date.now(), n: r.items.length, correct: correct, secs: secs, limit: r.secs, by: by, wrong: wrong, unanswered: r.ans.filter(function (a) { return !a.length; }).length };
-    t.sims.push(rec); save();
+    rec.byU = byU;
+    if (r.chapter) {
+      rec.chapter = r.chapter;
+      var c = t.chap[r.chapter] || (t.chap[r.chapter] = { best: 0, tries: 0 });
+      var pc = pct(correct, r.items.length); c.last = pc; c.tries++; c.ts = rec.ts; if (pc > c.best) c.best = pc;
+    } else t.sims.push(rec);
+    save();
     var items = r.items, ans = r.ans; run = null;
     viewResult(d, rec, items, ans, timeout);
   }
   function viewResult(d, rec, items, ans, timeout) {
-    var target = (d.exam && d.exam.passPercent) || 70, p = pct(rec.correct, rec.n), ok = p >= target;
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Resultado do simulado</h1>' + (timeout ? '<p class="muted">O tempo acabou e a prova foi encerrada.</p>' : '') +
+    var target = rec.chapter ? PASS_CHAP : ((d.exam && d.exam.passPercent) || 70), p = pct(rec.correct, rec.n), ok = p >= target;
+    var cmod = rec.chapter ? d.modules.filter(function (x) { return x.id === rec.chapter; })[0] : null;
+    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a>' + (cmod ? ' / <a href="#/t/' + d.id + '/m/' + cmod.id + '">' + esc(cmod.title) + '</a>' : '') + '</div><h1>' + (cmod ? 'Resultado da prova do capítulo' : 'Resultado do simulado') + '</h1>' + (timeout ? '<p class="muted">O tempo acabou e a prova foi encerrada.</p>' : '') +
       '<div class="stat"><div><b class="score" style="font-size:1.8rem">' + p + '%</b><span>' + rec.correct + ' de ' + rec.n + ' acertos</span></div><div><b>' + fmtTime(rec.secs) + '</b><span>tempo gasto</span></div><div><b>' + target + '%</b><span>meta de referência</span></div><div><b>' + rec.unanswered + '</b><span>sem resposta</span></div></div>' +
-      '<p>' + (ok ? 'Você ficou acima da meta de referência neste simulado.' : 'Você ficou abaixo da meta de referência neste simulado. Veja abaixo onde reforçar.') + ' A meta é apenas uma referência de estudo' + (d.exam && d.exam.passPercent ? '' : ' (o critério oficial deve ser conferido no edital)') + '.</p>';
+      '<p>' + (cmod ? (ok ? 'Capítulo concluído com ' + p + '%. Você pode seguir para o próximo.' : 'Abaixo de ' + PASS_CHAP + '%. Revise as lições indicadas na revisão abaixo e refaça a prova.') : (ok ? 'Você ficou acima da meta de referência neste simulado.' : 'Você ficou abaixo da meta de referência neste simulado. Veja abaixo onde reforçar.')) + ' A meta é apenas uma referência de estudo' + (cmod || (d.exam && d.exam.passPercent) ? '' : ' (o critério oficial deve ser conferido no edital)') + '.</p>';
+    if (cmod) {
+      html += '<h2>Por lição</h2><table class="rep"><tr><th>Lição</th><th>Acertos</th><th></th></tr>' + cmod.units.filter(function (u) { return rec.byU && rec.byU[u.id]; }).map(function (u) {
+        var b = rec.byU[u.id], a = pct(b[0], b[1]), cls = a >= 80 ? 'ok' : a >= 60 ? 'warn' : 'bad';
+        return '<tr><td><a href="#/t/' + d.id + '/u/' + u.id + '">' + esc(u.title) + '</a></td><td>' + b[0] + '/' + b[1] + '</td><td><span class="pill ' + cls + '">' + a + '%</span></td></tr>';
+      }).join('') + '</table>';
+      var ix = d.modules.indexOf(cmod), nx = d.modules[ix + 1];
+      html += '<div class="row noprint" style="margin:1rem 0"><a class="btn pri" href="' + (ok && nx ? '#/t/' + d.id + '/m/' + nx.id : '#/t/' + d.id + '/prova/' + cmod.id) + '">' + (ok && nx ? 'Próximo capítulo' : 'Refazer a prova') + '</a><a class="btn" href="#/t/' + d.id + '/m/' + cmod.id + '">Voltar ao capítulo</a>' + (ok ? '<a class="btn" href="#/t/' + d.id + '/prova/' + cmod.id + '">Refazer a prova</a>' : '') + '</div>';
+    } else {
     html += '<h2>Por módulo</h2><table class="rep"><tr><th>Módulo</th><th>Acertos</th><th>Desempenho</th><th></th></tr>';
     d.modules.forEach(function (mod) {
       var b = rec.by[mod.id]; if (!b) return; var a = pct(b[0], b[1]), cls = a >= 80 ? 'ok' : a >= 60 ? 'warn' : 'bad';
       html += '<tr><td>' + esc(mod.title) + '</td><td>' + b[0] + '/' + b[1] + '</td><td><div class="bar ' + cls + '" style="width:140px"><i style="width:' + a + '%"></i></div></td><td><span class="pill ' + cls + '">' + a + '%</span></td></tr>';
     });
     html += '</table><div class="row noprint" style="margin:1rem 0"><a class="btn pri" href="#/t/' + d.id + '/relatorio">Relatório completo</a><a class="btn" href="#/t/' + d.id + '/sim">Novo simulado</a><a class="btn" href="#/t/' + d.id + '/reforco">Treino dos pontos fracos</a></div>';
+    }
     html += '<h2>Revisão das questões</h2><div class="row noprint"><label class="chk"><input type="checkbox" id="onlyw"> Mostrar só as que errei ou deixei em branco</label></div><div id="rev"></div>';
     setApp(html);
     var host = document.getElementById('rev');
