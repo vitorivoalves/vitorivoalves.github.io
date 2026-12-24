@@ -1,0 +1,3026 @@
+{
+ "id": "az900",
+ "title": "Microsoft Azure Fundamentals (AZ-900)",
+ "subtitle": "Conceitos de nuvem, serviços do Azure, governança e gerenciamento, alinhado ao study guide vigente.",
+ "kind": "certificacao",
+ "lang": "pt-BR",
+ "exam": {
+  "name": "AZ-900",
+  "questions": 40,
+  "minutes": 45,
+  "passPercent": 70,
+  "note": "Verificado em 24/12/2026 no Microsoft Learn: duração de 45 minutos de questões (página do exame, atualizada em 20/07/2026); nota de aprovação 700 em escala de 1 a 1000, que pode não equivaler a 70% dos pontos; a Microsoft informa que a maioria dos exames tem entre 35 e 50 questões, então 40 é valor aproximado. Pesos do study guide (habilidades medidas a partir de 20/07/2026): conceitos de nuvem 25-30%, arquitetura e serviços 35-40%, gerenciamento e governança 30-35%.",
+  "sourceUrl": "https://learn.microsoft.com/credentials/certifications/resources/study-guides/az-900"
+ },
+ "modules": [
+  {
+   "id": "m1",
+   "title": "Descrever conceitos de nuvem",
+   "summary": "Define computação em nuvem, modelo de responsabilidade compartilhada, modelos de nuvem, modelo baseado em consumo, benefícios da nuvem e os tipos de serviço IaaS, PaaS e SaaS.",
+   "weight": "25-30%",
+   "units": [
+    {
+     "id": "m1u1",
+     "title": "Computação em nuvem e modelo de responsabilidade compartilhada",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> definir computação em nuvem e saber quem é responsável por quê em cada modelo de serviço.</p>\n<p>A Microsoft define computação em nuvem como a entrega de serviços de computação pela internet. Esses serviços incluem infraestrutura comum de TI, como máquinas virtuais, armazenamento, bancos de dados e redes, e também itens como IoT, aprendizado de máquina (ML) e inteligência artificial (IA). Como a entrega é feita pela internet, ela não fica restrita à infraestrutura física de um datacenter tradicional.</p>\n<h4>Responsabilidade compartilhada</h4>\n<p>Quando você move cargas de trabalho para a nuvem, a responsabilidade pela segurança e pela operação é dividida entre o provedor e você. A divisão muda conforme o tipo de serviço (IaaS, PaaS ou SaaS). Dois extremos ajudam a lembrar:</p>\n<ul>\n<li><b>Sempre do cliente:</b> seus dados, as configurações e as identidades e usuários. Em qualquer cenário, nada disso passa a ser do provedor.</li>\n<li><b>Do provedor em nuvem (Microsoft):</b> datacenter físico, rede física e hosts físicos. No ambiente local (on-premises), tudo isso é seu.</li>\n</ul>\n<h4>O que varia</h4>\n<table><thead><tr><th>Área</th><th>On-premises</th><th>IaaS</th><th>PaaS</th><th>SaaS</th></tr></thead><tbody>\n<tr><td>Sistema operacional</td><td>Cliente</td><td>Cliente</td><td>Microsoft</td><td>Microsoft</td></tr>\n<tr><td>Controles de rede</td><td>Cliente</td><td>Cliente</td><td>Compartilhado</td><td>Microsoft</td></tr>\n<tr><td>Aplicações</td><td>Cliente</td><td>Cliente</td><td>Compartilhado</td><td>Compartilhado</td></tr>\n<tr><td>Hosts, rede e datacenter físicos</td><td>Cliente</td><td>Microsoft</td><td>Microsoft</td><td>Microsoft</td></tr>\n</tbody></table>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Sua equipe sobe uma VM Windows no Azure. Quem aplica os patches do sistema operacional? Você, porque em IaaS o sistema operacional é do cliente. Se a mesma equipe usasse um serviço PaaS de banco de dados, o patch do sistema operacional passaria a ser da Microsoft, mas as contas de usuário e os dados continuariam sendo da equipe.</div>\n<div class=\"callout warn\"><b>Armadilha comum.</b> Na prova, \"quem é responsável pelos dados\" e \"quem gerencia as contas de usuário\" têm resposta fixa: o cliente, em qualquer modelo. Já \"quem mantém o datacenter físico\" é sempre o provedor na nuvem.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Nuvem é entrega de serviços de computação pela internet. Dados, configurações e identidades são sempre do cliente; infraestrutura física é do provedor; sistema operacional, rede e aplicações mudam de dono conforme IaaS, PaaS ou SaaS.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - O que é computação em nuvem",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/3-what-cloud-compute"
+      },
+      {
+       "title": "Microsoft Learn - Descrever o modelo de responsabilidade compartilhada",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/4-describe-shared-responsibility-model"
+      },
+      {
+       "title": "Microsoft Learn - Shared responsibility in the cloud",
+       "url": "https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility"
+      }
+     ]
+    },
+    {
+     "id": "m1u2",
+     "title": "Modelos de nuvem: pública, privada e híbrida",
+     "minutes": 8,
+     "html": "<p><b>Objetivo:</b> diferenciar nuvem pública, privada e híbrida e escolher o modelo adequado a um cenário.</p>\n<h4>Nuvem pública</h4>\n<p>É construída, controlada e mantida por um provedor terceiro, e qualquer pessoa que queira comprar os serviços pode usar seus recursos. A disponibilidade pública é o que a diferencia da privada. Não há despesa de capital para escalar, os aplicativos podem ser provisionados e desprovisionados rapidamente e você paga apenas pelo que usa. Em contrapartida, você não tem controle total sobre recursos e segurança.</p>\n<h4>Nuvem privada</h4>\n<p>É usada por uma única entidade, com recursos dedicados a uma organização. Pode ficar no seu datacenter ou em um datacenter externo dedicado, possivelmente operado por terceiros. Você tem controle completo sobre recursos e segurança, e os dados não ficam junto com os de outros locatários. Por outro lado, é preciso comprar hardware para começar e arcar com manutenção e atualizações.</p>\n<h4>Nuvem híbrida</h4>\n<p>É um ambiente interconectado que usa nuvem pública e privada ao mesmo tempo. É o modelo mais flexível: você decide onde executar cada aplicação e controla requisitos de segurança, conformidade ou legais. Dois usos clássicos: uma nuvem privada \"transborda\" para a pública em picos temporários de demanda, e a empresa mantém na infraestrutura privada os serviços que não devem ir para a pública.</p>\n<h4>Multicloud</h4>\n<p>Usa dois ou mais provedores de nuvem pública, por exemplo para aproveitar recursos diferentes de cada um ou durante uma migração entre provedores. Exige gerenciar recursos e segurança nos dois ambientes.</p>\n<table><thead><tr><th>Critério</th><th>Pública</th><th>Privada</th><th>Híbrida</th></tr></thead><tbody>\n<tr><td>Investimento inicial em hardware</td><td>Não</td><td>Sim</td><td>Parcial</td></tr>\n<tr><td>Controle total de recursos</td><td>Não</td><td>Sim</td><td>Você decide por carga</td></tr>\n<tr><td>Flexibilidade</td><td>Alta</td><td>Menor</td><td>A maior</td></tr>\n</tbody></table>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Uma loja virtual mantém o cadastro de clientes em um datacenter próprio por exigência legal, mas hospeda o site no Azure e aumenta a capacidade na Black Friday. Isso é nuvem híbrida: dados sensíveis na infraestrutura privada e picos absorvidos pela pública.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Pública: sem capex e pague pelo uso, com menos controle. Privada: controle total, mas hardware e manutenção por sua conta. Híbrida: combina as duas e permite escolher onde cada carga roda. Multicloud: mais de um provedor público.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Definir modelos de nuvem",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/5-define-cloud-models"
+      }
+     ]
+    },
+    {
+     "id": "m1u3",
+     "title": "Modelo baseado em consumo, preços e serverless",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> comparar CapEx e OpEx, entender o modelo baseado em consumo e reconhecer o que é computação serverless.</p>\n<h4>CapEx e OpEx</h4>\n<p><b>CapEx</b> (despesa de capital) é o gasto antecipado com infraestrutura física, como servidores, equipamentos de rede e espaço em datacenter. <b>OpEx</b> (despesa operacional) é o gasto contínuo com serviços ao longo do tempo. A Microsoft classifica a computação em nuvem como despesa operacional, porque você paga conforme consome.</p>\n<h4>Modelo baseado em consumo</h4>\n<p>Você paga pelos recursos de TI que usa, e nada além disso. Em vez de comprar e manter um datacenter, você aluga capacidade de computação e armazenamento e libera os recursos quando termina. Os benefícios listados pela Microsoft:</p>\n<ul>\n<li>sem custo inicial de hardware ou infraestrutura de datacenter;</li>\n<li>sem comprar e gerenciar capacidade que pode ficar ociosa;</li>\n<li>possibilidade de adicionar recursos quando a demanda aumenta;</li>\n<li>possibilidade de liberar recursos quando a demanda diminui.</li>\n</ul>\n<p>Isso ajuda a planejar e gerenciar custos operacionais, a executar a infraestrutura de forma mais eficiente e a escalar conforme a carga muda.</p>\n<h4>Serverless</h4>\n<p>Serverless não significa \"sem servidores\", e sim que você não implanta nem mantém servidores: a nuvem fornece os recursos necessários. O Azure Functions é o exemplo clássico: um evento (uma requisição, um timer, uma mensagem) dispara o código, os recursos são desalocados quando a função termina e, no modelo de consumo, você é cobrado apenas pelo tempo de CPU usado enquanto a função roda. As funções escalam automaticamente conforme a demanda.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Um setor de TI precisa processar imagens enviadas por usuários, mas só algumas centenas por dia, em horários imprevisíveis. Comprar um servidor dedicado seria CapEx e capacidade ociosa. Uma função disparada pelo evento de upload paga apenas quando executa.</div>\n<div class=\"callout warn\"><b>Atenção.</b> Pergunta típica: \"uma empresa quer trocar despesa de capital por despesa operacional\". A resposta é adotar nuvem pública com cobrança por consumo.</div>\n<div class=\"callout tip\"><b>Resumo.</b> CapEx é gasto inicial em infraestrutura; OpEx é gasto contínuo por uso. O modelo de consumo cobra só o que você usa e permite crescer e reduzir. Serverless remove a gestão de servidores e cobra pela execução.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever o modelo baseado em consumo",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-compute/6-describe-consumption-based-model"
+      },
+      {
+       "title": "Microsoft Learn - Descrever o Azure Functions",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/6-functions"
+      },
+      {
+       "title": "Microsoft Learn - Azure Functions overview",
+       "url": "https://learn.microsoft.com/azure/azure-functions/functions-overview"
+      }
+     ]
+    },
+    {
+     "id": "m1u4",
+     "title": "Benefícios: alta disponibilidade, escalabilidade, confiabilidade e previsibilidade",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> distinguir alta disponibilidade, escalabilidade, confiabilidade e previsibilidade, e relacioná-las com exemplos.</p>\n<h4>Alta disponibilidade</h4>\n<p>Foca em garantir a máxima disponibilidade, independentemente de interrupções ou eventos. O Azure é um ambiente altamente disponível, com garantias de tempo de atividade que dependem do serviço e fazem parte dos acordos de nível de serviço (SLAs).</p>\n<h4>Escalabilidade</h4>\n<p>É a capacidade de ajustar recursos à demanda. Há dois tipos:</p>\n<ul>\n<li><b>Vertical:</b> aumenta ou reduz a capacidade de um recurso, por exemplo mais CPU ou RAM em uma máquina virtual.</li>\n<li><b>Horizontal:</b> adiciona ou remove instâncias, por exemplo mais VMs ou contêineres, e pode ser automática ou manual.</li>\n</ul>\n<p>Como o modelo é de consumo, quando a demanda cai você reduz recursos e custos.</p>\n<h4>Confiabilidade</h4>\n<p>É a capacidade de um sistema se recuperar de falhas e continuar funcionando, e é um dos pilares do Azure Well-Architected Framework. A natureza descentralizada da nuvem favorece infraestrutura resiliente: mesmo que uma região tenha um evento catastrófico, outras seguem operando.</p>\n<h4>Previsibilidade</h4>\n<p>Pode ser de desempenho ou de custo. A de desempenho prevê os recursos necessários para uma boa experiência, apoiada em autoscaling, balanceamento de carga e alta disponibilidade. A de custo prevê e projeta o gasto na nuvem: você acompanha o uso, monitora a eficiência e pode estimar gastos com a calculadora de preços do Azure.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Um portal de matrículas recebe pico de acessos no início do semestre. Com escala horizontal automática, o número de instâncias sobe durante o pico e volta ao normal depois, e a conta acompanha o uso. Se a carga de um banco exige mais memória, escalar verticalmente significa aumentar o tamanho do recurso.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Alta disponibilidade: máximo tempo no ar. Escalabilidade: vertical (tamanho) ou horizontal (quantidade). Confiabilidade: recuperar-se de falhas. Previsibilidade: antecipar desempenho e custo.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Benefícios de alta disponibilidade e escalabilidade",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/2-high-availability-scalability-cloud"
+      },
+      {
+       "title": "Microsoft Learn - Benefícios de confiabilidade e previsibilidade",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/3-reliability-predictability-cloud"
+      }
+     ]
+    },
+    {
+     "id": "m1u5",
+     "title": "Benefícios: segurança, governança e gerenciabilidade",
+     "minutes": 7,
+     "html": "<p><b>Objetivo:</b> reconhecer como a nuvem apoia segurança, governança e gerenciabilidade e diferenciar \"gerenciar a nuvem\" de \"gerenciar na nuvem\".</p>\n<h4>Segurança e governança</h4>\n<p>Segundo a Microsoft, a nuvem ajuda de várias formas:</p>\n<ul>\n<li><b>Modelos (templates):</b> garantem que os recursos implantados atendam a padrões técnicos e requisitos regulatórios; quando os padrões mudam, você atualiza os recursos em escala.</li>\n<li><b>Auditoria:</b> a auditoria baseada em nuvem sinaliza recursos fora de conformidade com sua linha de base e sugere mitigação.</li>\n<li><b>Patches automáticos:</b> dependendo do modelo operacional, patches e atualizações podem ser aplicados automaticamente.</li>\n<li><b>Proteção contra DDoS:</b> provedores de nuvem costumam estar bem preparados para lidar com ataques de negação de serviço distribuída.</li>\n</ul>\n<p>Quem quer o máximo de controle de segurança escolhe IaaS (você gerencia sistema operacional e patches). Quem prefere que patches e manutenção sejam tratados automaticamente tende a escolher PaaS ou SaaS.</p>\n<h4>Gerenciabilidade</h4>\n<p>Há dois sentidos:</p>\n<ul>\n<li><b>Gerenciamento da nuvem</b> (dos recursos): escalar automaticamente, implantar a partir de modelos pré-configurados, monitorar a saúde e substituir recursos com falha, e receber alertas automáticos por métricas.</li>\n<li><b>Gerenciamento na nuvem</b> (como você administra o ambiente): por portal web, interface de linha de comando, APIs e PowerShell.</li>\n</ul>\n<div class=\"callout ex\"><b>Exemplo prático.</b> A equipe define um modelo de implantação padrão, usa o portal para acompanhar a saúde dos recursos e automatiza tarefas repetitivas com scripts de CLI ou PowerShell. Isso reduz esforço manual e mantém configurações consistentes.</div>\n<div class=\"callout warn\"><b>Atenção.</b> \"Implantar a partir de modelos pré-configurados\" é exemplo de gerenciamento <i>da</i> nuvem; \"usar a linha de comando ou o portal\" é gerenciamento <i>na</i> nuvem.</div>\n<div class=\"callout tip\"><b>Resumo.</b> A nuvem apoia segurança e governança com modelos, auditoria, patches automáticos e proteção contra DDoS. Gerenciabilidade abrange automação dos recursos (da nuvem) e as ferramentas de administração (na nuvem).</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Benefícios de segurança e governança",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/4-security-governance-cloud"
+      },
+      {
+       "title": "Microsoft Learn - Benefícios de gerenciabilidade",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-benefits-use-cloud-services/5-manageability-cloud"
+      }
+     ]
+    },
+    {
+     "id": "m1u6",
+     "title": "Tipos de serviço de nuvem: IaaS, PaaS e SaaS",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> descrever IaaS, PaaS e SaaS e escolher o tipo adequado para um caso de uso.</p>\n<h4>IaaS (infraestrutura como serviço)</h4>\n<p>É a categoria mais flexível, com o máximo de controle sobre os recursos. O provedor mantém o hardware, a conectividade de rede com a internet e a segurança física. Você é responsável pelo resto: instalação, configuração e manutenção do sistema operacional, configuração de rede e de banco de dados e armazenamento. Cenários típicos: migração lift-and-shift (você recria na nuvem um ambiente parecido com o local e move as cargas) e testes e desenvolvimento, com ambientes replicados rapidamente.</p>\n<h4>PaaS (plataforma como serviço)</h4>\n<p>É um meio-termo entre alugar espaço em datacenter (IaaS) e pagar por uma solução completa (SaaS). O provedor mantém infraestrutura, segurança física, internet, sistemas operacionais, middleware, ferramentas de desenvolvimento e serviços de análise. Você não se preocupa com licenciamento ou patches de sistema operacional e banco de dados. Cenários: framework de desenvolvimento e análise ou business intelligence.</p>\n<h4>SaaS (software como serviço)</h4>\n<p>É o modelo mais completo do ponto de vista do produto: você usa uma aplicação já pronta. E-mail, software financeiro e aplicativos de mensagens são exemplos. O provedor gerencia quase toda a pilha; você cuida principalmente dos dados, do acesso e identidade e da postura dos dispositivos. Tem a menor sobrecarga operacional.</p>\n<table><thead><tr><th>Tipo</th><th>Controle do cliente</th><th>Exemplo</th></tr></thead><tbody>\n<tr><td>IaaS</td><td>Maior</td><td>Azure Virtual Machines</td></tr>\n<tr><td>PaaS</td><td>Intermediário</td><td>Azure App Service</td></tr>\n<tr><td>SaaS</td><td>Menor</td><td>E-mail corporativo hospedado</td></tr>\n</tbody></table>\n<div class=\"callout ex\"><b>Exemplo prático.</b> A TI precisa rodar um sistema legado que exige uma versão específica do Windows Server: IaaS. Outro time quer publicar uma API sem cuidar de patches do sistema operacional: PaaS. A diretoria quer apenas e-mail e agenda funcionando: SaaS.</div>\n<div class=\"callout tip\"><b>Resumo.</b> IaaS dá controle e exige que você gerencie o sistema operacional. PaaS entrega a plataforma pronta e você foca em código e dados. SaaS entrega o aplicativo pronto, com a menor responsabilidade operacional para o cliente.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever IaaS",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/2-describe-infrastructure-service"
+      },
+      {
+       "title": "Microsoft Learn - Descrever PaaS",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/3-describe-platform-service"
+      },
+      {
+       "title": "Microsoft Learn - Descrever SaaS",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cloud-service-types/4-describe-software-service"
+      },
+      {
+       "title": "Microsoft Learn - Descrever serviços de hospedagem de aplicações (App Service)",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/7-describe-application-hosting-options"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Descrever a arquitetura e os serviços do Azure",
+   "summary": "Componentes arquitetônicos (regiões, zonas, assinaturas), serviços de computação, rede e armazenamento, migração e movimentação de dados, e identidade, acesso e segurança.",
+   "weight": "35-40%",
+   "units": [
+    {
+     "id": "m2u1",
+     "title": "Regiões, pares de regiões e regiões soberanas",
+     "minutes": 8,
+     "html": "<p><b>Objetivo:</b> explicar o que é uma região do Azure, para que servem os pares de regiões e o que são regiões soberanas.</p>\n<h4>Região</h4>\n<p>Uma região é uma área geográfica com pelo menos um datacenter, e normalmente vários próximos entre si, conectados por uma rede de baixa latência. Alguns serviços ou recursos de VM só existem em certas regiões. Alguns serviços globais não exigem escolher região, como Microsoft Entra ID, Azure Traffic Manager e Azure DNS.</p>\n<h4>Pares de regiões</h4>\n<p>A maioria das regiões é pareada com outra da mesma geografia (por exemplo, EUA, Europa ou Ásia), a pelo menos 480 km (300 milhas) de distância. O objetivo é reduzir interrupções causadas por desastres naturais, falhas de energia ou de rede que afetem uma região inteira. Pontos que caem em prova:</p>\n<ul>\n<li>Em uma interrupção ampla, uma região de cada par tem prioridade de restauração.</li>\n<li>Atualizações planejadas são aplicadas uma região do par por vez, para reduzir indisponibilidade.</li>\n<li>Os dados continuam na mesma geografia do par (exceto Brasil Sul).</li>\n<li>O Brasil Sul tem pareamento unidirecional com South Central US, que não pareia de volta. Algumas regiões, como Italy North, Poland Central e Israel Central, não têm par tradicional.</li>\n<li>Nem todo serviço replica ou faz failover sozinho: em vários casos a recuperação precisa ser configurada pelo cliente.</li>\n</ul>\n<h4>Regiões soberanas</h4>\n<p>São instâncias do Azure isoladas da instância principal, usadas por razões de conformidade ou legais. Dois exemplos: instâncias para o governo dos EUA (como US Gov Virginia e US Gov Arizona), isoladas física e logicamente e operadas por pessoal selecionado, e as regiões da China (como China East e China North), disponíveis por parceria com a 21Vianet, em que a Microsoft não mantém diretamente os datacenters.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Uma empresa hospeda o sistema principal na região Brazil South. Como o Brasil Sul tem par fora do Brasil (South Central US), quem tem exigência de manter dados no país deve avaliar com cuidado a replicação geográfica, pois nesse caso os dados do par ficam fora da geografia.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Região: conjunto de datacenters próximos. Par de regiões: duas regiões da mesma geografia, com recuperação priorizada e atualizações escalonadas. Região soberana: instância isolada do Azure para conformidade legal, como governo dos EUA e China.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever a infraestrutura física do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure"
+      },
+      {
+       "title": "Microsoft Learn - Azure region pairs and nonpaired regions",
+       "url": "https://learn.microsoft.com/en-us/azure/reliability/regions-paired"
+      }
+     ]
+    },
+    {
+     "id": "m2u2",
+     "title": "Zonas de disponibilidade e datacenters",
+     "minutes": 7,
+     "html": "<p><b>Objetivo:</b> descrever datacenters e zonas de disponibilidade e relacioná-los com resiliência dentro de uma região.</p>\n<h4>Datacenters</h4>\n<p>São instalações físicas com servidores organizados em racks, com energia, refrigeração e rede dedicadas, como um datacenter local, mas em escala muito maior. Você não interage com datacenters individuais: eles são agrupados em regiões e zonas de disponibilidade.</p>\n<h4>Zonas de disponibilidade</h4>\n<p>São datacenters fisicamente separados dentro de uma região. Cada zona é formada por um ou mais datacenters com energia, refrigeração e rede independentes, e funciona como um limite de isolamento: se uma zona cai, as outras continuam operando. As zonas são conectadas por redes de fibra óptica privadas e de alta velocidade.</p>\n<ul>\n<li>Em toda região habilitada para zonas existem no mínimo três zonas de disponibilidade separadas.</li>\n<li>Nem todas as regiões oferecem zonas de disponibilidade.</li>\n</ul>\n<h4>Como usar</h4>\n<p>Para proteger uma carga contra a falha de um datacenter, distribua as instâncias (por exemplo, duas ou mais VMs) em zonas diferentes. Isso protege de falhas localizadas, mas não de uma falha da região inteira; para isso entram os pares de regiões e a replicação geográfica. Recursos como redes virtuais e sub-redes abrangem todas as zonas de uma região.</p>\n<table><thead><tr><th>Conceito</th><th>Protege contra</th></tr></thead><tbody>\n<tr><td>Zonas de disponibilidade</td><td>Falha de um datacenter ou zona dentro da região</td></tr>\n<tr><td>Pares de regiões / replicação geográfica</td><td>Evento que afeta uma região inteira</td></tr>\n</tbody></table>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Uma aplicação crítica roda em duas VMs. Colocá-las em zonas diferentes da mesma região garante que a queda de energia de uma zona não derrube as duas. Para sobreviver à perda da região, a equipe precisaria também replicar dados e capacidade para outra região.</div>\n<div class=\"callout warn\"><b>Atenção.</b> Zona de disponibilidade (isolamento dentro da região) não é o mesmo que zona de cobrança de transferência de dados, que agrupa regiões apenas para precificação de tráfego.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Datacenters formam zonas; zonas formam regiões. Regiões habilitadas para zonas têm no mínimo três zonas isoladas, ligadas por fibra de alta velocidade, e permitem resiliência a falhas de datacenter.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever a infraestrutura física do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/5-describe-azure-physical-infrastructure"
+      },
+      {
+       "title": "Microsoft Learn - Virtual networks overview",
+       "url": "https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview"
+      }
+     ]
+    },
+    {
+     "id": "m2u3",
+     "title": "Recursos, grupos de recursos, assinaturas e grupos de gerenciamento",
+     "minutes": 10,
+     "html": "<p><b>Objetivo:</b> entender a hierarquia de organização do Azure e a função de cada nível.</p>\n<h4>Recursos e grupos de recursos</h4>\n<p>Recurso é o bloco básico do Azure: tudo o que você cria, provisiona ou implanta (VMs, redes virtuais, bancos de dados). Todo recurso pertence a exatamente um grupo de recursos. Regras importantes:</p>\n<ul>\n<li>um recurso pode ser movido entre grupos (alguns tipos), mas pertence a um por vez;</li>\n<li>grupos de recursos não podem ser aninhados nem renomeados após a criação;</li>\n<li>ações no grupo afetam todos os recursos: excluir o grupo exclui tudo dentro dele, e conceder ou negar acesso se aplica a todos.</li>\n</ul>\n<h4>Assinaturas</h4>\n<p>São unidades de gerenciamento, cobrança e escala. Uma assinatura é vinculada a uma conta do Azure (uma identidade no Microsoft Entra ID ou em diretório confiável), e uma conta pode ter várias assinaturas. Elas funcionam como limite de cobrança (relatórios e faturas separados) e limite de controle de acesso. Motivos para criar mais assinaturas: separar ambientes (sandbox, desenvolvimento, teste, produção), equipes ou cargas de trabalho e a cobrança.</p>\n<h4>Grupos de gerenciamento</h4>\n<p>Ficam acima das assinaturas. Condições de governança (políticas de acesso e conformidade) aplicadas a um grupo são herdadas por todas as suas assinaturas. Podem ser aninhados em até seis níveis de profundidade (sem contar a raiz e o nível da assinatura). Cada diretório do Microsoft Entra tem um Tenant Root Group, e suporta até 10.000 grupos de gerenciamento. Cada grupo ou assinatura tem apenas um pai.</p>\n<table><thead><tr><th>Nível (do maior ao menor)</th></tr></thead><tbody>\n<tr><td>Tenant Root Group</td></tr><tr><td>Grupos de gerenciamento</td></tr><tr><td>Assinaturas</td></tr><tr><td>Grupos de recursos</td></tr><tr><td>Recursos</td></tr></tbody></table>\n<div class=\"callout ex\"><b>Exemplo prático.</b> A TI cria um grupo de gerenciamento \"Produção\" com as assinaturas dos sistemas críticos e aplica ali uma política que limita as regiões permitidas. Todas as assinaturas, grupos de recursos e recursos abaixo herdam a regra, e donos de assinatura não conseguem anulá-la.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Recurso pertence a um único grupo de recursos; grupos ficam em assinaturas; assinaturas ficam em grupos de gerenciamento. Políticas e acesso são herdados de cima para baixo.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever a infraestrutura de gerenciamento do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-core-architectural-components-of-azure/6-describe-azure-management-infrastructure"
+      }
+     ]
+    },
+    {
+     "id": "m2u4",
+     "title": "Máquinas virtuais, conjuntos de escala, conjuntos de disponibilidade e Azure Virtual Desktop",
+     "minutes": 10,
+     "html": "<p><b>Objetivo:</b> comparar as opções de máquina virtual e identificar os recursos necessários para uma VM.</p>\n<h4>Máquinas virtuais</h4>\n<p>VMs executam servidores virtualizados no Azure como IaaS. Você controla o sistema operacional e o software instalado, e continua responsável por patches e configuração. Servem para teste e desenvolvimento, hospedagem de aplicações, extensão do datacenter, recuperação de desastres e migração lift-and-shift.</p>\n<h4>Recursos necessários</h4>\n<ul>\n<li><b>Computação:</b> o tamanho (núcleos de processador e RAM).</li>\n<li><b>Armazenamento:</b> discos, que afetam capacidade, IOPS e taxa de transferência.</li>\n<li><b>Rede:</b> rede virtual, endereço IP público e configuração de portas.</li>\n</ul>\n<p>Famílias de tamanho incluem B (burstable), D (uso geral), E (otimizada para memória), F (otimizada para computação), M (muita memória), L (otimizada para armazenamento) e N (GPU). No nome <code>Standard_D2s_v5</code>, D é a família, 2 os vCPUs, s indica suporte a Premium SSD e v5 a geração.</p>\n<h4>Conjuntos de escala (VM Scale Sets)</h4>\n<p>Grupos de VMs idênticas com balanceamento de carga, que podem aumentar ou reduzir o número de instâncias automaticamente por demanda ou agenda.</p>\n<h4>Conjuntos de disponibilidade</h4>\n<p>Reduzem a chance de todas as VMs serem afetadas por um mesmo evento de manutenção ou falha de hardware, agrupando-as em <b>domínios de atualização</b> (VMs que podem reiniciar juntas na manutenção planejada) e <b>domínios de falha</b> (VMs que compartilham um ponto potencial de falha de energia ou rede). Não têm custo adicional além das VMs. Em regiões com zonas de disponibilidade, projetos baseados em zonas costumam ser preferidos.</p>\n<h4>Azure Virtual Desktop</h4>\n<p>Serviço de virtualização de desktops e aplicativos que permite acesso seguro a desktops e apps Windows de vários dispositivos e locais, integrado ao Microsoft Entra ID, com experiências Windows de sessão única e multissessão.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Um call center com turnos precisa de desktops padronizados para contratados remotos. Azure Virtual Desktop entrega o mesmo ambiente a todos, com as informações permanecendo na nuvem, sem montar uma VM por usuário.</div>\n<div class=\"callout tip\"><b>Resumo.</b> VMs dão controle total; scale sets automatizam a quantidade de instâncias; conjuntos de disponibilidade espalham VMs por domínios de falha e atualização; AVD entrega desktops e apps na nuvem.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever máquinas virtuais do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/2-virtual-machines"
+      },
+      {
+       "title": "Microsoft Learn - Descrever o Azure Virtual Desktop",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/4-virtual-desktop"
+      }
+     ]
+    },
+    {
+     "id": "m2u5",
+     "title": "Contêineres, Azure Functions e opções de hospedagem de aplicações",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> comparar tipos de computação (VMs, contêineres e funções) e escolher uma opção de hospedagem.</p>\n<h4>Contêineres</h4>\n<p>Contêineres são um ambiente de virtualização em que várias instâncias rodam sobre um mesmo host físico ou virtual. Diferentemente das VMs, você não gerencia o sistema operacional do contêiner. São leves, criados, escalados e interrompidos dinamicamente, e reiniciam rápido. O Azure oferece suporte a Docker. Opções no Azure:</p>\n<ul>\n<li><b>Azure Container Instances:</b> a forma mais rápida e simples de executar um contêiner, sem gerenciar VMs. É PaaS.</li>\n<li><b>Azure Container Apps:</b> semelhante, também PaaS, com balanceamento de carga e escala integrados.</li>\n<li><b>Azure Kubernetes Service (AKS):</b> serviço de orquestração, que gerencia o ciclo de vida de frotas de contêineres.</li>\n</ul>\n<h4>Azure Functions</h4>\n<p>Computação serverless orientada a eventos, sem VMs ou contêineres para manter. Um evento \"acorda\" a função, que é adequada para trabalho curto, concluído em segundos ou menos, em resposta a requisição REST, timer ou mensagem. Escala conforme a demanda e cobra apenas pelo tempo de CPU usado. Funções são stateless por padrão; as stateful chamam-se Durable Functions.</p>\n<h4>Hospedagem de aplicações</h4>\n<table><thead><tr><th>Opção</th><th>Característica</th></tr></thead><tbody>\n<tr><td>Máquinas virtuais</td><td>Máximo de controle do ambiente</td></tr>\n<tr><td>Contêineres</td><td>Isolam e gerenciam partes da solução individualmente</td></tr>\n<tr><td>Azure App Service</td><td>Hospeda web apps, APIs, WebJobs e back-ends móveis sem gerenciar infraestrutura; escala automática e alta disponibilidade; Windows e Linux; .NET, Java, PHP, Python e Node.js</td></tr>\n</tbody></table>\n<div class=\"callout ex\"><b>Exemplo prático.</b> A secretaria quer publicar um portal em Python sem se preocupar com patches do servidor: Azure App Service. Para um robô que processa um arquivo sempre que ele chega ao armazenamento: Azure Functions. Para uma frota de microsserviços que precisa de orquestração: AKS.</div>\n<div class=\"callout tip\"><b>Resumo.</b> VM = mais controle; contêineres = leveza e portabilidade; App Service = menor esforço operacional para web apps; Functions = código acionado por evento, cobrado por execução.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever contêineres do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/5-containers"
+      },
+      {
+       "title": "Microsoft Learn - Descrever o Azure Functions",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/6-functions"
+      },
+      {
+       "title": "Microsoft Learn - Descrever opções de hospedagem de aplicações",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-compute-networking-services/7-describe-application-hosting-options"
+      }
+     ]
+    },
+    {
+     "id": "m2u6",
+     "title": "Rede virtual, VPN Gateway, ExpressRoute, DNS e endpoints",
+     "minutes": 10,
+     "html": "<p><b>Objetivo:</b> identificar os serviços de rede do Azure e quando usar cada um.</p>\n<h4>Azure Virtual Network (VNet)</h4>\n<p>É o bloco fundamental da sua rede privada no Azure: permite que recursos como VMs se comuniquem com segurança entre si, com a internet e com redes locais. Por padrão, todos os recursos de uma VNet têm saída para a internet. O Azure roteia tráfego entre sub-redes por padrão, e você pode filtrá-lo com grupos de segurança de rede (NSGs) ou appliances virtuais. Redes virtuais e sub-redes abrangem todas as zonas de uma região.</p>\n<h4>Peering</h4>\n<p>Conecta VNets entre si para que seus recursos se comuniquem, na mesma região ou em regiões diferentes.</p>\n<h4>Conexão com redes locais</h4>\n<ul>\n<li><b>VPN Gateway:</b> conexões criptografadas entre a VNet e o local (site a site, ponto a site e VNet a VNet). O tráfego trafega por túnel criptografado pela internet.</li>\n<li><b>ExpressRoute:</b> conexão privada, facilitada por um provedor de conectividade, em que o tráfego não passa pela internet.</li>\n</ul>\n<h4>Azure DNS</h4>\n<p>Hospedagem e resolução de DNS na infraestrutura do Azure: DNS público (hospeda domínios), DNS privado (nomes dentro das VNets, sem solução própria de DNS) e DNS Private Resolver (consultar zonas privadas a partir do local e vice-versa, sem servidores DNS em VMs).</p>\n<h4>Endpoints público e privado</h4>\n<p>O Azure Private Link permite acessar serviços PaaS (como Armazenamento e SQL Database) por um <b>endpoint privado</b> dentro da sua VNet. O tráfego trafega pela rede de backbone da Microsoft e o serviço não precisa ficar exposto à internet pública. Já o endpoint público é o acesso padrão pela internet.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Uma filial precisa de um link estável e privado até o Azure para um sistema com dados sensíveis e não aceita trafegar pela internet: ExpressRoute. Um usuário em home office que precisa acessar a VNet com um túnel criptografado: VPN ponto a site.</div>\n<div class=\"callout tip\"><b>Resumo.</b> VNet é a rede privada; peering liga VNets; VPN Gateway cria túnel criptografado pela internet; ExpressRoute é privado e não usa a internet; Azure DNS resolve nomes; endpoint privado traz o serviço PaaS para dentro da sua rede.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Azure networking services overview",
+       "url": "https://learn.microsoft.com/azure/networking/networking-overview"
+      },
+      {
+       "title": "Microsoft Learn - Virtual networks overview",
+       "url": "https://learn.microsoft.com/azure/virtual-network/virtual-networks-overview"
+      }
+     ]
+    },
+    {
+     "id": "m2u7",
+     "title": "Serviços de armazenamento e camadas de acesso",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> comparar os serviços do Azure Storage e as camadas de acesso de blobs.</p>\n<h4>Serviços principais</h4>\n<ul>\n<li><b>Azure Blobs:</b> armazenamento de objetos massivamente escalável, para texto e dados binários; também suporta análise de big data via Data Lake Storage Gen2.</li>\n<li><b>Azure Files:</b> compartilhamentos de arquivos gerenciados. SMB funciona em Windows, Linux e macOS; NFS em Linux e macOS.</li>\n<li><b>Azure Queues:</b> armazenamento de mensagens para comunicação confiável entre componentes; mensagens de até 64 KB, acessadas por HTTP/HTTPS autenticado.</li>\n<li><b>Azure Disks:</b> volumes de bloco para VMs do Azure (discos gerenciados).</li>\n<li><b>Azure Tables:</b> armazenamento NoSQL para dados estruturados e não relacionais.</li>\n</ul>\n<h4>Camadas de acesso de blobs</h4>\n<table><thead><tr><th>Camada</th><th>Uso</th><th>Retenção mínima</th></tr></thead><tbody>\n<tr><td>Hot (quente)</td><td>Dados acessados com frequência</td><td>Não informada</td></tr>\n<tr><td>Cool (fria)</td><td>Acesso pouco frequente</td><td>30 dias</td></tr>\n<tr><td>Cold (gelada)</td><td>Acesso pouco frequente</td><td>90 dias</td></tr>\n<tr><td>Archive (arquivo)</td><td>Dados raramente acessados, latência flexível</td><td>180 dias</td></tr>\n</tbody></table>\n<p>Hot, cool e cold podem ser definidas no nível da conta; archive não, apenas no nível do blob. Todas as quatro podem ser definidas por blob, durante ou depois do upload. Cool e cold têm menor custo de armazenamento, porém maior custo de acesso e SLAs de disponibilidade menores. Archive tem o menor custo de armazenamento, mas a maior latência de reidratação e o maior custo de acesso.</p>\n<p>Todos os dados gravados em uma conta de armazenamento são criptografados pelo serviço.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Imagens de um site: hot. Notas fiscais consultadas raramente, mas guardadas por meses: cool. Backups de longo prazo que quase nunca serão lidos: archive, sabendo que reidratar leva tempo.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Blobs = objetos; Files = compartilhamentos SMB/NFS; Queues = mensagens; Tables = NoSQL; Disks = discos de VM. Quanto mais fria a camada, menor o custo de guardar e maior o de acessar.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever os serviços de armazenamento do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/4-describe-azure-storage-services"
+      }
+     ]
+    },
+    {
+     "id": "m2u8",
+     "title": "Contas de armazenamento e opções de redundância",
+     "minutes": 10,
+     "html": "<p><b>Objetivo:</b> escolher o tipo de conta e a opção de redundância adequados.</p>\n<h4>Tipos de conta</h4>\n<ul>\n<li><b>Standard general-purpose v2:</b> blobs, arquivos, filas e tabelas; recomendada para a maioria dos cenários. Suporta LRS, GRS, RA-GRS, ZRS, GZRS e RA-GZRS.</li>\n<li><b>Premium block blobs:</b> altas taxas de transação, objetos pequenos ou baixa latência consistente; LRS e ZRS.</li>\n<li><b>Premium file shares:</b> compartilhamentos de arquivos de alto desempenho, com SMB e NFS; LRS e ZRS.</li>\n<li><b>Premium page blobs:</b> somente page blobs; LRS.</li>\n</ul>\n<p>O nome da conta tem de 3 a 24 caracteres, apenas letras minúsculas e números, e é único no Azure. Ele forma os endpoints, como <code>https://nome.blob.core.windows.net</code>.</p>\n<h4>Redundância</h4>\n<table><thead><tr><th>Opção</th><th>Como replica</th><th>Durabilidade (por ano)</th></tr></thead><tbody>\n<tr><td>LRS</td><td>3 cópias em um único datacenter da região primária</td><td>pelo menos 11 noves</td></tr>\n<tr><td>ZRS</td><td>3 cópias síncronas, em 3 zonas de disponibilidade da região primária</td><td>pelo menos 12 noves</td></tr>\n<tr><td>GRS</td><td>LRS na primária e cópia assíncrona (LRS) na região secundária pareada</td><td>pelo menos 16 noves</td></tr>\n<tr><td>GZRS</td><td>ZRS na primária e cópia assíncrona (LRS) na secundária</td><td>pelo menos 16 noves</td></tr>\n</tbody></table>\n<p>Em GRS e GZRS, os dados da secundária só podem ser lidos após um failover. Com <b>RA-GRS</b> e <b>RA-GZRS</b> você pode ler da região secundária antes do failover. A replicação para a secundária é assíncrona, o RPO costuma ficar abaixo de 15 minutos e não há SLA de tempo de replicação.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Uma conta guarda documentos que precisam sobreviver à perda de uma zona e também à perda da região. GZRS atende: ZRS na região primária e cópia na secundária. Se o requisito fosse apenas sobreviver à falha de um datacenter, LRS seria o mais barato.</div>\n<div class=\"callout tip\"><b>Resumo.</b> L = local (um datacenter), Z = zonas, G = geo (região pareada), RA = leitura na secundária. Quanto mais abrangente, maior a durabilidade e o custo.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever contas de armazenamento do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/2-accounts"
+      },
+      {
+       "title": "Microsoft Learn - Descrever redundância de armazenamento",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/3-redundancy"
+      },
+      {
+       "title": "Microsoft Learn - Azure Storage redundancy",
+       "url": "https://learn.microsoft.com/azure/storage/common/storage-redundancy"
+      }
+     ]
+    },
+    {
+     "id": "m2u9",
+     "title": "Mover arquivos e migrar dados: AzCopy, Storage Explorer, File Sync, Migrate e Data Box",
+     "minutes": 8,
+     "html": "<p><b>Objetivo:</b> escolher a ferramenta certa para mover arquivos e migrar cargas e dados para o Azure.</p>\n<h4>Mover arquivos</h4>\n<ul>\n<li><b>AzCopy:</b> utilitário de linha de comando para copiar blobs ou arquivos de e para uma conta de armazenamento. Permite upload, download, cópia entre contas e sincronização. A sincronização é unidirecional: você define origem e destino, e não há sincronização bidirecional por data ou metadados.</li>\n<li><b>Azure Storage Explorer:</b> aplicativo independente, com interface gráfica, para gerenciar arquivos e blobs. Funciona em Windows, macOS e Linux e usa o AzCopy por baixo.</li>\n<li><b>Azure File Sync:</b> centraliza seus compartilhamentos no Azure Files mantendo a flexibilidade e a compatibilidade de um servidor de arquivos Windows. Instalado em um Windows Server local, mantém a sincronização bidirecional com o Azure. Com camadas de nuvem (cloud tiering), os arquivos acessados com frequência ficam locais e os demais ficam na nuvem até serem solicitados.</li>\n</ul>\n<h4>Migrar</h4>\n<ul>\n<li><b>Azure Migrate:</b> hub unificado para avaliar e migrar o datacenter local para o Azure, com ferramentas de descoberta e avaliação, migração de servidores, de bancos de dados e de aplicativos web.</li>\n<li><b>Azure Data Box:</b> serviço físico de migração para transferir grandes volumes de dados de forma rápida, barata e confiável. A Microsoft envia um dispositivo com capacidade utilizável máxima de 80 terabytes; você o preenche e devolve, e os dados são carregados automaticamente. É indicado para dezenas de terabytes ou mais quando a banda de rede é limitada.</li>\n</ul>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Uma instituição tem 60 TB de vídeos de treinamentos e um link de internet lento. Subir pela rede levaria muito tempo: Azure Data Box. Já para manter um servidor de arquivos local sincronizado com o Azure e ainda servir os arquivos aos usuários do prédio: Azure File Sync.</div>\n<div class=\"callout warn\"><b>Atenção.</b> AzCopy sincroniza em uma direção; Azure File Sync é bidirecional. Essa diferença é uma pergunta clássica.</div>\n<div class=\"callout tip\"><b>Resumo.</b> AzCopy (CLI) e Storage Explorer (interface gráfica) movem arquivos e blobs; File Sync estende servidores de arquivos Windows ao Azure Files; Migrate avalia e migra servidores e apps; Data Box transporta grandes volumes fisicamente.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Identificar opções de migração de dados do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/6-identify-azure-data-migration-options"
+      },
+      {
+       "title": "Microsoft Learn - Identificar opções de movimentação de arquivos do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-storage-services/7-identify-azure-file-movement-options"
+      }
+     ]
+    },
+    {
+     "id": "m2u10",
+     "title": "Serviços de diretório: Microsoft Entra ID, Domain Services e identidades externas",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> diferenciar Microsoft Entra ID de Microsoft Entra Domain Services e entender identidades externas.</p>\n<h4>Microsoft Entra ID</h4>\n<p>É o serviço de gerenciamento de identidade e acesso baseado em nuvem da Microsoft. Oferece autenticação (incluindo redefinição de senha por autoatendimento, MFA, listas de senhas banidas e bloqueio inteligente), single sign-on, gerenciamento de aplicativos e de dispositivos. Você controla as contas de identidade, e a Microsoft garante a disponibilidade global do serviço.</p>\n<p>Quando existe um Active Directory local, o <b>Microsoft Entra Connect</b> sincroniza as identidades entre o local e o Entra ID, para uma experiência consistente. Depois de conectado, a Microsoft pode detectar tentativas de entrada suspeitas sem custo extra.</p>\n<h4>Microsoft Entra Domain Services</h4>\n<p>Fornece serviços de domínio gerenciados: ingresso em domínio, política de grupo, LDAP e autenticação Kerberos/NTLM, sem que você implante ou mantenha controladores de domínio na nuvem. Ao criar um domínio gerenciado, dois controladores de domínio Windows Server são implantados na região escolhida (um conjunto de réplicas) e a plataforma cuida deles. A sincronização é unidirecional, do Entra ID para o Domain Services. É voltado a aplicativos legados que não usam autenticação moderna.</p>\n<h4>Identidades externas</h4>\n<ul>\n<li><b>B2B collaboration:</b> usuários externos entram com a identidade que preferirem e aparecem no seu diretório, normalmente como convidados.</li>\n<li><b>B2B direct connect:</b> confiança mútua com outro tenant do Entra, hoje com suporte a canais compartilhados do Teams; os usuários não são representados no seu diretório.</li>\n<li><b>Microsoft Entra External ID para clientes</b> (antes Azure AD B2C): publica aplicativos SaaS ou personalizados para consumidores.</li>\n</ul>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Um sistema antigo exige ingresso em domínio e Kerberos, e a equipe não quer manter servidores de domínio na nuvem: Microsoft Entra Domain Services. Convidar um consultor de outra empresa para um site da equipe com a conta dele: B2B collaboration.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Entra ID é o serviço de identidade na nuvem; Entra Connect sincroniza com o AD local; Domain Services entrega serviços de domínio gerenciados para apps legados; identidades externas cobrem parceiros e clientes.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever serviços de diretório do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/2-directory-services"
+      },
+      {
+       "title": "Microsoft Learn - Descrever identidades externas do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/4-external-identities"
+      }
+     ]
+    },
+    {
+     "id": "m2u11",
+     "title": "Métodos de autenticação e Acesso Condicional",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> descrever SSO, MFA, autenticação sem senha e o Acesso Condicional do Microsoft Entra.</p>\n<h4>Single sign-on (SSO)</h4>\n<p>O usuário entra uma vez e acessa vários aplicativos confiáveis. Reduz a proliferação de senhas e simplifica o ciclo de vida do acesso, pois tudo se liga a uma identidade. Atenção: o SSO é tão seguro quanto o autenticador inicial, já que as conexões seguintes dependem dele.</p>\n<h4>Autenticação multifator (MFA)</h4>\n<p>Pede um fator adicional na entrada, de modo que uma senha comprometida sozinha não baste. Há três categorias de fator: algo que o usuário <b>sabe</b> (senha ou pergunta), algo que o usuário <b>tem</b> (código enviado ao celular) e algo que o usuário <b>é</b> (biometria, como digital ou rosto).</p>\n<h4>Sem senha (passwordless)</h4>\n<p>Substitui a senha por um dispositivo confiável mais biometria ou PIN. O Entra ID oferece três opções:</p>\n<ul>\n<li><b>Windows Hello for Business:</b> credenciais biométricas e PIN vinculadas ao PC do usuário.</li>\n<li><b>Microsoft Authenticator:</b> transforma o celular iOS ou Android em fator forte; o usuário confere um número na tela e confirma com biometria ou PIN.</li>\n<li><b>Chaves de segurança FIDO2:</b> dispositivos de hardware (USB, Bluetooth ou NFC) baseados no padrão WebAuthn, sem senha que possa ser exposta.</li>\n</ul>\n<h4>Acesso Condicional</h4>\n<p>Permite ou nega acesso a recursos com base em sinais de identidade: quem é o usuário, onde está, qual dispositivo usa, qual aplicativo acessa e o risco da entrada. Com base nos sinais, o acesso pode ser concedido, bloqueado ou condicionado a um segundo fator, como exigir MFA.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> A TI configura: administradores sempre devem usar MFA, e acessos de fora da rede confiável exigem dispositivo gerenciado. O Acesso Condicional avalia os sinais na entrada e aplica a decisão.</div>\n<div class=\"callout warn\"><b>Atenção.</b> Não confunda: MFA é um método de autenticação; Acesso Condicional é o mecanismo de políticas que decide quando exigi-lo.</div>\n<div class=\"callout tip\"><b>Resumo.</b> SSO: uma entrada, vários apps. MFA: dois ou mais fatores (sabe, tem, é). Sem senha: Hello for Business, Authenticator ou FIDO2. Acesso Condicional: políticas baseadas em sinais que permitem, bloqueiam ou exigem MFA.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever métodos de autenticação do Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/3-authentication-methods"
+      },
+      {
+       "title": "Microsoft Learn - Descrever o Acesso Condicional",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/5-conditional-access"
+      }
+     ]
+    },
+    {
+     "id": "m2u12",
+     "title": "Azure RBAC, Zero Trust, defesa em profundidade e Defender for Cloud",
+     "minutes": 11,
+     "html": "<p><b>Objetivo:</b> explicar o controle de acesso baseado em função, os princípios de Zero Trust, as camadas de defesa em profundidade e a finalidade do Microsoft Defender for Cloud.</p>\n<h4>Azure RBAC</h4>\n<p>Controla quem acessa recursos atribuindo funções internas ou personalizadas a usuários e grupos, apoiando o princípio do menor privilégio. O escopo pode ser grupo de gerenciamento, assinatura, grupo de recursos ou recurso, e as permissões são herdadas pelos escopos filhos. O modelo é aditivo: atribuições apenas concedem permissões. Funções de exemplo: Owner, Contributor e Reader.</p>\n<h4>Zero Trust</h4>\n<ul>\n<li><b>Verificar explicitamente:</b> autenticar e autorizar com base em todos os dados disponíveis.</li>\n<li><b>Acesso com privilégio mínimo:</b> limitar o acesso com JIT/JEA, políticas adaptativas por risco e proteção de dados.</li>\n<li><b>Presumir violação:</b> limitar o impacto, segmentar o acesso, verificar criptografia ponta a ponta e usar análises para detectar ameaças.</li>\n</ul>\n<h4>Defesa em profundidade</h4>\n<p>Sete camadas, com os dados no centro: segurança física, identidade e acesso, perímetro (por exemplo, proteção contra DDoS e firewalls), rede, computação, aplicação e dados. Se uma camada é violada, a seguinte já está de pé. Segredos de aplicação e chaves podem ficar no Azure Key Vault.</p>\n<h4>Microsoft Defender for Cloud</h4>\n<p>Serviço de gerenciamento de postura de segurança e proteção contra ameaças. Avalia continuamente o ambiente, apresenta recomendações priorizadas, calcula uma <b>pontuação de segurança</b> (secure score) e protege cargas de trabalho como VMs, bancos SQL, contêineres e aplicativos web. Também pode proteger recursos em outras nuvens, como AWS e GCP, e estender a proteção a servidores locais com o Azure Arc.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Um analista precisa apenas consultar recursos de uma assinatura: recebe a função Reader no escopo da assinatura, e não Owner. Ao rever o Defender for Cloud, ele vê recomendações como fechar portas de gerenciamento expostas, ordenadas por impacto na pontuação de segurança.</div>\n<div class=\"callout tip\"><b>Resumo.</b> RBAC define quem pode fazer o quê e onde. Zero Trust: verificar, privilégio mínimo, presumir violação. Defesa em profundidade: várias camadas. Defender for Cloud: postura e proteção de cargas, inclusive multicloud.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever o controle de acesso baseado em função",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/6-role-based-access-control"
+      },
+      {
+       "title": "Microsoft Learn - Descrever o modelo Zero Trust",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/7-describe-zero-trust-model"
+      },
+      {
+       "title": "Microsoft Learn - Descrever defesa em profundidade",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/8-describe-defense-depth"
+      },
+      {
+       "title": "Microsoft Learn - Descrever o Microsoft Defender for Cloud",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-azure-identity-access-security/9-describe-microsoft-defender-for-cloud"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Descrever o gerenciamento e a governança do Azure",
+   "summary": "Gerenciamento de custos, SLAs, governança e conformidade (Purview, Policy, locks), ferramentas de gerenciamento e implantação (portal, CLI, Arc, ARM) e ferramentas de monitoramento.",
+   "weight": "30-35%",
+   "units": [
+    {
+     "id": "m3u1",
+     "title": "Fatores de custo e calculadora de preços",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> listar os fatores que afetam o custo no Azure e usar a calculadora de preços para estimá-lo.</p>\n<h4>Fatores que afetam o custo</h4>\n<ul>\n<li><b>Tipo de recurso:</b> o tipo, as configurações e a região influenciam o preço. Uma conta de armazenamento, por exemplo, depende do tipo de dado, da velocidade de acesso, do número de cópias de backup e da região.</li>\n<li><b>Consumo:</b> o pay-as-you-go cobra o que foi usado no ciclo. Para cargas previsíveis há descontos: <b>reservas</b> (compromisso de 1 ou 3 anos com recursos específicos), <b>plano de economia (savings plan) para computação</b> (compromisso de gasto por hora por 1 ou 3 anos) e <b>VMs Spot</b> (capacidade ociosa a preço menor, com risco de remoção).</li>\n<li><b>Manutenção:</b> ao provisionar uma VM, também são criados armazenamento e rede que podem não ser removidos junto; remover o que não é necessário controla o gasto.</li>\n<li><b>Geografia:</b> custos variam por região (energia, mão de obra, impostos). O tráfego de rede também depende da geografia.</li>\n<li><b>Tráfego de rede:</b> parte da transferência de entrada (para os datacenters) é gratuita; a de saída é cobrada por zona de cobrança, que é um agrupamento geográfico de regiões e não se confunde com zona de disponibilidade.</li>\n<li><b>Tipo de assinatura:</b> algumas incluem cotas de uso, como a avaliação gratuita.</li>\n<li><b>Azure Marketplace:</b> soluções de terceiros têm cobrança definida pelo fornecedor.</li>\n</ul>\n<h4>Calculadora de preços</h4>\n<p>Estima o custo de provisionar recursos do Azure (computação, armazenamento e rede associada), inclusive tipo de armazenamento, camada de acesso e redundância. É apenas informativa: os preços são estimativas, nada é provisionado e você não é cobrado pelos serviços que adicionar. A calculadora de TCO (custo total de propriedade) foi descontinuada segundo a documentação atual do Microsoft Learn, e o guia de estudos vigente cita apenas a calculadora de preços.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Antes de lançar um novo portal, a equipe monta na calculadora um App Service, um banco gerenciado e armazenamento, compara regiões e redundâncias e usa a estimativa mensal como base para aprovar o orçamento.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Custo depende de tipo de recurso, consumo, manutenção, geografia, tráfego, assinatura e Marketplace. Reservas, savings plan e Spot reduzem o custo conforme o perfil da carga. A calculadora de preços estima, sem provisionar nada.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Fatores que afetam os custos no Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/2-describe-factors-affect-costs-azure"
+      },
+      {
+       "title": "Microsoft Learn - Explorar a calculadora de preços",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/3-compare-pricing-total-cost-of-ownership-calculators"
+      },
+      {
+       "title": "Microsoft Learn - Opções de otimização de custos",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/7a-describe-cost-optimization-options"
+      }
+     ]
+    },
+    {
+     "id": "m3u2",
+     "title": "Microsoft Cost Management e marcas (tags)",
+     "minutes": 8,
+     "html": "<p><b>Objetivo:</b> descrever os recursos de gerenciamento de custos e a finalidade das tags.</p>\n<h4>Microsoft Cost Management</h4>\n<ul>\n<li><b>Análise de custo:</b> visão rápida dos gastos por ciclo de cobrança, região, recurso etc., agregada por assinatura, grupo de recursos ou serviço, com tendências ao longo do tempo.</li>\n<li><b>Alertas de custo:</b> concentram todos os tipos de alerta. Há alertas de orçamento (disparam quando o gasto atinge um limite definido), alertas de crédito (para clientes Enterprise Agreement com Azure Prepayment, gerados a 90% e 100% do saldo) e alertas de cota de departamento (EA).</li>\n<li><b>Orçamentos:</b> definem um limite de gasto por assinatura, grupo de recursos, tipo de serviço ou outro critério, com alerta associado, e podem acionar automação que suspende ou modifica recursos quando o limite é atingido.</li>\n</ul>\n<p>Um alerta de orçamento <b>não bloqueia</b> o consumo por si só: ele avisa. Ações de contenção dependem de automação configurada.</p>\n<h4>Tags</h4>\n<p>Tags são metadados formados por pares nome/valor aplicados a recursos. Usos: gerenciamento de recursos, otimização de custos (agrupar para relatórios e centros de custo), operações, segurança (classificar dados), governança e conformidade, e automação. Conjunto inicial sugerido: <code>Environment</code>, <code>Owner</code>, <code>CostCenter</code> e <code>Workload</code>. Podem ser gerenciadas por portal, PowerShell, CLI, modelos ARM e API REST, e o Azure Policy pode exigir tags ou reaplicar as removidas.</p>\n<div class=\"callout warn\"><b>Atenção.</b> Recursos <b>não herdam</b> tags da assinatura nem do grupo de recursos. Uma tag aplicada em um nível não aparece automaticamente em outro.</div>\n<div class=\"callout ex\"><b>Exemplo prático.</b> O financeiro quer saber quanto o projeto \"Matrículas\" gasta. Todos os recursos recebem a tag <code>CostCenter = Matriculas</code>, e na análise de custo o gasto é agrupado por essa tag.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Cost Management analisa custos, cria orçamentos e alertas. Tags (nome/valor) organizam recursos para custo, governança e automação, mas não são herdadas.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever o Microsoft Cost Management",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/6-describe-azure-tool"
+      },
+      {
+       "title": "Microsoft Learn - Descrever a finalidade das tags",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-cost-management-azure/7-describe-purpose-of-tags"
+      }
+     ]
+    },
+    {
+     "id": "m3u3",
+     "title": "Acordos de nível de serviço (SLA) e disponibilidade",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> interpretar um SLA, relacionar opções de implantação com a disponibilidade esperada e entender os limites do cálculo de SLA composto.</p>\n<h4>O que é um SLA</h4>\n<p>O acordo de nível de serviço define o tempo de atividade que o provedor garante, em geral como porcentagem mensal. Um SLA de 99,9% não garante que o serviço nunca cairá; em ordem de grandeza, 99,9% equivale a cerca de 8,7 horas de indisponibilidade por ano, e o SLA define como o tempo de atividade é medido e quais exclusões se aplicam.</p>\n<h4>Valores confirmados para máquinas virtuais</h4>\n<table><thead><tr><th>Configuração</th><th>SLA</th></tr></thead><tbody>\n<tr><td>Conjunto de disponibilidade com 2 ou mais VMs</td><td>99,95%</td></tr>\n<tr><td>2 ou mais VMs em 2 ou mais zonas de disponibilidade da mesma região</td><td>99,99%</td></tr>\n</tbody></table>\n<p>Quanto mais isolamento de falhas, maior a garantia. Uma única VM com discos Premium SSD tem o maior SLA entre as configurações de instância única, e várias VMs em zonas diferentes têm o maior SLA geral.</p>\n<h4>Armazenamento</h4>\n<p>Na documentação de redundância, a disponibilidade de leitura para a camada hot é de pelo menos 99,9% em LRS, ZRS, GRS e GZRS, e de pelo menos 99,99% em RA-GRS e RA-GZRS (leitura na secundária).</p>\n<h4>SLA composto: cuidado</h4>\n<p>Uma aplicação costuma depender de vários serviços. A abordagem didática clássica multiplica os SLAs de cada componente: 99,95% x 99,9% resulta em cerca de 99,85%, ou seja, a combinação em série é menor que o menor SLA individual. Mas a documentação atual do Microsoft Learn alerta para não criar SLA composto multiplicando percentuais para prever disponibilidade, pois isso assume falhas independentes e ignora definições e exclusões de cada SLA. Use o resultado como estimativa aproximada para comparação, não como garantia.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Duas VMs idênticas em um conjunto de disponibilidade têm 99,95%; colocá-las em zonas diferentes eleva para 99,99%. Se o requisito de negócio é 99,99%, a segunda arquitetura é a que atende.</div>\n<div class=\"callout tip\"><b>Resumo.</b> SLA = garantia de disponibilidade. Conjunto de disponibilidade: 99,95%; zonas de disponibilidade: 99,99% (2+ VMs). Dependências em série reduzem a disponibilidade combinada, mas a multiplicação é só uma estimativa.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - SLA for Virtual Machines (Q&A oficial)",
+       "url": "https://learn.microsoft.com/en-us/answers/a/1114898"
+      },
+      {
+       "title": "Microsoft Learn - Availability options for Azure Virtual Machines",
+       "url": "https://learn.microsoft.com/azure/virtual-machines/availability"
+      },
+      {
+       "title": "Microsoft Learn - How to read a service-level agreement (espelho docs.azure.cn)",
+       "url": "https://docs.azure.cn/en-us/reliability/concept-service-level-agreements"
+      },
+      {
+       "title": "Microsoft Learn - Azure Storage redundancy",
+       "url": "https://learn.microsoft.com/azure/storage/common/storage-redundancy"
+      }
+     ]
+    },
+    {
+     "id": "m3u4",
+     "title": "Microsoft Purview e Service Trust Portal",
+     "minutes": 6,
+     "html": "<p><b>Objetivo:</b> explicar a finalidade do Microsoft Purview e do Service Trust Portal.</p>\n<h4>Microsoft Purview</h4>\n<p>É uma família de soluções de governança de dados, risco e conformidade que oferece uma visão única e unificada dos seus dados, reunindo dados locais, multicloud e de software como serviço. Capacidades destacadas: descoberta automatizada de dados, classificação de dados confidenciais e linhagem de dados de ponta a ponta. Há duas áreas de solução:</p>\n<ul>\n<li><b>Risco e conformidade:</b> integra recursos do Microsoft 365 (Teams, OneDrive, Exchange) para proteger dados confidenciais em nuvens, aplicativos e dispositivos, identificar riscos e gerenciar requisitos regulatórios.</li>\n<li><b>Governança de dados unificada:</b> gerencia dados armazenados no Azure, em bancos SQL e Hive, localmente e até em outras nuvens como Amazon S3. Ajuda a criar um mapa atualizado de todo o patrimônio de dados, com classificação e linhagem, a localizar dados confidenciais e a gerenciar o acesso em escala.</li>\n</ul>\n<h4>Service Trust Portal</h4>\n<p>É um portal com conteúdo, ferramentas e recursos sobre as práticas de segurança, privacidade e conformidade da Microsoft, incluindo detalhes dos controles que protegem os serviços de nuvem e os dados dos clientes. Alguns recursos exigem entrar com uma conta corporativa ou escolar do Microsoft Entra e aceitar o acordo de confidencialidade para materiais de conformidade. O menu principal traz o início do portal, Minha Biblioteca (para fixar documentos e receber notificações de atualização) e Todos os Documentos.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> O auditor pede relatórios de auditoria de conformidade do provedor: o time os baixa no Service Trust Portal. Já para descobrir onde estão dados sensíveis espalhados entre Azure, bancos locais e outra nuvem, e ver sua linhagem, usa-se o Microsoft Purview.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Purview governa e protege os <i>seus</i> dados (descoberta, classificação, linhagem, conformidade). O Service Trust Portal publica documentos da Microsoft sobre segurança, privacidade e conformidade dos <i>serviços</i> dela.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever a finalidade do Microsoft Purview",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/2-describe-purpose-microsoft-purview"
+      },
+      {
+       "title": "Microsoft Learn - Descrever a finalidade do Service Trust Portal",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/6-describe-purpose-service-trust-portal"
+      }
+     ]
+    },
+    {
+     "id": "m3u5",
+     "title": "Azure Policy",
+     "minutes": 8,
+     "html": "<p><b>Objetivo:</b> explicar para que serve o Azure Policy e diferenciá-lo do RBAC.</p>\n<h4>O que faz</h4>\n<p>O Azure Policy avalia recursos e ações comparando suas propriedades com regras de negócio chamadas <b>definições de política</b>, escritas em JSON. Ele destaca recursos não conformes e também pode impedir a criação de recursos que violem a regra. Grupos de definições relacionadas formam uma <b>iniciativa</b> (por exemplo, \"Enable Monitoring in Microsoft Defender for Cloud\").</p>\n<h4>Escopo e herança</h4>\n<p>Políticas podem ser atribuídas a grupos de gerenciamento, assinaturas, grupos de recursos ou recursos individuais, e são herdadas: uma política em um grupo de recursos vale para tudo que for criado nele. O Azure Policy também avalia recursos já existentes, criados antes da política.</p>\n<h4>Efeitos</h4>\n<p>O efeito define a resposta a um recurso não conforme. Entre os efeitos documentados estão <code>audit</code>, <code>deny</code>, <code>modify</code>, <code>append</code>, <code>deployIfNotExists</code>, <code>auditIfNotExists</code> e <code>disabled</code>. Algumas configurações podem ser remediadas automaticamente, como adicionar uma tag ausente, e recursos podem ser marcados como exceção.</p>\n<h4>Policy x RBAC</h4>\n<table><thead><tr><th></th><th>Azure Policy</th><th>Azure RBAC</th></tr></thead><tbody>\n<tr><td>Foco</td><td>Estado e propriedades dos recursos</td><td>Ações dos usuários em cada escopo</td></tr>\n<tr><td>Pergunta</td><td>\"Este recurso está em conformidade?\"</td><td>\"Este usuário pode fazer isto aqui?\"</td></tr>\n<tr><td>Quem fez a mudança</td><td>Irrelevante</td><td>Central</td></tr>\n</tbody></table>\n<p>Mesmo que alguém tenha permissão para criar um recurso, se o resultado for não conforme o Azure Policy ainda bloqueia a criação ou a atualização. Juntos, RBAC e Policy dão controle completo.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> A instituição exige que todo recurso tenha a tag <code>CostCenter</code> e que só sejam usadas regiões aprovadas. Uma atribuição de política no grupo de gerenciamento com efeito de negação barra implantações fora da regra, mesmo feitas por um Owner.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Policy garante conformidade dos recursos com regras (efeitos como audit, deny, modify). RBAC concede permissões a pessoas. Ambos são herdados pela hierarquia.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever a finalidade do Azure Policy",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/3-describe-purpose-azure-policy"
+      },
+      {
+       "title": "Microsoft Learn - What is Azure Policy?",
+       "url": "https://learn.microsoft.com/azure/governance/policy/overview"
+      },
+      {
+       "title": "Microsoft Learn - Azure Policy definitions effect basics",
+       "url": "https://learn.microsoft.com/azure/governance/policy/concepts/effects"
+      }
+     ]
+    },
+    {
+     "id": "m3u6",
+     "title": "Bloqueios de recursos e comparação entre Policy, RBAC e locks",
+     "minutes": 8,
+     "html": "<p><b>Objetivo:</b> descrever os bloqueios (locks) de recursos e escolher entre Policy, RBAC e locks em um cenário.</p>\n<h4>Bloqueios de recursos</h4>\n<p>Protegem recursos contra exclusão ou alteração acidental. Há dois tipos:</p>\n<ul>\n<li><b>Delete:</b> usuários autorizados ainda podem ler e modificar o recurso, mas não excluí-lo.</li>\n<li><b>ReadOnly:</b> usuários autorizados podem ler, mas não excluir nem atualizar, de forma semelhante à função Reader.</li>\n</ul>\n<p>Locks podem ser aplicados a recursos, grupos de recursos ou assinaturas e são herdados: um lock em um grupo de recursos vale para todos os recursos dele. Eles valem independentemente das permissões de RBAC: mesmo um Owner precisa primeiro remover o bloqueio para executar a ação impedida. É um processo em duas etapas, remover o lock e depois agir. Locks podem ser gerenciados no portal (em Configurações, Bloqueios), PowerShell, CLI e modelos ARM.</p>\n<h4>Quando usar cada um</h4>\n<table><thead><tr><th>Necessidade</th><th>Ferramenta</th></tr></thead><tbody>\n<tr><td>Dar a uma pessoa permissão de leitura em uma assinatura</td><td>Azure RBAC</td></tr>\n<tr><td>Exigir que todo recurso tenha uma tag ou esteja em regiões aprovadas</td><td>Azure Policy</td></tr>\n<tr><td>Impedir que o banco de produção seja excluído por engano, mesmo por um Owner</td><td>Resource lock (Delete)</td></tr>\n</tbody></table>\n<div class=\"callout ex\"><b>Exemplo prático.</b> O grupo de recursos \"rg-prod-dados\" recebe um lock Delete. Um administrador com função Owner tenta excluí-lo e é impedido. Para removê-lo, precisa antes apagar o lock, o que deixa uma etapa consciente a mais antes de uma ação destrutiva.</div>\n<div class=\"callout warn\"><b>Atenção.</b> O lock vale mesmo para quem tem função de Owner: a única forma de executar a ação bloqueada é remover o lock antes.</div>\n<div class=\"callout tip\"><b>Resumo.</b> RBAC: quem pode agir. Policy: o que os recursos devem cumprir. Lock: proteção contra exclusão (Delete) ou alteração (ReadOnly), prevalecendo sobre as permissões do usuário.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever a finalidade dos bloqueios de recursos",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-azure-for-governance-compliance/4-describe-purpose-resource-locks"
+      },
+      {
+       "title": "Microsoft Learn - What is Azure Policy? (Policy x RBAC)",
+       "url": "https://learn.microsoft.com/azure/governance/policy/overview"
+      },
+      {
+       "title": "Microsoft Learn - Enforce governance with Azure Policy and resource locks",
+       "url": "https://learn.microsoft.com/en-us/training/modules/enforce-governance-azure-policy-resource-locks/"
+      }
+     ]
+    },
+    {
+     "id": "m3u7",
+     "title": "Portal do Azure, Cloud Shell, Azure CLI e Azure PowerShell",
+     "minutes": 7,
+     "html": "<p><b>Objetivo:</b> comparar as ferramentas para interagir com o Azure e escolher a mais adequada.</p>\n<h4>Portal do Azure</h4>\n<p>Console web unificado, com interface gráfica, alternativa às ferramentas de linha de comando. Permite criar, gerenciar e monitorar desde aplicações web simples até implantações complexas, criar painéis personalizados e configurar opções de acessibilidade. Mantém presença em todos os datacenters do Azure e não precisa de janela de manutenção com indisponibilidade.</p>\n<h4>Azure Cloud Shell</h4>\n<p>Shell baseado em navegador para criar, configurar e gerenciar recursos. Suporta Azure PowerShell e Azure CLI (um shell Bash). Não exige instalação ou configuração local e já vem autenticado com suas credenciais do Azure, acessível pelo ícone do Cloud Shell no portal.</p>\n<h4>Azure PowerShell</h4>\n<p>Shell com comandos chamados cmdlets, que chamam a API REST do Azure para tarefas de gerenciamento. Serve para mudanças pontuais ou scripts de montagem, desmontagem e manutenção, até implantar toda uma infraestrutura. Está no Cloud Shell e pode ser instalado em Windows, Linux e Mac.</p>\n<h4>Azure CLI</h4>\n<p>Funcionalmente equivalente ao Azure PowerShell; a diferença principal é a sintaxe (a CLI usa comandos no estilo Bash, o PowerShell usa cmdlets). Também está disponível em Windows, Linux, Mac e no Cloud Shell. A escolha costuma depender da linguagem que a equipe domina.</p>\n<table><thead><tr><th>Ferramenta</th><th>Quando usar</th></tr></thead><tbody>\n<tr><td>Portal</td><td>Tarefas visuais e pontuais, painéis</td></tr>\n<tr><td>Cloud Shell</td><td>Linha de comando sem instalar nada</td></tr>\n<tr><td>CLI / PowerShell</td><td>Automação e scripts repetíveis</td></tr>\n</tbody></table>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Um técnico em viagem precisa reiniciar uma VM usando um computador emprestado, sem instalar software. Abre o portal, inicia o Cloud Shell e executa o comando. Já a equipe de infraestrutura que cria o mesmo ambiente toda semana escreve um script com CLI ou PowerShell.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Portal é gráfico; Cloud Shell é um shell no navegador com CLI e PowerShell já prontos; CLI e PowerShell fazem o mesmo, mudando a sintaxe, e servem à automação.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever ferramentas para interagir com o Azure",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/2-describe-interacting-azure"
+      }
+     ]
+    },
+    {
+     "id": "m3u8",
+     "title": "Azure Arc, infraestrutura como código, ARM e modelos ARM",
+     "minutes": 9,
+     "html": "<p><b>Objetivo:</b> explicar o Azure Arc, o conceito de infraestrutura como código e o papel do Azure Resource Manager e dos modelos ARM.</p>\n<h4>Azure Arc</h4>\n<p>Funciona com o Azure Resource Manager para estender conformidade e monitoramento do Azure a configurações híbridas e multicloud. Projeta recursos que não estão no Azure no Resource Manager, permitindo gerenciar VMs, clusters Kubernetes e bancos de dados híbridos ou multicloud como se estivessem no Azure e usar serviços e recursos de gerenciamento familiares onde quer que estejam. Recursos gerenciados fora do Azure incluem servidores, clusters Kubernetes, serviços de dados do Azure e SQL Server.</p>\n<h4>Infraestrutura como código (IaC)</h4>\n<p>É gerenciar a infraestrutura por código e modelos, em vez de configuração manual. Pode começar com Azure CLI ou PowerShell e evoluir para implantações repetíveis com modelos ARM e Bicep.</p>\n<h4>Azure Resource Manager (ARM)</h4>\n<p>É o serviço de implantação e gerenciamento do Azure. Recebe a requisição, autentica e autoriza e envia ao serviço correspondente. Como portal, CLI, PowerShell, APIs e SDKs passam pela mesma API, os resultados são consistentes.</p>\n<h4>Modelos ARM e Bicep</h4>\n<p>Um modelo ARM é um arquivo JSON declarativo que define o que você quer implantar. O Azure valida o modelo antes da implantação e cria os recursos na ordem correta e em paralelo quando possível. O Bicep é uma linguagem declarativa, em geral mais simples e concisa que o JSON, que implanta recursos pelo ARM.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> A instituição tem servidores Windows em um datacenter local e em outra nuvem e quer aplicar as mesmas políticas e inventário que usa no Azure: Azure Arc. Para criar, em minutos e sempre do mesmo jeito, os ambientes de teste de cada turma: um modelo ARM ou arquivo Bicep.</div>\n<div class=\"callout warn\"><b>Atenção.</b> \"Declarativo\" significa descrever o estado desejado, e não os passos para chegar lá.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Arc leva a gestão do Azure a recursos fora dele. IaC trata infraestrutura como código. ARM é a camada que recebe todas as requisições; modelos ARM (JSON) e Bicep descrevem o que implantar.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever a finalidade do Azure Arc",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/3-describe-purpose-of-azure-arc"
+      },
+      {
+       "title": "Microsoft Learn - Descrever o Azure Resource Manager e os modelos ARM",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-features-tools-manage-deploy-azure-resources/4-describe-azure-resource-manager-azure-arm-templates"
+      }
+     ]
+    },
+    {
+     "id": "m3u9",
+     "title": "Azure Advisor e Azure Service Health",
+     "minutes": 8,
+     "html": "<p><b>Objetivo:</b> descrever as cinco categorias do Azure Advisor e as três visões do Azure Service Health.</p>\n<h4>Azure Advisor</h4>\n<p>Avalia seus recursos e recomenda melhorias. Cada recomendação oferece uma ação: agir agora, adiar ou dispensar. É possível configurar notificações e filtrar o painel por assinatura, grupo de recursos ou serviço. As recomendações se organizam em cinco categorias:</p>\n<ul>\n<li><b>Confiabilidade:</b> riscos de configuração que podem interromper aplicativos.</li>\n<li><b>Segurança:</b> ameaças e vulnerabilidades que podem levar a violações.</li>\n<li><b>Desempenho:</b> mudanças que aceleram os aplicativos.</li>\n<li><b>Excelência operacional:</b> melhorias de fluxo de trabalho e implantação.</li>\n<li><b>Custo:</b> formas de reduzir o gasto no Azure.</li>\n</ul>\n<h4>Azure Service Health</h4>\n<p>São três visões com escopo cada vez mais estreito, mais alertas:</p>\n<table><thead><tr><th>Visão</th><th>Escopo</th></tr></thead><tbody>\n<tr><td>Azure Status</td><td>Panorama global de todos os serviços e regiões</td></tr>\n<tr><td>Service Health</td><td>Serviços e regiões que você usa: interrupções, manutenção planejada e avisos de saúde</td></tr>\n<tr><td>Resource Health</td><td>Recursos individuais, como uma VM, indicando se o problema é do Azure ou seu</td></tr>\n</tbody></table>\n<p>Você pode criar alertas no Service Health para ser notificado automaticamente, e os alertas históricos ficam retidos para identificar tendências.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Um site fica lento. A equipe consulta o Resource Health da VM para saber se há problema do lado do Azure, o Service Health para ver se há incidente na região usada e o Advisor para verificar se há recomendação de desempenho ou de redimensionamento.</div>\n<div class=\"callout warn\"><b>Atenção.</b> Advisor <i>recomenda</i> melhorias; Service Health <i>informa</i> sobre eventos do serviço Azure. Não confunda.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Advisor: cinco categorias (confiabilidade, segurança, desempenho, excelência operacional, custo). Service Health: Azure Status (global), Service Health (seus serviços) e Resource Health (cada recurso).</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever a finalidade do Azure Advisor",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/2-describe-purpose-of-azure-advisor"
+      },
+      {
+       "title": "Microsoft Learn - Descrever o Azure Service Health",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/3-describe-azure-service-health"
+      }
+     ]
+    },
+    {
+     "id": "m3u10",
+     "title": "Azure Monitor, Log Analytics, alertas e Application Insights",
+     "minutes": 8,
+     "html": "<p><b>Objetivo:</b> descrever o Azure Monitor e seus componentes principais.</p>\n<h4>Azure Monitor</h4>\n<p>É uma plataforma para coletar, analisar e agir sobre dados de recursos e aplicações do Azure, e também funciona com ambientes locais e multicloud. Reúne logs e métricas de aplicativos, sistemas operacionais e camadas de rede, armazena tudo de forma centralizada e disponibiliza por painéis, consultas e alertas.</p>\n<h4>Log Analytics</h4>\n<p>É a ferramenta no portal para escrever e executar consultas sobre os dados coletados pelo Azure Monitor. Serve tanto para filtros simples (por exemplo, todos os erros da última hora) quanto para análises avançadas e visualização de tendências.</p>\n<h4>Alertas do Azure Monitor</h4>\n<p>Notificam quando uma condição definida é atendida. Você cria uma <b>regra de alerta</b> (a condição) e um <b>grupo de ações</b> (quem é notificado e o que acontece). Podem ser baseados em métricas ou em logs. Exemplo oficial: um alerta de métrica envia e-mail quando a CPU de uma VM fica acima de 80%, e um alerta de log observa um padrão de erro em vários recursos. Grupos de ações são reutilizáveis no Azure Monitor, no Service Health e no Advisor.</p>\n<h4>Application Insights</h4>\n<p>Recurso do Azure Monitor que acompanha desempenho e uso de aplicações web, estejam elas no Azure, localmente ou em outra nuvem. A configuração é feita adicionando um SDK ao código ou habilitando o agente sem alterar o código. Monitora taxas de requisição, tempos de resposta e falhas, chamadas a dependências, tempos de carregamento de página e contadores de desempenho do servidor, e suporta testes de disponibilidade com requisições sintéticas.</p>\n<div class=\"callout ex\"><b>Exemplo prático.</b> A secretaria quer ser avisada quando o portal de matrículas ficar lento. A equipe habilita o Application Insights na aplicação, cria no Azure Monitor uma regra de alerta sobre o tempo de resposta e um grupo de ações que envia e-mail ao plantão. Para investigar a causa, consulta os logs no Log Analytics.</div>\n<div class=\"callout tip\"><b>Resumo.</b> Azure Monitor centraliza métricas e logs; Log Analytics consulta esses dados; alertas combinam regra e grupo de ações; Application Insights monitora aplicações web.</div>",
+     "sources": [
+      {
+       "title": "Microsoft Learn - Descrever o Azure Monitor",
+       "url": "https://learn.microsoft.com/en-us/training/modules/describe-monitoring-tools-azure/4-describe-azure-monitor"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "az900-001",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Em qualquer modelo de serviço de nuvem (IaaS, PaaS ou SaaS), quem é sempre responsável pelos dados armazenados?",
+   "options": [
+    "O cliente",
+    "O provedor de nuvem",
+    "Responsabilidade dividida igualmente",
+    "O fabricante do hardware"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Dados, configurações e identidades são sempre do cliente. O provedor responde pela infraestrutura física (datacenter, rede física e hosts), mas não pelas informações que você guarda."
+  },
+  {
+   "id": "az900-002",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual definição se aproxima mais da de computação em nuvem segundo a Microsoft?",
+   "options": [
+    "Venda de licenças perpétuas de software",
+    "Entrega de serviços de computação pela internet",
+    "Uso exclusivo de servidores dentro da empresa",
+    "Compra de hardware com financiamento"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A Microsoft define computação em nuvem como a entrega de serviços de computação (VMs, armazenamento, bancos de dados, redes, IoT, ML, IA) pela internet."
+  },
+  {
+   "id": "az900-003",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Uma empresa implanta uma VM Windows no Azure. Quem deve aplicar os patches do sistema operacional?",
+   "options": [
+    "A Microsoft, porque o Azure hospeda a VM",
+    "Ninguém, o Azure aplica automaticamente em qualquer caso",
+    "O cliente, porque em IaaS o sistema operacional é responsabilidade dele",
+    "O provedor de internet"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Em IaaS, o sistema operacional é do cliente. Só em PaaS e SaaS o sistema operacional passa a ser da Microsoft."
+  },
+  {
+   "id": "az900-004",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS responsabilidades pertencem sempre ao cliente, mesmo em SaaS? (Selecione duas.)",
+   "options": [
+    "Identidades e usuários",
+    "Dados do cliente",
+    "Hosts físicos",
+    "Datacenter físico"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "Dados e identidades/usuários são sempre do cliente. Datacenter e hosts físicos são da Microsoft em IaaS, PaaS e SaaS."
+  },
+  {
+   "id": "az900-005",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 3,
+   "q": "Em um serviço PaaS, qual das áreas abaixo costuma ser COMPARTILHADA entre Microsoft e cliente, segundo a tabela de responsabilidade?",
+   "options": [
+    "Sistema operacional",
+    "Hosts físicos",
+    "Datacenter físico",
+    "Controles de rede"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Na tabela da Microsoft, em PaaS controles de rede e aplicações são compartilhados; o sistema operacional e a infraestrutura física são da Microsoft."
+  },
+  {
+   "id": "az900-006",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual modelo de nuvem é construído e mantido por um provedor terceiro e aberto a qualquer um que queira comprar seus serviços?",
+   "options": [
+    "Nuvem privada",
+    "Nuvem híbrida",
+    "Nuvem pública",
+    "Datacenter local"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A disponibilidade para qualquer comprador é o que diferencia a nuvem pública da privada."
+  },
+  {
+   "id": "az900-007",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Uma organização mantém dados regulados em seu datacenter e usa o Azure para absorver picos de demanda. Que modelo é esse?",
+   "options": [
+    "Híbrida",
+    "Pública",
+    "Privada",
+    "Serverless"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Nuvem híbrida combina infraestrutura privada e nuvem pública, permitindo decidir onde cada carga roda."
+  },
+  {
+   "id": "az900-008",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "tf",
+   "level": 1,
+   "q": "Na nuvem pública você tem controle completo sobre todos os recursos e a segurança, igual ao de uma nuvem privada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A Microsoft aponta como desvantagem da nuvem pública não ter controle completo de recursos e segurança. O controle total é característica da nuvem privada."
+  },
+  {
+   "id": "az900-009",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Uma empresa usa dois provedores públicos de nuvem diferentes, aproveitando recursos específicos de cada um. Esse cenário é chamado de:",
+   "options": [
+    "Nuvem privada",
+    "Nuvem sem servidor",
+    "Lift-and-shift",
+    "Multicloud"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Multicloud usa duas ou mais nuvens públicas, exigindo gerenciar recursos e segurança nos dois ambientes."
+  },
+  {
+   "id": "az900-010",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "multi",
+   "level": 3,
+   "q": "Quais DUAS características se aplicam à nuvem privada? (Selecione duas.)",
+   "options": [
+    "Não há nenhuma despesa de capital",
+    "Paga-se apenas pelo que usa, sem qualquer investimento",
+    "Os dados não ficam junto com os de outros locatários",
+    "Hardware precisa ser comprado para o início e a manutenção"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "A privada exige compra de hardware e manutenção e mantém os dados isolados de outros locatários. Sem capex e pagamento apenas por uso são características da pública."
+  },
+  {
+   "id": "az900-011",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Como a Microsoft classifica o gasto com computação em nuvem em modelo pay-as-you-go?",
+   "options": [
+    "Despesa de capital (CapEx)",
+    "Despesa operacional (OpEx)",
+    "Investimento em ativo fixo",
+    "Despesa não dedutível"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Na nuvem você paga conforme consome, o que é classificado como despesa operacional."
+  },
+  {
+   "id": "az900-012",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "O que descreve melhor o modelo baseado em consumo?",
+   "options": [
+    "Pagar pelos recursos que usa e nada além disso",
+    "Pagar uma taxa fixa anual independente do uso",
+    "Comprar toda a capacidade antecipadamente",
+    "Pagar apenas na renovação do contrato"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "No modelo baseado em consumo você paga pelos recursos de TI que usa, e pode adicionar ou liberar recursos conforme a demanda."
+  },
+  {
+   "id": "az900-013",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Um serviço processa arquivos apenas quando eles chegam, em horários imprevisíveis, e a equipe não quer gerenciar servidores. Qual abordagem é a mais adequada?",
+   "options": [
+    "Comprar um servidor dedicado",
+    "Computação serverless, como Azure Functions",
+    "Nuvem privada com hardware próprio",
+    "VM sempre ligada em IaaS"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Azure Functions é serverless e orientado a eventos: o evento dispara a função e você paga pelo tempo de CPU usado enquanto ela executa."
+  },
+  {
+   "id": "az900-014",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS são benefícios do modelo baseado em consumo? (Selecione duas.)",
+   "options": [
+    "Capacidade fixa e sempre ociosa",
+    "Obrigação de comprar picos máximos de capacidade",
+    "Sem custo inicial de hardware",
+    "Liberar recursos quando a demanda diminui"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "Sem custo inicial e possibilidade de liberar recursos quando a demanda cai estão entre os benefícios listados. Capacidade ociosa é o que o modelo evita."
+  },
+  {
+   "id": "az900-015",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "tf",
+   "level": 3,
+   "q": "Serverless significa que não existem servidores executando o código.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Existem servidores, mas você não os implanta nem mantém: a plataforma fornece os recursos necessários. No Azure Functions, os recursos são desalocados ao fim da execução."
+  },
+  {
+   "id": "az900-016",
+   "unit": "m1u4",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Adicionar mais CPU e RAM a uma máquina virtual existente é um exemplo de qual tipo de escalabilidade?",
+   "options": [
+    "Horizontal",
+    "Geográfica",
+    "Vertical",
+    "Regional"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Escalabilidade vertical aumenta ou reduz a capacidade de um recurso (CPU, RAM). A horizontal adiciona ou remove instâncias."
+  },
+  {
+   "id": "az900-017",
+   "unit": "m1u4",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Um site de eventos recebe grande pico de acessos por algumas horas. Qual abordagem usa o benefício de escalabilidade para absorver o pico e reduzir custo depois?",
+   "options": [
+    "Comprar servidores permanentes para o pico máximo",
+    "Desligar o site durante o pico",
+    "Migrar para uma região com menor preço",
+    "Escala horizontal automática que adiciona e depois remove instâncias"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Escala horizontal automática adiciona instâncias na alta demanda e remove quando ela cai, e o modelo de consumo reduz o custo."
+  },
+  {
+   "id": "az900-018",
+   "unit": "m1u4",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual conceito se define como a capacidade de um sistema se recuperar de falhas e continuar funcionando?",
+   "options": [
+    "Previsibilidade de custo",
+    "Governança",
+    "Confiabilidade",
+    "Gerenciabilidade"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Confiabilidade é a capacidade de recuperação de falhas, um dos pilares do Azure Well-Architected Framework."
+  },
+  {
+   "id": "az900-019",
+   "unit": "m1u4",
+   "module": "m1",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS opções são exemplos de previsibilidade de DESEMPENHO? (Selecione duas.)",
+   "options": [
+    "Uso da calculadora de preços",
+    "Balanceamento de carga",
+    "Autoscaling",
+    "Revisão de faturas mensais"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "Previsibilidade de desempenho se apoia em autoscaling, balanceamento de carga e alta disponibilidade. A calculadora de preços ajuda na previsibilidade de custo."
+  },
+  {
+   "id": "az900-020",
+   "unit": "m1u4",
+   "module": "m1",
+   "type": "tf",
+   "level": 3,
+   "q": "Mesmo que uma região sofra um evento catastrófico, a natureza descentralizada da nuvem permite que outras regiões continuem operando.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A Microsoft cita exatamente isso como benefício de confiabilidade: com a escala global, outras regiões seguem em operação, e as aplicações podem ser projetadas para aproveitar isso."
+  },
+  {
+   "id": "az900-021",
+   "unit": "m1u5",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual benefício de gerenciabilidade permite implantar recursos a partir de modelos pré-configurados, sem configuração manual?",
+   "options": [
+    "Gerenciamento da nuvem",
+    "Gerenciamento na nuvem",
+    "Gerenciamento híbrido",
+    "Gerenciamento regional"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Implantar a partir de modelos, escalar automaticamente e substituir recursos com falha são exemplos de gerenciamento DA nuvem. Portal, CLI, API e PowerShell são gerenciamento NA nuvem."
+  },
+  {
+   "id": "az900-022",
+   "unit": "m1u5",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual das ferramentas abaixo é exemplo de gerenciamento NA nuvem?",
+   "options": [
+    "Escala automática de recursos",
+    "Substituição automática de recursos com falha",
+    "Alertas por métrica",
+    "Linha de comando ou portal web"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Portal web, CLI, APIs e PowerShell são as formas de gerenciar o ambiente na nuvem. As demais opções são automações dos próprios recursos."
+  },
+  {
+   "id": "az900-023",
+   "unit": "m1u5",
+   "module": "m1",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS afirmações sobre segurança e governança na nuvem são verdadeiras, segundo a Microsoft? (Selecione duas.)",
+   "options": [
+    "Patches nunca podem ser aplicados automaticamente",
+    "Auditoria na nuvem sinaliza recursos fora de conformidade",
+    "Provedores de nuvem costumam estar bem preparados para ataques DDoS",
+    "A nuvem elimina totalmente a necessidade de governança"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "Auditoria sinaliza itens fora da linha de base, e provedores costumam lidar bem com DDoS. A governança segue necessária e patches podem ser automáticos conforme o modelo operacional."
+  },
+  {
+   "id": "az900-024",
+   "unit": "m1u5",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Uma equipe quer o máximo de controle sobre a segurança, incluindo sistema operacional e patches. Qual modelo é o mais indicado?",
+   "options": [
+    "SaaS",
+    "IaaS",
+    "PaaS",
+    "Nenhum, a nuvem não permite esse controle"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "IaaS entrega recursos físicos e deixa o gerenciamento do sistema operacional e dos patches com o cliente. PaaS e SaaS automatizam isso."
+  },
+  {
+   "id": "az900-025",
+   "unit": "m1u5",
+   "module": "m1",
+   "type": "tf",
+   "level": 3,
+   "q": "Receber alertas automáticos com base em métricas configuradas é exemplo de gerenciamento da nuvem.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Alertas automáticos por métricas configuradas figuram entre os exemplos de gerenciamento da nuvem, junto com escala automática e implantação por modelos."
+  },
+  {
+   "id": "az900-026",
+   "unit": "m1u6",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual tipo de serviço entrega uma aplicação totalmente pronta, como e-mail, com a menor sobrecarga operacional para o cliente?",
+   "options": [
+    "SaaS",
+    "IaaS",
+    "PaaS",
+    "On-premises"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "SaaS é o modelo mais completo: o cliente usa uma aplicação pronta e gerencia principalmente dados, acesso e dispositivos."
+  },
+  {
+   "id": "az900-027",
+   "unit": "m1u6",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Uma empresa quer migrar (lift-and-shift) servidores locais para a nuvem mantendo o controle do sistema operacional. Qual modelo é o mais adequado?",
+   "options": [
+    "SaaS",
+    "IaaS",
+    "PaaS",
+    "Serverless"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Lift-and-shift é cenário clássico de IaaS: você recria a infraestrutura local na nuvem e mantém o controle do sistema operacional."
+  },
+  {
+   "id": "az900-028",
+   "unit": "m1u6",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Em PaaS, qual atividade deixa de ser responsabilidade do cliente?",
+   "options": [
+    "Escrever o código da aplicação",
+    "Gerenciar contas e acessos",
+    "Aplicar licenciamento e patches do sistema operacional e do banco de dados",
+    "Definir quais dados armazenar"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Em PaaS o provedor mantém o sistema operacional, o middleware e as ferramentas. O cliente foca em código, dados e controle de acesso."
+  },
+  {
+   "id": "az900-029",
+   "unit": "m1u6",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Qual alternativa liga CORRETAMENTE o serviço ao tipo?",
+   "options": [
+    "Azure Virtual Machines: SaaS",
+    "E-mail corporativo hospedado: IaaS",
+    "Azure Functions: IaaS",
+    "Azure App Service: PaaS"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Azure Virtual Machines é IaaS; App Service e Functions são PaaS/serverless; e-mail hospedado é SaaS."
+  },
+  {
+   "id": "az900-030",
+   "unit": "m1u6",
+   "module": "m1",
+   "type": "multi",
+   "level": 3,
+   "q": "Quais DUAS são tarefas do CLIENTE em IaaS? (Selecione duas.)",
+   "options": [
+    "Manter a conectividade do datacenter com a internet",
+    "Configurar rede, banco de dados e armazenamento",
+    "Manter a segurança física do datacenter",
+    "Instalar e manter o sistema operacional"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "Em IaaS o provedor cuida de hardware, conectividade com a internet e segurança física. O cliente cuida de sistema operacional, rede, banco de dados e armazenamento."
+  },
+  {
+   "id": "az900-031",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "O que é uma região do Azure?",
+   "options": [
+    "Um único datacenter isolado",
+    "Um grupo de assinaturas",
+    "Uma área geográfica com pelo menos um datacenter, conectados por rede de baixa latência",
+    "Uma rede privada virtual"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Região é uma área geográfica com um ou mais datacenters próximos ligados por rede de baixa latência."
+  },
+  {
+   "id": "az900-032",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é uma vantagem prática dos pares de regiões do Azure?",
+   "options": [
+    "Atualizações planejadas são aplicadas em uma região do par por vez, e uma região por par tem recuperação priorizada",
+    "Todos os serviços replicam automaticamente os dados entre as duas regiões",
+    "Os pares ficam sempre na mesma cidade",
+    "Eliminam a necessidade de configurar recuperação de desastres"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Atualizações planejadas ocorrem uma região do par por vez e, em interrupções amplas, uma região por par é priorizada. Nem todo serviço replica ou faz failover sozinho; muitas vezes o cliente precisa configurar."
+  },
+  {
+   "id": "az900-033",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS são regiões ou instâncias soberanas do Azure? (Selecione duas.)",
+   "options": [
+    "Regiões da China operadas em parceria com a 21Vianet",
+    "Qualquer região pareada",
+    "Instâncias do Azure para o governo dos EUA",
+    "Regiões com zonas de disponibilidade"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "Regiões soberanas são instâncias isoladas da instância principal, por exemplo as do governo dos EUA e as da China, esta em parceria com a 21Vianet."
+  },
+  {
+   "id": "az900-034",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "tf",
+   "level": 2,
+   "q": "Os dados de uma região pareada continuam na mesma geografia do par, com exceção do Brasil Sul.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A Microsoft informa que os dados permanecem na geografia do par, exceto no Brasil Sul, que é pareado de forma unidirecional com South Central US."
+  },
+  {
+   "id": "az900-035",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 3,
+   "q": "Qual serviço NÃO exige que você escolha uma região específica por ser um serviço global?",
+   "options": [
+    "Azure Virtual Machines",
+    "Azure Kubernetes Service",
+    "Azure SQL Database",
+    "Microsoft Entra ID"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Entre os serviços globais citados estão Microsoft Entra ID, Azure Traffic Manager e Azure DNS."
+  },
+  {
+   "id": "az900-036",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "O que são zonas de disponibilidade?",
+   "options": [
+    "Grupos de regiões para fins de cobrança",
+    "Locais físicos separados dentro de uma região, com energia, refrigeração e rede independentes",
+    "Contas de armazenamento replicadas",
+    "Subredes de uma VNet"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Zonas de disponibilidade são datacenters fisicamente separados em uma região, cada um com infraestrutura independente."
+  },
+  {
+   "id": "az900-037",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o número mínimo de zonas de disponibilidade em uma região habilitada para zonas?",
+   "options": [
+    "Três",
+    "Uma",
+    "Duas",
+    "Cinco"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Em todas as regiões habilitadas para zonas há no mínimo três zonas de disponibilidade separadas."
+  },
+  {
+   "id": "az900-038",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma aplicação crítica roda em duas VMs. Qual projeto melhor protege contra a falha de um datacenter dentro da região?",
+   "options": [
+    "As duas VMs na mesma zona",
+    "Uma VM em cada zona de disponibilidade diferente",
+    "As duas VMs no mesmo rack",
+    "Uma VM em uma assinatura diferente"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Distribuir as instâncias em zonas diferentes isola falhas de energia, refrigeração ou rede de um datacenter."
+  },
+  {
+   "id": "az900-039",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "tf",
+   "level": 2,
+   "q": "Zonas de disponibilidade protegem sozinhas contra a falha de uma região inteira.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Zonas protegem de falhas dentro da região. Para perda de região inteira, usam-se pares de regiões e replicação geográfica."
+  },
+  {
+   "id": "az900-040",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 3,
+   "q": "Um arquiteto lê 'zona' em uma fatura de transferência de dados. Esse termo se refere a:",
+   "options": [
+    "Zona de disponibilidade",
+    "Zona DNS",
+    "Zona de cobrança, um agrupamento geográfico de regiões para preço de tráfego",
+    "Zona de segurança do Defender"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A zona de cobrança agrupa regiões para precificar transferência de dados e não é o mesmo que zona de disponibilidade."
+  },
+  {
+   "id": "az900-041",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Quantos grupos de recursos um recurso do Azure pode pertencer ao mesmo tempo?",
+   "options": [
+    "Nenhum",
+    "Até dois",
+    "Quantos forem necessários",
+    "Exatamente um"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Todo recurso pertence a exatamente um grupo de recursos por vez, embora alguns possam ser movidos."
+  },
+  {
+   "id": "az900-042",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a ordem correta da hierarquia, do nível mais alto ao mais baixo?",
+   "options": [
+    "Recurso, grupo de recursos, assinatura, grupo de gerenciamento",
+    "Assinatura, grupo de gerenciamento, recurso, grupo de recursos",
+    "Grupo de gerenciamento, assinatura, grupo de recursos, recurso",
+    "Grupo de recursos, assinatura, recurso, grupo de gerenciamento"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A hierarquia é Tenant Root Group, grupos de gerenciamento, assinaturas, grupos de recursos e recursos."
+  },
+  {
+   "id": "az900-043",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS afirmações sobre grupos de recursos são verdadeiras? (Selecione duas.)",
+   "options": [
+    "Um recurso pode estar em vários grupos ao mesmo tempo",
+    "Excluir o grupo exclui todos os recursos dentro dele",
+    "Podem ser renomeados a qualquer momento",
+    "Não podem ser aninhados"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "Grupos não podem ser aninhados nem renomeados após a criação, e excluí-los exclui seu conteúdo."
+  },
+  {
+   "id": "az900-044",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é a profundidade máxima de aninhamento de grupos de gerenciamento (sem contar a raiz e o nível da assinatura)?",
+   "options": [
+    "Seis níveis",
+    "Dois níveis",
+    "Dez níveis",
+    "Ilimitada"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Grupos de gerenciamento podem ser aninhados em até seis níveis de profundidade, e um diretório suporta até 10.000 grupos."
+  },
+  {
+   "id": "az900-045",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 3,
+   "q": "A TI quer aplicar uma política de regiões permitidas a todas as assinaturas de produção, sem repetir a configuração em cada uma. Onde atribuí-la?",
+   "options": [
+    "Em cada recurso individualmente",
+    "Em um grupo de recursos qualquer",
+    "Na conta de armazenamento",
+    "Em um grupo de gerenciamento que contém as assinaturas"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Condições aplicadas a um grupo de gerenciamento são herdadas por todas as suas assinaturas, grupos de recursos e recursos."
+  },
+  {
+   "id": "az900-046",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual serviço agrupa VMs idênticas com balanceamento de carga e pode aumentar ou diminuir o número de instâncias automaticamente?",
+   "options": [
+    "Conjunto de disponibilidade",
+    "Virtual Machine Scale Sets",
+    "Azure Migrate",
+    "Azure Disk"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Virtual Machine Scale Sets são grupos de VMs idênticas com balanceamento de carga e escala automática por demanda ou agenda."
+  },
+  {
+   "id": "az900-047",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Em um conjunto de disponibilidade, o que é um domínio de falha?",
+   "options": [
+    "VMs que compartilham um potencial ponto de falha de energia ou rede",
+    "VMs que podem ser reiniciadas juntas na manutenção planejada",
+    "VMs de uma mesma assinatura",
+    "VMs na mesma sub-rede"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Domínio de falha agrupa VMs que compartilham um ponto de falha de energia ou rede. Domínio de atualização é o das reinicializações na manutenção planejada."
+  },
+  {
+   "id": "az900-048",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS são recursos obrigatórios para uma VM, conforme o conteúdo oficial? (Selecione duas.)",
+   "options": [
+    "Uma conta Azure DevOps",
+    "Um grupo de gerenciamento exclusivo",
+    "Rede (rede virtual, IP e portas)",
+    "Discos de armazenamento"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "Uma VM precisa de computação (tamanho), armazenamento (discos) e rede."
+  },
+  {
+   "id": "az900-049",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma empresa precisa entregar desktops Windows padronizados a funcionários remotos, mantendo apps e dados na nuvem. Qual serviço usar?",
+   "options": [
+    "Azure Migrate",
+    "Azure Virtual Desktop",
+    "Azure Data Box",
+    "Azure Files"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Azure Virtual Desktop é o serviço de virtualização de desktops e aplicativos, integrado ao Entra ID, com sessão única e multissessão."
+  },
+  {
+   "id": "az900-050",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "tf",
+   "level": 3,
+   "q": "Em um nome de tamanho como Standard_D2s_v5, a letra 's' indica suporte a armazenamento Premium SSD.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "No exemplo oficial, D é a família, 2 os vCPUs, s suporte a Premium SSD e v5 a geração do hardware."
+  },
+  {
+   "id": "az900-051",
+   "unit": "m2u5",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual serviço do Azure é descrito como a forma mais rápida e simples de executar um contêiner, sem gerenciar VMs?",
+   "options": [
+    "Azure Kubernetes Service",
+    "Azure Virtual Desktop",
+    "Azure Container Instances",
+    "Azure Arc"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Azure Container Instances executa contêineres sem que você gerencie VMs, como uma oferta PaaS."
+  },
+  {
+   "id": "az900-052",
+   "unit": "m2u5",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual serviço de contêineres é de orquestração, gerenciando o ciclo de vida de uma frota de contêineres?",
+   "options": [
+    "Azure Container Instances",
+    "Azure App Service",
+    "Azure Functions",
+    "Azure Kubernetes Service (AKS)"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "AKS é o serviço de orquestração de contêineres do Azure."
+  },
+  {
+   "id": "az900-053",
+   "unit": "m2u5",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma tarefa curta precisa executar sempre que chega uma mensagem, e o custo deve ser apenas pelo tempo de CPU da execução. Qual serviço?",
+   "options": [
+    "Máquina virtual sempre ligada",
+    "Azure Virtual Desktop",
+    "Azure Functions",
+    "Conjunto de disponibilidade"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Azure Functions é serverless, orientado a eventos e cobra pelo tempo de CPU usado enquanto roda."
+  },
+  {
+   "id": "az900-054",
+   "unit": "m2u5",
+   "module": "m2",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS opções são recursos de hospedagem do Azure App Service? (Selecione duas.)",
+   "options": [
+    "Exige que o cliente gerencie o sistema operacional do host",
+    "Escala automática e alta disponibilidade",
+    "Funciona apenas com .NET",
+    "Hospedar web apps e APIs sem gerenciar infraestrutura"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "App Service hospeda web apps, APIs, WebJobs e back-ends móveis sem gerenciar infraestrutura, com escala automática e alta disponibilidade, e suporta várias linguagens (.NET, Java, PHP, Python e Node.js)."
+  },
+  {
+   "id": "az900-055",
+   "unit": "m2u5",
+   "module": "m2",
+   "type": "tf",
+   "level": 3,
+   "q": "Funções do Azure Functions são stateless por padrão; as stateful são chamadas Durable Functions.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Quando stateless (padrão), a função se comporta como se reiniciasse a cada evento. As stateful (Durable Functions) mantêm contexto de atividade anterior."
+  },
+  {
+   "id": "az900-056",
+   "unit": "m2u6",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual serviço oferece conexão privada com o Azure em que o tráfego NÃO passa pela internet pública?",
+   "options": [
+    "Azure ExpressRoute",
+    "VPN Gateway ponto a site",
+    "Azure DNS",
+    "Peering não existe"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O ExpressRoute é uma conexão privada facilitada por um provedor de conectividade, e o tráfego não passa pela internet."
+  },
+  {
+   "id": "az900-057",
+   "unit": "m2u6",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual recurso conecta duas redes virtuais para que seus recursos se comuniquem, mesmo em regiões diferentes?",
+   "options": [
+    "Azure Data Box",
+    "Azure Policy",
+    "Resource lock",
+    "Peering de rede virtual"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O peering conecta VNets, que podem estar na mesma região ou em regiões diferentes."
+  },
+  {
+   "id": "az900-058",
+   "unit": "m2u6",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma equipe quer que um banco PaaS seja acessado por um IP dentro da sua VNet, sem expor o serviço à internet pública. O que usar?",
+   "options": [
+    "Endpoint público",
+    "Endpoint privado (Private Link)",
+    "Azure Advisor",
+    "Grupo de gerenciamento"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O endpoint privado traz o serviço PaaS para dentro da VNet e o tráfego segue pelo backbone da Microsoft, sem exposição à internet."
+  },
+  {
+   "id": "az900-059",
+   "unit": "m2u6",
+   "module": "m2",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS opções conectam uma VNet a uma rede local? (Selecione duas.)",
+   "options": [
+    "VPN Gateway",
+    "Tags",
+    "ExpressRoute",
+    "Azure Advisor"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "VPN Gateway (túnel criptografado pela internet) e ExpressRoute (conexão privada) são as opções de conectividade com redes locais."
+  },
+  {
+   "id": "az900-060",
+   "unit": "m2u6",
+   "module": "m2",
+   "type": "single",
+   "level": 3,
+   "q": "Qual serviço permite consultar zonas DNS privadas a partir do ambiente local, sem implantar servidores DNS em VMs?",
+   "options": [
+    "Azure DNS Private Resolver",
+    "Azure Public DNS",
+    "Azure Traffic Manager",
+    "Application Insights"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O DNS Private Resolver consulta zonas privadas a partir do local e vice-versa, sem servidores DNS baseados em VMs."
+  },
+  {
+   "id": "az900-061",
+   "unit": "m2u7",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual serviço do Azure Storage é um armazenamento de objetos massivamente escalável para texto e dados binários?",
+   "options": [
+    "Azure Queues",
+    "Azure Blobs",
+    "Azure Tables",
+    "Azure Disks"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Azure Blobs é o armazenamento de objetos, e também suporta big data via Data Lake Storage Gen2."
+  },
+  {
+   "id": "az900-062",
+   "unit": "m2u7",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual serviço oferece compartilhamentos de arquivos gerenciados acessíveis por SMB e NFS?",
+   "options": [
+    "Azure Queues",
+    "Azure Tables",
+    "Azure Files",
+    "Azure Backup"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Azure Files entrega compartilhamentos SMB (Windows, Linux, macOS) e NFS (Linux e macOS)."
+  },
+  {
+   "id": "az900-063",
+   "unit": "m2u7",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual camada de acesso de blobs tem retenção mínima de 180 dias e serve para dados raramente acessados?",
+   "options": [
+    "Hot",
+    "Cool",
+    "Cold",
+    "Archive"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Cool: 30 dias; Cold: 90 dias; Archive: 180 dias. Archive tem o menor custo de armazenamento e a maior latência de reidratação."
+  },
+  {
+   "id": "az900-064",
+   "unit": "m2u7",
+   "module": "m2",
+   "type": "tf",
+   "level": 2,
+   "q": "A camada Archive pode ser definida no nível da conta de armazenamento.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Hot, cool e cold podem ser definidas no nível da conta; archive só no nível do blob."
+  },
+  {
+   "id": "az900-065",
+   "unit": "m2u7",
+   "module": "m2",
+   "type": "multi",
+   "level": 3,
+   "q": "Quais DUAS afirmações sobre as camadas cool e cold são verdadeiras? (Selecione duas.)",
+   "options": [
+    "Têm menor custo de acesso e maior disponibilidade que hot",
+    "Exigem retenção mínima de 1 dia",
+    "Têm maior custo de acesso que hot",
+    "Têm menor custo de armazenamento que hot"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "Cool e cold armazenam mais barato, mas têm maior custo de acesso e SLAs de disponibilidade menores que hot."
+  },
+  {
+   "id": "az900-066",
+   "unit": "m2u8",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual redundância mantém três cópias dos dados em um único datacenter da região primária?",
+   "options": [
+    "ZRS",
+    "GRS",
+    "LRS",
+    "GZRS"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "LRS faz três cópias dentro de um único datacenter, com durabilidade de pelo menos 11 noves por ano."
+  },
+  {
+   "id": "az900-067",
+   "unit": "m2u8",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual redundância copia dados de forma síncrona em três zonas de disponibilidade na região primária?",
+   "options": [
+    "ZRS",
+    "LRS",
+    "RA-GRS",
+    "Nenhuma"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "ZRS replica de forma síncrona em três zonas de disponibilidade, com durabilidade de pelo menos 12 noves."
+  },
+  {
+   "id": "az900-068",
+   "unit": "m2u8",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma empresa quer ler os dados na região secundária mesmo antes de um failover. Qual opção atende?",
+   "options": [
+    "LRS",
+    "ZRS",
+    "GRS",
+    "RA-GRS"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Em RA-GRS (e RA-GZRS) a região secundária é legível antes do failover. Em GRS, os dados da secundária só ficam acessíveis após um failover."
+  },
+  {
+   "id": "az900-069",
+   "unit": "m2u8",
+   "module": "m2",
+   "type": "single",
+   "level": 3,
+   "q": "Uma conta precisa resistir à perda de uma zona e à perda de toda a região primária. Qual redundância é a mais adequada?",
+   "options": [
+    "LRS",
+    "GZRS",
+    "ZRS",
+    "Premium page blobs com LRS"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "GZRS combina ZRS na região primária com replicação assíncrona para a região secundária."
+  },
+  {
+   "id": "az900-070",
+   "unit": "m2u8",
+   "module": "m2",
+   "type": "multi",
+   "level": 3,
+   "q": "Quais DUAS informações sobre a replicação para a região secundária em GRS são verdadeiras? (Selecione duas.)",
+   "options": [
+    "É assíncrona",
+    "O RPO é sempre zero",
+    "Não há SLA de tempo de replicação",
+    "É síncrona e sem atraso"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "A replicação para a secundária é assíncrona; o RPO costuma ficar abaixo de 15 minutos, mas não há SLA sobre o tempo de replicação."
+  },
+  {
+   "id": "az900-071",
+   "unit": "m2u9",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual ferramenta é um utilitário de linha de comando para copiar blobs e arquivos de e para uma conta de armazenamento?",
+   "options": [
+    "AzCopy",
+    "Azure Migrate",
+    "Azure Advisor",
+    "Azure Arc"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O AzCopy copia blobs e arquivos, e sincroniza em uma única direção."
+  },
+  {
+   "id": "az900-072",
+   "unit": "m2u9",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual serviço mantém sincronização bidirecional entre um Windows Server local e o Azure Files?",
+   "options": [
+    "AzCopy",
+    "Azure File Sync",
+    "Azure Data Box",
+    "Storage Explorer"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Azure File Sync, instalado em um Windows Server, mantém a sincronização bidirecional com o Azure Files e pode manter em cache local os arquivos mais acessados (cloud tiering)."
+  },
+  {
+   "id": "az900-073",
+   "unit": "m2u9",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma instituição precisa transferir dezenas de terabytes com banda de rede limitada. Qual serviço é o mais adequado?",
+   "options": [
+    "AzCopy pela internet",
+    "Azure DNS",
+    "Azure Data Box",
+    "Azure Policy"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O Data Box é um dispositivo físico enviado pela Microsoft, com capacidade utilizável máxima de 80 TB, indicado para grandes volumes com banda limitada."
+  },
+  {
+   "id": "az900-074",
+   "unit": "m2u9",
+   "module": "m2",
+   "type": "tf",
+   "level": 2,
+   "q": "O Azure Migrate funciona como um hub para avaliar e migrar o datacenter local para o Azure.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Azure Migrate é a plataforma unificada de descoberta, avaliação e migração de servidores, bancos de dados e aplicações web."
+  },
+  {
+   "id": "az900-075",
+   "unit": "m2u9",
+   "module": "m2",
+   "type": "multi",
+   "level": 3,
+   "q": "Quais DUAS afirmações sobre o Azure Storage Explorer são verdadeiras? (Selecione duas.)",
+   "options": [
+    "Só funciona no Windows",
+    "Executa o Azure Migrate por baixo",
+    "Funciona em Windows, macOS e Linux",
+    "Tem interface gráfica"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "O Storage Explorer é um aplicativo gráfico multiplataforma que usa o AzCopy por baixo."
+  },
+  {
+   "id": "az900-076",
+   "unit": "m2u10",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual serviço é o de gerenciamento de identidade e acesso baseado em nuvem da Microsoft?",
+   "options": [
+    "Azure Policy",
+    "Azure Advisor",
+    "Azure Monitor",
+    "Microsoft Entra ID"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Microsoft Entra ID oferece autenticação, SSO, gerenciamento de aplicativos e de dispositivos."
+  },
+  {
+   "id": "az900-077",
+   "unit": "m2u10",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma aplicação legada exige ingresso em domínio e autenticação Kerberos, e a equipe não quer manter controladores de domínio. O que usar?",
+   "options": [
+    "Azure Data Box",
+    "Azure Cost Management",
+    "Microsoft Entra Domain Services",
+    "Azure Functions"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O Domain Services fornece serviços de domínio gerenciados (domain join, política de grupo, LDAP, Kerberos/NTLM) sem controladores de domínio mantidos por você."
+  },
+  {
+   "id": "az900-078",
+   "unit": "m2u10",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual ferramenta sincroniza identidades entre um Active Directory local e o Microsoft Entra ID?",
+   "options": [
+    "Microsoft Entra Connect",
+    "Azure Migrate",
+    "AzCopy",
+    "Azure Arc"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O Microsoft Entra Connect sincroniza as identidades entre o ambiente local e o Entra ID."
+  },
+  {
+   "id": "az900-079",
+   "unit": "m2u10",
+   "module": "m2",
+   "type": "tf",
+   "level": 3,
+   "q": "A sincronização do Entra ID para o Entra Domain Services é bidirecional.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "É unidirecional, do Entra ID para o Domain Services. Recursos criados diretamente no domínio gerenciado não são sincronizados de volta."
+  },
+  {
+   "id": "az900-080",
+   "unit": "m2u10",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma empresa precisa convidar parceiros externos, que usam suas próprias identidades, para colaborar em aplicativos. Qual recurso?",
+   "options": [
+    "Azure Data Box",
+    "Resource locks",
+    "Reservas",
+    "B2B collaboration"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "No B2B collaboration usuários externos entram com a identidade que preferirem e aparecem no diretório normalmente como convidados."
+  },
+  {
+   "id": "az900-081",
+   "unit": "m2u11",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual capacidade permite que o usuário entre uma vez e acesse vários aplicativos confiáveis?",
+   "options": [
+    "Resource lock",
+    "SSO (single sign-on)",
+    "Tags",
+    "Peering"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "SSO reduz a proliferação de senhas, mas é tão seguro quanto o autenticador inicial."
+  },
+  {
+   "id": "az900-082",
+   "unit": "m2u11",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é um fator de autenticação do tipo 'algo que o usuário É'?",
+   "options": [
+    "Impressão digital",
+    "Senha",
+    "Código enviado ao celular",
+    "Pergunta secreta"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Biometria, como digital ou reconhecimento facial, é 'algo que o usuário é'. Senha é 'algo que sabe'; código no celular é 'algo que tem'."
+  },
+  {
+   "id": "az900-083",
+   "unit": "m2u11",
+   "module": "m2",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS são opções de autenticação sem senha (passwordless) no Microsoft Entra ID? (Selecione duas.)",
+   "options": [
+    "Pergunta secreta",
+    "Chaves de segurança FIDO2",
+    "Senha com 20 caracteres",
+    "Windows Hello for Business"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "As três opções oficiais são Windows Hello for Business, Microsoft Authenticator e chaves FIDO2."
+  },
+  {
+   "id": "az900-084",
+   "unit": "m2u11",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual recurso do Entra permite exigir MFA apenas quando um usuário acessa de fora da rede confiável?",
+   "options": [
+    "Azure Policy",
+    "Acesso Condicional",
+    "Resource locks",
+    "Azure Advisor"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O Acesso Condicional avalia sinais (usuário, local, dispositivo, aplicativo, risco) e decide permitir, bloquear ou exigir MFA."
+  },
+  {
+   "id": "az900-085",
+   "unit": "m2u11",
+   "module": "m2",
+   "type": "tf",
+   "level": 3,
+   "q": "MFA e Acesso Condicional são a mesma coisa: ambos são métodos de autenticação.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "MFA é um método de autenticação. Acesso Condicional é o mecanismo de políticas que decide quando exigir MFA ou outras ações."
+  },
+  {
+   "id": "az900-086",
+   "unit": "m2u12",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual princípio do Zero Trust diz para limitar o acesso com JIT/JEA e políticas adaptativas?",
+   "options": [
+    "Verificar explicitamente",
+    "Presumir violação",
+    "Acesso com privilégio mínimo",
+    "Confiar na rede interna"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Os três princípios são verificar explicitamente, usar acesso com privilégio mínimo e presumir violação."
+  },
+  {
+   "id": "az900-087",
+   "unit": "m2u12",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Quantas camadas tem o modelo de defesa em profundidade descrito pela Microsoft?",
+   "options": [
+    "Três",
+    "Cinco",
+    "Dez",
+    "Sete"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "São sete camadas: física, identidade e acesso, perímetro, rede, computação, aplicação e dados."
+  },
+  {
+   "id": "az900-088",
+   "unit": "m2u12",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual serviço fornece gerenciamento de postura de segurança, recomendações e uma pontuação de segurança (secure score)?",
+   "options": [
+    "Azure Service Health",
+    "Azure Cost Management",
+    "Microsoft Defender for Cloud",
+    "Azure File Sync"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O Defender for Cloud avalia continuamente o ambiente, prioriza recomendações e calcula a pontuação de segurança."
+  },
+  {
+   "id": "az900-089",
+   "unit": "m2u12",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Um analista precisa apenas visualizar recursos de uma assinatura. Qual atribuição de RBAC respeita o menor privilégio?",
+   "options": [
+    "Reader na assinatura",
+    "Owner na assinatura",
+    "Contributor no grupo de gerenciamento",
+    "Owner no recurso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A função Reader permite apenas leitura, no escopo necessário. Owner e Contributor dão permissões além do necessário."
+  },
+  {
+   "id": "az900-090",
+   "unit": "m2u12",
+   "module": "m2",
+   "type": "multi",
+   "level": 3,
+   "q": "Quais DUAS afirmações sobre Azure RBAC são verdadeiras? (Selecione duas.)",
+   "options": [
+    "RBAC avalia propriedades dos recursos independentemente de quem os criou",
+    "RBAC bloqueia a criação de recursos fora de regiões aprovadas",
+    "Permissões concedidas em um escopo pai são herdadas pelos escopos filhos",
+    "O modelo é aditivo: atribuições concedem permissões"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "RBAC cuida de quem pode fazer o quê, com herança por escopo e modelo aditivo. Avaliar propriedades de recursos e restringir regiões é função do Azure Policy."
+  },
+  {
+   "id": "az900-091",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual ferramenta estima o custo de provisionar recursos do Azure sem criar nenhum recurso nem gerar cobrança?",
+   "options": [
+    "Azure Advisor",
+    "Azure Monitor",
+    "Azure Arc",
+    "Calculadora de preços do Azure"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A calculadora de preços serve para estimativas: nada é provisionado e você não é cobrado pelos serviços adicionados."
+  },
+  {
+   "id": "az900-092",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual fator de custo é descrito como a diferença de preços por energia, mão de obra, impostos e taxas entre locais?",
+   "options": [
+    "Consumo",
+    "Geografia",
+    "Tipo de assinatura",
+    "Manutenção"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Os custos variam por região devido a energia, mão de obra, impostos e taxas."
+  },
+  {
+   "id": "az900-093",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Uma carga estável será executada por 3 anos. Qual opção de preço pode reduzir o custo mediante compromisso?",
+   "options": [
+    "Reservas",
+    "VMs Spot",
+    "Pagamento sob demanda sem compromisso",
+    "Aumentar o número de regiões"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Reservas oferecem desconto por compromisso de 1 ou 3 anos com recursos específicos, adequadas a cargas estáveis e previsíveis."
+  },
+  {
+   "id": "az900-094",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS afirmações sobre transferência de dados e custo são verdadeiras? (Selecione duas.)",
+   "options": [
+    "A transferência de saída é cobrada por zona de cobrança",
+    "Parte da transferência de entrada é gratuita",
+    "A zona de cobrança é o mesmo que zona de disponibilidade",
+    "Toda transferência é sempre gratuita"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "Entrada tem parte gratuita; saída é precificada por zona de cobrança, que é um agrupamento geográfico para preço e não se confunde com zona de disponibilidade."
+  },
+  {
+   "id": "az900-095",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "tf",
+   "level": 3,
+   "q": "Segundo a documentação atual do Microsoft Learn, a calculadora de TCO (custo total de propriedade) foi descontinuada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A unidade atual do Microsoft Learn informa que a calculadora de TCO foi descontinuada; o study guide cita a calculadora de preços."
+  },
+  {
+   "id": "az900-096",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "O que são tags no Azure?",
+   "options": [
+    "Funções de RBAC",
+    "Pares nome/valor de metadados aplicados a recursos",
+    "Camadas de armazenamento",
+    "Regiões pareadas"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Tags são metadados formados por nome e valor, úteis para organização, custo, governança e automação."
+  },
+  {
+   "id": "az900-097",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "tf",
+   "level": 2,
+   "q": "Recursos herdam automaticamente as tags do grupo de recursos e da assinatura.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Recursos não herdam tags de assinaturas ou grupos de recursos. Pode-se usar Azure Policy para exigir ou reaplicar tags."
+  },
+  {
+   "id": "az900-098",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "O financeiro quer um relatório de custo por projeto. Qual combinação é a mais adequada?",
+   "options": [
+    "Resource lock ReadOnly",
+    "Peering de rede",
+    "Tag CostCenter nos recursos e agrupamento na análise de custo",
+    "Azure Data Box"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Tags agrupam recursos para relatórios e alocação de custos, e a análise de custo permite agrupar os gastos por tag."
+  },
+  {
+   "id": "az900-099",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Um orçamento do Azure Cost Management com alerta em 80% faz o quê, por padrão?",
+   "options": [
+    "Bloqueia automaticamente todos os recursos",
+    "Reduz o preço dos serviços",
+    "Apaga a assinatura",
+    "Envia alerta quando o gasto atinge o limite; ações de contenção dependem de automação configurada"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Alertas de orçamento avisam quando o limite é atingido e podem acionar automação (por exemplo, desligar recursos de não produção), se configurada."
+  },
+  {
+   "id": "az900-100",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "multi",
+   "level": 3,
+   "q": "Quais DUAS são capacidades do Microsoft Cost Management? (Selecione duas.)",
+   "options": [
+    "Análise de custo por assinatura, grupo de recursos ou serviço",
+    "Aplicar patches de sistema operacional",
+    "Replicar dados entre regiões",
+    "Criação de orçamentos com alertas"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explain": "Cost Management oferece análise de custo, alertas e orçamentos."
+  },
+  {
+   "id": "az900-101",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o SLA documentado para VMs em um conjunto de disponibilidade com 2 ou mais VMs?",
+   "options": [
+    "99,5%",
+    "99,9%",
+    "99,95%",
+    "99,99%"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A documentação indica 99,95% para conjunto de disponibilidade com duas ou mais VMs."
+  },
+  {
+   "id": "az900-102",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o SLA documentado para 2 ou mais VMs implantadas em duas ou mais zonas de disponibilidade da mesma região?",
+   "options": [
+    "99,99%",
+    "99,9%",
+    "99,95%",
+    "100%"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Duas ou mais VMs em duas ou mais zonas de disponibilidade têm SLA de 99,99% de conectividade a pelo menos uma instância."
+  },
+  {
+   "id": "az900-103",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual arquitetura de VMs atende a um requisito de 99,99% de disponibilidade?",
+   "options": [
+    "Uma VM única",
+    "Duas VMs em um conjunto de disponibilidade",
+    "Duas VMs na mesma zona",
+    "Duas VMs em zonas de disponibilidade diferentes"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Somente duas ou mais VMs em zonas de disponibilidade diferentes atingem o SLA de 99,99% entre as opções. O conjunto de disponibilidade tem 99,95%."
+  },
+  {
+   "id": "az900-104",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Em uma estimativa teórica por multiplicação, uma aplicação depende em série de um serviço com 99,95% e outro com 99,9%. Qual é o resultado aproximado?",
+   "options": [
+    "99,95%",
+    "Cerca de 99,85%",
+    "99,90%",
+    "Cerca de 99,99%"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "0,9995 x 0,999 é cerca de 0,9985, ou 99,85%: menor que o menor SLA individual. Porém a documentação atual alerta para não usar essa multiplicação como previsão real de disponibilidade."
+  },
+  {
+   "id": "az900-105",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "tf",
+   "level": 3,
+   "q": "A documentação atual do Microsoft Learn recomenda multiplicar os SLAs dos componentes para prever com precisão a disponibilidade real de uma solução.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A orientação atual desaconselha criar SLA composto multiplicando percentuais, pois isso assume falhas independentes e ignora definições e exclusões de cada SLA. O resultado é só uma estimativa aproximada."
+  },
+  {
+   "id": "az900-106",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual serviço é uma família de soluções de governança de dados, risco e conformidade, com descoberta automatizada, classificação de dados confidenciais e linhagem?",
+   "options": [
+    "Microsoft Purview",
+    "Azure Advisor",
+    "Azure Arc",
+    "Azure DNS"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O Microsoft Purview unifica a visão de dados locais, multicloud e SaaS."
+  },
+  {
+   "id": "az900-107",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Onde a equipe de conformidade pode baixar relatórios e documentos de auditoria da Microsoft sobre segurança e privacidade dos serviços?",
+   "options": [
+    "Azure Cloud Shell",
+    "Service Trust Portal",
+    "Azure Monitor",
+    "Peering de VNet"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O Service Trust Portal reúne conteúdo sobre práticas de segurança, privacidade e conformidade da Microsoft."
+  },
+  {
+   "id": "az900-108",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS áreas de solução compõem o Microsoft Purview, segundo o conteúdo oficial? (Selecione duas.)",
+   "options": [
+    "Governança de dados unificada",
+    "Cobrança por consumo",
+    "Conectividade híbrida",
+    "Risco e conformidade"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explain": "As duas áreas são risco e conformidade e governança de dados unificada."
+  },
+  {
+   "id": "az900-109",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 3,
+   "q": "Uma organização quer descobrir onde estão dados sensíveis espalhados entre Azure, bancos locais e outra nuvem, e acompanhar sua linhagem. Qual ferramenta usar?",
+   "options": [
+    "Azure Advisor",
+    "Azure Service Health",
+    "Microsoft Purview",
+    "Azure Cost Management"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Purview cria um mapa atualizado do patrimônio de dados, com classificação e linhagem de ponta a ponta, inclusive em outras nuvens."
+  },
+  {
+   "id": "az900-110",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "tf",
+   "level": 3,
+   "q": "Alguns recursos do Service Trust Portal exigem entrar com uma conta corporativa ou escolar do Microsoft Entra e aceitar o acordo de confidencialidade para materiais de conformidade.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A documentação indica exatamente essa exigência para parte dos recursos."
+  },
+  {
+   "id": "az900-111",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual serviço avalia propriedades de recursos contra regras de negócio e pode impedir a criação de recursos não conformes?",
+   "options": [
+    "Azure RBAC",
+    "Azure Monitor",
+    "Azure Migrate",
+    "Azure Policy"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O Azure Policy compara propriedades dos recursos com definições de política e aplica efeitos como audit e deny."
+  },
+  {
+   "id": "az900-112",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Como se chama um grupo de definições de política relacionadas, usado para atingir um objetivo maior?",
+   "options": [
+    "Assinatura",
+    "Tag",
+    "Iniciativa",
+    "Escopo"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Iniciativa agrupa definições de política relacionadas, por exemplo 'Enable Monitoring in Microsoft Defender for Cloud'."
+  },
+  {
+   "id": "az900-113",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Um usuário Owner tenta criar uma VM em uma região não permitida por uma política com efeito deny. O que ocorre?",
+   "options": [
+    "A criação é bloqueada pelo Azure Policy",
+    "A criação é permitida pois ele é Owner",
+    "A VM é criada, mas sem tags",
+    "A região é alterada automaticamente"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Mesmo com permissão (RBAC), se o resultado for não conforme o Azure Policy bloqueia a criação ou atualização."
+  },
+  {
+   "id": "az900-114",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS afirmações sobre o Azure Policy são verdadeiras? (Selecione duas.)",
+   "options": [
+    "Avalia também recursos já existentes",
+    "Só avalia recursos criados depois da política",
+    "Concede funções a usuários",
+    "Pode ser atribuído a grupos de gerenciamento, assinaturas, grupos de recursos ou recursos"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explain": "Policy tem escopo hierárquico com herança e avalia recursos existentes. Conceder funções é RBAC."
+  },
+  {
+   "id": "az900-115",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 3,
+   "q": "Qual pergunta é mais adequada ao Azure RBAC, e não ao Azure Policy?",
+   "options": [
+    "Todos os recursos têm a tag CostCenter?",
+    "As contas de armazenamento usam apenas regiões aprovadas?",
+    "Esta VM usa um tamanho permitido?",
+    "Este usuário pode excluir esta VM?"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "RBAC gerencia ações de usuários em escopos. As demais perguntas são de conformidade de propriedades de recursos, domínio do Policy."
+  },
+  {
+   "id": "az900-116",
+   "unit": "m3u6",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Quais são os dois tipos de bloqueio de recurso descritos na documentação da Microsoft?",
+   "options": [
+    "Allow e Deny",
+    "Delete e ReadOnly",
+    "Hot e Cool",
+    "Public e Private"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Delete impede exclusão; ReadOnly impede exclusão e atualização, de forma semelhante ao papel Reader."
+  },
+  {
+   "id": "az900-117",
+   "unit": "m3u6",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Um Owner tenta excluir um grupo de recursos que possui um lock Delete. O que acontece?",
+   "options": [
+    "A exclusão é bloqueada, e ele precisa remover o lock antes",
+    "A exclusão é permitida porque ele é Owner",
+    "O lock é removido automaticamente",
+    "A exclusão só ocorre após 30 dias"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Locks valem independentemente das permissões RBAC. É preciso remover o lock e só então executar a ação."
+  },
+  {
+   "id": "az900-118",
+   "unit": "m3u6",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "A empresa quer impedir que o banco de produção seja excluído por engano, inclusive por administradores. Qual recurso usar?",
+   "options": [
+    "Azure Policy com efeito audit",
+    "Resource lock do tipo Delete",
+    "Tag Environment=Prod",
+    "Azure Advisor"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Lock Delete bloqueia a exclusão mesmo para quem tem função com permissão de excluir. Tags e audit apenas registram."
+  },
+  {
+   "id": "az900-119",
+   "unit": "m3u6",
+   "module": "m3",
+   "type": "tf",
+   "level": 2,
+   "q": "Um lock aplicado a um grupo de recursos é herdado por todos os recursos dentro dele.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Locks são herdados pela hierarquia: grupo de recursos aplica o bloqueio a todos os seus recursos."
+  },
+  {
+   "id": "az900-120",
+   "unit": "m3u6",
+   "module": "m3",
+   "type": "single",
+   "level": 3,
+   "q": "Para cada necessidade, escolha a ferramenta: 'garantir que todo recurso novo tenha a tag Owner'.",
+   "options": [
+    "Azure RBAC",
+    "Resource lock ReadOnly",
+    "Azure Policy",
+    "Azure Monitor"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Exigir tags é conformidade de propriedades de recursos, tarefa do Azure Policy. RBAC é quem pode agir, e locks protegem contra exclusão ou alteração."
+  },
+  {
+   "id": "az900-121",
+   "unit": "m3u7",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual ferramenta é um shell no navegador, já autenticado, que suporta Azure CLI e Azure PowerShell sem instalação local?",
+   "options": [
+    "Azure Storage Explorer",
+    "AzCopy",
+    "Azure Migrate",
+    "Azure Cloud Shell"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O Cloud Shell não exige instalação local e já está autenticado com suas credenciais do Azure."
+  },
+  {
+   "id": "az900-122",
+   "unit": "m3u7",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a principal diferença entre Azure CLI e Azure PowerShell, segundo a Microsoft?",
+   "options": [
+    "CLI só funciona em Linux",
+    "PowerShell só cria VMs",
+    "A sintaxe dos comandos",
+    "CLI não funciona no Cloud Shell"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "São funcionalmente equivalentes; a CLI usa comandos no estilo Bash e o PowerShell usa cmdlets."
+  },
+  {
+   "id": "az900-123",
+   "unit": "m3u7",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "O que são cmdlets?",
+   "options": [
+    "Comandos do Azure PowerShell que chamam a API REST do Azure",
+    "Modelos de tags",
+    "Funções de RBAC",
+    "Camadas de armazenamento"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Cmdlets são os comandos do PowerShell e chamam a API REST do Azure para tarefas de gerenciamento."
+  },
+  {
+   "id": "az900-124",
+   "unit": "m3u7",
+   "module": "m3",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS tarefas podem ser realizadas pelo portal do Azure? (Selecione duas.)",
+   "options": [
+    "Substituir o Microsoft Entra ID",
+    "Criar, gerenciar e monitorar recursos por interface gráfica",
+    "Criar painéis personalizados",
+    "Fabricar dispositivos Data Box"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "O portal é um console web unificado que permite criar, gerenciar e monitorar recursos e montar painéis personalizados."
+  },
+  {
+   "id": "az900-125",
+   "unit": "m3u7",
+   "module": "m3",
+   "type": "tf",
+   "level": 3,
+   "q": "Azure CLI e Azure PowerShell podem ser instalados em Windows, Linux e Mac.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Ambos podem ser instalados nessas plataformas e também estão disponíveis no Cloud Shell."
+  },
+  {
+   "id": "az900-126",
+   "unit": "m3u8",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual serviço estende o gerenciamento e a governança do Azure a servidores e clusters Kubernetes fora do Azure?",
+   "options": [
+    "Azure DNS",
+    "Azure Disks",
+    "Azure Spot",
+    "Azure Arc"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O Azure Arc projeta recursos não Azure no Resource Manager para gerenciá-los como se estivessem no Azure."
+  },
+  {
+   "id": "az900-127",
+   "unit": "m3u8",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "O que é um modelo ARM?",
+   "options": [
+    "Uma política de acesso",
+    "Um arquivo JSON declarativo que define o que implantar no Azure",
+    "Um tipo de conta de armazenamento",
+    "Um recurso de rede privada"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Modelos ARM são JSON declarativos; o Azure valida o modelo e cria os recursos na ordem correta, em paralelo quando possível."
+  },
+  {
+   "id": "az900-128",
+   "unit": "m3u8",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "O que é infraestrutura como código (IaC)?",
+   "options": [
+    "Gerenciar a infraestrutura por código e modelos em vez de configuração manual",
+    "Escrever aplicações dentro de VMs",
+    "Contratar infraestrutura física",
+    "Um tipo de SLA"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "IaC trata a infraestrutura como código repetível, por exemplo com modelos ARM e Bicep."
+  },
+  {
+   "id": "az900-129",
+   "unit": "m3u8",
+   "module": "m3",
+   "type": "tf",
+   "level": 2,
+   "q": "Portal, CLI, PowerShell, APIs e SDKs passam pela mesma API do Azure Resource Manager, o que gera resultados consistentes.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O ARM recebe a requisição, autentica e autoriza e envia ao serviço, independentemente da ferramenta usada."
+  },
+  {
+   "id": "az900-130",
+   "unit": "m3u8",
+   "module": "m3",
+   "type": "multi",
+   "level": 3,
+   "q": "Quais DUAS opções descrevem o Bicep? (Selecione duas.)",
+   "options": [
+    "Serviço de DNS",
+    "Linguagem declarativa para implantar recursos do Azure via ARM",
+    "Ferramenta de migração de dados físicos",
+    "Geralmente mais simples e concisa que modelos JSON"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "Bicep é uma linguagem declarativa que implanta via ARM e costuma ser mais fácil de ler e escrever que o JSON equivalente."
+  },
+  {
+   "id": "az900-131",
+   "unit": "m3u9",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Quais são as cinco categorias de recomendações do Azure Advisor?",
+   "options": [
+    "Hot, cool, cold, archive e premium",
+    "Confiabilidade, segurança, desempenho, excelência operacional e custo",
+    "IaaS, PaaS, SaaS, FaaS e DaaS",
+    "Identidade, rede, computação, dados e aplicação"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "As cinco categorias são Reliability, Security, Performance, Operational Excellence e Cost."
+  },
+  {
+   "id": "az900-132",
+   "unit": "m3u9",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual visão do Azure Service Health mostra o panorama global de todos os serviços e regiões do Azure?",
+   "options": [
+    "Resource Health",
+    "Cost Analysis",
+    "Azure Status",
+    "Log Analytics"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Azure Status é global; Service Health foca nos serviços e regiões que você usa; Resource Health foca em recursos individuais."
+  },
+  {
+   "id": "az900-133",
+   "unit": "m3u9",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Uma VM apresenta lentidão. Qual ferramenta indica se o problema está no lado do Azure ou no seu?",
+   "options": [
+    "Azure Policy",
+    "Tags",
+    "Azure Migrate",
+    "Resource Health"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Resource Health informa se um recurso está funcionando normalmente e se o problema é do Azure ou do cliente."
+  },
+  {
+   "id": "az900-134",
+   "unit": "m3u9",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual ferramenta recomenda reduzir gastos ao identificar recursos subutilizados?",
+   "options": [
+    "Azure Service Health",
+    "Azure Arc",
+    "Azure Advisor (categoria Custo)",
+    "Defender for Cloud"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A categoria Custo do Advisor identifica formas de reduzir o gasto no Azure."
+  },
+  {
+   "id": "az900-135",
+   "unit": "m3u9",
+   "module": "m3",
+   "type": "multi",
+   "level": 3,
+   "q": "Quais DUAS ações são possíveis para uma recomendação do Azure Advisor? (Selecione duas.)",
+   "options": [
+    "Converter em SLA",
+    "Adiar",
+    "Transferir para o provedor de internet",
+    "Agir agora"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "Cada recomendação oferece agir agora, adiar ou dispensar."
+  },
+  {
+   "id": "az900-136",
+   "unit": "m3u10",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual ferramenta do Azure Monitor é usada para escrever e executar consultas sobre os dados coletados?",
+   "options": [
+    "Log Analytics",
+    "Cloud Shell",
+    "AzCopy",
+    "Azure Arc"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Log Analytics é a ferramenta do portal para consultas aos logs e dados do Azure Monitor."
+  },
+  {
+   "id": "az900-137",
+   "unit": "m3u10",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Quais dois elementos compõem um alerta do Azure Monitor?",
+   "options": [
+    "Tag e lock",
+    "Região e zona",
+    "Assinatura e grupo de recursos",
+    "Regra de alerta e grupo de ações"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A regra define a condição e o grupo de ações define quem é notificado e o que acontece."
+  },
+  {
+   "id": "az900-138",
+   "unit": "m3u10",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual recurso do Azure Monitor acompanha desempenho e uso de aplicações web, mesmo fora do Azure?",
+   "options": [
+    "Azure Advisor",
+    "Application Insights",
+    "Service Trust Portal",
+    "Azure Policy"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O Application Insights monitora taxas de requisição, tempos de resposta, falhas, dependências e permite testes de disponibilidade."
+  },
+  {
+   "id": "az900-139",
+   "unit": "m3u10",
+   "module": "m3",
+   "type": "tf",
+   "level": 2,
+   "q": "O Azure Monitor funciona apenas com recursos hospedados no Azure.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Ele também funciona com ambientes locais e multicloud."
+  },
+  {
+   "id": "az900-140",
+   "unit": "m3u10",
+   "module": "m3",
+   "type": "single",
+   "level": 3,
+   "q": "Uma equipe quer ser avisada por e-mail quando a CPU de uma VM ficar acima de 80%. Qual configuração atende?",
+   "options": [
+    "Alerta de métrica no Azure Monitor com grupo de ações de e-mail",
+    "Resource lock ReadOnly",
+    "Tag Alert=Yes",
+    "Reserva de 3 anos"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Alerta baseado em métrica com um grupo de ações que envia e-mail é o exemplo oficial."
+  }
+ ]
+}
