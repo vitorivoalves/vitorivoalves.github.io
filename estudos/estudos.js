@@ -59,7 +59,8 @@
     if (!mem.tracks) mem.tracks = {};
     return mem;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* armazenamento indisponível */ } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* armazenamento indisponível */ } if (window.Sync && window.Sync.dirty) window.Sync.dirty(); }
+  window.EstudosStore = { get: function () { return load(); }, replace: function (m) { mem = m; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* sem armazenamento */ } if (!run) route(); } };
   function ts(id) {
     var s = load();
     if (!s.tracks[id]) s.tracks[id] = { done: {}, att: {}, sims: [], chap: {}, labs: {} };

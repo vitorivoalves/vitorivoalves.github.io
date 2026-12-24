@@ -157,3 +157,9 @@ a.btn,button{min-height:40px}
 .term .inl{display:flex;gap:.3rem;align-items:center}.term input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:inherit;padding:0}
 .term:focus-within{outline:2px solid var(--info)}
 @media (max-width:640px){.term{height:320px;font-size:.8rem}}
+
+/* ---------- conta ---------- */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:grid;place-items:center;padding:1rem}
+.dlg-in{width:min(440px,100%);max-height:90vh;overflow:auto}
+.field input[type=email],.field input[type=password]{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;width:100%}
+#acct:empty{display:none}
