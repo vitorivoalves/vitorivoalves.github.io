@@ -180,3 +180,13 @@ html.locked body>*:not(#gate){display:none!important}
 .gate .gbtn{width:100%;display:flex;gap:.6rem;align-items:center;justify-content:center;background:#fff;color:#1f1f1f;border:1px solid #dadce0}
 .gate .sep{display:flex;align-items:center;gap:.6rem;margin:.9rem 0}.gate .sep:before,.gate .sep:after{content:"";flex:1;border-top:1px solid var(--line)}
 .gate button:disabled{opacity:.6;cursor:progress}
+
+.acct-btn{display:inline-flex;gap:.45rem;align-items:center;padding:.3rem .7rem .3rem .35rem}
+.avatar{display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--surface2);border:1px solid var(--line);font-weight:600;flex:none}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.acct-top{display:flex;gap:.8rem;align-items:center;margin-bottom:.6rem}
+.acct .row{display:flex;gap:.5rem;flex-wrap:wrap}.acct .field input[type=text],.acct .field input[type=password]{font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;width:100%}
+.sepl{border:0;border-top:1px solid var(--line);margin:1rem 0}
+.danger summary{cursor:pointer;color:var(--bad)}.danger-btn{background:var(--bad);color:#fff;border-color:var(--bad)}
+.gate-foot{text-align:center;margin:1rem 0 0}.gate-foot a{color:var(--muted)}
+.policy{max-width:760px;margin:0 auto;padding:1rem 1rem 3rem}.policy h2{margin-top:2rem}.policy table{width:100%;border-collapse:collapse;font-size:.9rem}.policy th,.policy td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top}

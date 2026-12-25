@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de privacidade | Estudos</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="estudos.css?v=20261225c">
+</head>
+<body>
+<header class="top"><a class="brand" href="./">Estudos</a><div class="topright"><a class="lnk" href="./">Voltar para Estudos</a></div></header>
+<main class="policy" id="app">
+<h1>Política de privacidade</h1>
+<p class="muted">Última atualização: 25 de dezembro de 2026.</p>
+<p>Esta política explica quais dados a plataforma de estudos (<b>vitorivoalves.github.io/estudos</b>) trata, para que servem, por quanto tempo ficam guardados e como você controla tudo isso. O texto segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
+
+<h2>1. Quem é o controlador</h2>
+<p>Vitor Alves, responsável pelo site, é o controlador dos dados. Contato para qualquer pedido sobre dados pessoais: <a href="mailto:vitorivo2000@gmail.com">vitorivo2000@gmail.com</a>.</p>
+
+<h2>2. Quais dados são tratados</h2>
+<table>
+<thead><tr><th>Dado</th><th>Para que serve</th><th>Onde fica</th></tr></thead>
+<tbody>
+<tr><td>E-mail</td><td>Criar a conta, entrar, confirmar o e-mail e redefinir a senha</td><td>Firebase Authentication e Firestore</td></tr>
+<tr><td>Usuário (identificador único)</td><td>Identificar sua conta de forma única (o login é feito pelo e-mail). O registro público do usuário guarda apenas o código interno da conta, nunca o e-mail</td><td>Firestore</td></tr>
+<tr><td>Senha</td><td>Autenticação. Nunca é lida pelo site; o Firebase guarda apenas um hash protegido</td><td>Firebase Authentication</td></tr>
+<tr><td>Nome de exibição e foto (opcionais)</td><td>Personalizar a tela ("Olá, ...")</td><td>Firestore. A foto é reduzida para 160 x 160 pixels e guardada só neste formato</td></tr>
+<tr><td>Progresso de estudo (lições, provas, simulados, laboratórios)</td><td>Salvar e sincronizar seu andamento entre dispositivos</td><td>Firestore e, temporariamente, no navegador</td></tr>
+<tr><td>Data do último acesso</td><td>Aplicar o prazo de retenção da seção 4</td><td>Firestore</td></tr>
+<tr><td>Dados de login com Google (nome e e-mail)</td><td>Entrar sem criar senha</td><td>Google e Firebase Authentication</td></tr>
+</tbody></table>
+<p>A plataforma não usa anúncios, não usa Google Analytics e não vende nem compartilha seus dados para marketing. Não são pedidos CPF, telefone, endereço nem outros dados sensíveis. Pedimos que você não coloque dados sensíveis no nome de exibição.</p>
+
+<h2>3. Base legal</h2>
+<p>O tratamento é feito para executar o serviço que você pediu ao criar a conta (LGPD, art. 7º, V) e, no caso da foto e do nome de exibição, com o seu consentimento ao preenchê-los (art. 7º, I). Você pode remover a foto e o nome a qualquer momento em Minha conta.</p>
+
+<h2>4. Retenção máxima dos dados</h2>
+<ul>
+<li><b>Conta ativa:</b> os dados ficam guardados enquanto a conta existir.</li>
+<li><b>Conta sem acesso:</b> contas sem nenhum login por <b>24 meses</b> são excluídas junto com todos os dados. A data do último acesso é registrada para isso. A limpeza é feita pelo responsável pelo site, de forma periódica, e não por um processo automático.</li>
+<li><b>Exclusão a seu pedido:</b> em Minha conta, Excluir minha conta, apaga na hora o perfil, a foto, o progresso e o registro do usuário, e remove o login. O usuário volta a ficar livre.</li>
+<li><b>Neste navegador:</b> o progresso guardado localmente é apagado quando você sai da conta ou exclui a conta.</li>
+<li><b>Provedor:</b> depois da exclusão, cópias residuais podem permanecer nos sistemas do Google por prazo limitado, conforme os termos de processamento de dados do Firebase.</li>
+</ul>
+
+<h2>5. Com quem os dados são compartilhados</h2>
+<p>Os dados são processados pelo Google (Firebase Authentication e Cloud Firestore), que atua como operador, em nome do controlador, segundo os Termos de Processamento e Segurança de Dados do Firebase. O banco de dados fica na região de São Paulo (southamerica-east1). O serviço de login e a infraestrutura do Google podem tratar dados fora do Brasil; a transferência internacional é feita com base no art. 33 da LGPD e nas garantias contratuais do provedor. Não há outros destinatários, exceto se a lei ou uma ordem judicial exigir.</p>
+
+<h2>6. Seus direitos</h2>
+<p>Conforme o art. 18 da LGPD, você pode pedir: confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação do consentimento. Nome e foto podem ser corrigidos direto em Minha conta; a exclusão total também. Para os demais pedidos, escreva para o contato da seção 1. A resposta será dada em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+<h2>7. Como evitamos vazamentos</h2>
+<ul>
+<li>Acesso por login obrigatório e dados separados por conta: as regras do banco só permitem que você leia e grave os seus dados.</li>
+<li>Senha com no mínimo 10 caracteres, confirmação de e-mail para contas com senha e mensagens de erro iguais para e-mail e senha errados, para não revelar quais contas existem.</li>
+<li>Conexão criptografada (HTTPS) e dados criptografados em trânsito e em repouso pelo provedor.</li>
+<li>Nenhuma chave secreta fica no site. A chave pública do Firebase é pública por desenho; a proteção está nas regras do banco e no login.</li>
+<li>A foto é validada e reduzida no seu navegador, e só imagens nesse formato são exibidas, o que impede o uso de imagens externas para rastreamento.</li>
+<li>Ao sair da conta, o progresso guardado no navegador é apagado, para não ficar em computador compartilhado.</li>
+<li>O site não envia o endereço da página a terceiros (cabeçalho de referência desativado) e não usa cookies de rastreamento.</li>
+</ul>
+<p>Em caso de incidente de segurança que possa causar risco ou dano relevante, os titulares afetados e a ANPD serão comunicados, conforme o art. 48 da LGPD.</p>
+
+<h2>8. Armazenamento no navegador</h2>
+<p>A plataforma usa o armazenamento local do navegador para o tema (claro ou escuro), o andamento ainda não sincronizado e o identificador da última conta. O login do Firebase também usa armazenamento local para manter você conectado. Não há cookies de publicidade ou de análise.</p>
+
+<h2>9. Crianças e adolescentes</h2>
+<p>O serviço é voltado a estudantes maiores de 18 anos. Menores de idade devem usá-lo com autorização de um responsável legal.</p>
+
+<h2>10. Mudanças nesta política</h2>
+<p>Mudanças relevantes serão publicadas nesta página, com a data de atualização no topo.</p>
+
+<h2>Fontes</h2>
+<ul class="sm">
+<li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" rel="noopener">Lei nº 13.709/2018 (LGPD), Planalto</a></li>
+<li><a href="https://firebase.google.com/support/privacy" rel="noopener">Privacy and Security in Firebase, Google</a></li>
+<li><a href="https://firebase.google.com/terms/data-processing-terms" rel="noopener">Firebase Data Processing and Security Terms, Google</a></li>
+</ul>
+</main>
+</body>
+</html>
