@@ -101,7 +101,7 @@
         if (p === lastSent[id]) return;
         jobs.push(L.F.setDoc(L.F.doc(L.db, 'users', uid, 'tracks', id), { p: p, u: Date.now() }).then(function () { lastSent[id] = p; }));
       });
-      return Promise.all(jobs).then(function () { setStatus('Sincronizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })); });
+      return Promise.all(jobs).then(function () { setStatus('Sincronizado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })); if (window.Admin) window.Admin.pushSummary(); });
     }).catch(function () { setStatus('Falha ao sincronizar. Tentarei de novo na próxima alteração.'); }).then(function () { busy = false; });
   }
   S.dirty = function () { if (!S.user) return; clearTimeout(timer); timer = setTimeout(function () { push(); }, 2500); };
@@ -113,7 +113,7 @@
   /* cria o perfil na primeira entrada (nome padrão: nome do Google ou parte local do e-mail) */
   function ensureProfile(L, user) {
     var dn = String(user.displayName || '').trim().replace(/\s+/g, ' ').slice(0, 40) || String(user.email || '').split('@')[0].slice(0, 40) || 'estudante';
-    var p = { c: Date.now(), n: dn, p: '', la: Date.now() };
+    var p = { c: Date.now(), n: dn, p: '', la: Date.now(), e: String(user.email || '').toLowerCase().slice(0, 120) };
     return L.F.setDoc(L.F.doc(L.db, 'users', user.uid, 'profile', 'main'), p).then(function () { S.firstLogin = true; if (window.Admin) { window.Admin.start(L, user); window.Admin.count('g', 'users'); } return p; });
   }
   function isPasswordUser(u) { return (u.providerData || []).some(function (p) { return p.providerId === 'password'; }); }
@@ -190,6 +190,10 @@
       var alt = el('div', { 'class': 'gate-alt' }), lk = el('button', { type: 'button', 'class': 'linkbtn' }, view === 'new' ? 'Entrar' : 'Criar uma conta');
       lk.addEventListener('click', function () { gate(view === 'new' ? 'login' : 'new'); });
       alt.appendChild(document.createTextNode(view === 'new' ? 'Já tem uma conta? ' : 'Novo por aqui? ')); alt.appendChild(lk); outer.appendChild(alt);
+    } else if (view === 'blocked') {
+      c.appendChild(el('h2', { 'class': 'gate-h' }, 'Conta bloqueada'));
+      c.appendChild(el('p', { 'class': 'sm' }, 'O acesso desta conta ao Estudos foi bloqueado pelo administrador. Se acha que foi um engano, responda ao e-mail de contato indicado na política de privacidade.'));
+      var bo = el('button', { type: 'button', 'class': 'pri full' }, 'Sair'); bo.addEventListener('click', function () { signOut(); }); c.appendChild(bo);
     } else if (view === 'verify') {
       c.appendChild(el('h2', { 'class': 'gate-h' }, 'Confirme seu e-mail'));
       var p1 = el('p', { 'class': 'sm' }); p1.textContent = 'Enviamos um link de confirmação para ' + (note || '') + '. Abra o link e depois clique em Já confirmei.'; c.appendChild(p1);
@@ -224,10 +228,17 @@
   function handle(u) {
     return lib().then(function (L) {
       if (isPasswordUser(u) && !u.emailVerified) { S.user = null; gate('verify', u.email); return; }
-      return getProfile(L, u.uid).then(function (p) { return p || ensureProfile(L, u); }).then(function (p) {
+      return L.F.getDoc(L.F.doc(L.db, 'blocked', u.uid)).then(function (b) { return b.exists(); }, function () { return false; }).then(function (isBlocked) {
+        if (isBlocked) { S.user = null; gate('blocked'); return null; }
+        return getProfile(L, u.uid).then(function (p) { return p || ensureProfile(L, u); });
+      }).then(function (p) {
+        if (!p) return null;
+        var em = String(u.email || '').toLowerCase().slice(0, 120);
+        if (em && p.e !== em) { p.e = em; L.F.updateDoc(L.F.doc(L.db, 'users', u.uid, 'profile', 'main'), { e: em }).catch(function () {}); }
         if (S.firstLogin || !nameOk(p.n)) return onboard(L, u, p).then(function (np) { S.firstLogin = false; return np; });
         return p;
       }).then(function (p) {
+        if (!p) return;
         S.user = u; S.profile = p; unlock(); widget(); S.refresh(); bindUser(u.uid);
         if (window.Admin) window.Admin.start(L, u);
         if (!p.la || Date.now() - p.la > 864e5) { p.la = Date.now(); L.F.updateDoc(L.F.doc(L.db, 'users', u.uid, 'profile', 'main'), { la: p.la }).catch(function () {}); }

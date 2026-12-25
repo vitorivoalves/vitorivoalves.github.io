@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="estudos.css?v=20261225m">
+<link rel="stylesheet" href="estudos.css?v=20261225n">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('vig')){sessionStorage.removeItem('vig');document.write('<div class="vignette is-on boot" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg></div>');}}catch(e){}</script>
@@ -33,6 +33,7 @@
 <tr><td>Anotações, favoritos, metas, selos e plano de estudo</td><td>Personalizar o estudo e lembrar o que você marcou</td><td>Firestore, junto com o progresso, e no navegador. Fica só na sua conta</td></tr>
 <tr><td>Inscrições nos cursos</td><td>Mostrar em Meus cursos apenas os cursos em que você se inscreveu</td><td>Firestore, junto com o progresso. Fica só na sua conta</td></tr>
 <tr><td>Contadores de uso (sem identificação)</td><td>Saber quantas contas existem e quantas inscrições, acessos e conclusões cada curso tem. O contador soma um número; não guarda quem fez a ação</td><td>Firestore, em documentos agregados que só o administrador lê</td></tr>
+<tr><td>Resumo dos cursos (cursos inscritos e quantidade de lições concluídas)</td><td>Permitir que o administrador acompanhe o uso da plataforma e dê suporte</td><td>Firestore, no seu perfil. Não inclui anotações, respostas nem resultados de provas</td></tr>
 <tr><td>Data do último acesso</td><td>Aplicar o prazo de retenção da seção 4</td><td>Firestore</td></tr>
 <tr><td>Dados de login com Google (nome e e-mail)</td><td>Entrar sem criar senha</td><td>Google e Firebase Authentication</td></tr>
 </tbody></table>
@@ -52,6 +53,10 @@
 
 <h2>5. Com quem os dados são compartilhados</h2>
 <p>Os dados são processados pelo Google (Firebase Authentication e Cloud Firestore), que atua como operador, em nome do controlador, segundo os Termos de Processamento e Segurança de Dados do Firebase. O banco de dados fica na região de São Paulo (southamerica-east1). O serviço de login e a infraestrutura do Google podem tratar dados fora do Brasil; a transferência internacional é feita com base no art. 33 da LGPD e nas garantias contratuais do provedor. Não há outros destinatários, exceto se a lei ou uma ordem judicial exigir.</p>
+
+<h3>Acesso do administrador</h3>
+<p>A pessoa que administra a plataforma consegue ver, em um painel restrito, o seu nome, e-mail, data de cadastro, data do último acesso, os cursos em que você está inscrito e quantas lições concluiu em cada um. O administrador não lê suas anotações, favoritos, respostas, resultados de provas e simulados, nem sua foto. O objetivo é dar suporte, acompanhar o uso e proteger a plataforma contra abuso (base legal: execução do serviço e legítimo interesse, art. 7º, V e IX, da LGPD).</p>
+<p>O administrador também pode bloquear uma conta em caso de abuso ou violação das regras de uso. Uma conta bloqueada entra, mas não consegue ler nem gravar dados no Estudos. Você pode pedir a correção ou a exclusão dos seus dados a qualquer momento, como descrito na seção 6.</p>
 
 <h2>6. Seus direitos</h2>
 <p>Conforme o art. 18 da LGPD, você pode pedir: confirmação do tratamento, acesso, correção, anonimização, bloqueio ou eliminação, portabilidade, informação sobre compartilhamento e revogação do consentimento. Nome e foto podem ser corrigidos direto em Minha conta; a exclusão total também. Para os demais pedidos, escreva para o contato da seção 1. A resposta será dada em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
