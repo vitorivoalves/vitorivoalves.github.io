@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentação técnica | Estudos</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="../estudos.css?v=20261225s">
+<style>
+.doc{max-width:60rem;overflow-wrap:anywhere}
+.doc h2{margin-top:2.2rem}
+.doc h3{margin-top:1.4rem}
+.doc pre{overflow:auto;padding:.8rem 1rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:.85rem;line-height:1.5}
+.doc code{font-size:.88em}
+.doc table{width:100%;border-collapse:collapse;margin:.8rem 0;font-size:.92rem}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:.45rem .6rem;border-bottom:1px solid var(--line)}
+.doc .tbl{overflow-x:auto}.doc table{overflow-wrap:normal}.doc td:first-child{min-width:9rem}
+.doc nav.toc ol{columns:2;column-gap:2rem;padding-left:1.2rem}
+@media (max-width:640px){.doc nav.toc ol{columns:1}}
+.doc .note{border-left:4px solid var(--line);padding:.2rem 0 .2rem 1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../">Estudos</a><div class="topright"><a class="lnk" href="../">Voltar para Estudos</a></div></header>
+<main class="policy doc" id="app">
+<h1>Documentação técnica do Estudos</h1>
+<p class="muted">Versão de 25/12/2026. Descreve o site, o banco de dados (Firestore), a segurança e a operação. Esta página não contém senhas, chaves privadas nem identificadores de contas.</p>
+
+<nav class="toc" aria-label="Índice">
+<ol>
+<li><a href="#visao">Visão geral e arquitetura</a></li>
+<li><a href="#arquivos">Arquivos do projeto</a></li>
+<li><a href="#rotas">Rotas e telas</a></li>
+<li><a href="#local">Dados locais (navegador)</a></li>
+<li><a href="#conteudo">Conteúdo dos cursos</a></li>
+<li><a href="#catalogo">Catálogo, inscrições e capas</a></li>
+<li><a href="#auth">Autenticação e contas</a></li>
+<li><a href="#banco">Banco de dados (Firestore)</a></li>
+<li><a href="#regras">Regras de segurança</a></li>
+<li><a href="#funcoes">Funções administrativas</a></li>
+<li><a href="#painel">Painel de administração</a></li>
+<li><a href="#seguranca">Práticas de segurança</a></li>
+<li><a href="#operacao">Operação e publicação</a></li>
+<li><a href="#limites">Limites e pontos em aberto</a></li>
+<li><a href="#fontes">Fontes</a></li>
+</ol>
+</nav>
+
+<h2 id="visao">1. Visão geral e arquitetura</h2>
+<p>O Estudos é um aplicativo de página única (SPA) escrito em HTML, CSS e JavaScript puro, sem etapa de build. É publicado como site estático no GitHub Pages, no endereço <code>/estudos/</code> do repositório <code>vitorivoalves.github.io</code>. Funciona sem conta, guardando o progresso no navegador. Com conta, o progresso é sincronizado pelo Firebase (Authentication e Cloud Firestore). O objetivo é servir de piloto para uma futura plataforma de cursos livres.</p>
+<pre tabindex="0">
+Navegador (SPA estática, GitHub Pages)
+  |-- localStorage: progresso, tema, lembrete, aviso dispensado
+  |-- Firebase Authentication: e-mail e senha, Google
+  |-- Cloud Firestore (southamerica-east1): perfil, progresso, catálogo, cursos, estatísticas
+  `-- Service worker: abre o app sem internet depois da primeira visita
+</pre>
+<p>Não há servidor próprio. Toda a proteção dos dados é feita por duas camadas: o login do Firebase e as regras de segurança do Firestore (seção 9). A interface esconde recursos conforme a função da pessoa, mas quem de fato autoriza é a regra do banco.</p>
+<p>O projeto Firebase usa o plano gratuito (Spark). Funcionalidades que exigem servidor ou plano pago, como excluir ou desativar o login de outra pessoa, ficam fora do painel e são feitas no console do Firebase.</p>
+
+<h2 id="arquivos">2. Arquivos do projeto</h2>
+<p>Pasta <code>estudos/</code> do repositório.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela rolável"><table>
+<tr><th>Arquivo</th><th>Função</th></tr>
+<tr><td><code>index.html</code></td><td>Página única. Carrega os scripts na ordem: firebase-config, labs, estudos, extras, sync, admin.</td></tr>
+<tr><td><code>estudos.js</code></td><td>Núcleo: rotas, catálogo e inscrições, cursos, lições, verificações de conhecimento, simulados, relatórios, estatísticas locais. Exporta <code>EstudosCore</code> para os outros módulos.</td></tr>
+<tr><td><code>extras.js</code></td><td>Recursos de estudo: retomar de onde parou, revisão espaçada, busca, caderno, metas diárias e lembrete, selos, certificado, plano e domínios, menus de acessibilidade.</td></tr>
+<tr><td><code>sync.js</code></td><td>Tela de login e confirmação de e-mail, onboarding do perfil, página Minha conta, sincronização com o Firestore, bloqueio de contas.</td></tr>
+<tr><td><code>admin.js</code></td><td>Painel de administração por função: avisos, catálogo, cursos novos e editor, estatísticas, usuários e funções. Contadores anônimos de uso.</td></tr>
+<tr><td><code>labs.js</code></td><td>Simulador de linha de comando Cisco IOS que roda no navegador, usado nos laboratórios do curso de CCNA.</td></tr>
+<tr><td><code>firebase-config.js</code></td><td>Configuração pública do projeto Firebase. Esses valores são públicos por desenho; a proteção está nas regras e no login.</td></tr>
+<tr><td><code>firestore.rules</code></td><td>Cópia versionada das regras de segurança. É publicada à mão no console do Firebase.</td></tr>
+<tr><td><code>sw.js</code></td><td>Service worker. Cache primeiro para arquivos versionados (<code>?v=</code>) e para o SDK do Firebase; rede primeiro para o resto. Não intercepta chamadas ao Firestore e ao Auth.</td></tr>
+<tr><td><code>estudos.css</code></td><td>Estilos (tema claro e escuro, painel, onboarding, impressão).</td></tr>
+<tr><td><code>data/*.json</code></td><td>Cursos originais: <code>trt23</code>, <code>ccna</code>, <code>az900</code>, <code>az104</code>, <code>ingles</code>; arquivos <code>meta-*</code> com introdução e links; <code>labs-ccna.json</code> com os laboratórios.</td></tr>
+<tr><td><code>img/capas/*.svg</code></td><td>Capas dos cursos.</td></tr>
+<tr><td><code>privacidade.html</code></td><td>Política de privacidade, com a tabela de dados tratados e o acesso do administrador.</td></tr>
+<tr><td><code>SINCRONIZACAO.md</code></td><td>Passo a passo de configuração do Firebase.</td></tr>
+<tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Instalação como aplicativo (PWA).</td></tr>
+<tr><td><code>doc/index.html</code></td><td>Esta documentação.</td></tr>
+</table></div>
+
+<h2 id="rotas">3. Rotas e telas</h2>
+<p>A navegação usa o hash da URL (<code>#/...</code>), o que dispensa configuração de servidor.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela rolável"><table>
+<tr><th>Rota</th><th>Tela</th></tr>
+<tr><td><code>#/</code></td><td>Início: meta de hoje, Meus cursos, Cursos disponíveis, prioridades de reforço.</td></tr>
+<tr><td><code>#/cursos</code></td><td>Catálogo com inscrição e cancelamento de inscrição.</td></tr>
+<tr><td><code>#/relatorio</code></td><td>Relatório geral de todos os cursos.</td></tr>
+<tr><td><code>#/busca</code>, <code>#/caderno</code>, <code>#/selos</code></td><td>Busca, caderno de anotações, selos.</td></tr>
+<tr><td><code>#/conta</code></td><td>Minha conta: perfil, sincronização, segurança, privacidade e dados, exclusão.</td></tr>
+<tr><td><code>#/admin</code>, <code>#/admin/curso/&lt;id&gt;</code></td><td>Painel e editor de curso. Exigem função administrativa (e função com acesso a cursos, no editor).</td></tr>
+<tr><td><code>#/t/&lt;curso&gt;</code></td><td>Introdução do curso e inscrição.</td></tr>
+<tr><td><code>#/t/&lt;curso&gt;/m/&lt;módulo&gt;</code>, <code>/u/&lt;lição&gt;</code></td><td>Capítulo e lição.</td></tr>
+<tr><td><code>#/t/&lt;curso&gt;/quiz/&lt;módulo&gt;</code>, <code>/prova/&lt;módulo&gt;</code>, <code>/sim</code></td><td>Verificação de conhecimento, prova do capítulo, simulado.</td></tr>
+<tr><td><code>#/t/&lt;curso&gt;/reforco</code>, <code>/erros</code>, <code>/revisao</code>, <code>/plano</code>, <code>/dominios</code>, <code>/certificado</code></td><td>Reforço, erros, revisão espaçada, plano de estudo, domínios, certificado.</td></tr>
+<tr><td><code>#/t/&lt;curso&gt;/relatorio</code>, <code>/fontes</code>, <code>/links</code>, <code>/lab</code></td><td>Relatório do curso, fontes e limites, links úteis, laboratórios.</td></tr>
+</table></div>
+<p>Quem não está inscrito num curso e não tem função com acesso a cursos é redirecionado para a introdução do curso; a página de fontes é a exceção.</p>
+
+<h2 id="local">4. Dados locais (navegador)</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela rolável"><table>
+<tr><th>Chave (localStorage)</th><th>Conteúdo</th></tr>
+<tr><td><code>estudos:v1</code></td><td>Todo o progresso: respostas, lições concluídas, anotações, metas, selos, inscrições (no pseudo-curso <code>_g</code>).</td></tr>
+<tr><td><code>theme</code></td><td>Tema claro ou escuro.</td></tr>
+<tr><td><code>estudos:uid</code></td><td>Última conta usada neste navegador (evita misturar progresso de contas diferentes).</td></tr>
+<tr><td><code>estudos:rem</code></td><td>Configuração do lembrete diário.</td></tr>
+<tr><td><code>estudos:notice</code></td><td>Aviso do topo já dispensado.</td></tr>
+</table></div>
+<p>Sem conta, nada sai do navegador. Com conta, o conteúdo de <code>estudos:v1</code> é enviado ao Firestore e mesclado entre dispositivos, vencendo a alteração mais recente de cada item.</p>
+
+<h2 id="conteudo">5. Conteúdo dos cursos</h2>
+<p>Os cursos originais ficam em <code>data/&lt;id&gt;.json</code>, com os campos <code>id</code>, <code>title</code>, <code>subtitle</code>, <code>kind</code> (concurso, certificacao, idioma ou livre), <code>lang</code>, <code>exam</code>, <code>notes</code>, <code>modules</code> e <code>questions</code>. Cada módulo tem <code>units</code> (lições) com <code>id</code>, <code>title</code>, <code>minutes</code>, <code>html</code>, <code>basis</code> e <code>sources</code>. Cada questão tem <code>id</code>, <code>unit</code>, <code>module</code>, <code>type</code>, <code>level</code>, <code>q</code>, <code>options</code>, <code>answer</code> e <code>explain</code>.</p>
+<p>Regras editoriais: questões originais, conteúdo verificado em fontes confiáveis com citação, e sem emojis na documentação.</p>
+<p>Cursos criados no painel são guardados no Firestore como um modelo simplificado (módulos, lições em formato de texto simples, questões com alternativas). Ao abrir um curso remoto, o app converte o modelo para o mesmo formato dos cursos originais e passa o HTML pelo sanitizador <code>safe()</code>, que remove elementos e atributos não permitidos.</p>
+
+<h2 id="catalogo">6. Catálogo, inscrições e capas</h2>
+<ul>
+<li>O catálogo é a união dos cursos originais (<code>BASE</code>) com os documentos da coleção <code>catalog</code>, que podem renomear, reordenar, trocar a capa, ocultar ou acrescentar cursos.</li>
+<li>Os cursos disponíveis aparecem numa lista; a pessoa se inscreve e o curso passa a Meus cursos. Contas com progresso anterior contam como inscritas por padrão.</li>
+<li>A inscrição é guardada em <code>enr</code> dentro do pseudo-curso <code>_g</code>, com data, e sincroniza como o resto do progresso. Cancelar a inscrição exige dois cliques e não apaga o progresso.</li>
+<li>Capas: oito imagens SVG em <code>img/capas</code> (trt23, ccna, az900, az104, ingles, livre1 a livre4).</li>
+</ul>
+
+<h2 id="auth">7. Autenticação e contas</h2>
+<ul>
+<li>Métodos: e-mail e senha, e Google.</li>
+<li>Contas de e-mail e senha só entram no app depois de confirmar o e-mail (tela "Confirme seu e-mail", com reenvio). A recuperação de senha envia um link por e-mail.</li>
+<li>Primeiro acesso: a pessoa informa nome e sobrenome (obrigatórios), foto (opcional: envio de imagem ou ícone pronto) e vê as capas dos cursos. O perfil é gravado em <code>users/&lt;uid&gt;/profile/main</code>.</li>
+<li>Conta bloqueada: ao entrar, o app consulta <code>blocked/&lt;uid&gt;</code>. Se existir, mostra "Conta bloqueada", não cria perfil e não lê nem grava dados.</li>
+<li>Exclusão pela própria pessoa: Minha conta confirma o e-mail digitado, autentica de novo (senha ou janela do Google), apaga os dados do Firestore e depois a conta de login.</li>
+<li>Convite pelo painel: a função super admin ou administrador de usuários cria a conta com senha aleatória que ninguém vê, usando um app Firebase secundário (para o administrador não ser desconectado), e o Firebase envia o link para a pessoa definir a própria senha.</li>
+<li>E-mails do Firebase: o idioma dos modelos está em português (Brasil). Nesse projeto o console informa que as atualizações de modelos não estão disponíveis, então remetente, assunto e texto seguem o padrão do Firebase, e as mensagens costumam cair em spam. As telas de confirmação e redefinição avisam para olhar a pasta de spam.</li>
+</ul>
+
+<h2 id="banco">8. Banco de dados (Firestore)</h2>
+<p>Banco Cloud Firestore no modo nativo, região <code>southamerica-east1</code>, projeto <code>estudos-vitor-be91c</code>.</p>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela rolável"><table>
+<tr><th>Caminho</th><th>Campos</th><th>Quem lê</th><th>Quem grava</th></tr>
+<tr><td><code>users/&lt;uid&gt;/profile/main</code></td><td><code>c</code> criação; <code>n</code> nome e sobrenome (até 40); <code>p</code> foto em data URL JPEG (menos de 40000) ou ícone <code>i:&lt;nome&gt;</code>; <code>la</code> último acesso; <code>e</code> e-mail em minúsculas (até 120); <code>sm</code> resumo de cursos e lições concluídas, em JSON (até 700)</td><td>O dono. Função com acesso a usuários lê só este documento de todas as contas.</td><td>O dono, se a conta não estiver bloqueada.</td></tr>
+<tr><td><code>users/&lt;uid&gt;/tracks/&lt;curso&gt;</code></td><td><code>p</code> progresso em JSON (menos de 400000); <code>u</code> atualização. O documento <code>_g</code> guarda dados globais: metas, selos e inscrições (<code>enr</code>).</td><td>Só o dono</td><td>O dono, se ativa</td></tr>
+<tr><td><code>admins/&lt;uid&gt;</code></td><td><code>role</code>: super, admin, users, editor ou analyst; <code>e</code>, <code>n</code> e <code>u</code> (informativos)</td><td>A própria pessoa; funções com acesso a usuários</td><td>Só o super admin, nunca em si mesmo</td></tr>
+<tr><td><code>blocked/&lt;uid&gt;</code></td><td><code>u</code> data do bloqueio</td><td>A própria conta (consulta se está bloqueada); funções com acesso a usuários</td><td>Funções com acesso a usuários. Só o super admin bloqueia quem tem função administrativa.</td></tr>
+<tr><td><code>config/notice</code></td><td><code>on</code>, <code>k</code> tipo, <code>t</code> texto (até 300), <code>l</code> link https (até 300), <code>u</code></td><td>Qualquer conta logada</td><td>Super admin e administrador</td></tr>
+<tr><td><code>catalog/&lt;id&gt;</code></td><td><code>t</code> título, <code>s</code> subtítulo, <code>a</code> abreviação, <code>k</code> tipo, <code>o</code> ordem, <code>h</code> oculto, <code>c</code> capa, <code>n</code> curso novo, <code>u</code></td><td>Qualquer conta logada</td><td>Super admin, administrador e editor de cursos</td></tr>
+<tr><td><code>courses/&lt;id&gt;</code></td><td><code>j</code> curso em JSON (menos de 900000), <code>u</code></td><td>Qualquer conta logada</td><td>Super admin, administrador e editor de cursos</td></tr>
+<tr><td><code>stats/g</code>, <code>stats/t_&lt;curso&gt;</code></td><td>Contadores <code>users</code>, <code>views</code>, <code>enr</code>, <code>units</code>, <code>done</code></td><td>Super admin, administrador e analista</td><td>Qualquer conta soma 1 a um contador por vez; zerar é do super admin e do administrador</td></tr>
+<tr><td><code>usernames/*</code></td><td>Legado (nomes de usuário não são mais usados)</td><td>Ninguém</td><td>Só apagar o próprio registro</td></tr>
+</table></div>
+<p>Os identificadores de curso aceitam letras minúsculas, números e hífen, de 3 a 30 caracteres. Em <code>sm</code>, o administrador vê apenas quais cursos a pessoa está fazendo e quantas lições concluiu; anotações e respostas nunca são lidas por ele.</p>
+
+<h2 id="regras">9. Regras de segurança</h2>
+<p>O arquivo <code>firestore.rules</code> é a fonte. Princípios aplicados:</p>
+<ul>
+<li>Negar por padrão: o que não tem regra de acesso é negado.</li>
+<li>Dados pessoais só pelo dono e só com a conta ativa (<code>active()</code> verifica a ausência de <code>blocked/&lt;uid&gt;</code>). Excluir os próprios dados continua permitido.</li>
+<li>Validação de campos: lista fechada de chaves, tipos e limites de tamanho em perfil, aviso, catálogo e cursos.</li>
+<li>Funções por documento: <code>hasRole(lista)</code> lê <code>admins/&lt;uid&gt;</code> e compara o campo <code>role</code>. Daí vêm <code>isSuper</code>, <code>canUsers</code>, <code>canCourses</code>, <code>canStats</code> e <code>canSite</code>.</li>
+<li>Estatísticas anônimas: a regra só aceita somar 1 a uma chave, sem identificar quem fez a ação.</li>
+<li>Proteção contra autoconcessão: ninguém altera a própria função, e o administrador comum não bloqueia quem tem função administrativa.</li>
+</ul>
+<p>Cada verificação com <code>get()</code> ou <code>exists()</code> numa regra conta como leitura de documento na cota do Firestore.</p>
+
+<h2 id="funcoes">10. Funções administrativas</h2>
+<div class="tbl" tabindex="0" role="region" aria-label="Tabela rolável"><table>
+<tr><th>Função (<code>role</code>)</th><th>Avisos</th><th>Catálogo e cursos</th><th>Estatísticas</th><th>Usuários e bloqueio</th><th>Definir funções</th></tr>
+<tr><td>Super admin (<code>super</code>)</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+<tr><td>Administrador (<code>admin</code>)</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim, exceto bloquear quem tem função</td><td>Não</td></tr>
+<tr><td>Administrador de usuários (<code>users</code>)</td><td>Não</td><td>Não</td><td>Não</td><td>Sim, exceto bloquear quem tem função</td><td>Não</td></tr>
+<tr><td>Editor de cursos (<code>editor</code>)</td><td>Não</td><td>Sim</td><td>Não</td><td>Não</td><td>Não</td></tr>
+<tr><td>Analista (<code>analyst</code>)</td><td>Não</td><td>Não</td><td>Sim, só leitura</td><td>Não</td><td>Não</td></tr>
+</table></div>
+<p>O primeiro super admin é criado à mão no console do Firebase: coleção <code>admins</code>, documento com ID igual ao UID da conta (visível em Authentication, aba Usuários) e o campo <code>role</code> com o valor <code>super</code>. Depois disso, as demais funções são definidas no painel, na seção Usuários. O super admin não consegue remover a própria função; trocar o super admin exige outro super admin ou o console.</p>
+
+<h2 id="painel">11. Painel de administração</h2>
+<p>Acesso por <code>#/admin</code> ou pelo botão "Abrir painel de administração" na página inicial (e pelo item Admin do menu). Cada função vê somente as seções permitidas.</p>
+<ul>
+<li><strong>Avisos:</strong> faixa no topo do app, com texto, tipo (informação ou atenção) e link https opcional; o usuário pode dispensar.</li>
+<li><strong>Catálogo de cursos:</strong> nome, ordem, capa e visibilidade dos cursos originais e novos.</li>
+<li><strong>Cursos novos:</strong> criar curso livre e abrir o editor (módulos, lições, questões, rascunho e publicação com validação, exportar e importar JSON).</li>
+<li><strong>Estatísticas:</strong> contadores anônimos de contas, acessos, inscrições, lições e conclusões, por curso.</li>
+<li><strong>Usuários:</strong> lista com nome, e-mail, datas, cursos e lições concluídas; busca; adicionar usuário; bloquear e desbloquear; definir função (super admin).</li>
+</ul>
+<p>Limites do painel: excluir ou desativar o login de outra pessoa e redefinir a senha dela dependem de servidor ou do console do Firebase (Authentication). Bloquear impede apenas o acesso aos dados do Estudos.</p>
+
+<h2 id="seguranca">12. Práticas de segurança</h2>
+<ul>
+<li>Segredos fora do código: o repositório só contém a configuração pública do Firebase. Senhas e chaves privadas não são guardadas nem registradas.</li>
+<li>Autorização no servidor: a interface esconde botões, mas as regras do Firestore decidem.</li>
+<li>Mínimo necessário: o administrador lê perfis, nunca progresso detalhado; estatísticas não identificam pessoas.</li>
+<li>Entrada tratada como não confiável: conteúdo de cursos passa pelo sanitizador; links de aviso só aceitam https; fotos de perfil têm limite de tamanho e formato.</li>
+<li>Cabeçalhos de página: <code>noindex</code> e <code>referrer</code> sem envio nas páginas do app.</li>
+<li>Menor privilégio: cinco funções com acessos distintos; só o super admin concede funções.</li>
+<li>Privacidade: política publicada (<code>privacidade.html</code>) com a tabela de dados, exclusão pela própria pessoa e acesso do administrador descrito.</li>
+</ul>
+<div class="note"><p><strong>Recomendado e ainda não feito:</strong> restringir a chave de API do Firebase por referenciador HTTP no Google Cloud, ativar o App Check, adicionar uma Content-Security-Policy, ativar a verificação em duas etapas nas contas administrativas e tratar o alerta de varredura de segredos do GitHub sobre a chave pública como falso positivo.</p></div>
+
+<h2 id="operacao">13. Operação e publicação</h2>
+<h3>Publicar o site</h3>
+<ol>
+<li>As mudanças entram por pull request na branch <code>main</code>; o GitHub Pages publica sozinho, em cerca de um minuto.</li>
+<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261225s</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
+<li>Depois do merge, a pessoa atualiza com Ctrl+F5.</li>
+</ol>
+<h3>Publicar as regras do Firestore</h3>
+<ol>
+<li>No console do Firebase: Firestore Database, aba Regras.</li>
+<li>Substituir o conteúdo pelo de <code>estudos/firestore.rules</code> e clicar em Publicar. A propagação pode levar até um minuto.</li>
+<li>Quando uma regra nova exigir dados novos (como o campo <code>role</code>), ajustar os dados antes de publicar as regras.</li>
+</ol>
+<h3>Rotina de administração</h3>
+<ul>
+<li>Nova pessoa: painel, Usuários, Adicionar usuário (e-mail). Ela recebe o link para definir a senha.</li>
+<li>Nova função: painel, Usuários, escolher a função na conta e Salvar função.</li>
+<li>Bloqueio de abuso: Usuários, Bloquear. Para impedir também o login, desativar a conta em Authentication no console.</li>
+<li>Aviso geral: painel, Avisos.</li>
+</ul>
+<h3>Plano e custos</h3>
+<p>O projeto está no plano Spark, sem cobrança. As cotas gratuitas do Firestore e do Authentication limitam o volume de uso; convém acompanhar a aba Uso do console antes de abrir os cursos ao público.</p>
+<h3>Testes</h3>
+<p>As mudanças foram verificadas com navegador automatizado (Playwright) contra uma cópia local do site e um SDK do Firebase simulado, incluindo checagem de acessibilidade com axe-core. Esses scripts não estão versionados no repositório, e o comportamento com o Firebase real é conferido manualmente após cada publicação.</p>
+
+<h2 id="limites">14. Limites e pontos em aberto</h2>
+<ul>
+<li><strong>Domínio próprio:</strong> necessário para enviar os e-mails do Firebase a partir de um endereço seu e reduzir o spam; também melhora a confiança do endereço do site. Será estudado.</li>
+<li><strong>Modelos de e-mail:</strong> edição indisponível neste projeto, segundo o console; é preciso acionar o suporte do Firebase. O texto do e-mail de verificação não é editável no serviço embutido.</li>
+<li><strong>Bloqueio não é desativação:</strong> uma conta bloqueada pode excluir a si mesma e se cadastrar de novo com outro e-mail, já que o cadastro é aberto.</li>
+<li><strong>Cadastro aberto:</strong> qualquer pessoa pode criar conta pela tela de login. Para restringir, seria preciso desativar o cadastro e trabalhar só com convites, o que exige ajustes no Firebase.</li>
+<li><strong>Fotos de perfil</strong> ficam no próprio documento do perfil, em tamanho reduzido, para evitar o armazenamento de arquivos.</li>
+<li><strong>Contas inativas:</strong> não há rotina automática de limpeza dos dados de quem para de usar o app.</li>
+</ul>
+
+<h2 id="fontes">15. Fontes</h2>
+<ul>
+<li>Firebase, "Customize account management emails and SMS messages": <a href="https://firebase.google.com/docs/auth/customize-auth-emails" rel="noopener noreferrer">firebase.google.com/docs/auth/customize-auth-emails</a> (modelos, idioma, URL de ação e a nota de que o texto da verificação de e-mail não é editável no serviço embutido).</li>
+<li>Firebase, "Use a custom domain for Authentication emails": <a href="https://firebase.google.com/docs/auth/email-custom-domain" rel="noopener noreferrer">firebase.google.com/docs/auth/email-custom-domain</a> (domínio próprio e registros DNS).</li>
+<li>Firebase, "Get started with Cloud Firestore Security Rules": <a href="https://firebase.google.com/docs/firestore/security/get-started" rel="noopener noreferrer">firebase.google.com/docs/firestore/security/get-started</a>.</li>
+<li>Firebase, "Cloud Firestore pricing" (cotas do plano gratuito e custo das leituras feitas por regras): <a href="https://firebase.google.com/docs/firestore/pricing" rel="noopener noreferrer">firebase.google.com/docs/firestore/pricing</a>.</li>
+<li>GitHub, "GitHub Pages": <a href="https://docs.github.com/pages" rel="noopener noreferrer">docs.github.com/pages</a>.</li>
+<li>Código do projeto: arquivos da pasta <code>estudos/</code> do repositório, citados em cada seção (consultados em 25/12/2026).</li>
+<li>Console do Firebase do projeto: aviso de indisponibilidade de edição dos modelos de e-mail (observado em 25/12/2026).</li>
+</ul>
+</main>
+</body>
+</html>
