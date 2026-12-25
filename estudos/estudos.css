@@ -190,3 +190,13 @@ html.locked body>*:not(#gate){display:none!important}
 .danger summary{cursor:pointer;color:var(--bad)}.danger-btn{background:var(--bad);color:#fff;border-color:var(--bad)}
 .gate-foot{text-align:center;margin:1rem 0 0}.gate-foot a{color:var(--muted)}
 .policy{max-width:760px;margin:0 auto;padding:1rem 1rem 3rem}.policy h2{margin-top:2rem}.policy table{width:100%;border-collapse:collapse;font-size:.9rem}.policy th,.policy td{border:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:top}
+
+/* transições */
+@keyframes pg-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pg-in{animation:pg-in .26s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gate-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.gate-in{animation:gate-in .22s ease-out both}
+a.card,.btn,button,.topnav a,.lnk{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+a.card:hover{transform:translateY(-2px)}
+.bar i{transition:width .5s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.pg-in,.gate-in{animation:none}a.card:hover{transform:none}*{transition-duration:.01ms!important}}

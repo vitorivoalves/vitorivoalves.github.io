@@ -10,7 +10,7 @@
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
   ];
-  var KEY = 'estudos:v1', VER = '20261225d';
+  var KEY = 'estudos:v1', VER = '20261225e';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -172,6 +172,8 @@
       var on = side.querySelector('[aria-current]'); if (on && side.scrollTo) side.scrollTop = Math.max(0, on.offsetTop - 120);
     } else { app.innerHTML = html; document.body.classList.remove('lock'); }
     window.scrollTo(0, 0); app.focus({ preventScroll: true });
+    /* transição suave: só o conteúdo anima; a barra lateral do curso permanece estável */
+    var pg = app.querySelector('.content') || app; pg.classList.remove('pg-in'); void pg.offsetWidth; pg.classList.add('pg-in');
   }
   function nav(h) {
     var el = document.getElementById('topnav'); if (!el) return;
