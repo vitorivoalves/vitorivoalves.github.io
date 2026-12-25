@@ -409,9 +409,9 @@
   window.EstudosA11y = { apply: a11yApply, get: a11yGet };
   function a11yDialog() {
     var o = a11yGet(), dlg = document.createElement('dialog'); dlg.className = 'a11y'; dlg.setAttribute('aria-labelledby', 'a11y-t');
-    dlg.innerHTML = '<h2 id="a11y-t" style="margin-top:0">Acessibilidade</h2><div class="field"><label for="a-fs">Tamanho do texto</label><select id="a-fs">' + [100, 115, 130, 150].map(function (v) { return '<option value="' + v + '"' + ((o.fs || 100) === v ? ' selected' : '') + '>' + v + '%</option>'; }).join('') + '</select></div>' +
+    dlg.innerHTML = '<div class="dh"><h2 id="a11y-t">Acessibilidade</h2><button type="button" class="xbtn" id="a-ok" aria-label="Fechar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>' + '<div class="field"><label for="a-fs">Tamanho do texto</label><select id="a-fs">' + [100, 115, 130, 150].map(function (v) { return '<option value="' + v + '"' + ((o.fs || 100) === v ? ' selected' : '') + '>' + v + '%</option>'; }).join('') + '</select></div>' +
       '<label class="chk"><input type="checkbox" id="a-hc"' + (o.hc ? ' checked' : '') + '> Contraste alto</label><label class="chk"><input type="checkbox" id="a-ls"' + (o.ls ? ' checked' : '') + '> Mais espaço entre linhas e palavras</label><label class="chk"><input type="checkbox" id="a-rm"' + (o.rm ? ' checked' : '') + '> Reduzir animações</label>' +
-      '<p class="sm muted">As opções ficam salvas neste dispositivo. Atalhos: <kbd>/</kbd> ou <kbd>Ctrl</kbd>+<kbd>K</kbd> abrem a busca; <kbd>Esc</kbd> fecha janelas.</p><div class="row"><button type="button" class="pri" id="a-ok">Fechar</button><button type="button" class="ghost" id="a-rs">Restaurar padrão</button></div>';
+      '<p class="sm muted">As opções ficam salvas neste dispositivo. Atalhos: <kbd>/</kbd> ou <kbd>Ctrl</kbd>+<kbd>K</kbd> abrem a busca; <kbd>Esc</kbd> fecha janelas.</p><div class="row"><button type="button" class="ghost" id="a-rs">Restaurar padrão</button></div>';
     document.body.appendChild(dlg);
     function save() { var n = { fs: +dlg.querySelector('#a-fs').value, hc: dlg.querySelector('#a-hc').checked, ls: dlg.querySelector('#a-ls').checked, rm: dlg.querySelector('#a-rm').checked }; try { localStorage.setItem(AK, JSON.stringify(n)); } catch (e) { /* sem armazenamento */ } a11yApply(n); }
     ['#a-fs', '#a-hc', '#a-ls', '#a-rm'].forEach(function (s) { dlg.querySelector(s).addEventListener('change', save); });
@@ -471,9 +471,9 @@
   function openSheet() {
     var d = document.createElement('dialog'); d.className = 'sheet'; d.setAttribute('aria-labelledby', 'sh-t');
     var tr = tracks().map(function (t) { return A('#/t/' + t.id, '<span>' + esc(C.navName(t.id)) + '</span><span class="muted sm">' + pct(C.trackSummary(t).done, C.trackSummary(t).units) + '%</span>'); }).join('');
-    d.innerHTML = '<h2 id="sh-t">Menu</h2><div class="grp">Trilhas</div><div class="links">' + tr + A('#/relatorio', '<span>Relatório geral</span>') + '</div>' +
+    d.innerHTML = '<div class="dh"><h2 id="sh-t">Menu</h2><button type="button" class="xbtn" data-a="close" aria-label="Fechar menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div><div class="grp">Trilhas</div><div class="links">' + tr + A('#/relatorio', '<span>Relatório geral</span>') + '</div>' +
       '<div class="grp">Seu espaço</div><div class="links">' + A('#/selos', '<span>Selos</span>') + '</div>' +
-      '<div class="grp">Preferências</div><div class="links"><button type="button" data-a="a11y"><span>Acessibilidade</span></button><button type="button" data-a="theme"><span>Alternar tema claro e escuro</span></button>' + A('../', '<span>Voltar ao site</span>') + A('privacidade.html', '<span>Política de privacidade</span>') + '</div><button type="button" class="pri full" data-a="close" style="width:100%">Fechar</button>';
+      '<div class="grp">Preferências</div><div class="links"><button type="button" data-a="a11y"><span>Acessibilidade</span></button><button type="button" data-a="theme"><span>Alternar tema claro e escuro</span></button>' + A('../', '<span>Voltar ao site</span>') + A('privacidade.html', '<span>Política de privacidade</span>') + '</div>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-a]'), a = e.target.closest && e.target.closest('a');
