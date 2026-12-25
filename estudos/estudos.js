@@ -10,7 +10,7 @@
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
   ];
-  var KEY = 'estudos:v1', VER = '20261224b';
+  var KEY = 'estudos:v1', VER = '20261225a';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -59,7 +59,8 @@
     if (!mem.tracks) mem.tracks = {};
     return mem;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* armazenamento indisponível */ } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* armazenamento indisponível */ } if (window.Sync && window.Sync.dirty) window.Sync.dirty(); }
+  window.EstudosStore = { get: function () { return load(); }, replace: function (m) { mem = m; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* sem armazenamento */ } if (!run) route(); } };
   function ts(id) {
     var s = load();
     if (!s.tracks[id]) s.tracks[id] = { done: {}, att: {}, sims: [], chap: {}, labs: {} };
