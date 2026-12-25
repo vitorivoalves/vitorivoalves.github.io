@@ -379,3 +379,4 @@ details.sec .danger-btn{min-height:44px}
 .ed fieldset.ed-q{border:1px solid var(--line);border-radius:12px;margin:.8rem 0;padding:.6rem .8rem}
 .ed .bar-top{position:sticky;top:0;z-index:3;background:var(--bg);padding:.5rem 0}
 .ed details.ed-u{margin:.6rem 0}
+.admin-short{margin:.2rem 0 1rem}

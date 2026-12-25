@@ -31,7 +31,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261225n';
+  var KEY = 'estudos:v1', VER = '20261225o';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -248,7 +248,7 @@
       var list = all.filter(function (d) { return enrolled(d.id); });
       nav([]);
       var gr = window.Sync && window.Sync.greeting ? window.Sync.greeting() : '';
-      var html = '<h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Meus cursos</h2>' + (list.length ? '<div class="grid">' : '');
+      var html = '<h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Admin && window.Admin.isAdmin() ? '<p class="admin-short"><a class="btn pri" href="#/admin">Abrir painel de administração</a></p>' : '') + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Meus cursos</h2>' + (list.length ? '<div class="grid">' : '');
       list.forEach(function (d) { html += cardMine(d); });
       html += list.length ? '</div>' : '<p class="empty">Você ainda não está inscrito em nenhum curso. Escolha um da lista abaixo para começar.</p>';
       html += catalogHtml(all, true);
