@@ -141,7 +141,7 @@
     var g = document.getElementById('gate'); if (g) g.remove();
     g = el('div', { id: 'gate', 'class': 'gate' });
     var outer = el('div', { 'class': 'gate-in', role: 'main' });
-    var logo = el('div', { 'class': 'gate-logo', 'aria-hidden': 'true' }, 'E'); outer.appendChild(logo);
+    var logo = el('div', { 'class': 'gate-logo', 'aria-hidden': 'true' }); logo.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg>'; outer.appendChild(logo);
     outer.appendChild(el('h1', { 'class': 'gate-t' }, view === 'new' ? 'Criar sua conta' : (view === 'login' ? 'Entrar no Estudos' : 'Estudos')));
     var c = el('div', { 'class': 'gate-box' }); outer.appendChild(c);
     var msg = el('p', { 'class': 'sm', role: 'alert', 'aria-live': 'polite', id: 'g-m' }); msg.style.minHeight = '1.3em';

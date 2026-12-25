@@ -89,7 +89,7 @@
     var host = document.querySelector('.unitnav'); if (!host) return;
     var t = C.ts(d.id), note = ((t.notes || {})[u.id] || {}).t || '';
     var s = document.createElement('section'); s.className = 'tools noprint'; s.setAttribute('aria-label', 'Favorito e anotações');
-    s.innerHTML = '<h2>Suas anotações</h2><div class="row"><button type="button" id="favu" aria-pressed="' + isFav(d, 'u:' + u.id) + '">' + (isFav(d, 'u:' + u.id) ? 'Remover dos favoritos' : 'Favoritar esta lição') + '</button><span class="muted sm">Fica salvo na sua conta. ' + A('#/caderno', 'Abrir caderno') + '</span></div>' +
+    s.innerHTML = '<h2>Suas anotações</h2><div class="row"><button type="button" id="favu" aria-pressed="' + isFav(d, 'u:' + u.id) + '">' + (isFav(d, 'u:' + u.id) ? 'Remover dos favoritos' : 'Favoritar esta lição') + '</button><span class="muted sm">Fica salvo na sua conta. ' + A('#/caderno', 'Abrir caderno') + '</span></div><p class="hint">Atalhos no computador: Alt + seta esquerda volta uma lição; Alt + seta direita conclui e continua.</p>' +
       '<label class="sm muted" for="note" style="display:block;margin-top:.6rem">Anotação desta lição (até 2000 caracteres, texto simples)</label><textarea id="note" maxlength="2000" rows="4"></textarea><span class="sm muted" id="note-st" role="status"></span>';
     host.parentNode.insertBefore(s, host);
     var ta = s.querySelector('#note'); ta.value = note;
@@ -178,6 +178,7 @@
       return '<div class="card" style="margin:.6rem 0"><b>' + A('#/t/' + r.e.d.id + '/u/' + r.e.u.id, esc(r.e.u.title)) + '</b><div class="muted sm">' + esc(C.navName(r.e.d.id)) + ' · ' + esc(r.e.mod.title) + '</div><p class="sm" style="margin:.4rem 0 0">' + r.snip + '</p></div>';
     }).join('');
     C.setApp(h, true);
+    if (!qs) { var q2 = document.getElementById('q2'); if (q2) q2.focus(); }
     document.getElementById('srch2').addEventListener('submit', function (e) { e.preventDefault(); location.hash = '#/busca/' + encodeURIComponent(document.getElementById('q2').value.trim()); });
   }
 
@@ -527,6 +528,55 @@
     });
   }
 
+
+  /* ---------- interface de celular: barra inferior e folha "Mais" ---------- */
+  var IC = {
+    home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>',
+    more: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>'
+  };
+  var bnav = null;
+  function buildNav() {
+    bnav = document.createElement('nav'); bnav.className = 'bnav'; bnav.setAttribute('aria-label', 'Navegação principal');
+    bnav.innerHTML = '<a href="#/" data-k="home">' + IC.home + '<span>Início</span></a><a href="#/" data-k="resume">' + IC.play + '<span>Continuar</span></a><a href="#/busca/" data-k="search">' + IC.search + '<span>Buscar</span></a><a href="#/caderno" data-k="book">' + IC.book + '<span>Caderno</span></a><button type="button" data-k="more" aria-haspopup="dialog">' + IC.more + '<span>Mais</span></button>';
+    document.body.appendChild(bnav);
+    bnav.querySelector('[data-k=more]').addEventListener('click', openSheet);
+    syncNav(); window.addEventListener('hashchange', syncNav);
+  }
+  function syncNav() {
+    if (!bnav) return;
+    var h = location.hash || '#/', r = resumeInfo(), a = bnav.querySelector('[data-k=resume]');
+    a.setAttribute('href', r ? '#/t/' + r.d.id + '/u/' + r.u.id : '#/');
+    var k = h === '#/' || h === '' || h === '#' ? 'home' : (h.indexOf('#/busca') === 0 ? 'search' : (h.indexOf('#/caderno') === 0 ? 'book' : (/^#\/t\/[^/]+\/u\//.test(h) ? 'resume' : '')));
+    Array.prototype.forEach.call(bnav.querySelectorAll('[data-k]'), function (n) { var on = n.getAttribute('data-k') === k; n.classList.toggle('on', on); if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
+  }
+  function openSheet() {
+    var d = document.createElement('dialog'); d.className = 'sheet'; d.setAttribute('aria-labelledby', 'sh-t');
+    var tr = tracks().map(function (t) { return A('#/t/' + t.id, '<span>' + esc(C.navName(t.id)) + '</span><span class="muted sm">' + pct(C.trackSummary(t).done, C.trackSummary(t).units) + '%</span>'); }).join('');
+    d.innerHTML = '<h2 id="sh-t">Menu</h2><div class="grp">Trilhas</div><div class="links">' + tr + A('#/relatorio', '<span>Relatório geral</span>') + '</div>' +
+      '<div class="grp">Seu espaço</div><div class="links">' + A('#/selos', '<span>Selos</span>') + A('#/turmas', '<span>Turmas</span>') + '</div>' +
+      '<div class="grp">Preferências</div><div class="links"><button type="button" data-a="a11y"><span>Acessibilidade</span></button><button type="button" data-a="theme"><span>Alternar tema claro e escuro</span></button>' + A('../', '<span>Voltar ao site</span>') + A('privacidade.html', '<span>Política de privacidade</span>') + '</div><button type="button" class="pri full" data-a="close" style="width:100%">Fechar</button>';
+    document.body.appendChild(d);
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-a]'), a = e.target.closest && e.target.closest('a');
+      if (b) { var k = b.getAttribute('data-a'); if (k === 'close') d.close(); if (k === 'theme') document.getElementById('theme').click(); if (k === 'a11y') { d.close(); a11yDialog(); } }
+      else if (a && a.getAttribute('href').charAt(0) === '#') d.close();
+      else if (e.target === d) d.close();
+    });
+    d.addEventListener('close', function () { d.remove(); });
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+
+  /* ---------- interface de computador: atalhos de teclado ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (!e.altKey || e.ctrlKey || e.metaKey) return;
+    var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+    if (e.key === 'ArrowLeft') { var p = document.querySelector('.unitnav a.btn'); if (p) { e.preventDefault(); p.click(); } }
+    if (e.key === 'ArrowRight') { var n = document.getElementById('mark'); if (n) { e.preventDefault(); n.click(); } }
+  });
+
   /* ---------- roteamento ---------- */
   function route(h) {
     if (h[0] === 'caderno') { viewNotebook(); return true; }
@@ -553,7 +603,7 @@
     route: route, trackRoute: trackRoute, onAnswer: onAnswer, onUnitDone: onUnitDone, onUnitView: onUnitView, unitTools: unitTools,
     qInit: qInit, qAfter: qAfter, homeBlock: homeBlock, toolLinks: toolLinks, afterSave: afterSave, resume: resumeInfo
   };
-  bindHeader(); offlineBanner();
+  bindHeader(); offlineBanner(); buildNav();
   timer = setInterval(tick, 60000); document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
   setTimeout(function () { tick(); checkBadges(); }, 3000);
 })();
