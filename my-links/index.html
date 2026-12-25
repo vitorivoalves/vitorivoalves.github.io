@@ -136,10 +136,25 @@
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
+            /* a logo só aparece e desaparece, sem movimento */
+            .vignette { transition: opacity .22s ease, visibility 0s linear .22s !important; }
+            .vignette.is-on { transition: opacity .22s ease !important; }
+            .vignette svg { transform: none !important; }
+            .vignette .v-mark { stroke-dashoffset: 0 !important; }
         }
+        /* Vinheta com a logo (mesma do site e da plataforma de estudos) */
+        .vignette { position: fixed; inset: 0; z-index: 500; display: grid; place-items: center; background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .22s ease, visibility 0s linear .22s; }
+        .vignette.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .22s ease; }
+        .vignette svg { width: 88px; height: 88px; transform: scale(.82); transition: transform .5s cubic-bezier(.22,.61,.36,1); }
+        .vignette.is-on svg { transform: scale(1); }
+        .vignette .v-bg { fill: var(--text); }
+        .vignette .v-mark { fill: none; stroke: var(--bg); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; }
+        .vignette.is-on .v-mark { stroke-dashoffset: 0; transition: stroke-dashoffset .42s ease .08s; }
+
     </style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem('vig')){sessionStorage.removeItem('vig');document.write('<div class="vignette is-on boot" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg></div>');}}catch(e){}</script>
     <div class="bg" aria-hidden="true">
         <svg viewBox="0 0 64 64"><path d="M16 20l16 28 16-28"/></svg>
     </div>
@@ -169,6 +184,28 @@
         </ul>
     </main>
 
+    <script>
+    (function () {
+        var vig = document.createElement('div'), busy = false;
+        vig.className = 'vignette'; vig.setAttribute('aria-hidden', 'true');
+        vig.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg>';
+        document.body.appendChild(vig);
+        window.Vig = function (change, done) {
+            if (busy) return false; busy = true; vig.classList.add('is-on');
+            setTimeout(function () { change(); setTimeout(function () { vig.classList.remove('is-on'); setTimeout(function () { busy = false; if (done) done(); }, 260); }, 260); }, 460);
+            return true;
+        };
+        window.addEventListener('pageshow', function (e) { if (e.persisted) { vig.classList.remove('is-on'); busy = false; } });
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href]');
+            if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || a.target === '_blank') return;
+            var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+            if (u.origin !== location.origin || u.pathname === location.pathname) return;
+            e.preventDefault(); try { sessionStorage.setItem('vig', '1'); } catch (err) {}
+            vig.classList.add('is-on'); setTimeout(function () { location.href = a.href; }, 420);
+        });
+    })();
+    </script>
     <script>
     (function () {
         var root = document.documentElement, btn = document.getElementById('themeBtn');
@@ -208,13 +245,13 @@
         function swap(l) {
             if (l === lang || busy) return;
             try { localStorage.setItem('siteLang', l); } catch (e) {}
-            if (reduce) { render(l); return; }
-            busy = true; main.classList.add('lang-out');
-            setTimeout(function () { render(l); requestAnimationFrame(function () { main.classList.remove('lang-out'); setTimeout(function () { busy = false; }, 200); }); }, 180);
+            busy = true;
+            if (!window.Vig(function () { render(l); }, function () { busy = false; })) busy = false;
         }
         group.addEventListener('click', function (e) { var b = e.target.closest('button[data-lang]'); if (b) swap(b.getAttribute('data-lang')); });
         render(lang);
     })();
     </script>
+<script>(function(){var v=document.querySelector('.vignette.boot');if(!v)return;setTimeout(function(){v.classList.remove('is-on');setTimeout(function(){if(v.parentNode)v.parentNode.removeChild(v);},400);},400);})();</script>
 </body>
 </html>

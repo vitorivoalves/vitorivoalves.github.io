@@ -565,7 +565,13 @@ main, .site-nav, .site-footer { transition: opacity 0.18s ease; }
 .vignette .v-bg { fill: var(--text); }
 .vignette .v-mark { fill: none; stroke: var(--bg); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; }
 .vignette.is-on .v-mark { stroke-dashoffset: 0; transition: stroke-dashoffset 0.42s ease 0.08s; }
-@media (prefers-reduced-motion: reduce) { .vignette { display: none; } }
+/* Com "reduzir movimento": só desaparece e aparece (sem escala nem traço animado) */
+@media (prefers-reduced-motion: reduce) {
+    .vignette { transition: opacity 0.22s ease, visibility 0s linear 0.22s !important; }
+    .vignette.is-on { transition: opacity 0.22s ease !important; }
+    .vignette svg { transform: none !important; transition: none !important; }
+    .vignette .v-mark { stroke-dashoffset: 0 !important; transition: none !important; }
+}
 
 /* ---------- Foto ampliada ---------- */
 .lightbox {
