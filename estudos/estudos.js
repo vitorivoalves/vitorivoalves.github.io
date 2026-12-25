@@ -10,7 +10,7 @@
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
   ];
-  var KEY = 'estudos:v1', VER = '20261225b';
+  var KEY = 'estudos:v1', VER = '20261225c';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -186,7 +186,8 @@
   function viewHome() {
     allTracks().then(function (list) {
       nav([]);
-      var html = '<h1>Estudos</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p><div class="grid">';
+      var gr = window.Sync && window.Sync.greeting ? window.Sync.greeting() : '';
+      var html = '<h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p><div class="grid">';
       TRACKS.forEach(function (t) {
         var d = cache[t.id];
         if (!d) { html += '<div class="card"><h3>' + esc(navName(t.id, t.id)) + '</h3><p class="muted sm">Em preparação.</p></div>'; return; }
@@ -648,23 +649,10 @@
     setApp(html);
   }
 
-  /* ---------- backup e tema ---------- */
+  /* ---------- exportação de relatório e tema ---------- */
   function download(name, text, type) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type || 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
-  document.getElementById('backup').addEventListener('click', function () {
-    var c = document.createElement('div'); c.className = 'card'; c.style.cssText = 'position:fixed;right:1rem;bottom:1rem;z-index:9;max-width:340px';
-    c.innerHTML = '<h3>Backup do progresso</h3><p class="sm muted">Exporte para guardar ou levar para outro navegador. Importar substitui o progresso atual.</p><div class="row"><button type="button" id="bx" class="pri">Exportar</button><button type="button" id="bi">Importar</button><button type="button" id="bc" class="ghost">Fechar</button></div><input type="file" id="bf" accept="application/json" hidden>';
-    document.body.appendChild(c);
-    c.querySelector('#bc').onclick = function () { c.remove(); };
-    c.querySelector('#bx').onclick = function () { download('estudos-progresso-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(load())); };
-    c.querySelector('#bi').onclick = function () { c.querySelector('#bf').click(); };
-    c.querySelector('#bf').onchange = function (e) {
-      var f = e.target.files[0]; if (!f) return; var rd = new FileReader();
-      rd.onload = function () { try { var j = JSON.parse(rd.result); if (!j || typeof j.tracks !== 'object') throw 0; if (!window.confirm('Substituir o progresso atual pelo arquivo importado?')) return; mem = j; save(); c.remove(); route(); } catch (x) { window.alert('Arquivo inválido.'); } };
-      rd.readAsText(f);
-    };
-  });
   document.getElementById('theme').addEventListener('click', function () {
     var r = document.documentElement, cur = r.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'), nx = cur === 'dark' ? 'light' : 'dark';
     r.setAttribute('data-theme', nx); try { localStorage.setItem('theme', nx); } catch (e) { /* sem armazenamento */ }
