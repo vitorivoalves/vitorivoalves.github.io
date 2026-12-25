@@ -390,7 +390,8 @@
     var d = el('div', { id: 'acct-dlg', 'class': 'dlg', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'acct-t' });
     function close() { d.remove(); }
     var c = el('div', { 'class': 'dlg-in card acct' });
-    c.appendChild(el('h3', { id: 'acct-t' }, 'Minha conta'));
+    var dh = el('div', { 'class': 'dh' }); dh.appendChild(el('h3', { id: 'acct-t' }, 'Minha conta'));
+    var xb = el('button', { type: 'button', 'class': 'xbtn', 'aria-label': 'Fechar' }); xb.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; xb.addEventListener('click', close); dh.appendChild(xb); c.appendChild(dh);
     var top = el('div', { 'class': 'acct-top' }); var av = avatar(64); top.appendChild(av);
     var who = el('div', {}); var u1 = el('div', {}); u1.appendChild(el('b', {}, dispName())); who.appendChild(u1); who.appendChild(el('div', { 'class': 'sm muted' }, S.user.email || '')); top.appendChild(who); c.appendChild(top);
     var msg = el('p', { 'class': 'sm', role: 'status', 'aria-live': 'polite' }); msg.style.minHeight = '1.3em';
@@ -433,7 +434,6 @@
       lib().then(function (L) { return deleteAccount(L, pwi ? pwi.value : null); }).then(function () { wipeLocal(); location.reload(); }, function (e) { del.disabled = false; say(e && e.code ? errText(e) : 'Não foi possível excluir. Tente sair e entrar novamente.'); });
     });
     dz.appendChild(del); c.appendChild(dz);
-    var cl = el('button', { type: 'button', 'class': 'ghost' }, 'Fechar'); cl.style.marginTop = '.8rem'; cl.addEventListener('click', close); c.appendChild(cl);
     d.appendChild(c);
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     d.addEventListener('click', function (e) { if (e.target === d) close(); });

@@ -334,3 +334,10 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55)}
 .herocover{display:block;width:100%;max-height:220px;aspect-ratio:16/6;object-fit:cover;border-radius:12px;margin:.6rem 0 1rem;background:#111}
 @media print{.herocover{display:none}}
 html.locked body{padding:0!important;margin:0}
+
+/* botao de fechar no topo de menus e janelas */
+.dh{display:flex;justify-content:space-between;align-items:center;gap:.6rem;position:sticky;top:0;z-index:2;background:var(--surface);margin:-.2rem 0 .5rem;padding:.2rem 0}
+.dh h2,.dh h3{margin:0}
+.xbtn{flex:none;width:44px;height:44px;padding:0;display:inline-grid;place-items:center;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--text);cursor:pointer}
+.xbtn:hover{background:var(--surface2)}
+.xbtn:focus-visible{outline:2px solid var(--focus,var(--text));outline-offset:2px}
