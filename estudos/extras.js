@@ -1,5 +1,5 @@
 /* Recursos de estudo: retomar, revisão espaçada, busca, caderno, metas, selos, certificado,
-   domínios do exame, plano de estudo, lembretes, turmas, acessibilidade e modo offline.
+   domínios do exame, plano de estudo, lembretes, acessibilidade e modo offline.
    Depende de window.EstudosCore (estudos.js). O progresso extra vive no mesmo objeto sincronizado. */
 (function () {
   'use strict';
@@ -8,7 +8,7 @@
   var esc = C.esc, pct = C.pct, DAY = 864e5;
   var INTERVALS = [1, 3, 7, 14, 30];       // dias entre revisões
   var GOALS = [5, 10, 20, 30, 50];
-  var G = '_g';                            // pseudo-trilha com dados globais (meta, selos, turmas)
+  var G = '_g';                            // pseudo-trilha com dados globais (meta, selos)
 
   function g() { return C.ts(G); }
   function pad(n) { return ('0' + n).slice(-2); }
@@ -381,7 +381,7 @@
       (rc.on ? '<p class="sm muted" style="margin:.4rem 0 0">O aviso aparece se a página estiver aberta (ou instalada) no horário. Para lembretes com a página fechada, baixe o calendário do Plano de estudo.</p>' : '') +
       (remDue() ? '<p class="callout warn" style="margin:.6rem 0 0">Você ainda não bateu a meta de hoje.</p>' : '') + '</div>';
     if (due) h += '<div class="card"><b>Revisões para hoje: ' + due + '</b><p class="sm muted" style="margin:.3rem 0">Questões que você errou voltam em intervalos crescentes.</p><div class="row">' + dueLinks.join('') + '</div></div>';
-    h += '<div class="row hubs">' + A('#/caderno', 'Caderno', 'btn') + A('#/selos', 'Selos', 'btn') + A('#/turmas', 'Turmas', 'btn') + '</div>';
+    h += '<div class="row hubs">' + A('#/caderno', 'Caderno', 'btn') + A('#/selos', 'Selos', 'btn') + '</div>';
     return '<div class="grid homeextra">' + h + '</div>';
   }
   document.addEventListener('change', function (e) {
@@ -396,90 +396,6 @@
     gg.goal.ts = Date.now(); C.save(); C.rerender();
   });
 
-  /* ---------- turmas (visão de instrutor) ---------- */
-  function codeNew() { var a = new Uint8Array(12), s = '', al = 'ABCDEFGHJKMNPQRSTVWXYZ23456789'; crypto.getRandomValues(a); for (var i = 0; i < 12; i++) s += al[a[i] % al.length]; return s; }
-  function summary() {
-    var out = [];
-    tracks().forEach(function (d) {
-      var s = C.trackSummary(d), t = C.ts(d.id), cp = d.modules.filter(function (m) { return t.chap[m.id] && t.chap[m.id].best >= 70; }).length;
-      if (s.done || s.seen || s.sims) out.push({ id: d.id, d: s.done, u: s.units, a: s.acc, c: cp, m: d.modules.length, s: s.sims, l: s.last ? pct(s.last.correct, s.last.n) : null });
-    });
-    return JSON.stringify(out);
-  }
-  var pubT = null;
-  function publish(force) {
-    var S = window.Sync, cls = g().cls || {}, codes = Object.keys(cls).filter(function (k) { return cls[k].on; });
-    if (!S || !S.user || !S.lib || !codes.length) return;
-    clearTimeout(pubT); pubT = setTimeout(function () {
-      S.lib().then(function (L) {
-        var uid = L.auth.currentUser.uid, nm = String((S.greeting && S.greeting()) || 'estudante').slice(0, 40), s = summary().slice(0, 6000);
-        return Promise.all(codes.map(function (c) { return L.F.setDoc(L.F.doc(L.db, 'classes', c, 'members', uid), { n: nm, s: s, u: Date.now() }).catch(function () { }); }));
-      }).catch(function () { });
-    }, force ? 200 : 8000);
-  }
-  var clsHandler = null;
-  function viewClasses() {
-    var S = window.Sync, h = crumbs(null, 'Turmas') + '<h1>Turmas</h1>';
-    if (!S || !S.enabled) return C.setApp(h + '<p class="empty">As turmas dependem do login na conta, que não está ativo neste site.</p>');
-    if (!S.user) return C.setApp(h + '<p class="empty">Entre na sua conta para usar turmas.</p>');
-    var x = g(), own = Object.keys(x.own || {}).filter(function (k) { return x.own[k].on; }), mine = Object.keys(x.cls || {}).filter(function (k) { return x.cls[k].on; });
-    h += '<p class="muted">Uma turma deixa um instrutor acompanhar o resumo de progresso dos alunos que escolherem participar. O aluno só compartilha depois de confirmar, vê exatamente o que é enviado e pode sair a qualquer momento.</p>';
-    h += '<h2>Sou aluno</h2><div class="card"><div class="field" style="margin:0 0 .6rem"><label for="jc">Código da turma</label><input id="jc" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><div class="row"><button type="button" id="jb">Procurar turma</button></div><div id="jm" role="status" class="sm muted" style="margin-top:.5rem"></div></div>';
-    if (mine.length) h += '<ul class="cls">' + mine.map(function (k) { return '<li><b>' + esc(x.cls[k].n || k) + '</b> <button type="button" class="ghost" data-leave="' + esc(k) + '">Sair da turma</button></li>'; }).join('') + '</ul>';
-    h += '<h2>Sou instrutor</h2><div class="card"><div class="field" style="margin:0 0 .6rem"><label for="cn2">Nome da nova turma</label><input id="cn2" type="text" maxlength="60"></div><button type="button" id="cb" class="pri">Criar turma</button><div id="cm" role="status" class="sm muted" style="margin-top:.5rem"></div></div>';
-    if (own.length) h += '<ul class="cls">' + own.map(function (k) { return '<li><b>' + esc(x.own[k].n) + '</b> <span class="muted sm">código <code>' + esc(k) + '</code></span> <button type="button" data-open="' + esc(k) + '">Ver alunos</button> <button type="button" class="ghost" data-del="' + esc(k) + '">Excluir turma</button></li>'; }).join('') + '</ul><div id="roster"></div>';
-    C.setApp(h);
-    var sh = document.getElementById('jm'), ch = document.getElementById('cm');
-    document.getElementById('jb').addEventListener('click', function () {
-      var c = document.getElementById('jc').value.trim().toUpperCase(); if (c.length < 8) { sh.textContent = 'Digite o código completo.'; return; }
-      sh.textContent = 'Procurando...';
-      S.lib().then(function (L) { return L.F.getDoc(L.F.doc(L.db, 'classes', c)); }).then(function (snap) {
-        if (!snap.exists()) { sh.textContent = 'Turma não encontrada.'; return; }
-        var cn = snap.data().n;
-        sh.innerHTML = 'Turma <b>' + esc(cn) + '</b>. Ao participar, o instrutor passa a ver seu <b>nome de exibição</b> e, por trilha: lições concluídas, acerto geral, capítulos aprovados e simulados. Não vê respostas, anotações nem e-mail. <div class="row" style="margin-top:.5rem"><button type="button" class="pri" id="jy">Participar e compartilhar</button></div>';
-        document.getElementById('jy').addEventListener('click', function () {
-          var gg = g(); if (!gg.cls) gg.cls = {}; gg.cls[c] = { n: cn, on: true, ts: Date.now() }; C.save(); publish(true); toast('Você entrou na turma ' + cn + '.'); setTimeout(viewClasses, 500);
-        });
-      }).catch(function () { sh.textContent = 'Não foi possível consultar a turma agora.'; });
-    });
-    document.getElementById('cb').addEventListener('click', function () {
-      var n = document.getElementById('cn2').value.trim(); if (!n) { ch.textContent = 'Dê um nome à turma.'; return; }
-      var code = codeNew(); ch.textContent = 'Criando...';
-      S.lib().then(function (L) { return L.F.setDoc(L.F.doc(L.db, 'classes', code), { o: L.auth.currentUser.uid, n: n.slice(0, 60), c: Date.now() }); }).then(function () {
-        var gg = g(); if (!gg.own) gg.own = {}; gg.own[code] = { n: n.slice(0, 60), on: true, ts: Date.now() }; C.save(); viewClasses();
-      }).catch(function () { ch.textContent = 'Não foi possível criar a turma. As regras de turmas podem não estar publicadas no Firestore.'; });
-    });
-    if (clsHandler) app().removeEventListener('click', clsHandler);
-    clsHandler = clsClick; app().addEventListener('click', clsHandler);
-    function clsClick(e) {
-      var b = e.target.closest && e.target.closest('button'); if (!b) return;
-      var lv = b.getAttribute('data-leave'), op = b.getAttribute('data-open'), dl = b.getAttribute('data-del');
-      if (lv) S.lib().then(function (L) { return L.F.deleteDoc(L.F.doc(L.db, 'classes', lv, 'members', L.auth.currentUser.uid)); }).catch(function () { }).then(function () { var gg = g(); gg.cls[lv] = { n: gg.cls[lv].n, on: false, ts: Date.now() }; C.save(); viewClasses(); });
-      if (op) roster(op);
-      if (dl && window.confirm('Excluir a turma e remover o vínculo de todos os alunos? Não dá para desfazer.')) {
-        S.lib().then(function (L) {
-          return L.F.getDocs(L.F.collection(L.db, 'classes', dl, 'members')).then(function (snap) { var j = []; snap.forEach(function (m) { j.push(L.F.deleteDoc(L.F.doc(L.db, 'classes', dl, 'members', m.id))); }); return Promise.all(j); }).then(function () { return L.F.deleteDoc(L.F.doc(L.db, 'classes', dl)); });
-        }).catch(function () { }).then(function () { var gg = g(); gg.own[dl] = { n: gg.own[dl].n, on: false, ts: Date.now() }; C.save(); viewClasses(); });
-      }
-    }
-    function roster(code) {
-      var host = document.getElementById('roster'); host.innerHTML = '<p class="muted">Carregando alunos...</p>';
-      S.lib().then(function (L) { return L.F.getDocs(L.F.collection(L.db, 'classes', code, 'members')); }).then(function (snap) {
-        var rows = []; snap.forEach(function (m) { var v = m.data(), s = []; try { s = JSON.parse(v.s) || []; } catch (e) { /* resumo inválido */ } rows.push({ n: v.n, u: v.u, s: s }); });
-        if (!rows.length) { host.innerHTML = '<h3>' + esc(g().own[code].n) + '</h3><p class="empty">Nenhum aluno entrou ainda. Envie o código <code>' + esc(code) + '</code>.</p>'; return; }
-        rows.sort(function (a, b) { return String(a.n).localeCompare(String(b.n), 'pt-BR'); });
-        host.innerHTML = '<h3>' + esc(g().own[code].n) + ' (' + rows.length + ' aluno' + (rows.length > 1 ? 's' : '') + ')</h3><table class="rep"><tr><th>Aluno</th><th>Trilha</th><th>Lições</th><th>Acerto</th><th>Capítulos aprovados</th><th>Simulados</th><th>Atualizado</th></tr>' + rows.map(function (r) {
-          if (!r.s.length) return '<tr><td>' + esc(r.n) + '</td><td colspan="5" class="muted">Sem atividade</td><td>' + C.fmtDate(r.u) + '</td></tr>';
-          return r.s.map(function (s, i) { return '<tr><td>' + (i ? '' : esc(r.n)) + '</td><td>' + esc(C.navName(s.id)) + '</td><td>' + s.d + '/' + s.u + '</td><td>' + (s.a == null ? '-' : s.a + '%') + '</td><td>' + s.c + '/' + s.m + '</td><td>' + s.s + (s.l != null ? ' (último ' + s.l + '%)' : '') + '</td><td>' + (i ? '' : C.fmtDate(r.u)) + '</td></tr>'; }).join('');
-        }).join('') + '</table><div class="row noprint" style="margin-top:.6rem"><button type="button" id="rcsv">Exportar CSV</button></div>';
-        document.getElementById('rcsv').addEventListener('click', function () {
-          var lines = [['aluno', 'trilha', 'licoes_concluidas', 'licoes_total', 'acerto_percentual', 'capitulos_aprovados', 'capitulos_total', 'simulados', 'atualizado']];
-          rows.forEach(function (r) { r.s.forEach(function (s) { lines.push([r.n, s.id, s.d, s.u, s.a == null ? '' : s.a, s.c, s.m, s.s, new Date(r.u).toISOString()]); }); });
-          C.download('turma-' + code + '.csv', lines.map(function (r) { return r.map(function (c) { var v = String(c); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(','); }).join('\n'), 'text/csv');
-        });
-      }).catch(function () { host.innerHTML = '<p class="empty">Não foi possível carregar os alunos.</p>'; });
-    }
-  }
   function app() { return document.getElementById('app'); }
 
   /* ---------- acessibilidade ---------- */
@@ -556,7 +472,7 @@
     var d = document.createElement('dialog'); d.className = 'sheet'; d.setAttribute('aria-labelledby', 'sh-t');
     var tr = tracks().map(function (t) { return A('#/t/' + t.id, '<span>' + esc(C.navName(t.id)) + '</span><span class="muted sm">' + pct(C.trackSummary(t).done, C.trackSummary(t).units) + '%</span>'); }).join('');
     d.innerHTML = '<h2 id="sh-t">Menu</h2><div class="grp">Trilhas</div><div class="links">' + tr + A('#/relatorio', '<span>Relatório geral</span>') + '</div>' +
-      '<div class="grp">Seu espaço</div><div class="links">' + A('#/selos', '<span>Selos</span>') + A('#/turmas', '<span>Turmas</span>') + '</div>' +
+      '<div class="grp">Seu espaço</div><div class="links">' + A('#/selos', '<span>Selos</span>') + '</div>' +
       '<div class="grp">Preferências</div><div class="links"><button type="button" data-a="a11y"><span>Acessibilidade</span></button><button type="button" data-a="theme"><span>Alternar tema claro e escuro</span></button>' + A('../', '<span>Voltar ao site</span>') + A('privacidade.html', '<span>Política de privacidade</span>') + '</div><button type="button" class="pri full" data-a="close" style="width:100%">Fechar</button>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) {
@@ -582,7 +498,6 @@
     if (h[0] === 'caderno') { viewNotebook(); return true; }
     if (h[0] === 'selos') { viewBadges(); return true; }
     if (h[0] === 'busca') { viewSearch(h[1] || ''); return true; }
-    if (h[0] === 'turmas') { viewClasses(); return true; }
     return false;
   }
   function trackRoute(d, sub) {
@@ -597,7 +512,7 @@
     return '<a href="#/t/' + d.id + '/revisao">Revisão espaçada' + (n ? ' (' + n + ')' : '') + '</a><a href="#/t/' + d.id + '/dominios">Mapa de domínios</a><a href="#/t/' + d.id + '/plano">Plano de estudo</a>' + (trackComplete(d) ? '<a href="#/t/' + d.id + '/certificado">Certificado</a>' : '');
   }
   var timer = null;
-  function afterSave() { checkBadges(); publish(false); }
+  function afterSave() { checkBadges(); }
 
   window.Extras = {
     route: route, trackRoute: trackRoute, onAnswer: onAnswer, onUnitDone: onUnitDone, onUnitView: onUnitView, unitTools: unitTools,

@@ -9,14 +9,14 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="estudos.css?v=20261225g">
+<link rel="stylesheet" href="estudos.css?v=20261225h">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('vig')){sessionStorage.removeItem('vig');document.write('<div class="vignette is-on boot" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg></div>');}}catch(e){}</script>
 <header class="top"><a class="brand" href="./">Estudos</a><div class="topright"><a class="lnk" href="./">Voltar para Estudos</a></div></header>
 <main class="policy" id="app">
 <h1>Política de privacidade</h1>
-<p class="muted">Última atualização: 25 de dezembro de 2026 (inclui anotações, metas, selos, turmas e uso offline).</p>
+<p class="muted">Última atualização: 25 de dezembro de 2026 (inclui anotações, metas, selos e uso offline).</p>
 <p>Esta política explica quais dados a plataforma de estudos (<b>vitorivoalves.github.io/estudos</b>) trata, para que servem, por quanto tempo ficam guardados e como você controla tudo isso. O texto segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
 
 <h2>1. Quem é o controlador</h2>
@@ -31,7 +31,6 @@
 <tr><td>Nome de exibição e foto (opcionais)</td><td>Personalizar a tela ("Olá, ...")</td><td>Firestore. A foto é reduzida para 160 x 160 pixels e guardada só neste formato</td></tr>
 <tr><td>Progresso de estudo (lições, provas, simulados, laboratórios)</td><td>Salvar e sincronizar seu andamento entre dispositivos</td><td>Firestore e, temporariamente, no navegador</td></tr>
 <tr><td>Anotações, favoritos, metas, selos e plano de estudo</td><td>Personalizar o estudo e lembrar o que você marcou</td><td>Firestore, junto com o progresso, e no navegador. Fica só na sua conta</td></tr>
-<tr><td>Resumo de progresso para turma (opcional)</td><td>Permitir que o instrutor de uma turma acompanhe seu andamento. Só é enviado se você entrar em uma turma com o código e confirmar</td><td>Firestore. Contém seu nome de exibição e, por trilha, lições concluídas, acerto geral, capítulos aprovados e simulados. Não inclui e-mail, respostas nem anotações</td></tr>
 <tr><td>Data do último acesso</td><td>Aplicar o prazo de retenção da seção 4</td><td>Firestore</td></tr>
 <tr><td>Dados de login com Google (nome e e-mail)</td><td>Entrar sem criar senha</td><td>Google e Firebase Authentication</td></tr>
 </tbody></table>
@@ -44,7 +43,6 @@
 <ul>
 <li><b>Conta ativa:</b> os dados ficam guardados enquanto a conta existir.</li>
 <li><b>Conta sem acesso:</b> contas sem nenhum login por <b>24 meses</b> são excluídas junto com todos os dados. A data do último acesso é registrada para isso. A limpeza é feita pelo responsável pelo site, de forma periódica, e não por um processo automático.</li>
-<li><b>Turmas:</b> ao sair de uma turma, o resumo que você compartilhou é apagado na hora. Ao excluir a conta, o resumo também é apagado. O instrutor pode remover alunos e excluir a turma.</li>
 <li><b>Exclusão a seu pedido:</b> em Minha conta, Excluir minha conta, apaga na hora o perfil, a foto e o progresso, e remove o login.</li>
 <li><b>Neste navegador:</b> o progresso guardado localmente é apagado quando você sai da conta ou exclui a conta.</li>
 <li><b>Provedor:</b> depois da exclusão, cópias residuais podem permanecer nos sistemas do Google por prazo limitado, conforme os termos de processamento de dados do Firebase.</li>
