@@ -12,12 +12,14 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <script>document.documentElement.className+=" locked";</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Erect%7Bfill:%23000%7Dpath%7Bstroke:%23fff%7D@media (prefers-color-scheme:dark)%7Brect%7Bfill:%23fff%7Dpath%7Bstroke:%23000%7D%7D%3C/style%3E%3Crect width='64' height='64' rx='14'/%3E%3Cpath d='M16 20l16 28 16-28' fill='none' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>try{var a=JSON.parse(localStorage.getItem("estudos:a11y"));if(a){var r=document.documentElement;if(a.fs&&a.fs!==100)r.style.fontSize=a.fs+"%";if(a.hc)r.classList.add("hc");if(a.rm)r.classList.add("rm");if(a.ls)r.classList.add("ls");}}catch(e){}</script>
-<link rel="stylesheet" href="estudos.css?v=20261225f">
+<link rel="stylesheet" href="estudos.css?v=20261225g">
 </head>
 <body>
+<script>try{if(sessionStorage.getItem('vig')){sessionStorage.removeItem('vig');document.write('<div class="vignette is-on boot" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg></div>');}}catch(e){}</script>
 <a class="skip" href="#app">Pular para o conteúdo</a>
 <header class="top">
   <a class="brand" href="#/">Estudos</a>
@@ -33,10 +35,11 @@
 <main id="app" tabindex="-1"><p class="muted pad">Carregando...</p></main>
 <footer class="foot"><span>Seu progresso fica salvo na sua conta e é carregado em qualquer dispositivo ao entrar.</span> <a class="lnk" href="privacidade.html">Privacidade</a></footer>
 <noscript><p class="pad">Esta página precisa de JavaScript.</p></noscript>
-<script src="firebase-config.js?v=20261225f"></script>
-<script src="labs.js?v=20261225f"></script>
-<script src="estudos.js?v=20261225f"></script>
-<script src="extras.js?v=20261225f"></script>
-<script src="sync.js?v=20261225f"></script>
+<script src="firebase-config.js?v=20261225g"></script>
+<script src="labs.js?v=20261225g"></script>
+<script src="estudos.js?v=20261225g"></script>
+<script src="extras.js?v=20261225g"></script>
+<script src="sync.js?v=20261225g"></script>
+<script>(function(){var v=document.querySelector('.vignette.boot');if(!v)return;setTimeout(function(){v.classList.remove('is-on');setTimeout(function(){if(v.parentNode)v.parentNode.removeChild(v);},400);},400);})();</script>
 </body>
 </html>

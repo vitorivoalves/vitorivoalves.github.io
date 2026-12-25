@@ -10,7 +10,7 @@
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
   ];
-  var KEY = 'estudos:v1', VER = '20261225f';
+  var KEY = 'estudos:v1', VER = '20261225g';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -134,6 +134,7 @@
 
   /* ---------- roteamento ---------- */
   function route() {
+    document.body.classList.remove('inrun');
     var h = (location.hash || '#/').replace(/^#/, '').split('#')[0].split('/').filter(Boolean).map(decodeURIComponent);
     if (run) { if (run.timer) clearInterval(run.timer); run = null; }
     nav(h); curTrack = null; curH = h;
@@ -177,6 +178,7 @@
     window.scrollTo(0, 0); app.focus({ preventScroll: true });
     /* transição suave: só o conteúdo anima; a barra lateral do curso permanece estável */
     var pg = app.querySelector('.content') || app; pg.classList.remove('pg-in'); void pg.offsetWidth; pg.classList.add('pg-in');
+    vigOff();
   }
   function nav(h) {
     var el = document.getElementById('topnav'); if (!el) return;
@@ -509,7 +511,7 @@
       '<div class="q"><div class="muted sm">Questão ' + (r.cur + 1) + ' de ' + r.items.length + (multi ? ' · selecione todas as corretas' : '') + '</div><div class="stem">' + safe(q.q) + '</div>' +
       it.order.map(function (oi) { return '<label class="opt' + (sel.indexOf(oi) >= 0 ? ' sel' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="rq" value="' + oi + '"' + (sel.indexOf(oi) >= 0 ? ' checked' : '') + '><span>' + safe(q.options[oi]) + '</span></label>'; }).join('') + '</div>' +
       '<div class="row spread"><span class="row"><button type="button" id="pv"' + (r.cur ? '' : ' disabled') + '>Anterior</button><button type="button" id="nx"' + (r.cur < r.items.length - 1 ? '' : ' disabled') + '>Próxima</button><button type="button" id="fl">' + (r.flags[r.cur] ? 'Desmarcar revisão' : 'Marcar para revisar') + '</button></span><button type="button" class="pri" id="fin">Finalizar</button></div>';
-    setApp(html, true);
+    setApp(html, true); document.body.classList.add('inrun');
     Array.prototype.forEach.call(app.querySelectorAll('.nav button'), function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-i')); }); });
     Array.prototype.forEach.call(app.querySelectorAll('input[name=rq]'), function (inp) {
       inp.addEventListener('change', function () {
@@ -550,7 +552,7 @@
       var pc = pct(correct, r.items.length); c.last = pc; c.tries++; c.ts = rec.ts; if (pc > c.best) c.best = pc;
     } else t.sims.push(rec);
     save();
-    var items = r.items, ans = r.ans; run = null;
+    var items = r.items, ans = r.ans; run = null; document.body.classList.remove('inrun');
     viewResult(d, rec, items, ans, timeout);
   }
   function viewResult(d, rec, items, ans, timeout) {
@@ -666,8 +668,30 @@
     var r = document.documentElement, cur = r.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'), nx = cur === 'dark' ? 'light' : 'dark';
     r.setAttribute('data-theme', nx); try { localStorage.setItem('theme', nx); } catch (e) { /* sem armazenamento */ }
   });
-  window.addEventListener('hashchange', route);
+  /* ---------- vinheta com a logo: troca de página e de conteúdo ---------- */
+  var vig = document.createElement('div'), vigT = null, vigReady = false;
+  vig.className = 'vignette'; vig.setAttribute('aria-hidden', 'true');
+  vig.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg>';
+  document.body.appendChild(vig);
+  function noMotion() { return document.documentElement.classList.contains('rm'); }
+  function vigOff() { clearTimeout(vigT); if (!vig.classList.contains('is-on')) return; vigT = setTimeout(function () { vig.classList.remove('is-on'); }, 300); }
+  window.addEventListener('hashchange', function () {
+    if (noMotion() || !vigReady) return route();
+    clearTimeout(vigT); vig.classList.add('is-on');
+    setTimeout(route, 260);
+    vigT = setTimeout(function () { vig.classList.remove('is-on'); }, 2500);   // segurança se a tela não for redesenhada
+  });
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) vig.classList.remove('is-on'); });
+  /* links para outras páginas do site (voltar ao site, privacidade): a logo cobre e a página seguinte continua */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0 || a.target === '_blank' || a.hasAttribute('download') || noMotion()) return;
+    var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.origin !== location.origin || u.pathname === location.pathname) return;
+    ev.preventDefault(); try { sessionStorage.setItem('vig', '1'); } catch (err) { /* sem armazenamento */ }
+    vig.classList.add('is-on'); setTimeout(function () { location.href = a.href; }, 420);
+  });
   window.addEventListener('beforeunload', function (e) { if (run) { e.preventDefault(); e.returnValue = ''; } });
   window.EstudosCore = { ts: ts, save: save, meta: meta, cache: cache, TRACKS: TRACKS, esc: esc, pct: pct, setApp: setApp, navName: navName, fmtMin: fmtMin, fmtDate: fmtDate, safe: safe, sessionView: sessionView, download: download, modStats: modStats, trackSummary: trackSummary, rerender: route };
-  allTracks().then(route);
+  allTracks().then(function () { route(); setTimeout(function () { vigReady = true; }, 400); });
 })();

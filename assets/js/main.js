@@ -71,23 +71,53 @@
         }
     }
 
+    /* ---------- Vinheta com a logo: transição entre páginas e mudanças de conteúdo ---------- */
+    var vignette = document.createElement('div');
+    var vignetteBusy = false;
+    vignette.className = 'vignette';
+    vignette.setAttribute('aria-hidden', 'true');
+    vignette.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg>';
+    document.body.appendChild(vignette);
+
+    /* Cobre a tela com a logo, aplica a mudança por baixo e descobre de novo. */
+    function withVignette(change, done) {
+        if (vignetteBusy) return false;
+        vignetteBusy = true;
+        vignette.classList.add('is-on');
+        setTimeout(function () {
+            change();
+            setTimeout(function () {
+                vignette.classList.remove('is-on');
+                setTimeout(function () { vignetteBusy = false; if (done) done(); }, 260);
+            }, 260);
+        }, 460);
+        return true;
+    }
+    window.addEventListener('pageshow', function (e) {
+        if (e.persisted) { vignette.classList.remove('is-on'); vignetteBusy = false; }
+    });
+
+    /* Links para outras páginas do site (estudos, links): a logo cobre a tela e a próxima página continua a transição. */
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0 || a.target === '_blank' || a.hasAttribute('download')) return;
+        var u; try { u = new URL(a.href, location.href); } catch (err) { return; }
+        if (u.origin !== location.origin || u.pathname === location.pathname || /\.(pdf|zip)$/i.test(u.pathname)) return;
+        e.preventDefault();
+        try { sessionStorage.setItem('vig', '1'); } catch (err) { /* sem armazenamento */ }
+        vignette.classList.add('is-on');
+        setTimeout(function () { location.href = a.href; }, 420);
+    });
+
     var langBusy = false;
     function swapLang(next) {
         next = next === 'en' ? 'en' : 'pt';
         if (next === lang || langBusy) return;
-        if (reduceMotion) { setLang(next, true); return; }
         langBusy = true;
         document.querySelectorAll('.seg-btn').forEach(function (b) {
             b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === next));
         });
-        root.classList.add('lang-out');
-        setTimeout(function () {
-            setLang(next, true);
-            requestAnimationFrame(function () {
-                root.classList.remove('lang-out');
-                setTimeout(function () { langBusy = false; }, 200);
-            });
-        }, 180);
+        if (!withVignette(function () { setLang(next, true); }, function () { langBusy = false; })) langBusy = false;
     }
 
     function initialLang() {
@@ -248,16 +278,7 @@
     }
 
     /* ---------- Vinheta ao escolher uma seção no menu ---------- */
-    var vignette = null;
-    var vignetteBusy = false;
-
-    if (nav && !reduceMotion) {
-        vignette = document.createElement('div');
-        vignette.className = 'vignette';
-        vignette.setAttribute('aria-hidden', 'true');
-        vignette.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg>';
-        document.body.appendChild(vignette);
-
+    if (nav) {
         nav.addEventListener('click', function (e) {
             var a = e.target.closest('a[href^="#"]');
             if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
@@ -265,21 +286,14 @@
             if (!target) return;
             e.preventDefault();
             if (vignetteBusy) return;
-            vignetteBusy = true;
             setMenu(false);
-            vignette.classList.add('is-on');
-
-            setTimeout(function () {
+            withVignette(function () {
                 target.scrollIntoView({ behavior: 'instant', block: 'start' });
                 try { history.pushState(null, '', a.getAttribute('href')); } catch (err) {}
                 target.setAttribute('tabindex', '-1');
                 target.focus({ preventScroll: true });
                 spy();
-                setTimeout(function () {
-                    vignette.classList.remove('is-on');
-                    setTimeout(function () { vignetteBusy = false; }, 260);
-                }, 260);
-            }, 460);
+            });
         });
     }
 
