@@ -3,14 +3,35 @@
 (function () {
   'use strict';
 
-  var TRACKS = [
+  var BASE = [
     { id: 'trt23', file: 'data/trt23.json' },
     { id: 'ccna', file: 'data/ccna.json' },
     { id: 'az900', file: 'data/az900.json' },
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
   ];
-  var KEY = 'estudos:v1', VER = '20261225l';
+  /* TRACKS = cursos listados; ALL = todos (inclui ocultos e rascunhos); CAT = ajustes do catálogo (Firestore) */
+  var TRACKS = BASE.slice(), ALL = BASE.slice(), CAT = {};
+  var COVERS = ['trt23', 'ccna', 'az900', 'az104', 'ingles', 'livre1', 'livre2', 'livre3', 'livre4'];
+  function over(d) { var c = CAT[d.id]; if (!c) return d; if (!d.o0) d.o0 = { title: d.title, subtitle: d.subtitle, kind: d.kind, short: d.short }; d.title = c.t || d.o0.title; d.subtitle = c.s != null && c.s !== '' ? c.s : d.o0.subtitle; d.kind = c.k || d.o0.kind; d.short = c.a || d.o0.short; return d; }
+  function applyCatalog(docs) {
+    CAT = {}; (docs || []).forEach(function (c) { CAT[c.id] = c; });
+    var all = BASE.map(function (t, i) { return { id: t.id, file: t.file, i: i }; });
+    (docs || []).forEach(function (c) { if (c.n && /^[a-z0-9-]{3,30}$/.test(c.id) && !all.some(function (x) { return x.id === c.id; })) all.push({ id: c.id, remote: true, i: all.length }); });
+    all.forEach(function (t) { var c = CAT[t.id]; t.o = c && typeof c.o === 'number' ? c.o : t.i * 10; t.h = !!(c && c.h); });
+    all.sort(function (a, b) { return a.o - b.o; });
+    ALL.length = 0; Array.prototype.push.apply(ALL, all);
+    TRACKS.length = 0; all.forEach(function (t) { if (!t.h) TRACKS.push(t); });
+    Object.keys(cache).forEach(function (k) { if (cache[k]) over(cache[k]); });
+  }
+  /* inscrições: ficam na conta (pseudo-trilha _g); quem já tem progresso num curso conta como inscrito */
+  function genr() { var g = ts('_g'); if (!g.enr) g.enr = {}; return g.enr; }
+  function hasProgress(id) { var s = load().tracks[id]; return !!(s && (Object.keys(s.done || {}).length || Object.keys(s.att || {}).length || (s.sims || []).length)); }
+  function enrolled(id) { var e = genr()[id]; return e ? e.e === 1 : hasProgress(id); }
+  function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
+  function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
+  function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
+  var KEY = 'estudos:v1', VER = '20261225m';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -78,13 +99,14 @@
   /* ---------- dados ---------- */
   function fetchTrack(id) {
     if (id in cache) return Promise.resolve(cache[id]);
-    var f = TRACKS.filter(function (t) { return t.id === id; })[0];
+    var f = ALL.filter(function (t) { return t.id === id; })[0];
     if (!f) return Promise.resolve(null);
+    if (f.remote) return (window.Admin ? window.Admin.fetchCourse(id) : Promise.resolve(null)).then(function (d) { if (!d) { cache[id] = null; return null; } d.x = d.x || {}; cache[id] = over(d); index(d); return d; }, function () { cache[id] = null; return null; });
     return fetch(f.file + '?v=' + VER).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       return fetch('data/meta-' + id + '.json?v=' + VER).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (x) {
         d.x = x || {};
         return fetch('data/labs-' + id + '.json?v=' + VER).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (lb) {
-          if (lb && lb.length) d.labs = lb; cache[id] = d; index(d); return d;
+          if (lb && lb.length) d.labs = lb; cache[id] = over(d); index(d); return d;
         });
       });
     }).catch(function () { cache[id] = null; return null; });
@@ -100,7 +122,8 @@
     });
     meta[d.id] = m;
   }
-  function allTracks() { return Promise.all(TRACKS.map(function (t) { return fetchTrack(t.id); })).then(function (a) { return a.filter(Boolean); }); }
+  function loadAll() { return Promise.all(TRACKS.map(function (t) { return fetchTrack(t.id); })).then(function (a) { return a.filter(Boolean); }); }
+  function allTracks() { return loadAll().then(function (a) { return a.filter(function (d) { return enrolled(d.id); }); }); }
 
   /* ---------- estatísticas ---------- */
   function modStats(d) {
@@ -140,6 +163,8 @@
     nav(h); curTrack = null; curH = h;
     if (!h.length) return viewHome();
     if (h[0] === 'relatorio') return viewGlobalReport();
+    if (h[0] === 'cursos') return viewCatalog();
+    if (h[0] === 'admin') { if (window.Admin && window.Admin.isAdmin()) return window.Admin.view(h, setApp); return viewHome(); }
     if (h[0] === 'conta') { if (window.Sync && window.Sync.user && window.Sync.viewAccount) return window.Sync.viewAccount(setApp); return viewHome(); }
     if (window.Extras && h[0] !== 't' && window.Extras.route(h)) return;
     if (h[0] === 't' && h[1]) {
@@ -147,6 +172,7 @@
         if (!d) return setApp('<p class="empty">Esta trilha ainda não está disponível.</p><p><a href="#/">Voltar</a></p>');
         var sub = h[2]; curTrack = d;
         if (!sub) return viewIntro(d);
+        if (sub !== 'fontes' && !enrolled(d.id) && !(window.Admin && window.Admin.isAdmin())) { location.replace('#/t/' + d.id); return; }
         if (sub === 'links') return viewLinks(d);
         if (sub === 'lab') return viewLab(d, h[3]);
         if (sub === 'm' && h[3]) return viewChapter(d, h[3]);
@@ -183,31 +209,49 @@
   }
   function nav(h) {
     var el = document.getElementById('topnav'); if (!el) return;
-    el.innerHTML = TRACKS.map(function (t) {
+    el.innerHTML = mine().map(function (t) {
       var d = cache[t.id]; var title = d ? d.short || d.title : t.id;
       return '<a href="#/t/' + t.id + '"' + (h[0] === 't' && h[1] === t.id ? ' class="on"' : '') + '>' + esc(navName(t.id, title)) + '</a>';
-    }).join('') + '<a href="#/relatorio"' + (h[0] === 'relatorio' ? ' class="on"' : '') + '>Relatório geral</a>';
+    }).join('') + '<a href="#/cursos"' + (h[0] === 'cursos' ? ' class="on"' : '') + '>Catálogo</a><a href="#/relatorio"' + (h[0] === 'relatorio' ? ' class="on"' : '') + '>Relatório geral</a>' + (window.Admin && window.Admin.isAdmin() ? '<a href="#/admin"' + (h[0] === 'admin' ? ' class="on"' : '') + '>Admin</a>' : '');
   }
-  function coverUrl(id) { return 'img/capas/' + encodeURIComponent(id) + '.svg?v=' + VER; }
-  function navName(id, title) { return { trt23: 'TRT-23', ccna: 'CCNA', az900: 'AZ-900', az104: 'AZ-104', ingles: 'Inglês' }[id] || title; }
+  function coverUrl(id) { var c = CAT[id], k = c && c.c; if (COVERS.indexOf(k) < 0) k = COVERS.indexOf(id) >= 0 ? id : 'livre1'; return 'img/capas/' + k + '.svg?v=' + VER; }
+  function navName(id, title) { var c = CAT[id]; if (c && c.a) return c.a; return { trt23: 'TRT-23', ccna: 'CCNA', az900: 'AZ-900', az104: 'AZ-104', ingles: 'Inglês' }[id] || title; }
 
   /* ---------- telas ---------- */
+  function cardMine(d) {
+    var s = trackSummary(d);
+    return '<a class="card" href="#/t/' + d.id + '"><img class="cover" src="' + coverUrl(d.id) + '" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(kindName(d.kind)) + '</span><h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
+      '<p class="muted sm">' + esc(d.subtitle || '') + '</p>' +
+      '<div class="bar" aria-hidden="true"><i style="width:' + pct(s.done, s.units) + '%"></i></div>' +
+      '<p class="sm muted" style="margin:.4rem 0 0">' + s.done + ' de ' + s.units + ' unidades concluídas<br>' + s.qs + ' questões no banco' +
+      (s.acc != null ? '<br>Acerto atual: <b>' + s.acc + '%</b>' : '') + (s.last ? '<br>Último simulado: <b>' + pct(s.last.correct, s.last.n) + '%</b>' : '') + '</p></a>';
+  }
+  function cardOpen(d) {
+    var s = trackSummary(d), mins = d.modules.reduce(function (a, mod) { return a + chapMinutes(mod); }, 0);
+    return '<div class="card"><img class="cover" src="' + coverUrl(d.id) + '" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(kindName(d.kind)) + '</span><h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
+      '<p class="muted sm">' + esc(d.subtitle || '') + '</p><p class="sm muted" style="margin:.2rem 0 .7rem">' + d.modules.length + ' capítulos · ' + s.units + ' lições' + (mins ? ' · cerca de ' + fmtMin(mins) : '') + '</p>' +
+      '<div class="row"><button type="button" class="pri" data-enr="' + esc(d.id) + '">Inscrever-se</button><a class="btn" href="#/t/' + d.id + '">Ver detalhes</a></div></div>';
+  }
+  function catalogHtml(list, withHead) {
+    var open = list.filter(function (d) { return !enrolled(d.id); });
+    var h = (withHead ? '<h2 id="catalogo">Cursos disponíveis</h2>' : '');
+    if (!open.length) return h + '<p class="empty">' + (list.length ? 'Você já está inscrito em todos os cursos disponíveis.' : 'Nenhum curso disponível no momento.') + '</p>';
+    return h + '<div class="grid">' + open.map(cardOpen).join('') + '</div>';
+  }
+  function viewCatalog() {
+    loadAll().then(function (list) {
+      nav(['cursos']); setApp('<h1>Catálogo de cursos</h1><p class="muted">Inscreva-se nos cursos que quiser estudar. Eles passam a aparecer em Meus cursos, com progresso, relatório e simulados. Você pode cancelar a inscrição quando quiser sem perder o progresso.</p>' + catalogHtml(list, false) + '<p><a href="#/">Voltar para Meus cursos</a></p>');
+    });
+  }
   function viewHome() {
-    allTracks().then(function (list) {
+    loadAll().then(function (all) {
+      var list = all.filter(function (d) { return enrolled(d.id); });
       nav([]);
       var gr = window.Sync && window.Sync.greeting ? window.Sync.greeting() : '';
-      var html = '<h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Trilhas</h2><div class="grid">';
-      TRACKS.forEach(function (t) {
-        var d = cache[t.id];
-        if (!d) { html += '<div class="card"><h3>' + esc(navName(t.id, t.id)) + '</h3><p class="muted sm">Em preparação.</p></div>'; return; }
-        var s = trackSummary(d);
-        html += '<a class="card" href="#/t/' + d.id + '"><img class="cover" src="' + coverUrl(d.id) + '" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(kindName(d.kind)) + '</span><h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
-          '<p class="muted sm">' + esc(d.subtitle || '') + '</p>' +
-          '<div class="bar" aria-hidden="true"><i style="width:' + pct(s.done, s.units) + '%"></i></div>' +
-          '<p class="sm muted" style="margin:.4rem 0 0">' + s.done + ' de ' + s.units + ' unidades concluídas<br>' + s.qs + ' questões no banco' +
-          (s.acc != null ? '<br>Acerto atual: <b>' + s.acc + '%</b>' : '') + (s.last ? '<br>Último simulado: <b>' + pct(s.last.correct, s.last.n) + '%</b>' : '') + '</p></a>';
-      });
-      html += '</div>';
+      var html = '<h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Meus cursos</h2>' + (list.length ? '<div class="grid">' : '');
+      list.forEach(function (d) { html += cardMine(d); });
+      html += list.length ? '</div>' : '<p class="empty">Você ainda não está inscrito em nenhum curso. Escolha um da lista abaixo para começar.</p>';
+      html += catalogHtml(all, true);
       var weak = [];
       list.forEach(function (d) { modStats(d).forEach(function (s) { if (s.cls === 'bad' || s.cls === 'warn') weak.push({ d: d, s: s }); }); });
       weak.sort(function (a, b) { return a.s.acc - b.s.acc; });
@@ -219,7 +263,7 @@
       setApp(html);
     });
   }
-  function kindName(k) { return { concurso: 'Concurso público', certificacao: 'Certificação', idioma: 'Idioma' }[k] || k; }
+  function kindName(k) { return { concurso: 'Concurso público', certificacao: 'Certificação', idioma: 'Idioma', livre: 'Curso livre' }[k] || k; }
 
   function viewTrack(d) { return viewIntro(d); }
 
@@ -269,12 +313,15 @@
   function fmtMin(n) { return n >= 60 ? Math.floor(n / 60) + ' h ' + (n % 60 ? (n % 60) + ' min' : '') : n + ' min'; }
 
   /* ---------- introdução ---------- */
+  var viewed = {};
   function viewIntro(d) {
     var s = trackSummary(d), x = d.x || {}, intro = x.intro || {}, nu = nextUnit(d), t = ts(d.id);
+    if (!viewed[d.id]) { viewed[d.id] = 1; stat('t_' + d.id, 'views'); }
     if (t.last && meta[d.id].units[t.last.u] && !t.done[t.last.u]) nu = t.last.u;
     var mins = d.modules.reduce(function (a, mod) { return a + chapMinutes(mod); }, 0);
     var html = '<div class="crumbs"><a href="#/">Estudos</a> / ' + esc(navName(d.id)) + '</div><img class="herocover" src="' + coverUrl(d.id) + '" alt="" width="640" height="230" onerror="this.remove()"><div class="hero"><span class="tag">' + esc(kindName(d.kind)) + '</span><h1>' + esc(d.title) + '</h1><p class="lead">' + esc(intro.about || d.subtitle || '') + '</p>' +
-      '<div class="row noprint"><a class="btn pri big" href="' + (nu ? '#/t/' + d.id + '/u/' + nu : '#/t/' + d.id + '/sim') + '">' + ((s.done || t.last) ? (nu ? 'Continuar o curso' : 'Fazer o simulado final') : 'Começar o curso') + '</a><a class="btn big" href="#/t/' + d.id + '/links">Links úteis</a></div></div>';
+      (!enrolled(d.id) ? '<div class="row noprint"><button type="button" class="pri big" data-enr="' + esc(d.id) + '">Inscrever-se neste curso</button><a class="btn big" href="#/t/' + d.id + '/fontes">Fontes e limites</a></div></div>' : '<div class="row noprint"><a class="btn pri big" href="' + (nu ? '#/t/' + d.id + '/u/' + nu : '#/t/' + d.id + '/sim') + '">' + ((s.done || t.last) ? (nu ? 'Continuar o curso' : 'Fazer o simulado final') : 'Começar o curso') + '</a><a class="btn big" href="#/t/' + d.id + '/links">Links úteis</a></div></div>');
+    if (enrolled(d.id)) html += '<p class="noprint" style="margin:.2rem 0 0"><button type="button" class="ghost sm" data-unenr="' + esc(d.id) + '">Cancelar inscrição</button> <span class="sm muted">O progresso é mantido.</span></p>';
     html += '<div class="stat"><div><b>' + d.modules.length + '</b><span>capítulos</span></div><div><b>' + s.units + '</b><span>lições' + (mins ? ' · cerca de ' + fmtMin(mins) : '') + '</span></div><div><b>' + s.qs + '</b><span>questões no banco</span></div><div><b>' + pct(s.done, s.units) + '%</b><span>seu progresso</span></div></div>';
     if (d.labs && d.labs.length) html += '<div class="card" style="margin:1rem 0"><b>' + d.labs.length + ' laboratórios práticos</b><p class="sm muted" style="margin:.2rem 0 .6rem">Terminal Cisco IOS simulado no navegador, com tarefas verificadas automaticamente.</p><a class="btn" href="#/t/' + d.id + '/lab">Abrir laboratórios</a></div>';
     var obj = intro.objectives && intro.objectives.length ? intro.objectives : d.modules.map(function (mod) { return mod.title; });
@@ -387,7 +434,10 @@
     setApp(html);
     if (window.Extras) { window.Extras.onUnitView(d, u); window.Extras.unitTools(d, u); }
     document.getElementById('mark').addEventListener('click', function () {
-      if (!t.done[uid]) { t.done[uid] = Date.now(); if (window.Extras) window.Extras.onUnitDone(); save(); }
+      if (!t.done[uid]) {
+        t.done[uid] = Date.now(); if (window.Extras) window.Extras.onUnitDone(); save(); stat('t_' + d.id, 'units');
+        var sm = trackSummary(d); if (sm.done >= sm.units && !t.cc) { t.cc = 1; save(); stat('t_' + d.id, 'done'); }
+      }
       location.hash = nextHref;
     });
     var um = document.getElementById('unmark');
@@ -694,6 +744,13 @@
     vig.classList.add('is-on'); setTimeout(function () { location.href = a.href; }, 420);
   });
   window.addEventListener('beforeunload', function (e) { if (run) { e.preventDefault(); e.returnValue = ''; } });
-  window.EstudosCore = { ts: ts, save: save, meta: meta, cache: cache, TRACKS: TRACKS, esc: esc, pct: pct, setApp: setApp, navName: navName, fmtMin: fmtMin, fmtDate: fmtDate, safe: safe, sessionView: sessionView, download: download, modStats: modStats, trackSummary: trackSummary, rerender: route };
+  var armed = null;
+  document.addEventListener('click', function (e) {
+    var u = e.target.closest && e.target.closest('[data-unenr]');
+    if (u) { var uid = u.getAttribute('data-unenr'); if (armed !== uid) { armed = uid; u.textContent = 'Confirmar cancelamento'; setTimeout(function () { armed = null; if (u.isConnected) u.textContent = 'Cancelar inscrição'; }, 4000); return; } armed = null; enroll(uid, false); location.hash = '#/'; return; }
+    var b = e.target.closest && e.target.closest('[data-enr]'); if (!b) return;
+    var id = b.getAttribute('data-enr'); enroll(id, true); nav(curH || []); route();
+  });
+  window.EstudosCore = { mine: mine, enrolled: enrolled, enroll: enroll, renderNav: function () { nav(curH || []); }, applyCatalog: applyCatalog, COVERS: COVERS, ALL: ALL, CAT: function () { return CAT; }, fetchTrack: fetchTrack, safe: safe, ts: ts, save: save, meta: meta, cache: cache, TRACKS: TRACKS, esc: esc, pct: pct, setApp: setApp, navName: navName, fmtMin: fmtMin, fmtDate: fmtDate, safe: safe, sessionView: sessionView, download: download, modStats: modStats, trackSummary: trackSummary, rerender: route };
   allTracks().then(function () { route(); setTimeout(function () { vigReady = true; }, 400); });
 })();

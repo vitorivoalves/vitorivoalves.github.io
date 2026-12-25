@@ -50,4 +50,6 @@ Faça o commit e o merge. Na página de estudos aparece o botão Entrar. Crie a 
 ## Regras em uso
 O arquivo `estudos/firestore.rules` tem as regras completas usadas pela plataforma (perfil e progresso, sempre restritos ao dono da conta). Copie-o em Firestore Database, aba Regras, e publique.
 
+Painel administrativo (`#/admin`): o acesso depende do documento `admins/<uid>`, criado somente à mão no console do Firebase (Firestore Database, coleção `admins`, ID do documento igual ao UID da conta em Authentication, qualquer campo). O app não cria nem altera administradores. Coleções: `config/notice` (aviso), `catalog/{id}` (título, ordem, capa, visibilidade), `courses/{id}` (conteúdo dos cursos criados no painel) e `stats/{g|t_<curso>}` (contadores anônimos). Leitura de config, catalog e courses é de qualquer conta autenticada (cursos ocultos não são sigilosos); escrita só do administrador.
+
 O progresso também guarda, na mesma conta: anotações, favoritos, fila de revisão espaçada, meta diária, sequência, selos e plano de estudo. Cada item é mesclado pela data mais recente, ou por união, quando você usa mais de um dispositivo.

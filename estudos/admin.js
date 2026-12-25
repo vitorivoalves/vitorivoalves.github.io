@@ -1,0 +1,310 @@
+/* Painel administrativo do Estudos.
+   Acesso: só quem tem o documento admins/<uid> (criado à mão no console do Firebase).
+   As regras do Firestore são a proteção real; esta tela apenas some para quem não é admin. */
+(function () {
+  'use strict';
+  var C = window.EstudosCore, S = window.Sync;
+  if (!C || !S) return;
+  var L = null, uid = null, adm = false, docs = [], notice = null, started = '';
+  var esc = C.esc;
+  var A = window.Admin = { start: start, isAdmin: function () { return adm; }, view: view, count: count, fetchCourse: fetchCourse };
+
+  function ref() { var a = Array.prototype.slice.call(arguments); return L.F.doc.apply(null, [L.db].concat(a)); }
+
+  /* ---------- início da sessão: admin?, catálogo e aviso ---------- */
+  function start(lib, user) {
+    if (started === user.uid) return Promise.resolve();
+    started = user.uid; L = lib; uid = user.uid; var F = L.F;
+    var p1 = F.getDoc(ref('admins', uid)).then(function (d) { adm = d.exists(); }, function () { adm = false; });
+    var p2 = F.getDocs(F.collection(L.db, 'catalog')).then(function (snap) { docs = []; snap.forEach(function (d) { var o = d.data(); o.id = d.id; docs.push(o); }); }, function () { docs = []; });
+    var p3 = F.getDoc(ref('config', 'notice')).then(function (d) { notice = d.exists() ? d.data() : null; }, function () { notice = null; });
+    return Promise.all([p1, p2, p3]).then(function () {
+      C.applyCatalog(docs); showNotice(); C.renderNav();
+      var h = location.hash; if (h === '' || h === '#' || h === '#/' || h === '#/cursos') window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+  }
+
+  /* ---------- aviso no topo ---------- */
+  function showNotice() {
+    var old = document.getElementById('notice'); if (old) old.remove();
+    if (!notice || !notice.on || !notice.t) return;
+    var seen = ''; try { seen = localStorage.getItem('estudos:notice'); } catch (e) { /* sem armazenamento */ }
+    if (seen && String(seen) === String(notice.u)) return;
+    var n = document.createElement('div'); n.id = 'notice'; n.className = 'notice ' + (notice.k === 'warn' ? 'k-warn' : 'k-info'); n.setAttribute('role', 'status');
+    var sp = document.createElement('span'); sp.textContent = notice.t; n.appendChild(sp);
+    if (notice.l && /^https:\/\//i.test(notice.l)) { var a = document.createElement('a'); a.href = notice.l; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Saiba mais'; n.appendChild(a); }
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'xbtn'; x.setAttribute('aria-label', 'Dispensar aviso'); x.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+    x.addEventListener('click', function () { try { localStorage.setItem('estudos:notice', String(notice.u)); } catch (e) { /* sem armazenamento */ } n.remove(); });
+    n.appendChild(x);
+    var app = document.getElementById('app'); app.parentNode.insertBefore(n, app);
+  }
+
+  /* ---------- contadores anônimos ---------- */
+  function count(doc, key) {
+    if (!L || !uid) return;
+    var F = L.F, r = ref('stats', doc), o = {};
+    F.updateDoc(r, (o[key] = F.increment(1), o)).catch(function () { var p = {}; p[key] = 1; return F.setDoc(r, p).catch(function () { /* regras ainda não publicadas: ignora */ }); });
+  }
+
+  /* ---------- cursos criados no painel ---------- */
+  function textToHtml(t) {
+    function inl(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>'); }
+    return String(t || '').split(/\n\s*\n/).map(function (b) {
+      var ls = b.split('\n').filter(function (x) { return x.trim(); }); if (!ls.length) return '';
+      if (/^## /.test(ls[0])) return '<h4>' + inl(ls[0].slice(3)) + '</h4>' + (ls.length > 1 ? '<p>' + ls.slice(1).map(inl).join('<br>') + '</p>' : '');
+      if (ls.every(function (x) { return /^- /.test(x); })) return '<ul>' + ls.map(function (x) { return '<li>' + inl(x.slice(2)) + '</li>'; }).join('') + '</ul>';
+      if (ls.every(function (x) { return /^\d+\. /.test(x); })) return '<ol>' + ls.map(function (x) { return '<li>' + inl(x.replace(/^\d+\. /, '')) + '</li>'; }).join('') + '</ol>';
+      return '<p>' + ls.map(inl).join('<br>') + '</p>';
+    }).join('');
+  }
+  function parseSrc(t) { return String(t || '').split('\n').map(function (l) { var p = l.split('|'); return { title: (p[0] || '').trim(), url: (p[1] || '').trim() }; }).filter(function (s) { return s.title && /^https:\/\//i.test(s.url); }); }
+  function build(m) {
+    var qs = [];
+    var mods = m.modules.map(function (mo, i) {
+      var mid = 'm' + (i + 1);
+      return { id: mid, title: mo.title, summary: mo.summary || '', weight: '', units: mo.units.map(function (u, j) {
+        var uid2 = mid + 'u' + (j + 1);
+        (u.qs || []).forEach(function (q, k) {
+          var opts = [], ans = 0; q.o.forEach(function (t, ix) { if (String(t).trim()) { if (ix === q.a) ans = opts.length; opts.push(String(t).trim()); } });
+          if (!String(q.q || '').trim() || opts.length < 2) return;
+          qs.push({ id: m.id + '-' + uid2 + '-' + (k + 1), unit: uid2, module: mid, type: 'single', level: 1, q: q.q, options: opts, answer: [ans], explain: esc(q.e || '') });
+        });
+        return { id: uid2, title: u.title, minutes: +u.minutes || 5, html: textToHtml(u.text), sources: parseSrc(u.src) };
+      }) };
+    });
+    var n = qs.length;
+    return { id: m.id, title: m.title, subtitle: m.subtitle || '', kind: m.kind || 'livre', short: m.short || m.title, lang: 'pt-BR',
+      exam: { name: 'Simulado: ' + m.title, questions: Math.min(40, n), minutes: Math.max(10, Math.min(60, n)), passPercent: +m.pass || 70, note: 'Simulado interno do curso, com questões escritas pelo autor.', sourceUrl: '' },
+      modules: mods, questions: qs, x: { intro: { about: m.about || m.subtitle || '' } } };
+  }
+  function fetchCourse(id) {
+    return L.F.getDoc(ref('courses', id)).then(function (d) {
+      if (!d.exists()) return null;
+      var m = JSON.parse(d.data().j); m.id = id; return build(m);
+    });
+  }
+  function blankCourse(id, title) { return { id: id, title: title, subtitle: '', short: '', kind: 'livre', about: '', pass: 70, modules: [{ title: 'Capítulo 1', summary: '', units: [{ title: 'Lição 1', minutes: 5, text: '', src: '', qs: [] }] }] }; }
+  function problems(m) {
+    var p = [];
+    if (!m.title.trim()) p.push('Informe o título do curso.');
+    if (!m.modules.length) p.push('Adicione ao menos um capítulo.');
+    var nq = 0;
+    m.modules.forEach(function (mo, i) {
+      if (!mo.title.trim()) p.push('Capítulo ' + (i + 1) + ' sem título.');
+      if (!mo.units.length) p.push('Capítulo ' + (i + 1) + ' sem lições.');
+      mo.units.forEach(function (u, j) {
+        var w = 'Capítulo ' + (i + 1) + ', lição ' + (j + 1);
+        if (!u.title.trim()) p.push(w + ' sem título.');
+        if (!u.text.trim()) p.push(w + ' sem conteúdo.');
+        if (!parseSrc(u.src).length) p.push(w + ' sem fonte (use "Título | https://...").');
+        (u.qs || []).forEach(function (q, k) {
+          var ok = q.o.filter(function (t) { return String(t).trim(); });
+          if (!q.q.trim() || ok.length < 2 || !String(q.o[q.a] || '').trim()) p.push(w + ', questão ' + (k + 1) + ' incompleta (enunciado, ao menos 2 alternativas e a correta marcada).'); else nq++;
+        });
+      });
+    });
+    if (nq < 5) p.push('Escreva ao menos 5 questões válidas para o simulado (hoje: ' + nq + ').');
+    return p;
+  }
+
+  /* ---------- páginas ---------- */
+  function mk(tag, attrs, text) { return S.el(tag, attrs, text); }
+  function docOf(id) { for (var i = 0; i < docs.length; i++) if (docs[i].id === id) return docs[i]; return null; }
+  function putDoc(o) { var i; for (i = 0; i < docs.length; i++) if (docs[i].id === o.id) { docs[i] = o; break; } if (i === docs.length) docs.push(o); C.applyCatalog(docs); C.renderNav(); }
+  function saveCat(o) { var id = o.id, b = {}; Object.keys(o).forEach(function (k) { if (k !== 'id') b[k] = o[k]; }); b.u = Date.now(); return L.F.setDoc(ref('catalog', id), b).then(function () { b.id = id; putDoc(b); }); }
+
+  function view(h, setApp) {
+    if (h[1] === 'curso' && h[2]) return editor(h[2], setApp);
+    setApp('', true);
+    var app = document.getElementById('app'), root = mk('div', { 'class': 'acct-pg adm' });
+    var cr = mk('div', { 'class': 'crumbs' }); cr.appendChild(mk('a', { href: '#/' }, 'Estudos')); cr.appendChild(document.createTextNode(' / Administração')); root.appendChild(cr);
+    root.appendChild(mk('h1', {}, 'Administração'));
+    root.appendChild(mk('p', { 'class': 'sm muted' }, 'Somente administradores veem esta página. Alterações valem para todos os usuários.'));
+    var acc = mk('div', { 'class': 'acc' }); root.appendChild(acc);
+    secNotice(acc); secCatalog(acc); secCourses(acc); secStats(acc);
+    app.appendChild(root);
+  }
+
+  function secNotice(acc) {
+    var n = notice || { on: false, t: '', k: 'info', l: '' };
+    var S1 = S.section(acc, 'aviso', 'Avisos', n.on ? 'Aviso ativo' : 'Nenhum aviso ativo', true);
+    var f1 = S.field('a-t', 'Texto do aviso (até 300 caracteres)', 'text', 'off', { maxlength: '300' }); f1.querySelector('input').removeAttribute('required'); f1.querySelector('input').value = n.t || '';
+    var f2 = S.field('a-l', 'Link opcional (https://...)', 'url', 'off', { maxlength: '300' }); f2.querySelector('input').removeAttribute('required'); f2.querySelector('input').value = n.l || '';
+    var f3 = mk('div', { 'class': 'field' }); f3.appendChild(mk('label', { 'for': 'a-k' }, 'Tipo'));
+    var sel = mk('select', { id: 'a-k' }); [['info', 'Informação'], ['warn', 'Atenção']].forEach(function (o) { var op = mk('option', { value: o[0] }, o[1]); if ((n.k || 'info') === o[0]) op.selected = true; sel.appendChild(op); }); f3.appendChild(sel);
+    var lab = mk('label', { 'class': 'chk' }); var on = mk('input', { type: 'checkbox', id: 'a-on' }); on.checked = !!n.on; lab.appendChild(on); lab.appendChild(document.createTextNode(' Mostrar o aviso no topo do Estudos'));
+    [f1, f2, f3, lab].forEach(function (x) { S1.body.appendChild(x); });
+    var b = mk('button', { type: 'button', 'class': 'pri' }, 'Salvar aviso');
+    b.addEventListener('click', function () {
+      var t = f1.querySelector('input').value.trim(), l = f2.querySelector('input').value.trim();
+      if (on.checked && !t) { S1.say('Escreva o texto do aviso.'); return; }
+      if (l && !/^https:\/\//i.test(l)) { S1.say('O link precisa começar com https://'); return; }
+      var o = { on: on.checked, t: t, k: sel.value, l: l, u: Date.now() };
+      S1.say('Salvando...', true);
+      L.F.setDoc(ref('config', 'notice'), o).then(function () { notice = o; showNotice(); S1.say('Aviso salvo.', true); }, function () { S1.say('Não foi possível salvar. As regras do Firestore já foram publicadas?'); });
+    });
+    var r = mk('div', { 'class': 'row' }); r.appendChild(b); S1.body.appendChild(r); S1.body.appendChild(S1.msg);
+  }
+
+  function secCatalog(acc) {
+    var Sx = S.section(acc, 'catalogo', 'Catálogo de cursos', 'Ordem, nomes, capas e visibilidade', false);
+    var list = mk('div', { 'class': 'cat-list' }); Sx.body.appendChild(list);
+    Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Cursos ocultos não aparecem no catálogo nem para inscrição. Os dados dos cursos originais não mudam; só o modo como são apresentados.'));
+    var all = C.ALL.slice();
+    Promise.all(all.map(function (t) { return C.fetchTrack(t.id); })).then(function (ds) {
+      all.forEach(function (t, i) {
+        var d = ds[i], c = docOf(t.id) || {}, o0 = (d && d.o0) || d || {};
+        var row = mk('div', { 'class': 'cat-row card', 'data-id': t.id, 'data-n': t.remote ? '1' : '' });
+        var head = mk('div', { 'class': 'row spread' }); head.appendChild(mk('b', {}, (d && d.o0 ? d.o0.title : (d && d.title)) || t.id));
+        var mv = mk('span', { 'class': 'row' });
+        [['up', 'Subir', '↑'], ['down', 'Descer', '↓']].forEach(function (a) { var bt = mk('button', { type: 'button', 'class': 'ghost sm', 'data-mv': a[0], 'aria-label': a[1] + ' ' + t.id }, a[2]); mv.appendChild(bt); });
+        head.appendChild(mv); row.appendChild(head);
+        function fld(k, lab, val, ph) { var f = S.field('c-' + k + '-' + t.id, lab, 'text', 'off', { maxlength: k === 's' ? '200' : '80' }); var inp = f.querySelector('input'); inp.removeAttribute('required'); inp.value = val || ''; inp.placeholder = ph || ''; inp.setAttribute('data-k', k); row.appendChild(f); }
+        fld('t', 'Título', c.t || '', o0.title || ''); fld('a', 'Nome curto (menu)', c.a || '', o0.short || ''); fld('s', 'Subtítulo', c.s || '', o0.subtitle || '');
+        var f4 = mk('div', { 'class': 'field' }); f4.appendChild(mk('label', { 'for': 'c-c-' + t.id }, 'Capa'));
+        var sc = mk('select', { id: 'c-c-' + t.id, 'data-k': 'c' }); C.COVERS.forEach(function (k) { var op = mk('option', { value: k }, k); if ((c.c || (C.COVERS.indexOf(t.id) >= 0 ? t.id : 'livre1')) === k) op.selected = true; sc.appendChild(op); }); f4.appendChild(sc); row.appendChild(f4);
+        var lb = mk('label', { 'class': 'chk' }); var hid = mk('input', { type: 'checkbox', 'data-k': 'h' }); hid.checked = !!c.h; lb.appendChild(hid); lb.appendChild(document.createTextNode(' Ocultar do catálogo')); row.appendChild(lb);
+        list.appendChild(row);
+      });
+    });
+    list.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-mv]'); if (!b) return; var row = b.closest('.cat-row');
+      if (b.getAttribute('data-mv') === 'up' && row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+      if (b.getAttribute('data-mv') === 'down' && row.nextElementSibling) list.insertBefore(row.nextElementSibling, row);
+      b.focus();
+    });
+    var sv = mk('button', { type: 'button', 'class': 'pri' }, 'Salvar catálogo');
+    sv.addEventListener('click', function () {
+      var rows = Array.prototype.slice.call(list.querySelectorAll('.cat-row')); Sx.say('Salvando...', true);
+      Promise.all(rows.map(function (row, i) {
+        var id = row.getAttribute('data-id'), prev = docOf(id) || {}, o = { id: id, o: i * 10, h: row.querySelector('[data-k=h]').checked, c: row.querySelector('[data-k=c]').value };
+        ['t', 'a', 's'].forEach(function (k) { var v = row.querySelector('[data-k=' + k + ']').value.trim(); if (v) o[k] = v; });
+        if (prev.k) o.k = prev.k; if (row.getAttribute('data-n') || prev.n) o.n = true;
+        return saveCat(o);
+      })).then(function () { Sx.say('Catálogo salvo.', true); }, function () { Sx.say('Não foi possível salvar. As regras do Firestore já foram publicadas?'); });
+    });
+    var r = mk('div', { 'class': 'row' }); r.appendChild(sv); Sx.body.appendChild(r); Sx.body.appendChild(Sx.msg);
+  }
+
+  function secCourses(acc) {
+    var Sx = S.section(acc, 'cursos', 'Cursos novos', 'Criar e editar cursos livres', false);
+    var box = mk('div', {}); Sx.body.appendChild(box);
+    function draw() {
+      box.innerHTML = '';
+      var mineList = docs.filter(function (c) { return c.n; });
+      if (!mineList.length) box.appendChild(mk('p', { 'class': 'sm muted' }, 'Nenhum curso novo ainda.'));
+      mineList.forEach(function (c) {
+        var row = mk('div', { 'class': 'row spread cat-row card' }); var t = mk('span', {}); t.appendChild(mk('b', {}, c.t || c.id)); t.appendChild(mk('span', { 'class': 'tag', style: 'margin-left:.5rem' }, c.h ? 'Rascunho' : 'Publicado')); row.appendChild(t);
+        var r = mk('span', { 'class': 'row' }); r.appendChild(mk('a', { 'class': 'btn', href: '#/admin/curso/' + c.id }, 'Editar')); r.appendChild(mk('a', { 'class': 'btn', href: '#/t/' + c.id }, 'Pré-visualizar')); row.appendChild(r); box.appendChild(row);
+      });
+      var f1 = S.field('n-t', 'Título do novo curso', 'text', 'off', { maxlength: '80' }); f1.querySelector('input').removeAttribute('required');
+      var f2 = S.field('n-i', 'Identificador (letras minúsculas, números e hífen)', 'text', 'off', { maxlength: '30' }); f2.querySelector('input').removeAttribute('required');
+      box.appendChild(f1); box.appendChild(f2);
+      var b = mk('button', { type: 'button', 'class': 'pri' }, 'Criar curso');
+      b.addEventListener('click', function () {
+        var t = f1.querySelector('input').value.trim(), id = f2.querySelector('input').value.trim().toLowerCase();
+        if (!t) { Sx.say('Informe o título.'); return; }
+        if (!/^[a-z0-9-]{3,30}$/.test(id)) { Sx.say('Identificador inválido (3 a 30 caracteres: a-z, 0-9 e hífen).'); return; }
+        if (C.ALL.some(function (x) { return x.id === id; })) { Sx.say('Já existe um curso com esse identificador.'); return; }
+        Sx.say('Criando...', true);
+        L.F.setDoc(ref('courses', id), { j: JSON.stringify(blankCourse(id, t)), u: Date.now() }).then(function () {
+          return saveCat({ id: id, n: true, h: true, t: t, o: (docs.length + 10) * 10, c: 'livre1', k: 'livre' });
+        }).then(function () { location.hash = '#/admin/curso/' + id; }, function () { Sx.say('Não foi possível criar. As regras do Firestore já foram publicadas?'); });
+      });
+      var r = mk('div', { 'class': 'row' }); r.appendChild(b); box.appendChild(r); box.appendChild(Sx.msg);
+    }
+    draw();
+  }
+
+  function secStats(acc) {
+    var Sx = S.section(acc, 'stats', 'Estatísticas', 'Números anônimos de uso', false), out = mk('div', {}); Sx.body.appendChild(out);
+    Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Contadores sem identificação de pessoas: acessos à página do curso, inscrições, lições concluídas e conclusões. São indicativos, não auditoria.'));
+    function load() {
+      out.textContent = 'Carregando...'; var F = L.F, ids = ['g'].concat(C.ALL.map(function (t) { return 't_' + t.id; }));
+      Promise.all(ids.map(function (id) { return F.getDoc(ref('stats', id)).then(function (d) { return d.exists() ? d.data() : {}; }, function () { return null; }); })).then(function (r) {
+        if (r[0] === null) { out.textContent = 'Sem permissão de leitura. Publique as regras do Firestore.'; return; }
+        var h = '<p><b>Contas criadas:</b> ' + (r[0].users || 0) + '</p><table class="rep"><tr><th>Curso</th><th>Acessos</th><th>Inscrições</th><th>Lições concluídas</th><th>Conclusões</th></tr>';
+        C.ALL.forEach(function (t, i) { var s = r[i + 1] || {}, c = docOf(t.id) || {}, d = C.cache[t.id]; h += '<tr><td>' + esc(c.t || (d && d.o0 ? d.o0.title : (d && d.title)) || t.id) + '</td><td>' + (s.views || 0) + '</td><td>' + (s.enr || 0) + '</td><td>' + (s.units || 0) + '</td><td>' + (s.done || 0) + '</td></tr>'; });
+        out.innerHTML = h + '</table>';
+      });
+    }
+    var b = mk('button', { type: 'button' }, 'Atualizar'); b.addEventListener('click', load); var r = mk('div', { 'class': 'row' }); r.appendChild(b); Sx.body.appendChild(r);
+    load();
+  }
+
+  /* ---------- editor de curso ---------- */
+  function editor(id, setApp) {
+    setApp('', true);
+    var app = document.getElementById('app'), root = mk('div', { 'class': 'adm ed' }); app.appendChild(root);
+    root.textContent = 'Carregando curso...';
+    L.F.getDoc(ref('courses', id)).then(function (d) {
+      var m; try { m = d.exists() ? JSON.parse(d.data().j) : null; } catch (e) { m = null; }
+      if (!m) { root.textContent = 'Curso não encontrado.'; return; }
+      m.id = id; paint(m, root, id);
+    }, function () { root.textContent = 'Sem permissão para ler o curso.'; });
+  }
+  function setPath(m, path, val) { var p = path.split('.'), o = m; for (var i = 0; i < p.length - 1; i++) o = o[p[i]]; o[p[p.length - 1]] = val; }
+  function paint(m, root, id) {
+    var cat = docOf(id) || {}, keepY = window.scrollY;
+    function inp(path, label, val, o) { o = o || {}; return '<div class="field"><label for="f-' + path + '">' + label + '</label>' + (o.area ? '<textarea id="f-' + path + '" data-p="' + path + '" rows="' + o.area + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>' + esc(val) + '</textarea>' : '<input id="f-' + path + '" data-p="' + path + '" type="' + (o.type || 'text') + '" value="' + esc(val) + '"' + (o.max ? ' maxlength="' + o.max + '"' : '') + '>') + '</div>'; }
+    function body() {
+      var h = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/admin">Administração</a> / Editar curso</div><h1>' + esc(m.title || id) + '</h1>';
+      h += '<p class="sm muted">' + (cat.h ? 'Rascunho: só aparece para você (pré-visualização). Publique para entrar no catálogo.' : 'Publicado no catálogo.') + '</p><div class="row bar-top"><button type="button" class="pri" data-act="save">Salvar rascunho</button><button type="button" data-act="publish">' + (cat.h ? 'Publicar' : 'Salvar e manter publicado') + '</button><a class="btn" href="#/t/' + id + '">Pré-visualizar</a><button type="button" class="ghost" data-act="export">Exportar JSON</button><button type="button" class="ghost" data-act="import">Importar JSON</button><input type="file" accept="application/json" hidden id="imp"></div><p class="sm" role="status" aria-live="polite" id="ed-m" style="min-height:1.3em"></p>';
+      h += '<div class="card">' + inp('title', 'Título', m.title, { max: 80 }) + inp('short', 'Nome curto (menu)', m.short || '', { max: 20 }) + inp('subtitle', 'Subtítulo', m.subtitle || '', { max: 200 }) + inp('about', 'Sobre o curso (página inicial)', m.about || '', { area: 3 }) + inp('pass', 'Nota mínima do simulado (%)', m.pass || 70, { type: 'number' }) + '</div>';
+      m.modules.forEach(function (mo, i) {
+        h += '<div class="card ed-mod"><div class="row spread"><h2 style="margin:0">Capítulo ' + (i + 1) + '</h2><span class="row"><button type="button" class="ghost sm" data-act="mup" data-i="' + i + '" aria-label="Subir capítulo ' + (i + 1) + '">↑</button><button type="button" class="ghost sm" data-act="mdn" data-i="' + i + '" aria-label="Descer capítulo ' + (i + 1) + '">↓</button><button type="button" class="ghost sm" data-act="mdel" data-i="' + i + '">Remover</button></span></div>' + inp('modules.' + i + '.title', 'Título do capítulo', mo.title, { max: 80 }) + inp('modules.' + i + '.summary', 'Resumo', mo.summary || '', { max: 200 });
+        mo.units.forEach(function (u, j) {
+          var p = 'modules.' + i + '.units.' + j;
+          h += '<details class="sec ed-u"><summary><span>Lição ' + (j + 1) + ': ' + esc(u.title || 'sem título') + '</span><span class="sm muted hint">' + (u.qs || []).length + ' questões</span></summary><div class="sec-b">' + inp(p + '.title', 'Título da lição', u.title, { max: 80 }) + inp(p + '.minutes', 'Minutos de leitura', u.minutes, { type: 'number' }) +
+            inp(p + '.text', 'Conteúdo', u.text, { area: 10, ph: 'Parágrafos separados por linha em branco. "## Título", "- item", "1. item", **negrito**, `código`, [texto](https://...)' }) + inp(p + '.src', 'Fontes (uma por linha: Título | https://...)', u.src || '', { area: 3 });
+          (u.qs || []).forEach(function (q, k) {
+            var pq = p + '.qs.' + k;
+            h += '<fieldset class="ed-q"><legend>Questão ' + (k + 1) + '</legend>' + inp(pq + '.q', 'Enunciado', q.q, { area: 2 });
+            q.o.forEach(function (t, z) { h += '<div class="opt-row"><input type="radio" name="c-' + i + '-' + j + '-' + k + '" data-ans="' + pq + '.a" value="' + z + '"' + (q.a === z ? ' checked' : '') + ' aria-label="Alternativa ' + (z + 1) + ' é a correta"><input type="text" data-p="' + pq + '.o.' + z + '" value="' + esc(t) + '" aria-label="Alternativa ' + (z + 1) + '" placeholder="Alternativa ' + (z + 1) + '"></div>'; });
+            h += inp(pq + '.e', 'Explicação (aparece após responder)', q.e || '', { area: 2 }) + '<button type="button" class="ghost sm" data-act="qdel" data-i="' + i + '" data-j="' + j + '" data-k="' + k + '">Remover questão</button></fieldset>';
+          });
+          h += '<div class="row"><button type="button" class="sm" data-act="qadd" data-i="' + i + '" data-j="' + j + '">Adicionar questão</button><button type="button" class="ghost sm" data-act="udel" data-i="' + i + '" data-j="' + j + '">Remover lição</button></div></div></details>';
+        });
+        h += '<div class="row"><button type="button" class="sm" data-act="uadd" data-i="' + i + '">Adicionar lição</button></div></div>';
+      });
+      return h + '<div class="row"><button type="button" data-act="madd">Adicionar capítulo</button></div>';
+    }
+    var opened = Array.prototype.map.call(root.querySelectorAll('details.ed-u[open]'), function (d, ix) { return d.querySelector('summary span').textContent; });
+    root.innerHTML = body();
+    Array.prototype.forEach.call(root.querySelectorAll('details.ed-u'), function (d) { if (opened.indexOf(d.querySelector('summary span').textContent) >= 0) d.setAttribute('open', ''); });
+    window.scrollTo(0, keepY);
+    function say(t, ok) { var e = document.getElementById('ed-m'); if (e) { e.style.color = ok ? 'var(--ok)' : 'var(--bad)'; e.textContent = t || ''; } }
+    function persist(publish) {
+      var errs = problems(m);
+      if (publish && errs.length) { say('Antes de publicar: ' + errs.slice(0, 3).join(' ') + (errs.length > 3 ? ' (e mais ' + (errs.length - 3) + ')' : '')); return; }
+      var j = JSON.stringify(m); if (j.length > 900000) { say('O curso passou do limite de tamanho. Divida em cursos menores.'); return; }
+      say('Salvando...', true);
+      L.F.setDoc(ref('courses', id), { j: j, u: Date.now() }).then(function () {
+        var o = { id: id, n: true, h: publish ? false : (cat.h !== false), t: m.title, o: cat.o != null ? cat.o : 9999, c: cat.c || 'livre1', k: 'livre' };
+        if (m.short) o.a = m.short; if (m.subtitle) o.s = m.subtitle; return saveCat(o);
+      }).then(function () { cat = docOf(id) || cat; delete C.cache[id]; if (publish) paint(m, root, id); say(publish ? 'Curso publicado.' : 'Rascunho salvo.', true); }, function () { say('Não foi possível salvar. As regras do Firestore já foram publicadas?'); });
+    }
+    root.oninput = function (e) {
+      var t = e.target, p = t.getAttribute && t.getAttribute('data-p'); if (!p) return;
+      setPath(m, p, t.type === 'number' ? (+t.value || 0) : t.value);
+    };
+    root.onchange = function (e) { var t = e.target, p = t.getAttribute && t.getAttribute('data-ans'); if (p) setPath(m, p, +t.value); if (t.id === 'imp' && t.files[0]) { var rd = new FileReader(); rd.onload = function () { try { var n = JSON.parse(rd.result); if (!n || !Array.isArray(n.modules)) throw new Error('x'); n.id = id; m = n; paint(m, root, id); say('JSON importado. Revise e salve.', true); } catch (er) { say('Arquivo inválido: use um JSON exportado por este editor.'); } }; rd.readAsText(t.files[0]); } };
+    root.onclick = function (e) {
+      var b = e.target.closest && e.target.closest('[data-act]'); if (!b) return;
+      var a = b.getAttribute('data-act'), i = +b.getAttribute('data-i'), j = +b.getAttribute('data-j'), k = +b.getAttribute('data-k');
+      function mv(arr, x, d) { var y = x + d; if (y < 0 || y >= arr.length) return; var t = arr[x]; arr[x] = arr[y]; arr[y] = t; }
+      if (a === 'save') return persist(false);
+      if (a === 'publish') return persist(true);
+      if (a === 'export') { var bl = new Blob([JSON.stringify(m, null, 1)], { type: 'application/json' }), u = URL.createObjectURL(bl), l = document.createElement('a'); l.href = u; l.download = id + '.json'; l.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 1000); return; }
+      if (a === 'import') return document.getElementById('imp').click();
+      if (a === 'madd') m.modules.push({ title: 'Capítulo ' + (m.modules.length + 1), summary: '', units: [{ title: 'Lição 1', minutes: 5, text: '', src: '', qs: [] }] });
+      if (a === 'mdel') { if (m.modules.length < 2) { say('O curso precisa de ao menos um capítulo.'); return; } m.modules.splice(i, 1); }
+      if (a === 'mup') mv(m.modules, i, -1); if (a === 'mdn') mv(m.modules, i, 1);
+      if (a === 'uadd') m.modules[i].units.push({ title: 'Lição ' + (m.modules[i].units.length + 1), minutes: 5, text: '', src: '', qs: [] });
+      if (a === 'udel') { if (m.modules[i].units.length < 2) { say('O capítulo precisa de ao menos uma lição.'); return; } m.modules[i].units.splice(j, 1); }
+      if (a === 'qadd') { var u2 = m.modules[i].units[j]; (u2.qs = u2.qs || []).push({ q: '', o: ['', '', '', ''], a: 0, e: '' }); }
+      if (a === 'qdel') m.modules[i].units[j].qs.splice(k, 1);
+      paint(m, root, id);
+    };
+  }
+})();
