@@ -47,7 +47,7 @@ Faça o commit e o merge. Na página de estudos aparece o botão Entrar. Crie a 
 - Fontes: documentação do Firebase Authentication (https://firebase.google.com/docs/auth/web/password-auth) e regras de segurança do Firestore (https://firebase.google.com/docs/firestore/security/get-started).
 
 
-## Regras atuais e turmas
-O arquivo `estudos/firestore.rules` tem as regras completas em uso pela plataforma (perfil, progresso e turmas). Para ativar a função Turmas, copie esse arquivo para Firestore Database, aba Regras, e publique. Sem isso, o restante funciona normalmente e só a criação e a entrada em turmas mostram erro.
+## Regras em uso
+O arquivo `estudos/firestore.rules` tem as regras completas usadas pela plataforma (perfil e progresso, sempre restritos ao dono da conta). Copie-o em Firestore Database, aba Regras, e publique.
 
-O progresso agora também guarda, na mesma conta: anotações, favoritos, fila de revisão espaçada, meta diária, sequência, selos, plano de estudo e vínculos de turma. Cada item é mesclado pela data mais recente, ou por união, quando você usa mais de um dispositivo.
+O progresso também guarda, na mesma conta: anotações, favoritos, fila de revisão espaçada, meta diária, sequência, selos e plano de estudo. Cada item é mesclado pela data mais recente, ou por união, quando você usa mais de um dispositivo.

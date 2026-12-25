@@ -46,8 +46,6 @@
     if (a.badges || b.badges) o.badges = mapMerge(a.badges, b.badges, function (x, y) { return Math.min(x, y); });
     if (a.goal || b.goal) o.goal = newer(a.goal, b.goal);
     if (a.lastTrack || b.lastTrack) o.lastTrack = newer(a.lastTrack, b.lastTrack);
-    if (a.own || b.own) o.own = mapMerge(a.own, b.own, newer);
-    if (a.cls || b.cls) o.cls = mapMerge(a.cls, b.cls, newer);
     return o;
   }
 
@@ -288,10 +286,6 @@
   function deleteAccount(L, pw) {
     var u = L.auth.currentUser, uid = u.uid, F = L.F;
     return reauth(L, pw).then(function () {
-      /* remove o resumo compartilhado em turmas das quais o aluno participa */
-      var gm = (localMem().tracks || {})._g, cls = (gm && gm.cls) || {};
-      return Promise.all(Object.keys(cls).map(function (c) { return F.deleteDoc(F.doc(L.db, 'classes', c, 'members', uid)).catch(function () {}); }));
-    }).then(function () {
       return F.getDocs(F.collection(L.db, 'users', uid, 'tracks'));
     }).then(function (snap) {
       var jobs = []; snap.forEach(function (d) { jobs.push(F.deleteDoc(d.ref || F.doc(L.db, 'users', uid, 'tracks', d.id))); });
