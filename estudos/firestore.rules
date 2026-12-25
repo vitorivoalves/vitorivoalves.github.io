@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signed() { return request.auth != null; }
+
+    // Perfil: apenas o dono. Criação só do documento "main", com campos e tamanhos limitados.
+    match /users/{uid}/profile/{doc} {
+      allow read: if signed() && request.auth.uid == uid;
+      allow create: if signed() && request.auth.uid == uid && doc == 'main'
+        && request.resource.data.keys().hasOnly(['c', 'n', 'p', 'la'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 40
+        && request.resource.data.p is string && request.resource.data.p.size() < 40000;
+      allow update: if signed() && request.auth.uid == uid && doc == 'main'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'p', 'la'])
+        && (!('n' in request.resource.data.diff(resource.data).affectedKeys()) || (request.resource.data.n is string && request.resource.data.n.size() <= 40))
+        && (!('p' in request.resource.data.diff(resource.data).affectedKeys()) || (request.resource.data.p is string && request.resource.data.p.size() < 40000));
+      allow delete: if signed() && request.auth.uid == uid;
+    }
+
+    // Progresso por trilha (inclui o documento "_g" com metas, selos e turmas): apenas o dono.
+    match /users/{uid}/tracks/{t} {
+      allow read, delete: if signed() && request.auth.uid == uid;
+      allow create, update: if signed() && request.auth.uid == uid
+        && request.resource.data.p is string && request.resource.data.p.size() < 400000;
+    }
+
+    // Legado: nomes de usuário não são mais usados; só permite apagar o próprio registro.
+    match /usernames/{name} {
+      allow read, create, update: if false;
+      allow delete: if signed() && resource.data.uid == request.auth.uid;
+    }
+
+    // Turmas. O código (12 caracteres aleatórios) é o id do documento; não há listagem.
+    match /classes/{cid} {
+      allow get: if signed();
+      allow list: if false;
+      allow create: if signed() && request.resource.data.o == request.auth.uid
+        && request.resource.data.keys().hasOnly(['o', 'n', 'c'])
+        && request.resource.data.n is string && request.resource.data.n.size() <= 60;
+      allow update: if false;
+      allow delete: if signed() && resource.data.o == request.auth.uid;
+
+      // Resumo de progresso que o aluno escolheu compartilhar. O aluno lê e apaga o próprio;
+      // o dono da turma lê todos e pode remover.
+      match /members/{uid} {
+        allow read: if signed() && (request.auth.uid == uid
+          || get(/databases/$(database)/documents/classes/$(cid)).data.o == request.auth.uid);
+        allow create, update: if signed() && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/classes/$(cid))
+          && request.resource.data.keys().hasOnly(['n', 's', 'u'])
+          && request.resource.data.n is string && request.resource.data.n.size() <= 40
+          && request.resource.data.s is string && request.resource.data.s.size() <= 6000;
+        allow delete: if signed() && (request.auth.uid == uid
+          || get(/databases/$(database)/documents/classes/$(cid)).data.o == request.auth.uid);
+      }
+    }
+  }
+}

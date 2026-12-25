@@ -45,3 +45,9 @@ Faça o commit e o merge. Na página de estudos aparece o botão Entrar. Crie a 
 - O limite gratuito do Firebase (plano Spark) é muito maior que o uso de uma pessoa estudando.
 - Para apagar seus dados na nuvem, exclua os documentos em Firestore, caminho `users/<seu-uid>`, e a conta em Authentication.
 - Fontes: documentação do Firebase Authentication (https://firebase.google.com/docs/auth/web/password-auth) e regras de segurança do Firestore (https://firebase.google.com/docs/firestore/security/get-started).
+
+
+## Regras atuais e turmas
+O arquivo `estudos/firestore.rules` tem as regras completas em uso pela plataforma (perfil, progresso e turmas). Para ativar a função Turmas, copie esse arquivo para Firestore Database, aba Regras, e publique. Sem isso, o restante funciona normalmente e só a criação e a entrada em turmas mostram erro.
+
+O progresso agora também guarda, na mesma conta: anotações, favoritos, fila de revisão espaçada, meta diária, sequência, selos, plano de estudo e vínculos de turma. Cada item é mesclado pela data mais recente, ou por união, quando você usa mais de um dispositivo.
