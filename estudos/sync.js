@@ -166,7 +166,7 @@
         f.appendChild(el('button', { type: 'submit', 'class': 'pri full' }, 'Entrar'));
         rs.addEventListener('click', function () {
           var v = f.querySelector('#g-u').value.trim(); if (!v) { say('Digite seu e-mail.'); return; }
-          act(function (L) { return L.A.sendPasswordResetEmail(L.auth, v).catch(function () {}); }).then(function () { say('Se a conta existir, enviamos um link para redefinir a senha.', true); });
+          act(function (L) { return L.A.sendPasswordResetEmail(L.auth, v).catch(function () {}); }).then(function () { say('Se a conta existir, enviamos um link para redefinir a senha. Se não chegar, veja a pasta de spam.', true); });
         });
         f.addEventListener('submit', function (ev) {
           ev.preventDefault(); var v = f.querySelector('#g-u').value.trim(), p = f.querySelector('#g-p').value;
@@ -197,6 +197,7 @@
     } else if (view === 'verify') {
       c.appendChild(el('h2', { 'class': 'gate-h' }, 'Confirme seu e-mail'));
       var p1 = el('p', { 'class': 'sm' }); p1.textContent = 'Enviamos um link de confirmação para ' + (note || '') + '. Abra o link e depois clique em Já confirmei.'; c.appendChild(p1);
+      var p2 = el('p', { 'class': 'sm muted' }); p2.textContent = 'Não chegou? Veja também a pasta de spam ou lixo eletrônico. O remetente é noreply@estudos-vitor-be91c.firebaseapp.com. Se estiver lá, marque como Não é spam.'; c.appendChild(p2);
       c.appendChild(msg);
       var ok = el('button', { type: 'button', 'class': 'pri full' }, 'Já confirmei');
       ok.addEventListener('click', function () { act(function (L) { return L.auth.currentUser.reload().then(function () { return L.auth.currentUser.getIdToken(true); }).then(function () { if (L.auth.currentUser.emailVerified) return handle(L.auth.currentUser); say('E-mail ainda não confirmado.'); }); }); });
