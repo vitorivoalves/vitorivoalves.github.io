@@ -7,7 +7,7 @@
   if (!C || !S) return;
   var L = null, uid = null, adm = false, docs = [], notice = null, started = '';
   var esc = C.esc;
-  var A = window.Admin = { start: start, isAdmin: function () { return adm; }, view: view, count: count, fetchCourse: fetchCourse };
+  var A = window.Admin = { start: start, isAdmin: function () { return adm; }, view: view, count: count, fetchCourse: fetchCourse, pushSummary: pushSummary };
 
   function ref() { var a = Array.prototype.slice.call(arguments); return L.F.doc.apply(null, [L.db].concat(a)); }
 
@@ -19,7 +19,7 @@
     var p2 = F.getDocs(F.collection(L.db, 'catalog')).then(function (snap) { docs = []; snap.forEach(function (d) { var o = d.data(); o.id = d.id; docs.push(o); }); }, function () { docs = []; });
     var p3 = F.getDoc(ref('config', 'notice')).then(function (d) { notice = d.exists() ? d.data() : null; }, function () { notice = null; });
     return Promise.all([p1, p2, p3]).then(function () {
-      C.applyCatalog(docs); showNotice(); C.renderNav();
+      C.applyCatalog(docs); showNotice(); C.renderNav(); pushSummary();
       var h = location.hash; if (h === '' || h === '#' || h === '#/' || h === '#/cursos') window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
   }
@@ -37,6 +37,18 @@
     x.addEventListener('click', function () { try { localStorage.setItem('estudos:notice', String(notice.u)); } catch (e) { /* sem armazenamento */ } n.remove(); });
     n.appendChild(x);
     var app = document.getElementById('app'); app.parentNode.insertBefore(n, app);
+  }
+
+  /* ---------- resumo no perfil (o administrador lê só isto, nunca notas nem respostas) ---------- */
+  var sumTimer = null, lastSum = '';
+  function pushSummary() {
+    if (!L || !uid) return;
+    clearTimeout(sumTimer);
+    sumTimer = setTimeout(function () {
+      var o = {}; C.mine().forEach(function (t) { var tt = C.ts(t.id); o[t.id] = [Object.keys(tt.done || {}).length, Math.max.apply(null, [0].concat(Object.keys(tt.done || {}).map(function (k) { return tt.done[k]; }))) ]; });
+      var j = JSON.stringify(o); if (j.length > 700 || j === lastSum) return; lastSum = j;
+      L.F.updateDoc(ref('users', uid, 'profile', 'main'), { sm: j }).catch(function () { lastSum = ''; });
+    }, 4000);
   }
 
   /* ---------- contadores anônimos ---------- */
@@ -121,7 +133,7 @@
     root.appendChild(mk('h1', {}, 'Administração'));
     root.appendChild(mk('p', { 'class': 'sm muted' }, 'Somente administradores veem esta página. Alterações valem para todos os usuários.'));
     var acc = mk('div', { 'class': 'acc' }); root.appendChild(acc);
-    secNotice(acc); secCatalog(acc); secCourses(acc); secStats(acc);
+    secNotice(acc); secCatalog(acc); secCourses(acc); secStats(acc); secUsers(acc);
     app.appendChild(root);
   }
 
@@ -230,6 +242,51 @@
     }
     var b = mk('button', { type: 'button' }, 'Atualizar'); b.addEventListener('click', load); var r = mk('div', { 'class': 'row' }); r.appendChild(b); Sx.body.appendChild(r);
     load();
+  }
+
+  function secUsers(acc) {
+    var Sx = S.section(acc, 'usuarios', 'Usuários', 'Contas, inscrições e bloqueio', false), out = mk('div', {}), blocked = {}, rows = [];
+    Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Mostra nome, e-mail, datas, cursos e lições concluídas. Anotações, respostas e fotos não são lidas. Bloquear impede a conta de ler e gravar dados no Estudos; excluir o login ou redefinir senha continua sendo feito no console do Firebase (Authentication).'));
+    var q = S.field('u-q', 'Buscar por nome ou e-mail', 'search', 'off', { maxlength: '60' }); q.querySelector('input').removeAttribute('required'); Sx.body.appendChild(q);
+    Sx.body.appendChild(out);
+    function fmt(t) { return t ? new Date(t).toLocaleDateString('pt-BR') : '-'; }
+    function paint() {
+      var term = q.querySelector('input').value.trim().toLowerCase();
+      var list = rows.filter(function (r) { return !term || (r.n || '').toLowerCase().indexOf(term) >= 0 || (r.e || '').toLowerCase().indexOf(term) >= 0; });
+      out.innerHTML = '<p class="sm"><b>' + rows.length + '</b> contas' + (term ? ' (' + list.length + ' na busca)' : '') + '.</p>';
+      var t = mk('div', { 'class': 'u-list' });
+      list.forEach(function (r) {
+        var sm = {}; try { sm = JSON.parse(r.sm || '{}'); } catch (e) { sm = {}; }
+        var cs = Object.keys(sm).map(function (id) { var c = docOf(id) || {}; var d = C.cache[id]; var tot = d ? d.modules.reduce(function (a2, m2) { return a2 + m2.units.length; }, 0) : 0; return esc(c.t || (d && d.o0 ? d.o0.title : (d && d.title)) || id) + ' (' + sm[id][0] + (tot ? '/' + tot : '') + ')'; });
+        var isB = !!blocked[r.uid], self = r.uid === uid;
+        var card = mk('div', { 'class': 'card u-row' });
+        card.innerHTML = '<div class="row spread"><b>' + esc(r.n || '(sem nome)') + '</b><span class="tag">' + (isB ? 'Bloqueada' : 'Ativa') + (self ? ' · você' : '') + '</span></div><div class="sm muted">' + esc(r.e || 'e-mail ainda não registrado (aparece no próximo login da pessoa)') + '</div><div class="sm">Cadastro: ' + fmt(r.c) + ' · Último acesso: ' + fmt(r.la) + '</div><div class="sm">Cursos: ' + (cs.length ? cs.join(', ') : 'nenhum') + '</div>';
+        if (!self) {
+          var b = mk('button', { type: 'button', 'class': isB ? '' : 'ghost' }, isB ? 'Desbloquear' : 'Bloquear'); b.style.marginTop = '.5rem'; b.setAttribute('aria-label', (isB ? 'Desbloquear ' : 'Bloquear ') + (r.n || r.uid));
+          var armed = false;
+          b.addEventListener('click', function () {
+            if (!isB && !armed) { armed = true; b.textContent = 'Confirmar bloqueio'; setTimeout(function () { armed = false; if (b.isConnected) b.textContent = 'Bloquear'; }, 4000); return; }
+            var op = isB ? L.F.deleteDoc(ref('blocked', r.uid)) : L.F.setDoc(ref('blocked', r.uid), { u: Date.now() });
+            op.then(function () { if (isB) delete blocked[r.uid]; else blocked[r.uid] = 1; Sx.say(isB ? 'Conta desbloqueada.' : 'Conta bloqueada.', true); paint(); }, function () { Sx.say('Não foi possível alterar. As regras do Firestore já foram publicadas?'); });
+          });
+          card.appendChild(b);
+        }
+        t.appendChild(card);
+      });
+      out.appendChild(t);
+    }
+    function load() {
+      out.textContent = 'Carregando...'; var F = L.F;
+      Promise.all([F.getDocs(F.collectionGroup(L.db, 'profile')), F.getDocs(F.collection(L.db, 'blocked'))]).then(function (r) {
+        rows = []; r[0].forEach(function (d) { var o = d.data(); o.uid = d.ref.parent.parent.id; rows.push(o); });
+        rows.sort(function (x, y) { return (y.la || 0) - (x.la || 0); });
+        blocked = {}; r[1].forEach(function (d) { blocked[d.id] = 1; });
+        paint();
+      }, function () { out.textContent = 'Sem permissão de leitura. Publique as regras do Firestore.'; });
+    }
+    q.querySelector('input').addEventListener('input', paint);
+    var b2 = mk('button', { type: 'button' }, 'Atualizar lista'); b2.addEventListener('click', load); var r2 = mk('div', { 'class': 'row' }); r2.appendChild(b2); Sx.body.appendChild(r2); Sx.body.appendChild(Sx.msg);
+    Sx.d.addEventListener('toggle', function () { if (Sx.d.open && !rows.length) load(); });
   }
 
   /* ---------- editor de curso ---------- */

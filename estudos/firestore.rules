@@ -3,16 +3,21 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     function signed() { return request.auth != null; }
+    // Conta bloqueada pelo administrador: não lê nem grava dados no Estudos.
+    function active() { return !exists(/databases/$(database)/documents/blocked/$(request.auth.uid)); }
 
     // Perfil: apenas o dono. Criação só do documento "main", com campos e tamanhos limitados.
     match /users/{uid}/profile/{doc} {
-      allow read: if signed() && request.auth.uid == uid;
-      allow create: if signed() && request.auth.uid == uid && doc == 'main'
-        && request.resource.data.keys().hasOnly(['c', 'n', 'p', 'la'])
+      allow read: if signed() && request.auth.uid == uid && active();
+      allow create: if signed() && request.auth.uid == uid && doc == 'main' && active()
+        && request.resource.data.keys().hasOnly(['c', 'n', 'p', 'la', 'e'])
+        && (!('e' in request.resource.data) || (request.resource.data.e is string && request.resource.data.e.size() <= 120))
         && request.resource.data.n is string && request.resource.data.n.size() <= 40
         && request.resource.data.p is string && request.resource.data.p.size() < 40000;
-      allow update: if signed() && request.auth.uid == uid && doc == 'main'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'p', 'la'])
+      allow update: if signed() && request.auth.uid == uid && doc == 'main' && active()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'p', 'la', 'e', 'sm'])
+        && (!('e' in request.resource.data.diff(resource.data).affectedKeys()) || (request.resource.data.e is string && request.resource.data.e.size() <= 120))
+        && (!('sm' in request.resource.data.diff(resource.data).affectedKeys()) || (request.resource.data.sm is string && request.resource.data.sm.size() <= 700))
         && (!('n' in request.resource.data.diff(resource.data).affectedKeys()) || (request.resource.data.n is string && request.resource.data.n.size() <= 40))
         && (!('p' in request.resource.data.diff(resource.data).affectedKeys()) || (request.resource.data.p is string && request.resource.data.p.size() < 40000));
       allow delete: if signed() && request.auth.uid == uid;
@@ -20,8 +25,9 @@ service cloud.firestore {
 
     // Progresso por trilha (inclui o documento "_g" com metas, selos): apenas o dono.
     match /users/{uid}/tracks/{t} {
-      allow read, delete: if signed() && request.auth.uid == uid;
-      allow create, update: if signed() && request.auth.uid == uid
+      allow read: if signed() && request.auth.uid == uid && active();
+      allow delete: if signed() && request.auth.uid == uid;
+      allow create, update: if signed() && request.auth.uid == uid && active()
         && request.resource.data.p is string && request.resource.data.p.size() < 400000;
     }
 
@@ -30,6 +36,20 @@ service cloud.firestore {
     match /admins/{uid} {
       allow get: if signed() && request.auth.uid == uid;
       allow list, write: if false;
+    }
+
+    // Administrador lê apenas os perfis (nome, e-mail, datas, resumo de cursos). Nunca o progresso detalhado.
+    match /{path=**}/profile/{doc} {
+      allow read: if isAdmin();
+    }
+
+    // Bloqueio: o administrador cria e remove; a própria conta só consegue ver se está bloqueada.
+    match /blocked/{uid} {
+      allow get: if signed() && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && uid != request.auth.uid && request.resource.data.keys().hasOnly(['u']);
+      allow delete: if isAdmin();
+      allow update: if false;
     }
 
     // Aviso no topo do Estudos: todos leem, só admin grava.
