@@ -111,9 +111,9 @@
   }
   /* cria o perfil na primeira entrada (nome padrão: nome do Google ou parte local do e-mail) */
   function ensureProfile(L, user) {
-    var dn = String(S.pendingName || user.displayName || '').trim().replace(/\s+/g, ' ').slice(0, 40) || String(user.email || '').split('@')[0].slice(0, 40) || 'estudante';
+    var dn = String(user.displayName || '').trim().replace(/\s+/g, ' ').slice(0, 40) || String(user.email || '').split('@')[0].slice(0, 40) || 'estudante';
     var p = { c: Date.now(), n: dn, p: '', la: Date.now() };
-    return L.F.setDoc(L.F.doc(L.db, 'users', user.uid, 'profile', 'main'), p).then(function () { S.pendingName = ''; return p; });
+    return L.F.setDoc(L.F.doc(L.db, 'users', user.uid, 'profile', 'main'), p).then(function () { S.firstLogin = true; return p; });
   }
   function isPasswordUser(u) { return (u.providerData || []).some(function (p) { return p.providerId === 'password'; }); }
 
@@ -173,16 +173,14 @@
           act(function (L) { return L.A.signInWithEmailAndPassword(L.auth, v, p); });
         });
       } else {
-        var nf = field('g-n', 'Nome (opcional)', 'text', 'name', { maxlength: '40' }); nf.querySelector('input').removeAttribute('required'); f.appendChild(nf);
         f.appendChild(field('g-e', 'E-mail', 'email', 'email'));
         f.appendChild(pwField('g-p', 'Senha (mínimo ' + PWMIN + ' caracteres)', 'new-password'));
         f.appendChild(msg);
         f.appendChild(el('button', { type: 'submit', 'class': 'pri full' }, 'Criar conta'));
         f.addEventListener('submit', function (ev) {
-          ev.preventDefault(); var n = f.querySelector('#g-n').value.trim(), e = f.querySelector('#g-e').value.trim(), p = f.querySelector('#g-p').value;
+          ev.preventDefault(); var e = f.querySelector('#g-e').value.trim(), p = f.querySelector('#g-p').value;
           if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { say('E-mail inválido.'); return; }
           if (p.length < PWMIN) { say('Use uma senha com pelo menos ' + PWMIN + ' caracteres.'); return; }
-          S.pendingName = n;
           act(function (L) { return L.A.createUserWithEmailAndPassword(L.auth, e, p).then(function (cr) { return L.A.sendEmailVerification(cr.user).catch(function () {}); }); });
         });
       }
@@ -226,6 +224,9 @@
     return lib().then(function (L) {
       if (isPasswordUser(u) && !u.emailVerified) { S.user = null; gate('verify', u.email); return; }
       return getProfile(L, u.uid).then(function (p) { return p || ensureProfile(L, u); }).then(function (p) {
+        if (S.firstLogin || !nameOk(p.n)) return onboard(L, u, p).then(function (np) { S.firstLogin = false; return np; });
+        return p;
+      }).then(function (p) {
         S.user = u; S.profile = p; unlock(); widget(); S.refresh(); bindUser(u.uid);
         if (!p.la || Date.now() - p.la > 864e5) { p.la = Date.now(); L.F.updateDoc(L.F.doc(L.db, 'users', u.uid, 'profile', 'main'), { la: p.la }).catch(function () {}); }
         setStatus('Sincronizando...'); pull().catch(function () { setStatus('Falha ao sincronizar.'); });
@@ -237,12 +238,101 @@
   function dispName() { var p = S.profile || {}; return (p.n || String((S.user && S.user.email) || '').split('@')[0] || '').trim(); }
   S.greeting = function () { return S.user ? dispName().split(' ')[0] : ''; };
   S.refresh = function () { var h = location.hash; if (h === '' || h === '#' || h === '#/') window.dispatchEvent(new HashChangeEvent('hashchange')); };
+  /* ---------- nome e foto ---------- */
+  function splitName(n) { var a = String(n || '').trim().replace(/\s+/g, ' ').split(' '); return { f: a[0] || '', l: a.slice(1).join(' ') }; }
+  function nameOk(n) { var s = splitName(n); return s.f.length >= 2 && s.l.length >= 2 && String(n).trim().length <= 40; }
+  function joinName(f, l) { return (String(f).trim() + ' ' + String(l).trim()).replace(/\s+/g, ' '); }
+  var PRESETS = [
+    ['book', 'Livro', '#1e40af', 'M5 4h13a1 1 0 0 1 1 1v14H6a2 2 0 0 0-2 2V5a1 1 0 0 1 1-1zM8 8h7M8 12h7'],
+    ['rocket', 'Foguete', '#9f1239', 'M12 3c3 2 5 5 5 9l-2 3H9l-2-3c0-4 2-7 5-9zM9 15l-2 4M15 15l2 4M12 9v.01'],
+    ['star', 'Estrela', '#92400e', 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.100-.9z'],
+    ['chip', 'Processador', '#374151', 'M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4'],
+    ['globe', 'Globo', '#0e7490', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18'],
+    ['bolt', 'Raio', '#6b21a8', 'M13 2L5 14h6l-1 8 8-12h-6z'],
+    ['leaf', 'Folha', '#047857', 'M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19l8-8'],
+    ['cloud', 'Nuvem', '#1d4ed8', 'M7 18a4 4 0 0 1-.5-8A5.500 5.500 0 0 1 17 8.500 4.500 4.500 0 0 1 17 18z'],
+    ['shield', 'Escudo', '#166534', 'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4'],
+    ['code', 'Código', '#111111', 'M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14'],
+    ['wifi', 'Rede', '#b45309', 'M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.500 16.500a5 5 0 0 1 7 0M12 20v.01'],
+    ['mountain', 'Montanha', '#525252', 'M2 20l7-12 4 7 3-4 6 9z']
+  ];
+  function preset(id) { for (var i = 0; i < PRESETS.length; i++) if ('i:' + PRESETS[i][0] === id) return PRESETS[i]; return null; }
+  function presetSvg(pr) { return '<svg viewBox="0 0 24 24" width="100%" height="100%" focusable="false" aria-hidden="true"><rect width="24" height="24" fill="' + pr[2] + '"/><g transform="translate(4.800 4.800) scale(.6)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + pr[3] + '"/></g></svg>'; }
   function validPhoto(p) { return typeof p === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p) && p.length < 40000; }
-  function avatar(size) {
-    var p = S.profile || {}, box = el('span', { 'class': 'avatar', 'aria-hidden': 'true' });
+  function avatarOf(val, name, size) {
+    var box = el('span', { 'class': 'avatar', 'aria-hidden': 'true' }), pr = preset(val);
     box.style.width = box.style.height = size + 'px'; box.style.fontSize = Math.round(size * 0.45) + 'px';
-    if (validPhoto(p.p)) { var i = el('img', { alt: '', src: p.p }); box.appendChild(i); } else { box.textContent = (dispName().charAt(0) || '?').toUpperCase(); }
+    if (validPhoto(val)) { var i = el('img', { alt: '', src: val }); box.appendChild(i); }
+    else if (pr) { box.innerHTML = presetSvg(pr); }
+    else { box.textContent = (String(name || '').charAt(0) || '?').toUpperCase(); }
     return box;
+  }
+  function avatar(size) { var p = S.profile || {}; return avatarOf(p.p, dispName(), size); }
+  /* seletor de foto: enviar imagem, escolher um ícone pronto ou ficar com a inicial */
+  function picker(init, getName, say) {
+    var st = { v: init || '' }, box = el('div', { 'class': 'picker' }), pv = el('div', { 'class': 'pk-pv' });
+    var grid = el('div', { 'class': 'pk-grid', role: 'group', 'aria-label': 'Ícones prontos' });
+    var file = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: 'hidden' });
+    function draw() {
+      pv.innerHTML = ''; pv.appendChild(avatarOf(st.v, getName(), 72));
+      Array.prototype.forEach.call(grid.children, function (b) { b.setAttribute('aria-pressed', st.v === 'i:' + b.getAttribute('data-k') ? 'true' : 'false'); });
+      rm.disabled = !st.v;
+    }
+    PRESETS.forEach(function (pr) {
+      var b = el('button', { type: 'button', 'class': 'pk-b', 'data-k': pr[0], 'aria-label': 'Ícone: ' + pr[1], 'aria-pressed': 'false' });
+      b.innerHTML = presetSvg(pr); b.addEventListener('click', function () { st.v = 'i:' + pr[0]; draw(); }); grid.appendChild(b);
+    });
+    var row = el('div', { 'class': 'row pk-row' });
+    var up = el('button', { type: 'button' }, 'Enviar foto'); up.addEventListener('click', function () { file.click(); });
+    var rm = el('button', { type: 'button', 'class': 'ghost' }, 'Remover');
+    rm.addEventListener('click', function () { st.v = ''; draw(); });
+    file.addEventListener('change', function () {
+      var fl = file.files[0]; if (!fl) return; say('Processando imagem...', true);
+      resizePhoto(fl).then(function (img) { st.v = img; say('', true); draw(); }, function (e) { say(e && e.message ? e.message : 'Não foi possível usar a imagem.'); });
+      file.value = '';
+    });
+    row.appendChild(up); row.appendChild(rm); row.appendChild(file);
+    var top = el('div', { 'class': 'pk-top' }); top.appendChild(pv); top.appendChild(row);
+    box.appendChild(top); box.appendChild(grid); draw();
+    return { node: box, get: function () { return st.v; }, redraw: draw };
+  }
+
+  /* ---------- primeiro acesso: completar o perfil ---------- */
+  function onboard(L, u, p) {
+    return new Promise(function (resolve) {
+      lock();
+      var g = document.getElementById('gate'); if (g) g.remove();
+      g = el('div', { id: 'gate', 'class': 'gate' });
+      var outer = el('div', { 'class': 'gate-in', role: 'main' });
+      var logo = el('div', { 'class': 'gate-logo', 'aria-hidden': 'true' }); logo.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg>'; outer.appendChild(logo);
+      outer.appendChild(el('h1', { 'class': 'gate-t' }, 'Complete seu perfil'));
+      var c = el('div', { 'class': 'gate-box' }); outer.appendChild(c);
+      c.appendChild(el('p', { 'class': 'sm muted', style: 'margin-top:0' }, 'Nome e sobrenome são obrigatórios. A foto é opcional e pode ser trocada depois em Minha conta.'));
+      var msg = el('p', { 'class': 'sm', role: 'alert', 'aria-live': 'polite', id: 'g-m' }); msg.style.minHeight = '1.3em';
+      function say(t, ok) { msg.style.color = ok ? 'var(--ok)' : 'var(--bad)'; msg.textContent = t || ''; }
+      var local = String(u.email || '').split('@')[0].slice(0, 40), seed = String(u.displayName || (p.n && p.n !== local ? p.n : '')).trim(), sn = splitName(seed);
+      var f = el('form', { novalidate: 'novalidate' }), two = el('div', { 'class': 'two' });
+      var fn = field('o-f', 'Nome', 'text', 'given-name', { maxlength: '30', autocapitalize: 'words' }), ln = field('o-l', 'Sobrenome', 'text', 'family-name', { maxlength: '30', autocapitalize: 'words' });
+      fn.querySelector('input').value = sn.f; ln.querySelector('input').value = sn.l;
+      two.appendChild(fn); two.appendChild(ln); f.appendChild(two);
+      f.appendChild(el('p', { 'class': 'lbl2' }, 'Foto de perfil (opcional)'));
+      var pk = picker(validPhoto(p.p) || preset(p.p) ? p.p : '', function () { return fn.querySelector('input').value; }, say);
+      fn.querySelector('input').addEventListener('input', pk.redraw);
+      f.addEventListener('input', function () { if (msg.textContent && msg.style.color !== 'var(--ok)') say(''); });
+      f.appendChild(pk.node); f.appendChild(msg);
+      var go = el('button', { type: 'submit', 'class': 'pri full' }, 'Continuar'); f.appendChild(go);
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var n = joinName(fn.querySelector('input').value, ln.querySelector('input').value);
+        if (!nameOk(n)) { say(n.length > 40 ? 'Nome e sobrenome somam mais de 40 caracteres. Use só o último sobrenome.' : 'Informe nome e sobrenome (mínimo de 2 letras cada).'); return; }
+        go.disabled = true; say('Salvando...', true);
+        var patch = { n: n, p: pk.get() };
+        L.F.updateDoc(L.F.doc(L.db, 'users', u.uid, 'profile', 'main'), patch).then(function () { p.n = n; p.p = patch.p; resolve(p); }, function () { go.disabled = false; say('Não foi possível salvar. Verifique a conexão e tente de novo.'); });
+      });
+      c.appendChild(f);
+      var out = el('p', { 'class': 'gate-foot' }); var ob = el('button', { type: 'button', 'class': 'linkbtn sm' }, 'Sair'); ob.addEventListener('click', function () { signOut(); }); out.appendChild(ob); outer.appendChild(out);
+      g.appendChild(outer); document.body.appendChild(g); fn.querySelector('input').focus();
+    });
   }
   function widget() {
     var host = document.getElementById('acct'); if (!host) return;
@@ -305,16 +395,19 @@
     var who = el('div', {}); var u1 = el('div', {}); u1.appendChild(el('b', {}, dispName())); who.appendChild(u1); who.appendChild(el('div', { 'class': 'sm muted' }, S.user.email || '')); top.appendChild(who); c.appendChild(top);
     var msg = el('p', { 'class': 'sm', role: 'status', 'aria-live': 'polite' }); msg.style.minHeight = '1.3em';
     function say(t, ok) { msg.style.color = ok ? 'var(--ok)' : 'var(--bad)'; msg.textContent = t || ''; }
-    var f = el('div', { 'class': 'field' }); f.appendChild(el('label', { 'for': 'p-n' }, 'Nome de exibição (aparece em "Olá, ...")'));
-    var inp = el('input', { id: 'p-n', type: 'text', maxlength: '40', autocomplete: 'name' }); inp.value = dispName(); f.appendChild(inp); c.appendChild(f);
+    var sp = splitName(dispName()), two = el('div', { 'class': 'two' });
+    var fn = field('p-f1', 'Nome', 'text', 'given-name', { maxlength: '30' }), ln = field('p-f2', 'Sobrenome', 'text', 'family-name', { maxlength: '30' });
+    fn.querySelector('input').value = sp.f; ln.querySelector('input').value = sp.l; two.appendChild(fn); two.appendChild(ln); c.appendChild(two);
+    var pk = picker(validPhoto((S.profile || {}).p) || preset((S.profile || {}).p) ? S.profile.p : '', function () { return fn.querySelector('input').value; }, say);
+    c.appendChild(el('p', { 'class': 'lbl2' }, 'Foto de perfil')); c.appendChild(pk.node);
     var row = el('div', { 'class': 'row' });
-    var sv = el('button', { type: 'button', 'class': 'pri' }, 'Salvar nome');
-    sv.addEventListener('click', function () { var n = inp.value.trim().replace(/\s+/g, ' '); if (n.length < 1 || n.length > 40) { say('Use de 1 a 40 caracteres.'); return; } say('Salvando...', true); saveProfile({ n: n }).then(function () { say('Nome atualizado.', true); }, function () { say('Não foi possível salvar.'); }); });
-    var file = el('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: 'hidden', id: 'p-f' });
-    var ph = el('button', { type: 'button' }, 'Trocar foto'); ph.addEventListener('click', function () { file.click(); });
-    var rm = el('button', { type: 'button', 'class': 'ghost' }, 'Remover foto'); rm.addEventListener('click', function () { say('Salvando...', true); saveProfile({ p: '' }).then(function () { close(); openDlg(); }, function () { say('Não foi possível salvar.'); }); });
-    file.addEventListener('change', function () { var fl = file.files[0]; if (!fl) return; say('Processando imagem...', true); resizePhoto(fl).then(function (img) { return saveProfile({ p: img }); }).then(function () { close(); openDlg(); }, function (e) { say(e && e.message && !e.code ? e.message : 'Não foi possível salvar a foto.'); }); });
-    row.appendChild(sv); row.appendChild(ph); row.appendChild(rm); row.appendChild(file); c.appendChild(row);
+    var sv = el('button', { type: 'button', 'class': 'pri' }, 'Salvar perfil');
+    sv.addEventListener('click', function () {
+      var n = joinName(fn.querySelector('input').value, ln.querySelector('input').value);
+      if (!nameOk(n)) { say(n.length > 40 ? 'Nome e sobrenome somam mais de 40 caracteres. Use só o último sobrenome.' : 'Informe nome e sobrenome (mínimo de 2 letras cada).'); return; }
+      say('Salvando...', true); saveProfile({ n: n, p: pk.get() }).then(function () { close(); openDlg(); }, function () { say('Não foi possível salvar.'); });
+    });
+    row.appendChild(sv); c.appendChild(row);
     c.appendChild(msg);
     c.appendChild(el('hr', { 'class': 'sepl' }));
     var st = el('p', { 'class': 'sm muted', id: 'acct-st' }, S.status || ''); c.appendChild(st);
@@ -344,7 +437,7 @@
     d.appendChild(c);
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     d.addEventListener('click', function (e) { if (e.target === d) close(); });
-    document.body.appendChild(d); inp.focus();
+    document.body.appendChild(d); fn.querySelector('input').focus();
   }
 
   if (S.enabled) {

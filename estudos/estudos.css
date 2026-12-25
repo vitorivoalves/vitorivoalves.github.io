@@ -165,7 +165,7 @@ a.btn,button{min-height:40px}
 #acct:empty{display:none}
 
 html.locked body>*:not(#gate){display:none!important}
-.gate{min-height:100vh;display:grid;place-items:center;padding:1rem;background:var(--bg)}
+.gate{box-sizing:border-box;min-height:100vh;min-height:100dvh;display:flex;padding:1rem;background:var(--bg)}.gate>.gate-in{margin:auto}
 .gate-in{width:min(340px,100%)}
 .gate-logo{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;border:3px solid var(--text);display:grid;place-items:center;font-size:2rem;font-weight:800}
 .gate-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem}
@@ -315,3 +315,22 @@ dialog.sheet::backdrop{background:rgba(0,0,0,.55)}
 .sheet .links a:active,.sheet .links button:active{background:var(--surface2)}
 .sheet .grp{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:.6rem .2rem .1rem}
 @media print{.bnav,.vignette{display:none!important}}
+
+/* perfil: nome, foto e ícones prontos */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.lbl2{margin:.8rem 0 .4rem;font-weight:600;font-size:.9rem}
+.picker{margin-bottom:.8rem}
+.pk-top{display:flex;align-items:center;gap:.9rem;margin-bottom:.7rem;flex-wrap:wrap}
+.pk-row{margin:0}
+.pk-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem}
+.pk-b{padding:0;aspect-ratio:1;min-width:44px;min-height:44px;border-radius:50%;overflow:hidden;border:2px solid transparent;background:none;cursor:pointer;display:block}
+.pk-b svg{display:block;border-radius:50%}
+.pk-b[aria-pressed="true"]{border-color:var(--text);box-shadow:0 0 0 2px var(--bg) inset}
+.pk-b:focus-visible{outline:2px solid var(--focus,var(--text));outline-offset:2px}
+@media (max-width:360px){.pk-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* capas dos cursos */
+.card .cover{display:block;width:calc(100% + 2rem);max-width:none;margin:-1rem -1rem .8rem;aspect-ratio:2/1;object-fit:cover;border-radius:12px 12px 0 0;background:#111}
+.herocover{display:block;width:100%;max-height:220px;aspect-ratio:16/6;object-fit:cover;border-radius:12px;margin:.6rem 0 1rem;background:#111}
+@media print{.herocover{display:none}}
+html.locked body{padding:0!important;margin:0}

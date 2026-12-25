@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="estudos.css?v=20261225i">
+<link rel="stylesheet" href="estudos.css?v=20261225j">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('vig')){sessionStorage.removeItem('vig');document.write('<div class="vignette is-on boot" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg></div>');}}catch(e){}</script>
@@ -28,7 +28,7 @@
 <tbody>
 <tr><td>E-mail</td><td>Identificar sua conta (o e-mail é único), entrar, confirmar o e-mail e redefinir a senha</td><td>Firebase Authentication e Firestore</td></tr>
 <tr><td>Senha</td><td>Autenticação. Nunca é lida pelo site; o Firebase guarda apenas um hash protegido</td><td>Firebase Authentication</td></tr>
-<tr><td>Nome de exibição e foto (opcionais)</td><td>Personalizar a tela ("Olá, ...")</td><td>Firestore. A foto é reduzida para 160 x 160 pixels e guardada só neste formato</td></tr>
+<tr><td>Nome e sobrenome (obrigatórios) e foto ou ícone (opcionais)</td><td>Identificar você na plataforma e personalizar a tela ("Olá, ..."), e futuramente emitir certificados em seu nome</td><td>Firestore. A foto é reduzida para 160 x 160 pixels e guardada só neste formato; um ícone pronto guarda apenas o seu código</td></tr>
 <tr><td>Progresso de estudo (lições, provas, simulados, laboratórios)</td><td>Salvar e sincronizar seu andamento entre dispositivos</td><td>Firestore e, temporariamente, no navegador</td></tr>
 <tr><td>Anotações, favoritos, metas, selos e plano de estudo</td><td>Personalizar o estudo e lembrar o que você marcou</td><td>Firestore, junto com o progresso, e no navegador. Fica só na sua conta</td></tr>
 <tr><td>Data do último acesso</td><td>Aplicar o prazo de retenção da seção 4</td><td>Firestore</td></tr>
@@ -37,7 +37,7 @@
 <p>A plataforma não usa anúncios, não usa Google Analytics e não vende nem compartilha seus dados para marketing. Não são pedidos CPF, telefone, endereço nem outros dados sensíveis. Pedimos que você não coloque dados sensíveis no nome de exibição.</p>
 
 <h2>3. Base legal</h2>
-<p>O tratamento é feito para executar o serviço que você pediu ao criar a conta (LGPD, art. 7º, V) e, no caso da foto e do nome de exibição, com o seu consentimento ao preenchê-los (art. 7º, I). Você pode remover a foto e o nome a qualquer momento em Minha conta.</p>
+<p>O tratamento é feito para executar o serviço que você pediu ao criar a conta (LGPD, art. 7º, V) e, no caso da foto, com o seu consentimento ao enviá-la (art. 7º, I). Você pode remover ou trocar a foto a qualquer momento em Minha conta. O nome e o sobrenome são necessários para a conta e podem ser corrigidos em Minha conta.</p>
 
 <h2>4. Retenção máxima dos dados</h2>
 <ul>

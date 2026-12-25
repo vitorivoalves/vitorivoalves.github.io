@@ -10,7 +10,7 @@
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
   ];
-  var KEY = 'estudos:v1', VER = '20261225i';
+  var KEY = 'estudos:v1', VER = '20261225j';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -187,6 +187,7 @@
       return '<a href="#/t/' + t.id + '"' + (h[0] === 't' && h[1] === t.id ? ' class="on"' : '') + '>' + esc(navName(t.id, title)) + '</a>';
     }).join('') + '<a href="#/relatorio"' + (h[0] === 'relatorio' ? ' class="on"' : '') + '>Relatório geral</a>';
   }
+  function coverUrl(id) { return 'img/capas/' + encodeURIComponent(id) + '.svg?v=' + VER; }
   function navName(id, title) { return { trt23: 'TRT-23', ccna: 'CCNA', az900: 'AZ-900', az104: 'AZ-104', ingles: 'Inglês' }[id] || title; }
 
   /* ---------- telas ---------- */
@@ -199,7 +200,7 @@
         var d = cache[t.id];
         if (!d) { html += '<div class="card"><h3>' + esc(navName(t.id, t.id)) + '</h3><p class="muted sm">Em preparação.</p></div>'; return; }
         var s = trackSummary(d);
-        html += '<a class="card" href="#/t/' + d.id + '"><span class="tag">' + esc(kindName(d.kind)) + '</span><h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
+        html += '<a class="card" href="#/t/' + d.id + '"><img class="cover" src="' + coverUrl(d.id) + '" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(kindName(d.kind)) + '</span><h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
           '<p class="muted sm">' + esc(d.subtitle || '') + '</p>' +
           '<div class="bar" aria-hidden="true"><i style="width:' + pct(s.done, s.units) + '%"></i></div>' +
           '<p class="sm muted" style="margin:.4rem 0 0">' + s.done + ' de ' + s.units + ' unidades concluídas<br>' + s.qs + ' questões no banco' +
@@ -271,7 +272,7 @@
     var s = trackSummary(d), x = d.x || {}, intro = x.intro || {}, nu = nextUnit(d), t = ts(d.id);
     if (t.last && meta[d.id].units[t.last.u] && !t.done[t.last.u]) nu = t.last.u;
     var mins = d.modules.reduce(function (a, mod) { return a + chapMinutes(mod); }, 0);
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / ' + esc(navName(d.id)) + '</div><div class="hero"><span class="tag">' + esc(kindName(d.kind)) + '</span><h1>' + esc(d.title) + '</h1><p class="lead">' + esc(intro.about || d.subtitle || '') + '</p>' +
+    var html = '<div class="crumbs"><a href="#/">Estudos</a> / ' + esc(navName(d.id)) + '</div><img class="herocover" src="' + coverUrl(d.id) + '" alt="" width="640" height="230" onerror="this.remove()"><div class="hero"><span class="tag">' + esc(kindName(d.kind)) + '</span><h1>' + esc(d.title) + '</h1><p class="lead">' + esc(intro.about || d.subtitle || '') + '</p>' +
       '<div class="row noprint"><a class="btn pri big" href="' + (nu ? '#/t/' + d.id + '/u/' + nu : '#/t/' + d.id + '/sim') + '">' + ((s.done || t.last) ? (nu ? 'Continuar o curso' : 'Fazer o simulado final') : 'Começar o curso') + '</a><a class="btn big" href="#/t/' + d.id + '/links">Links úteis</a></div></div>';
     html += '<div class="stat"><div><b>' + d.modules.length + '</b><span>capítulos</span></div><div><b>' + s.units + '</b><span>lições' + (mins ? ' · cerca de ' + fmtMin(mins) : '') + '</span></div><div><b>' + s.qs + '</b><span>questões no banco</span></div><div><b>' + pct(s.done, s.units) + '%</b><span>seu progresso</span></div></div>';
     if (d.labs && d.labs.length) html += '<div class="card" style="margin:1rem 0"><b>' + d.labs.length + ' laboratórios práticos</b><p class="sm muted" style="margin:.2rem 0 .6rem">Terminal Cisco IOS simulado no navegador, com tarefas verificadas automaticamente.</p><a class="btn" href="#/t/' + d.id + '/lab">Abrir laboratórios</a></div>';
