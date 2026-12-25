@@ -5,9 +5,12 @@
   'use strict';
   var C = window.EstudosCore, S = window.Sync;
   if (!C || !S) return;
-  var L = null, uid = null, adm = false, docs = [], notice = null, started = '';
+  var L = null, uid = null, adm = '', docs = [], notice = null, started = '';
   var esc = C.esc;
-  var A = window.Admin = { start: start, isAdmin: function () { return adm; }, view: view, count: count, fetchCourse: fetchCourse, pushSummary: pushSummary };
+  var ROLES = { super: 'Super admin', admin: 'Administrador', users: 'Administrador de usuários', editor: 'Editor de cursos', analyst: 'Analista' };
+  var PERM = { notice: ['super', 'admin'], catalog: ['super', 'admin', 'editor'], courses: ['super', 'admin', 'editor'], stats: ['super', 'admin', 'analyst'], users: ['super', 'admin', 'users'], roles: ['super'] };
+  function can(k) { return !!adm && (PERM[k] || []).indexOf(adm) >= 0; }
+  var A = window.Admin = { start: start, isAdmin: function () { return !!adm; }, can: can, role: function () { return adm; }, roleName: function (r) { return ROLES[r || adm] || ''; }, view: view, count: count, fetchCourse: fetchCourse, pushSummary: pushSummary };
 
   function ref() { var a = Array.prototype.slice.call(arguments); return L.F.doc.apply(null, [L.db].concat(a)); }
 
@@ -15,7 +18,7 @@
   function start(lib, user) {
     if (started === user.uid) return Promise.resolve();
     started = user.uid; L = lib; uid = user.uid; var F = L.F;
-    var p1 = F.getDoc(ref('admins', uid)).then(function (d) { adm = d.exists(); }, function () { adm = false; });
+    var p1 = F.getDoc(ref('admins', uid)).then(function (d) { adm = d.exists() && ROLES[d.data().role] ? d.data().role : ''; }, function () { adm = ''; });
     var p2 = F.getDocs(F.collection(L.db, 'catalog')).then(function (snap) { docs = []; snap.forEach(function (d) { var o = d.data(); o.id = d.id; docs.push(o); }); }, function () { docs = []; });
     var p3 = F.getDoc(ref('config', 'notice')).then(function (d) { notice = d.exists() ? d.data() : null; }, function () { notice = null; });
     return Promise.all([p1, p2, p3]).then(function () {
@@ -126,14 +129,14 @@
   function saveCat(o) { var id = o.id, b = {}; Object.keys(o).forEach(function (k) { if (k !== 'id') b[k] = o[k]; }); b.u = Date.now(); return L.F.setDoc(ref('catalog', id), b).then(function () { b.id = id; putDoc(b); }); }
 
   function view(h, setApp) {
-    if (h[1] === 'curso' && h[2]) return editor(h[2], setApp);
+    if (h[1] === 'curso' && h[2]) { if (!can('courses')) { location.replace('#/admin'); return; } return editor(h[2], setApp); }
     setApp('', true);
     var app = document.getElementById('app'), root = mk('div', { 'class': 'acct-pg adm' });
     var cr = mk('div', { 'class': 'crumbs' }); cr.appendChild(mk('a', { href: '#/' }, 'Estudos')); cr.appendChild(document.createTextNode(' / Administração')); root.appendChild(cr);
     root.appendChild(mk('h1', {}, 'Administração'));
-    root.appendChild(mk('p', { 'class': 'sm muted' }, 'Somente administradores veem esta página. Alterações valem para todos os usuários.'));
+    root.appendChild(mk('p', { 'class': 'sm muted' }, 'Sua função: ' + ROLES[adm] + '. Você vê só as seções permitidas para ela. Alterações valem para todos os usuários.'));
     var acc = mk('div', { 'class': 'acc' }); root.appendChild(acc);
-    secNotice(acc); secCatalog(acc); secCourses(acc); secStats(acc); secUsers(acc);
+    if (can('notice')) secNotice(acc); if (can('catalog')) secCatalog(acc); if (can('courses')) secCourses(acc); if (can('stats')) secStats(acc); if (can('users')) secUsers(acc);
     app.appendChild(root);
   }
 
@@ -245,8 +248,8 @@
   }
 
   function secUsers(acc) {
-    var Sx = S.section(acc, 'usuarios', 'Usuários', 'Contas, inscrições e bloqueio', false), out = mk('div', {}), blocked = {}, rows = [];
-    Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Mostra nome, e-mail, datas, cursos e lições concluídas. Anotações, respostas e fotos não são lidas. Bloquear impede a conta de ler e gravar dados no Estudos; excluir o login ou redefinir senha continua sendo feito no console do Firebase (Authentication).'));
+    var Sx = S.section(acc, 'usuarios', 'Usuários', 'Contas, inscrições, bloqueio' + (can('roles') ? ' e funções' : ''), false), out = mk('div', {}), blocked = {}, rows = [], roles = {};
+    Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Mostra nome, e-mail, datas, cursos e lições concluídas. Anotações, respostas e fotos não são lidas. Bloquear impede a conta de ler e gravar dados no Estudos' + (can('roles') ? '. Em cada conta você também define a função administrativa' : '') + '; excluir o login ou redefinir senha continua sendo feito no console do Firebase (Authentication).'));
     var inv = mk('div', { 'class': 'card' }); inv.appendChild(mk('h3', {}, 'Adicionar usuário'));
     inv.appendChild(mk('p', { 'class': 'sm muted' }, 'Cria a conta com uma senha aleatória que ninguém vê e envia ao e-mail um link para a pessoa definir a própria senha. O nome e a foto ela preenche no primeiro acesso. Você continua conectado.'));
     var ie = S.field('u-new', 'E-mail da nova conta', 'email', 'off', { maxlength: '120' });
@@ -282,8 +285,19 @@
         var cs = Object.keys(sm).map(function (id) { var c = docOf(id) || {}; var d = C.cache[id]; var tot = d ? d.modules.reduce(function (a2, m2) { return a2 + m2.units.length; }, 0) : 0; return esc(c.t || (d && d.o0 ? d.o0.title : (d && d.title)) || id) + ' (' + sm[id][0] + (tot ? '/' + tot : '') + ')'; });
         var isB = !!blocked[r.uid], self = r.uid === uid;
         var card = mk('div', { 'class': 'card u-row' });
-        card.innerHTML = '<div class="row spread"><b>' + esc(r.n || '(sem nome)') + '</b><span class="tag">' + (isB ? 'Bloqueada' : 'Ativa') + (self ? ' · você' : '') + '</span></div><div class="sm muted">' + esc(r.e || 'e-mail ainda não registrado (aparece no próximo login da pessoa)') + '</div><div class="sm">Cadastro: ' + fmt(r.c) + ' · Último acesso: ' + fmt(r.la) + '</div><div class="sm">Cursos: ' + (cs.length ? cs.join(', ') : 'nenhum') + '</div>';
-        if (!self) {
+        card.innerHTML = '<div class="row spread"><b>' + esc(r.n || '(sem nome)') + '</b><span class="tag">' + (isB ? 'Bloqueada' : 'Ativa') + (roles[r.uid] ? ' · ' + esc(ROLES[roles[r.uid]] || roles[r.uid]) : '') + (self ? ' · você' : '') + '</span></div><div class="sm muted">' + esc(r.e || 'e-mail ainda não registrado (aparece no próximo login da pessoa)') + '</div><div class="sm">Cadastro: ' + fmt(r.c) + ' · Último acesso: ' + fmt(r.la) + '</div><div class="sm">Cursos: ' + (cs.length ? cs.join(', ') : 'nenhum') + '</div>';
+        if (!self && can('roles')) {
+          var rw = mk('div', { 'class': 'row' }); rw.style.marginTop = '.5rem';
+          var sel = mk('select', { 'aria-label': 'Função de ' + (r.n || r.uid) }); [['', 'Sem função administrativa']].concat(Object.keys(ROLES).map(function (k) { return [k, ROLES[k]]; })).forEach(function (o) { var op = mk('option', { value: o[0] }, o[1]); if ((roles[r.uid] || '') === o[0]) op.selected = true; sel.appendChild(op); });
+          var sb = mk('button', { type: 'button' }, 'Salvar função'); rw.appendChild(sel); rw.appendChild(sb); card.appendChild(rw);
+          sb.addEventListener('click', function () {
+            var v = sel.value, cur = roles[r.uid] || '';
+            if (v === cur) { Sx.say('Nenhuma mudança.', true); return; }
+            var op = v ? L.F.setDoc(ref('admins', r.uid), { role: v, e: r.e || '', n: r.n || '', u: Date.now() }) : L.F.deleteDoc(ref('admins', r.uid));
+            op.then(function () { if (v) roles[r.uid] = v; else delete roles[r.uid]; Sx.say(v ? 'Função definida: ' + ROLES[v] + '.' : 'Função removida.', true); paint(); }, function () { Sx.say('Não foi possível alterar a função. As regras do Firestore já foram publicadas?'); });
+          });
+        }
+        if (!self && (can('roles') || !roles[r.uid])) {
           var b = mk('button', { type: 'button', 'class': isB ? '' : 'ghost' }, isB ? 'Desbloquear' : 'Bloquear'); b.style.marginTop = '.5rem'; b.setAttribute('aria-label', (isB ? 'Desbloquear ' : 'Bloquear ') + (r.n || r.uid));
           var armed = false;
           b.addEventListener('click', function () {
@@ -299,10 +313,11 @@
     }
     function load() {
       out.textContent = 'Carregando...'; var F = L.F;
-      Promise.all([F.getDocs(F.collectionGroup(L.db, 'profile')), F.getDocs(F.collection(L.db, 'blocked'))]).then(function (r) {
+      Promise.all([F.getDocs(F.collectionGroup(L.db, 'profile')), F.getDocs(F.collection(L.db, 'blocked')), F.getDocs(F.collection(L.db, 'admins')).catch(function () { return null; })]).then(function (r) {
         rows = []; r[0].forEach(function (d) { var o = d.data(); o.uid = d.ref.parent.parent.id; rows.push(o); });
         rows.sort(function (x, y) { return (y.la || 0) - (x.la || 0); });
         blocked = {}; r[1].forEach(function (d) { blocked[d.id] = 1; });
+        roles = {}; if (r[2]) r[2].forEach(function (d) { roles[d.id] = d.data().role; });
         paint();
       }, function () { out.textContent = 'Sem permissão de leitura. Publique as regras do Firestore.'; });
     }
