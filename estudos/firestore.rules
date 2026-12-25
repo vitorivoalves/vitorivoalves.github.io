@@ -31,31 +31,49 @@ service cloud.firestore {
         && request.resource.data.p is string && request.resource.data.p.size() < 400000;
     }
 
-    // Administradores: o documento admins/<uid> é criado só pelo console do Firebase.
-    function isAdmin() { return signed() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    // Funções administrativas: documento admins/<uid> com o campo role.
+    // super = tudo e gerencia funções; admin = avisos, catálogo, cursos, estatísticas e usuários;
+    // users = usuários; editor = cursos e catálogo; analyst = só estatísticas.
+    function hasRole(rs) {
+      return signed() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role in rs;
+    }
+    function isSuper() { return hasRole(['super']); }
+    function canUsers() { return hasRole(['super', 'admin', 'users']); }
+    function canCourses() { return hasRole(['super', 'admin', 'editor']); }
+    function canStats() { return hasRole(['super', 'admin', 'analyst']); }
+    function canSite() { return hasRole(['super', 'admin']); }
+    // Só o super admin concede ou retira funções, e nunca a si mesmo (evita ficar sem super admin por engano).
     match /admins/{uid} {
-      allow get: if signed() && request.auth.uid == uid;
-      allow list, write: if false;
+      allow get: if signed() && (request.auth.uid == uid || canUsers());
+      allow list: if canUsers();
+      allow create, update: if isSuper() && uid != request.auth.uid
+        && request.resource.data.keys().hasOnly(['role', 'e', 'n', 'u'])
+        && request.resource.data.role in ['super', 'admin', 'users', 'editor', 'analyst']
+        && (!('e' in request.resource.data) || (request.resource.data.e is string && request.resource.data.e.size() <= 120))
+        && (!('n' in request.resource.data) || (request.resource.data.n is string && request.resource.data.n.size() <= 40));
+      allow delete: if isSuper() && uid != request.auth.uid;
     }
 
     // Administrador lê apenas os perfis (nome, e-mail, datas, resumo de cursos). Nunca o progresso detalhado.
     match /{path=**}/profile/{doc} {
-      allow read: if isAdmin();
+      allow read: if canUsers();
     }
 
     // Bloqueio: o administrador cria e remove; a própria conta só consegue ver se está bloqueada.
     match /blocked/{uid} {
-      allow get: if signed() && (request.auth.uid == uid || isAdmin());
-      allow list: if isAdmin();
-      allow create: if isAdmin() && uid != request.auth.uid && request.resource.data.keys().hasOnly(['u']);
-      allow delete: if isAdmin();
+      allow get: if signed() && (request.auth.uid == uid || canUsers());
+      allow list: if canUsers();
+      allow create: if canUsers() && uid != request.auth.uid && request.resource.data.keys().hasOnly(['u'])
+        && (isSuper() || !exists(/databases/$(database)/documents/admins/$(uid)));
+      allow delete: if canUsers();
       allow update: if false;
     }
 
     // Aviso no topo do Estudos: todos leem, só admin grava.
     match /config/{doc} {
       allow read: if signed();
-      allow write: if isAdmin() && doc == 'notice'
+      allow write: if canSite() && doc == 'notice'
         && request.resource.data.keys().hasOnly(['on', 'k', 't', 'l', 'u'])
         && request.resource.data.t is string && request.resource.data.t.size() <= 300
         && request.resource.data.l is string && request.resource.data.l.size() <= 300;
@@ -64,7 +82,7 @@ service cloud.firestore {
     // Catálogo (título, ordem, capa, visibilidade) e conteúdo dos cursos criados no painel.
     match /catalog/{id} {
       allow read: if signed();
-      allow write: if isAdmin() && id.matches('^[a-z0-9-]{3,30}$')
+      allow write: if canCourses() && id.matches('^[a-z0-9-]{3,30}$')
         && request.resource.data.keys().hasOnly(['t', 's', 'a', 'k', 'o', 'h', 'c', 'n', 'u'])
         && (!('t' in request.resource.data) || (request.resource.data.t is string && request.resource.data.t.size() <= 80))
         && (!('s' in request.resource.data) || (request.resource.data.s is string && request.resource.data.s.size() <= 200))
@@ -72,7 +90,7 @@ service cloud.firestore {
     }
     match /courses/{id} {
       allow read: if signed();
-      allow write: if isAdmin() && id.matches('^[a-z0-9-]{3,30}$')
+      allow write: if canCourses() && id.matches('^[a-z0-9-]{3,30}$')
         && request.resource.data.keys().hasOnly(['j', 'u'])
         && request.resource.data.j is string && request.resource.data.j.size() < 900000;
     }
@@ -80,8 +98,8 @@ service cloud.firestore {
     // Estatísticas anônimas: qualquer conta só soma 1 a um contador; só admin lê ou zera.
     match /stats/{doc} {
       function bumped(k) { return !(k in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data[k] == resource.data[k] + 1; }
-      allow read: if isAdmin();
-      allow write: if isAdmin();
+      allow read: if canStats();
+      allow write: if canSite();
       allow create: if signed() && doc.matches('^(g|t_[a-z0-9-]{3,30})$')
         && request.resource.data.keys().hasOnly(['users', 'views', 'enr', 'units', 'done'])
         && request.resource.data.keys().size() == 1

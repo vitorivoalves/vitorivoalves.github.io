@@ -31,7 +31,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261225p';
+  var KEY = 'estudos:v1', VER = '20261225q';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -172,7 +172,7 @@
         if (!d) return setApp('<p class="empty">Esta trilha ainda não está disponível.</p><p><a href="#/">Voltar</a></p>');
         var sub = h[2]; curTrack = d;
         if (!sub) return viewIntro(d);
-        if (sub !== 'fontes' && !enrolled(d.id) && !(window.Admin && window.Admin.isAdmin())) { location.replace('#/t/' + d.id); return; }
+        if (sub !== 'fontes' && !enrolled(d.id) && !(window.Admin && window.Admin.can('courses'))) { location.replace('#/t/' + d.id); return; }
         if (sub === 'links') return viewLinks(d);
         if (sub === 'lab') return viewLab(d, h[3]);
         if (sub === 'm' && h[3]) return viewChapter(d, h[3]);
