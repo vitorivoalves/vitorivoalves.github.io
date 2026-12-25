@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var cfg = window.FIREBASE_CONFIG;
-  var S = window.Sync = { enabled: !!cfg, user: null, status: '', merge: mergeTrack };
+  var S = window.Sync = { enabled: !!cfg, user: null, status: '', merge: mergeTrack, lib: function () { return lib(); } };
   var VERSION = '10.14.1', BASE = 'https://www.gstatic.com/firebasejs/' + VERSION + '/';
   var fb = null, timer = null, lastSent = {}, busy = false;
 
@@ -34,6 +34,20 @@
       if (!x || !y) { o.labs[l] = x || y; return; }
       o.labs[l] = (x.done && !y.done) ? x : (y.done && !x.done ? y : ((x.done || 0) <= (y.done || 0) ? x : y));
     });
+    /* recursos extras: cada chave é mesclada pelo carimbo de data mais recente (ou união) */
+    function newer(x, y) { return (y && (y.ts || y.t || 0) > ((x && (x.ts || x.t)) || 0)) ? y : (x || y); }
+    function mapMerge(ka, kb, pick) { var r = {}, kk; for (kk in (ka || {})) r[kk] = ka[kk]; for (kk in (kb || {})) r[kk] = (kk in r) ? pick(r[kk], kb[kk]) : kb[kk]; return r; }
+    if (a.last || b.last) o.last = newer(a.last, b.last);
+    if (a.plan || b.plan) o.plan = newer(a.plan, b.plan);
+    if (a.notes || b.notes) o.notes = mapMerge(a.notes, b.notes, newer);
+    if (a.fav || b.fav) o.fav = mapMerge(a.fav, b.fav, newer);
+    if (a.rev || b.rev) o.rev = mapMerge(a.rev, b.rev, newer);
+    if (a.days || b.days) o.days = mapMerge(a.days, b.days, function (x, y) { return { q: Math.max(x.q || 0, y.q || 0), u: Math.max(x.u || 0, y.u || 0) }; });
+    if (a.badges || b.badges) o.badges = mapMerge(a.badges, b.badges, function (x, y) { return Math.min(x, y); });
+    if (a.goal || b.goal) o.goal = newer(a.goal, b.goal);
+    if (a.lastTrack || b.lastTrack) o.lastTrack = newer(a.lastTrack, b.lastTrack);
+    if (a.own || b.own) o.own = mapMerge(a.own, b.own, newer);
+    if (a.cls || b.cls) o.cls = mapMerge(a.cls, b.cls, newer);
     return o;
   }
 
@@ -274,6 +288,10 @@
   function deleteAccount(L, pw) {
     var u = L.auth.currentUser, uid = u.uid, F = L.F;
     return reauth(L, pw).then(function () {
+      /* remove o resumo compartilhado em turmas das quais o aluno participa */
+      var gm = (localMem().tracks || {})._g, cls = (gm && gm.cls) || {};
+      return Promise.all(Object.keys(cls).map(function (c) { return F.deleteDoc(F.doc(L.db, 'classes', c, 'members', uid)).catch(function () {}); }));
+    }).then(function () {
       return F.getDocs(F.collection(L.db, 'users', uid, 'tracks'));
     }).then(function (snap) {
       var jobs = []; snap.forEach(function (d) { jobs.push(F.deleteDoc(d.ref || F.doc(L.db, 'users', uid, 'tracks', d.id))); });

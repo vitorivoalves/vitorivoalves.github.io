@@ -10,7 +10,7 @@
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
   ];
-  var KEY = 'estudos:v1', VER = '20261225e';
+  var KEY = 'estudos:v1', VER = '20261225f';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -59,7 +59,7 @@
     if (!mem.tracks) mem.tracks = {};
     return mem;
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* armazenamento indisponível */ } if (window.Sync && window.Sync.dirty) window.Sync.dirty(); }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* armazenamento indisponível */ } if (window.Extras) window.Extras.afterSave(); if (window.Sync && window.Sync.dirty) window.Sync.dirty(); }
   window.EstudosStore = { get: function () { return load(); }, replace: function (m) { mem = m; try { localStorage.setItem(KEY, JSON.stringify(mem)); } catch (e) { /* sem armazenamento */ } if (!run) route(); } };
   function ts(id) {
     var s = load();
@@ -72,6 +72,7 @@
     var t = ts(id), a = t.att[q.id] || (t.att[q.id] = { n: 0, c: 0, lo: 0, t: 0, h: [] });
     a.n++; if (ok) a.c++; a.lo = ok ? 1 : 0; a.t = Date.now(); a.h.push(ok ? 1 : 0); if (a.h.length > 6) a.h.shift();
     if (ms) a.ms = Math.round(ms);
+    if (window.Extras) window.Extras.onAnswer(id, q, ok);
   }
 
   /* ---------- dados ---------- */
@@ -138,6 +139,7 @@
     nav(h); curTrack = null; curH = h;
     if (!h.length) return viewHome();
     if (h[0] === 'relatorio') return viewGlobalReport();
+    if (window.Extras && h[0] !== 't' && window.Extras.route(h)) return;
     if (h[0] === 't' && h[1]) {
       return fetchTrack(h[1]).then(function (d) {
         if (!d) return setApp('<p class="empty">Esta trilha ainda não está disponível.</p><p><a href="#/">Voltar</a></p>');
@@ -154,6 +156,7 @@
         if (sub === 'erros') return startErrors(d);
         if (sub === 'relatorio') return viewReport(d);
         if (sub === 'fontes') return viewSources(d);
+        if (window.Extras && window.Extras.trackRoute(d, sub)) return;
         viewIntro(d);
       });
     }
@@ -189,7 +192,7 @@
     allTracks().then(function (list) {
       nav([]);
       var gr = window.Sync && window.Sync.greeting ? window.Sync.greeting() : '';
-      var html = '<h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p><div class="grid">';
+      var html = '<h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Trilhas</h2><div class="grid">';
       TRACKS.forEach(function (t) {
         var d = cache[t.id];
         if (!d) { html += '<div class="card"><h3>' + esc(navName(t.id, t.id)) + '</h3><p class="muted sm">Em preparação.</p></div>'; return; }
@@ -254,7 +257,7 @@
       h += '</li>';
     }
     h += item(base + '/sim', 'Simulado final', 'sim') + item(base + '/relatorio', 'Relatório de desempenho', 'relatorio');
-    h += '</ol><div class="tl-tools"><b class="muted sm">Ferramentas</b><a href="' + base + '/reforco">Treino dos pontos fracos</a><a href="' + base + '/erros">Caderno de erros</a><a href="' + base + '/fontes">Fontes e limites</a></div></div></aside>';
+    h += '</ol><div class="tl-tools"><b class="muted sm">Ferramentas</b><a href="' + base + '/reforco">Treino dos pontos fracos</a><a href="' + base + '/erros">Caderno de erros</a>' + (window.Extras ? window.Extras.toolLinks(d) : '') + '<a href="' + base + '/fontes">Fontes e limites</a></div></div></aside>';
     return h;
   }
   function nextUnit(d) { var t = ts(d.id); return meta[d.id].order.filter(function (u) { return !t.done[u]; })[0] || null; }
@@ -264,9 +267,10 @@
   /* ---------- introdução ---------- */
   function viewIntro(d) {
     var s = trackSummary(d), x = d.x || {}, intro = x.intro || {}, nu = nextUnit(d), t = ts(d.id);
+    if (t.last && meta[d.id].units[t.last.u] && !t.done[t.last.u]) nu = t.last.u;
     var mins = d.modules.reduce(function (a, mod) { return a + chapMinutes(mod); }, 0);
     var html = '<div class="crumbs"><a href="#/">Estudos</a> / ' + esc(navName(d.id)) + '</div><div class="hero"><span class="tag">' + esc(kindName(d.kind)) + '</span><h1>' + esc(d.title) + '</h1><p class="lead">' + esc(intro.about || d.subtitle || '') + '</p>' +
-      '<div class="row noprint"><a class="btn pri big" href="' + (nu ? '#/t/' + d.id + '/u/' + nu : '#/t/' + d.id + '/sim') + '">' + (s.done ? (nu ? 'Continuar o curso' : 'Fazer o simulado final') : 'Começar o curso') + '</a><a class="btn big" href="#/t/' + d.id + '/links">Links úteis</a></div></div>';
+      '<div class="row noprint"><a class="btn pri big" href="' + (nu ? '#/t/' + d.id + '/u/' + nu : '#/t/' + d.id + '/sim') + '">' + ((s.done || t.last) ? (nu ? 'Continuar o curso' : 'Fazer o simulado final') : 'Começar o curso') + '</a><a class="btn big" href="#/t/' + d.id + '/links">Links úteis</a></div></div>';
     html += '<div class="stat"><div><b>' + d.modules.length + '</b><span>capítulos</span></div><div><b>' + s.units + '</b><span>lições' + (mins ? ' · cerca de ' + fmtMin(mins) : '') + '</span></div><div><b>' + s.qs + '</b><span>questões no banco</span></div><div><b>' + pct(s.done, s.units) + '%</b><span>seu progresso</span></div></div>';
     if (d.labs && d.labs.length) html += '<div class="card" style="margin:1rem 0"><b>' + d.labs.length + ' laboratórios práticos</b><p class="sm muted" style="margin:.2rem 0 .6rem">Terminal Cisco IOS simulado no navegador, com tarefas verificadas automaticamente.</p><a class="btn" href="#/t/' + d.id + '/lab">Abrir laboratórios</a></div>';
     var obj = intro.objectives && intro.objectives.length ? intro.objectives : d.modules.map(function (mod) { return mod.title; });
@@ -377,8 +381,9 @@
       '<button id="mark" class="pri" type="button">' + (t.done[uid] ? 'Próxima: ' + nextLabel.toLowerCase() : 'Concluir e continuar') + '</button>' +
       (t.done[uid] ? '<button id="unmark" type="button" class="ghost">Desmarcar como concluída</button>' : '') + '</div>';
     setApp(html);
+    if (window.Extras) { window.Extras.onUnitView(d, u); window.Extras.unitTools(d, u); }
     document.getElementById('mark').addEventListener('click', function () {
-      if (!t.done[uid]) { t.done[uid] = Date.now(); save(); }
+      if (!t.done[uid]) { t.done[uid] = Date.now(); if (window.Extras) window.Extras.onUnitDone(); save(); }
       location.hash = nextHref;
     });
     var um = document.getElementById('unmark');
@@ -404,6 +409,7 @@
     });
     html += '<div class="row" style="margin-top:.6rem"><button type="button" class="pri chk-btn">Responder</button></div><div class="fb"></div>';
     box.innerHTML = html;
+    if (window.Extras) window.Extras.qInit(box, d, q);
     var btn = box.querySelector('.chk-btn');
     function sel() { return Array.prototype.map.call(box.querySelectorAll('input:checked'), function (x) { return +x.value; }); }
     Array.prototype.forEach.call(box.querySelectorAll('.opt'), function (l) { l.addEventListener('click', function () { if (!done) setTimeout(function () { Array.prototype.forEach.call(box.querySelectorAll('.opt'), function (x) { x.classList.toggle('sel', x.querySelector('input').checked); }); }, 0); }); });
@@ -417,6 +423,7 @@
       });
       btn.style.display = 'none';
       box.querySelector('.fb').innerHTML = '<div class="explain ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Correto.' : 'Incorreto.') + '</b> ' + safe(q.explain || '') + '</div>';
+      if (window.Extras) window.Extras.qAfter(box, d, q, ok, s);
       if (o.onAnswer) o.onAnswer(ok);
     });
     return box;
@@ -661,5 +668,6 @@
   });
   window.addEventListener('hashchange', route);
   window.addEventListener('beforeunload', function (e) { if (run) { e.preventDefault(); e.returnValue = ''; } });
+  window.EstudosCore = { ts: ts, save: save, meta: meta, cache: cache, TRACKS: TRACKS, esc: esc, pct: pct, setApp: setApp, navName: navName, fmtMin: fmtMin, fmtDate: fmtDate, safe: safe, sessionView: sessionView, download: download, modStats: modStats, trackSummary: trackSummary, rerender: route };
   allTracks().then(route);
 })();
