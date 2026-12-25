@@ -10,7 +10,7 @@
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
   ];
-  var KEY = 'estudos:v1', VER = '20261225k';
+  var KEY = 'estudos:v1', VER = '20261225l';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -140,6 +140,7 @@
     nav(h); curTrack = null; curH = h;
     if (!h.length) return viewHome();
     if (h[0] === 'relatorio') return viewGlobalReport();
+    if (h[0] === 'conta') { if (window.Sync && window.Sync.user && window.Sync.viewAccount) return window.Sync.viewAccount(setApp); return viewHome(); }
     if (window.Extras && h[0] !== 't' && window.Extras.route(h)) return;
     if (h[0] === 't' && h[1]) {
       return fetchTrack(h[1]).then(function (d) {

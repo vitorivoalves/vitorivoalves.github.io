@@ -237,7 +237,7 @@
   /* ---------- perfil e conta ---------- */
   function dispName() { var p = S.profile || {}; return (p.n || String((S.user && S.user.email) || '').split('@')[0] || '').trim(); }
   S.greeting = function () { return S.user ? dispName().split(' ')[0] : ''; };
-  S.refresh = function () { var h = location.hash; if (h === '' || h === '#' || h === '#/') window.dispatchEvent(new HashChangeEvent('hashchange')); };
+  S.refresh = function () { var h = location.hash; if (h === '' || h === '#' || h === '#/' || h === '#/conta') window.dispatchEvent(new HashChangeEvent('hashchange')); };
   /* ---------- nome e foto ---------- */
   function splitName(n) { var a = String(n || '').trim().replace(/\s+/g, ' ').split(' '); return { f: a[0] || '', l: a.slice(1).join(' ') }; }
   function nameOk(n) { var s = splitName(n); return s.f.length >= 2 && s.l.length >= 2 && String(n).trim().length <= 40; }
@@ -340,7 +340,7 @@
     if (!S.user) return;
     var b = el('button', { type: 'button', 'class': 'ghost acct-btn', id: 'acct-btn', 'aria-label': 'Minha conta' });
     b.appendChild(avatar(24)); b.appendChild(el('span', {}, 'Olá, ' + S.greeting()));
-    b.addEventListener('click', openDlg); host.appendChild(b);
+    b.addEventListener('click', function () { location.hash = '#/conta'; }); host.appendChild(b);
   }
   /* reduz a foto para 160x160 JPEG antes de guardar (sem enviar a imagem original) */
   function resizePhoto(file) {
@@ -384,61 +384,82 @@
       .then(function () { return F.deleteDoc(F.doc(L.db, 'users', uid, 'profile', 'main')); })
       .then(function () { return L.A.deleteUser(u); });
   }
-  function openDlg() {
-    var old = document.getElementById('acct-dlg'); if (old) old.remove();
-    if (!S.user) return;
-    var d = el('div', { id: 'acct-dlg', 'class': 'dlg', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'acct-t' });
-    function close() { d.remove(); }
-    var c = el('div', { 'class': 'dlg-in card acct' });
-    var dh = el('div', { 'class': 'dh' }); dh.appendChild(el('h3', { id: 'acct-t' }, 'Minha conta'));
-    var xb = el('button', { type: 'button', 'class': 'xbtn', 'aria-label': 'Fechar' }); xb.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'; xb.addEventListener('click', close); dh.appendChild(xb); c.appendChild(dh);
-    var top = el('div', { 'class': 'acct-top' }); var av = avatar(64); top.appendChild(av);
-    var who = el('div', {}); var u1 = el('div', {}); u1.appendChild(el('b', {}, dispName())); who.appendChild(u1); who.appendChild(el('div', { 'class': 'sm muted' }, S.user.email || '')); top.appendChild(who); c.appendChild(top);
+  /* ---------- página Minha conta (seções que expandem e recolhem) ---------- */
+  function section(acc, id, title, hint, open, cls) {
+    var d = el('details', { 'class': 'sec' + (cls ? ' ' + cls : ''), id: 'sec-' + id });
+    if (open) d.setAttribute('open', '');
+    var sm = el('summary', {}); sm.appendChild(el('span', {}, title)); if (hint) sm.appendChild(el('span', { 'class': 'sm muted hint' }, hint)); d.appendChild(sm);
+    var body = el('div', { 'class': 'sec-b' }); d.appendChild(body);
     var msg = el('p', { 'class': 'sm', role: 'status', 'aria-live': 'polite' }); msg.style.minHeight = '1.3em';
     function say(t, ok) { msg.style.color = ok ? 'var(--ok)' : 'var(--bad)'; msg.textContent = t || ''; }
+    d.addEventListener('toggle', function () { if (d.open) Array.prototype.forEach.call(acc.querySelectorAll('details.sec[open]'), function (o) { if (o !== d) o.removeAttribute('open'); }); });
+    acc.appendChild(d); return { d: d, body: body, msg: msg, say: say };
+  }
+  S.viewAccount = function (setApp, openId) {
+    if (!S.user) { location.hash = '#/'; return; }
+    setApp('', true);
+    var app = document.getElementById('app'), root = el('div', { 'class': 'acct-pg' });
+    var cr = el('div', { 'class': 'crumbs' }); var home = el('a', { href: '#/' }, 'Estudos'); cr.appendChild(home); cr.appendChild(document.createTextNode(' / Minha conta')); root.appendChild(cr);
+    root.appendChild(el('h1', {}, 'Minha conta'));
+    var top = el('div', { 'class': 'acct-top card' }); top.appendChild(avatar(64));
+    var who = el('div', {}); who.appendChild(el('b', {}, dispName())); who.appendChild(el('div', { 'class': 'sm muted' }, S.user.email || '')); top.appendChild(who); root.appendChild(top);
+    var acc = el('div', { 'class': 'acc' }); root.appendChild(acc);
+
+    /* Perfil */
+    var P = section(acc, 'perfil', 'Perfil', 'Nome e foto', openId ? openId === 'perfil' : true);
     var sp = splitName(dispName()), two = el('div', { 'class': 'two' });
     var fn = field('p-f1', 'Nome', 'text', 'given-name', { maxlength: '30' }), ln = field('p-f2', 'Sobrenome', 'text', 'family-name', { maxlength: '30' });
-    fn.querySelector('input').value = sp.f; ln.querySelector('input').value = sp.l; two.appendChild(fn); two.appendChild(ln); c.appendChild(two);
-    var pk = picker(validPhoto((S.profile || {}).p) || preset((S.profile || {}).p) ? S.profile.p : '', function () { return fn.querySelector('input').value; }, say);
-    c.appendChild(el('p', { 'class': 'lbl2' }, 'Foto de perfil')); c.appendChild(pk.node);
-    var row = el('div', { 'class': 'row' });
+    fn.querySelector('input').value = sp.f; ln.querySelector('input').value = sp.l; two.appendChild(fn); two.appendChild(ln); P.body.appendChild(two);
+    var pk = picker(validPhoto((S.profile || {}).p) || preset((S.profile || {}).p) ? S.profile.p : '', function () { return fn.querySelector('input').value; }, P.say);
+    P.body.appendChild(el('p', { 'class': 'lbl2' }, 'Foto de perfil')); P.body.appendChild(pk.node);
     var sv = el('button', { type: 'button', 'class': 'pri' }, 'Salvar perfil');
     sv.addEventListener('click', function () {
       var n = joinName(fn.querySelector('input').value, ln.querySelector('input').value);
-      if (!nameOk(n)) { say(n.length > 40 ? 'Nome e sobrenome somam mais de 40 caracteres. Use só o último sobrenome.' : 'Informe nome e sobrenome (mínimo de 2 letras cada).'); return; }
-      say('Salvando...', true); saveProfile({ n: n, p: pk.get() }).then(function () { close(); openDlg(); }, function () { say('Não foi possível salvar.'); });
+      if (!nameOk(n)) { P.say(n.length > 40 ? 'Nome e sobrenome somam mais de 40 caracteres. Use só o último sobrenome.' : 'Informe nome e sobrenome (mínimo de 2 letras cada).'); return; }
+      P.say('Salvando...', true); saveProfile({ n: n, p: pk.get() }).then(function () { S.flash = 'Perfil salvo.'; P.say('Perfil salvo.', true); }, function () { P.say('Não foi possível salvar.'); });
     });
-    row.appendChild(sv); c.appendChild(row);
-    c.appendChild(msg);
-    c.appendChild(el('hr', { 'class': 'sepl' }));
-    var st = el('p', { 'class': 'sm muted', id: 'acct-st' }, S.status || ''); c.appendChild(st);
-    var r2 = el('div', { 'class': 'row' });
+    var r1 = el('div', { 'class': 'row' }); r1.appendChild(sv); P.body.appendChild(r1); P.body.appendChild(P.msg);
+
+    /* Sincronização */
+    var Y = section(acc, 'sync', 'Sincronização', 'Progresso em todos os aparelhos', openId === 'sync');
+    Y.body.appendChild(el('p', { 'class': 'sm' }, 'Seu progresso, notas, favoritos e metas ficam guardados na sua conta e voltam quando você entra em outro aparelho.'));
+    Y.body.appendChild(el('p', { 'class': 'sm muted', id: 'acct-st' }, S.status || ''));
     var sy = el('button', { type: 'button' }, 'Sincronizar agora'); sy.addEventListener('click', function () { setStatus('Sincronizando...'); pull().catch(function () { setStatus('Falha ao sincronizar.'); }); });
-    r2.appendChild(sy);
-    if (isPasswordUser(S.user)) { var pr = el('button', { type: 'button' }, 'Alterar senha por e-mail'); pr.addEventListener('click', function () { lib().then(function (L) { return L.A.sendPasswordResetEmail(L.auth, S.user.email); }).then(function () { say('Enviamos um link para ' + S.user.email + '.', true); }, function () { say('Não foi possível enviar o e-mail.'); }); }); r2.appendChild(pr); }
-    var so = el('button', { type: 'button' }, 'Sair'); so.addEventListener('click', function () { setStatus('Saindo...'); signOut(); }); r2.appendChild(so);
-    c.appendChild(r2);
-    var pv = el('p', { 'class': 'sm' }); var al = el('a', { href: 'privacidade.html', target: '_blank', rel: 'noopener' }, 'Política de privacidade'); pv.appendChild(al); c.appendChild(pv);
-    c.appendChild(el('hr', { 'class': 'sepl' }));
-    var dz = el('details', { 'class': 'danger' }); dz.appendChild(el('summary', {}, 'Excluir minha conta'));
-    dz.appendChild(el('p', { 'class': 'sm' }, 'Apaga seu perfil, foto e progresso. Não dá para desfazer.'));
-    var cf = el('div', { 'class': 'field' }); cf.appendChild(el('label', { 'for': 'p-c' }, 'Digite seu e-mail (' + S.user.email + ') para confirmar')); var ci = el('input', { id: 'p-c', type: 'text', autocomplete: 'off', autocapitalize: 'none' }); cf.appendChild(ci); dz.appendChild(cf);
+    var r2 = el('div', { 'class': 'row' }); r2.appendChild(sy); Y.body.appendChild(r2);
+
+    /* Segurança */
+    var G = section(acc, 'seg', 'Segurança', 'Senha e sessão', openId === 'seg');
+    G.body.appendChild(el('p', { 'class': 'sm' }, 'Entrada com ' + (isPasswordUser(S.user) ? 'e-mail e senha' : 'conta Google') + ': ' + (S.user.email || '') + '.'));
+    var r3 = el('div', { 'class': 'row' });
+    if (isPasswordUser(S.user)) { var pr = el('button', { type: 'button' }, 'Alterar senha por e-mail'); pr.addEventListener('click', function () { lib().then(function (L) { return L.A.sendPasswordResetEmail(L.auth, S.user.email); }).then(function () { G.say('Enviamos um link para ' + S.user.email + '.', true); }, function () { G.say('Não foi possível enviar o e-mail.'); }); }); r3.appendChild(pr); }
+    var so = el('button', { type: 'button' }, 'Sair deste aparelho'); so.addEventListener('click', function () { setStatus('Saindo...'); signOut(); }); r3.appendChild(so);
+    G.body.appendChild(r3); G.body.appendChild(G.msg);
+
+    /* Privacidade */
+    var V = section(acc, 'priv', 'Privacidade e dados', 'Seus direitos (LGPD)', openId === 'priv');
+    V.body.appendChild(el('p', { 'class': 'sm' }, 'Guardamos apenas o que a conta precisa: e-mail, nome, foto ou ícone e o seu progresso. Nada é vendido ou usado para publicidade.'));
+    var pv = el('p', { 'class': 'sm' }); pv.appendChild(el('a', { href: 'privacidade.html', target: '_blank', rel: 'noopener' }, 'Ler a política de privacidade')); V.body.appendChild(pv);
+
+    /* Excluir conta */
+    var D = section(acc, 'del', 'Excluir minha conta', 'Ação definitiva', openId === 'del', 'danger');
+    D.body.appendChild(el('p', { 'class': 'sm' }, 'Apaga seu perfil, foto e progresso. Não dá para desfazer.'));
+    var cf = el('div', { 'class': 'field' }); cf.appendChild(el('label', { 'for': 'p-c' }, 'Digite seu e-mail (' + S.user.email + ') para confirmar')); var ci = el('input', { id: 'p-c', type: 'text', autocomplete: 'off', autocapitalize: 'none' }); cf.appendChild(ci); D.body.appendChild(cf);
     var pwi = null;
-    if (isPasswordUser(S.user)) { var pf = el('div', { 'class': 'field' }); pf.appendChild(el('label', { 'for': 'p-pw' }, 'Senha atual')); pwi = el('input', { id: 'p-pw', type: 'password', autocomplete: 'current-password' }); pf.appendChild(pwi); dz.appendChild(pf); }
-    else dz.appendChild(el('p', { 'class': 'sm muted' }, 'Você confirmará com sua conta Google em uma janela.'));
+    if (isPasswordUser(S.user)) { var pf = el('div', { 'class': 'field' }); pf.appendChild(el('label', { 'for': 'p-pw' }, 'Senha atual')); pwi = el('input', { id: 'p-pw', type: 'password', autocomplete: 'current-password' }); pf.appendChild(pwi); D.body.appendChild(pf); }
+    else D.body.appendChild(el('p', { 'class': 'sm muted' }, 'Você confirmará com sua conta Google em uma janela.'));
     var del = el('button', { type: 'button', 'class': 'danger-btn' }, 'Excluir conta definitivamente');
     del.addEventListener('click', function () {
-      if (ci.value.trim().toLowerCase() !== String(S.user.email || '').toLowerCase()) { say('O e-mail digitado não confere.'); return; }
-      if (pwi && !pwi.value) { say('Digite a senha atual.'); return; }
-      del.disabled = true; say('Excluindo...', true);
-      lib().then(function (L) { return deleteAccount(L, pwi ? pwi.value : null); }).then(function () { wipeLocal(); location.reload(); }, function (e) { del.disabled = false; say(e && e.code ? errText(e) : 'Não foi possível excluir. Tente sair e entrar novamente.'); });
+      if (ci.value.trim().toLowerCase() !== String(S.user.email || '').toLowerCase()) { D.say('O e-mail digitado não confere.'); return; }
+      if (pwi && !pwi.value) { D.say('Digite a senha atual.'); return; }
+      del.disabled = true; D.say('Excluindo...', true);
+      lib().then(function (L) { return deleteAccount(L, pwi ? pwi.value : null); }).then(function () { wipeLocal(); location.hash = '#/'; location.reload(); }, function (e) { del.disabled = false; D.say(e && e.code ? errText(e) : 'Não foi possível excluir. Tente sair e entrar novamente.'); });
     });
-    dz.appendChild(del); c.appendChild(dz);
-    d.appendChild(c);
-    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-    d.addEventListener('click', function (e) { if (e.target === d) close(); });
-    document.body.appendChild(d); fn.querySelector('input').focus();
-  }
+    D.body.appendChild(del); D.body.appendChild(D.msg);
+
+    app.appendChild(root);
+    if (S.flash) { P.say(S.flash, true); S.flash = ''; }
+    var f = openId ? null : fn.querySelector('input'); if (f && window.matchMedia && !window.matchMedia('(pointer:coarse)').matches) f.focus();
+  };
 
   if (S.enabled) {
     lock();
