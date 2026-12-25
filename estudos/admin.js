@@ -247,6 +247,28 @@
   function secUsers(acc) {
     var Sx = S.section(acc, 'usuarios', 'Usuários', 'Contas, inscrições e bloqueio', false), out = mk('div', {}), blocked = {}, rows = [];
     Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Mostra nome, e-mail, datas, cursos e lições concluídas. Anotações, respostas e fotos não são lidas. Bloquear impede a conta de ler e gravar dados no Estudos; excluir o login ou redefinir senha continua sendo feito no console do Firebase (Authentication).'));
+    var inv = mk('div', { 'class': 'card' }); inv.appendChild(mk('h3', {}, 'Adicionar usuário'));
+    inv.appendChild(mk('p', { 'class': 'sm muted' }, 'Cria a conta com uma senha aleatória que ninguém vê e envia ao e-mail um link para a pessoa definir a própria senha. O nome e a foto ela preenche no primeiro acesso. Você continua conectado.'));
+    var ie = S.field('u-new', 'E-mail da nova conta', 'email', 'off', { maxlength: '120' });
+    inv.appendChild(ie); var ib = mk('button', { type: 'button', 'class': 'pri' }, 'Criar conta e enviar convite'); inv.appendChild(ib); var imsg = mk('p', { 'class': 'sm', role: 'status' }); inv.appendChild(imsg);
+    function iSay(t, ok) { imsg.style.color = ok ? 'var(--ok)' : 'var(--bad)'; imsg.textContent = t; }
+    function rnd() { var a = new Uint8Array(24); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return x.toString(16).padStart(2, '0'); }).join('') + 'Aa1!'; }
+    ib.addEventListener('click', function () {
+      var em = ie.querySelector('input').value.trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em) || em.length > 120) { iSay('Informe um e-mail válido.'); return; }
+      ib.disabled = true; iSay('Criando a conta...', true);
+      var app2 = (L.M.getApps().filter(function (x) { return x.name === 'convite'; })[0]) || L.M.initializeApp(L.app.options, 'convite');
+      var a2 = L.A.getAuth(app2);
+      L.A.createUserWithEmailAndPassword(a2, em, rnd()).then(function () {
+        return L.A.sendPasswordResetEmail(a2, em);
+      }).then(function () {
+        iSay('Conta criada. Enviamos para ' + em + ' o link para definir a senha. A pessoa aparece na lista depois do primeiro acesso.', true); ie.querySelector('input').value = '';
+      }, function (e) {
+        var c = e && e.code || '';
+        iSay(c === 'auth/email-already-in-use' ? 'Já existe uma conta com esse e-mail.' : c === 'auth/invalid-email' ? 'E-mail inválido.' : c === 'auth/operation-not-allowed' ? 'Cadastro por e-mail e senha está desativado no Firebase.' : 'Não foi possível criar a conta. Tente novamente.');
+      }).then(function () { return L.A.signOut(a2).catch(function () {}); }).then(function () { ib.disabled = false; });
+    });
+    Sx.body.appendChild(inv);
     var q = S.field('u-q', 'Buscar por nome ou e-mail', 'search', 'off', { maxlength: '60' }); q.querySelector('input').removeAttribute('required'); Sx.body.appendChild(q);
     Sx.body.appendChild(out);
     function fmt(t) { return t ? new Date(t).toLocaleDateString('pt-BR') : '-'; }

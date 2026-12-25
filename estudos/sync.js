@@ -55,7 +55,7 @@
     if (fb) return fb;
     fb = Promise.all([import(BASE + 'firebase-app.js'), import(BASE + 'firebase-auth.js'), import(BASE + 'firebase-firestore.js')]).then(function (m) {
       var app = m[0].initializeApp(cfg);
-      return { A: m[1], F: m[2], auth: m[1].getAuth(app), db: m[2].getFirestore(app) };
+      return { M: m[0], app: app, A: m[1], F: m[2], auth: m[1].getAuth(app), db: m[2].getFirestore(app) };
     });
     fb.catch(function () { fb = null; });
     return fb;
