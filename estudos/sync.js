@@ -45,6 +45,7 @@
     if (a.days || b.days) o.days = mapMerge(a.days, b.days, function (x, y) { return { q: Math.max(x.q || 0, y.q || 0), u: Math.max(x.u || 0, y.u || 0) }; });
     if (a.badges || b.badges) o.badges = mapMerge(a.badges, b.badges, function (x, y) { return Math.min(x, y); });
     if (a.goal || b.goal) o.goal = newer(a.goal, b.goal);
+    if (a.enr || b.enr) o.enr = mapMerge(a.enr, b.enr, newer);
     if (a.lastTrack || b.lastTrack) o.lastTrack = newer(a.lastTrack, b.lastTrack);
     return o;
   }
@@ -113,7 +114,7 @@
   function ensureProfile(L, user) {
     var dn = String(user.displayName || '').trim().replace(/\s+/g, ' ').slice(0, 40) || String(user.email || '').split('@')[0].slice(0, 40) || 'estudante';
     var p = { c: Date.now(), n: dn, p: '', la: Date.now() };
-    return L.F.setDoc(L.F.doc(L.db, 'users', user.uid, 'profile', 'main'), p).then(function () { S.firstLogin = true; return p; });
+    return L.F.setDoc(L.F.doc(L.db, 'users', user.uid, 'profile', 'main'), p).then(function () { S.firstLogin = true; if (window.Admin) { window.Admin.start(L, user); window.Admin.count('g', 'users'); } return p; });
   }
   function isPasswordUser(u) { return (u.providerData || []).some(function (p) { return p.providerId === 'password'; }); }
 
@@ -228,6 +229,7 @@
         return p;
       }).then(function (p) {
         S.user = u; S.profile = p; unlock(); widget(); S.refresh(); bindUser(u.uid);
+        if (window.Admin) window.Admin.start(L, u);
         if (!p.la || Date.now() - p.la > 864e5) { p.la = Date.now(); L.F.updateDoc(L.F.doc(L.db, 'users', u.uid, 'profile', 'main'), { la: p.la }).catch(function () {}); }
         setStatus('Sincronizando...'); pull().catch(function () { setStatus('Falha ao sincronizar.'); });
       });
@@ -395,6 +397,7 @@
     d.addEventListener('toggle', function () { if (d.open) Array.prototype.forEach.call(acc.querySelectorAll('details.sec[open]'), function (o) { if (o !== d) o.removeAttribute('open'); }); });
     acc.appendChild(d); return { d: d, body: body, msg: msg, say: say };
   }
+  S.section = section; S.el = el; S.field = field;
   S.viewAccount = function (setApp, openId) {
     if (!S.user) { location.hash = '#/'; return; }
     setApp('', true);

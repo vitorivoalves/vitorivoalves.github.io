@@ -13,7 +13,7 @@
   function g() { return C.ts(G); }
   function pad(n) { return ('0' + n).slice(-2); }
   function dkey(t) { var d = new Date(t || Date.now()); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function tracks() { return C.TRACKS.map(function (t) { return C.cache[t.id]; }).filter(Boolean); }
+  function tracks() { return C.mine().map(function (t) { return C.cache[t.id]; }).filter(Boolean); }
   function plain(html) { return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function A(href, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + href + '">' + text + '</a>'; }

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="estudos.css?v=20261225l">
+<link rel="stylesheet" href="estudos.css?v=20261225m">
 </head>
 <body>
 <script>try{if(sessionStorage.getItem('vig')){sessionStorage.removeItem('vig');document.write('<div class="vignette is-on boot" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg></div>');}}catch(e){}</script>
@@ -31,6 +31,8 @@
 <tr><td>Nome e sobrenome (obrigatórios) e foto ou ícone (opcionais)</td><td>Identificar você na plataforma e personalizar a tela ("Olá, ..."), e futuramente emitir certificados em seu nome</td><td>Firestore. A foto é reduzida para 160 x 160 pixels e guardada só neste formato; um ícone pronto guarda apenas o seu código</td></tr>
 <tr><td>Progresso de estudo (lições, provas, simulados, laboratórios)</td><td>Salvar e sincronizar seu andamento entre dispositivos</td><td>Firestore e, temporariamente, no navegador</td></tr>
 <tr><td>Anotações, favoritos, metas, selos e plano de estudo</td><td>Personalizar o estudo e lembrar o que você marcou</td><td>Firestore, junto com o progresso, e no navegador. Fica só na sua conta</td></tr>
+<tr><td>Inscrições nos cursos</td><td>Mostrar em Meus cursos apenas os cursos em que você se inscreveu</td><td>Firestore, junto com o progresso. Fica só na sua conta</td></tr>
+<tr><td>Contadores de uso (sem identificação)</td><td>Saber quantas contas existem e quantas inscrições, acessos e conclusões cada curso tem. O contador soma um número; não guarda quem fez a ação</td><td>Firestore, em documentos agregados que só o administrador lê</td></tr>
 <tr><td>Data do último acesso</td><td>Aplicar o prazo de retenção da seção 4</td><td>Firestore</td></tr>
 <tr><td>Dados de login com Google (nome e e-mail)</td><td>Entrar sem criar senha</td><td>Google e Firebase Authentication</td></tr>
 </tbody></table>

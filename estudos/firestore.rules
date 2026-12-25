@@ -25,6 +25,57 @@ service cloud.firestore {
         && request.resource.data.p is string && request.resource.data.p.size() < 400000;
     }
 
+    // Administradores: o documento admins/<uid> é criado só pelo console do Firebase.
+    function isAdmin() { return signed() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    match /admins/{uid} {
+      allow get: if signed() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // Aviso no topo do Estudos: todos leem, só admin grava.
+    match /config/{doc} {
+      allow read: if signed();
+      allow write: if isAdmin() && doc == 'notice'
+        && request.resource.data.keys().hasOnly(['on', 'k', 't', 'l', 'u'])
+        && request.resource.data.t is string && request.resource.data.t.size() <= 300
+        && request.resource.data.l is string && request.resource.data.l.size() <= 300;
+    }
+
+    // Catálogo (título, ordem, capa, visibilidade) e conteúdo dos cursos criados no painel.
+    match /catalog/{id} {
+      allow read: if signed();
+      allow write: if isAdmin() && id.matches('^[a-z0-9-]{3,30}$')
+        && request.resource.data.keys().hasOnly(['t', 's', 'a', 'k', 'o', 'h', 'c', 'n', 'u'])
+        && (!('t' in request.resource.data) || (request.resource.data.t is string && request.resource.data.t.size() <= 80))
+        && (!('s' in request.resource.data) || (request.resource.data.s is string && request.resource.data.s.size() <= 200))
+        && (!('a' in request.resource.data) || (request.resource.data.a is string && request.resource.data.a.size() <= 20));
+    }
+    match /courses/{id} {
+      allow read: if signed();
+      allow write: if isAdmin() && id.matches('^[a-z0-9-]{3,30}$')
+        && request.resource.data.keys().hasOnly(['j', 'u'])
+        && request.resource.data.j is string && request.resource.data.j.size() < 900000;
+    }
+
+    // Estatísticas anônimas: qualquer conta só soma 1 a um contador; só admin lê ou zera.
+    match /stats/{doc} {
+      function bumped(k) { return !(k in request.resource.data.diff(resource.data).affectedKeys()) || request.resource.data[k] == resource.data[k] + 1; }
+      allow read: if isAdmin();
+      allow write: if isAdmin();
+      allow create: if signed() && doc.matches('^(g|t_[a-z0-9-]{3,30})$')
+        && request.resource.data.keys().hasOnly(['users', 'views', 'enr', 'units', 'done'])
+        && request.resource.data.keys().size() == 1
+        && (!('users' in request.resource.data) || request.resource.data.users == 1)
+        && (!('views' in request.resource.data) || request.resource.data.views == 1)
+        && (!('enr' in request.resource.data) || request.resource.data.enr == 1)
+        && (!('units' in request.resource.data) || request.resource.data.units == 1)
+        && (!('done' in request.resource.data) || request.resource.data.done == 1);
+      allow update: if signed() && doc.matches('^(g|t_[a-z0-9-]{3,30})$')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['users', 'views', 'enr', 'units', 'done'])
+        && request.resource.data.diff(resource.data).affectedKeys().size() == 1
+        && bumped('users') && bumped('views') && bumped('enr') && bumped('units') && bumped('done');
+    }
+
     // Legado: nomes de usuário não são mais usados; só permite apagar o próprio registro.
     match /usernames/{name} {
       allow read, create, update: if false;
