@@ -341,3 +341,25 @@ html.locked body{padding:0!important;margin:0}
 .xbtn{flex:none;width:44px;height:44px;padding:0;display:inline-grid;place-items:center;border-radius:50%;background:transparent;border:1px solid var(--line);color:var(--text);cursor:pointer}
 .xbtn:hover{background:var(--surface2)}
 .xbtn:focus-visible{outline:2px solid var(--focus,var(--text));outline-offset:2px}
+
+/* Minha conta: seções que expandem e recolhem */
+.acct-pg{max-width:640px}
+.acct-pg .acct-top{display:flex;align-items:center;gap:.9rem;margin:.6rem 0 1rem}
+.acc{display:grid;gap:.6rem}
+details.sec{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;min-height:48px;font-weight:600;border-radius:12px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .hint{margin-left:auto;font-weight:400}
+details.sec>summary::after{content:"";flex:none;width:.55rem;height:.55rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s ease;margin:0 .2rem 0 .3rem}
+details.sec[open]>summary::after{transform:rotate(-135deg)}
+details.sec>summary:focus-visible{outline:2px solid var(--focus,var(--text));outline-offset:2px}
+details.sec[open]>summary{border-bottom:1px solid var(--line);border-radius:12px 12px 0 0}
+details.sec .sec-b{padding:1rem;animation:pg-fade .2s ease both}
+details.sec.danger>summary{color:var(--bad)}
+@media (max-width:480px){details.sec>summary .hint{display:none}details.sec>summary::after{margin-left:auto}}
+details.sec .field{margin-bottom:.7rem}
+details.sec .field label{display:block;margin-bottom:.3rem;font-weight:600;font-size:.9rem}
+details.sec .field input{font:inherit;width:100%;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:.6rem .7rem;min-height:44px}
+details.sec .field input:focus-visible{outline:2px solid var(--focus,var(--text));outline-offset:2px}
+details.sec .pk-grid{max-width:340px}
+details.sec .danger-btn{min-height:44px}
