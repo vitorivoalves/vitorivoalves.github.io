@@ -140,11 +140,13 @@
     lock();
     var g = document.getElementById('gate'); if (g) g.remove();
     g = el('div', { id: 'gate', 'class': 'gate' });
-    var c = el('div', { 'class': 'gate-in card', role: 'main' });
-    c.appendChild(el('h1', { 'class': 'gate-t' }, 'Estudos'));
+    var outer = el('div', { 'class': 'gate-in', role: 'main' });
+    var logo = el('div', { 'class': 'gate-logo', 'aria-hidden': 'true' }, 'E'); outer.appendChild(logo);
+    outer.appendChild(el('h1', { 'class': 'gate-t' }, view === 'new' ? 'Criar sua conta' : (view === 'login' ? 'Entrar no Estudos' : 'Estudos')));
+    var c = el('div', { 'class': 'gate-box' }); outer.appendChild(c);
     var msg = el('p', { 'class': 'sm', role: 'alert', 'aria-live': 'polite', id: 'g-m' }); msg.style.minHeight = '1.3em';
     function say(t, ok) { var m = document.getElementById('g-m') || msg; m.style.color = ok ? 'var(--ok)' : 'var(--bad)'; m.textContent = t || ''; }
-    function busyBtns(b) { Array.prototype.forEach.call(c.querySelectorAll('button'), function (x) { x.disabled = b; }); }
+    function busyBtns(b) { Array.prototype.forEach.call(outer.querySelectorAll('button'), function (x) { x.disabled = b; }); }
     function act(fn) {
       say('Aguarde...', true); (document.getElementById('g-m') || msg).style.color = 'var(--muted)'; busyBtns(true);
       return lib().then(fn).then(function () { busyBtns(false); }, function (e) { busyBtns(false); say(e && e.code ? errText(e) : 'Não foi possível carregar o serviço de login. Verifique a conexão.'); });
@@ -154,24 +156,19 @@
     function sep() { return el('p', { 'class': 'sep sm muted' }, 'ou'); }
 
     if (view === 'login' || view === 'new') {
-      var tabs = el('div', { 'class': 'tabs', role: 'tablist' });
-      [['login', 'Entrar'], ['new', 'Criar conta']].forEach(function (t) {
-        var b = el('button', { type: 'button', role: 'tab', 'aria-selected': view === t[0] ? 'true' : 'false', 'class': view === t[0] ? 'on' : '' }, t[1]);
-        b.addEventListener('click', function () { gate(t[0]); }); tabs.appendChild(b);
-      });
-      c.appendChild(tabs);
       var f = el('form', { novalidate: 'novalidate' });
       if (view === 'login') {
         f.appendChild(field('g-u', 'E-mail', 'email', 'username'));
-        f.appendChild(pwField('g-p', 'Senha', 'current-password'));
+        var pf = pwField('g-p', 'Senha', 'current-password');
+        var rs = el('button', { type: 'button', 'class': 'linkbtn sm' }, 'Esqueceu a senha?');
+        pf.insertBefore(rs, pf.firstChild.nextSibling); pf.firstChild.classList.add('lbl'); rs.classList.add('forgot');
+        f.appendChild(pf);
         f.appendChild(msg);
         f.appendChild(el('button', { type: 'submit', 'class': 'pri full' }, 'Entrar'));
-        var rs = el('button', { type: 'button', 'class': 'ghost sm' }, 'Esqueci a senha'); rs.style.marginTop = '.6rem';
         rs.addEventListener('click', function () {
           var v = f.querySelector('#g-u').value.trim(); if (!v) { say('Digite seu e-mail.'); return; }
           act(function (L) { return L.A.sendPasswordResetEmail(L.auth, v).catch(function () {}); }).then(function () { say('Se a conta existir, enviamos um link para redefinir a senha.', true); });
         });
-        f.appendChild(rs);
         f.addEventListener('submit', function (ev) {
           ev.preventDefault(); var v = f.querySelector('#g-u').value.trim(), p = f.querySelector('#g-p').value;
           if (!v || !p) { say('Preencha e-mail e senha.'); return; }
@@ -192,7 +189,10 @@
         });
       }
       c.appendChild(f);
-      if (view === 'login' || view === 'new') { c.appendChild(sep()); c.appendChild(gbtn(view === 'new' ? 'Cadastrar com Google' : 'Entrar com Google')); }
+      c.appendChild(sep()); c.appendChild(gbtn(view === 'new' ? 'Cadastrar com Google' : 'Continuar com Google'));
+      var alt = el('div', { 'class': 'gate-alt' }), lk = el('button', { type: 'button', 'class': 'linkbtn' }, view === 'new' ? 'Entrar' : 'Criar uma conta');
+      lk.addEventListener('click', function () { gate(view === 'new' ? 'login' : 'new'); });
+      alt.appendChild(document.createTextNode(view === 'new' ? 'Já tem uma conta? ' : 'Novo por aqui? ')); alt.appendChild(lk); outer.appendChild(alt);
     } else if (view === 'verify') {
       c.appendChild(el('h2', { 'class': 'gate-h' }, 'Confirme seu e-mail'));
       var p1 = el('p', { 'class': 'sm' }); p1.textContent = 'Enviamos um link de confirmação para ' + (note || '') + '. Abra o link e depois clique em Já confirmei.'; c.appendChild(p1);
@@ -207,8 +207,8 @@
       c.appendChild(el('p', {}, 'Não foi possível carregar o serviço de login. Verifique a conexão e tente de novo.'));
       var rt = el('button', { type: 'button', 'class': 'pri full' }, 'Tentar de novo'); rt.addEventListener('click', function () { location.reload(); }); c.appendChild(rt);
     }
-    var fo = el('p', { 'class': 'sm muted gate-foot' }); var pa = el('a', { href: 'privacidade.html', target: '_blank', rel: 'noopener' }, 'Política de privacidade'); fo.appendChild(pa); c.appendChild(fo);
-    g.appendChild(c); document.body.appendChild(g);
+    var fo = el('p', { 'class': 'sm muted gate-foot' }); var pa = el('a', { href: 'privacidade.html', target: '_blank', rel: 'noopener' }, 'Política de privacidade'); fo.appendChild(pa);
+    outer.appendChild(fo); g.appendChild(outer); document.body.appendChild(g);
     var first = c.querySelector('input'); if (first) first.focus();
   }
 
