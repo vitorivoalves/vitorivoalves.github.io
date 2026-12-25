@@ -135,6 +135,7 @@
     var cr = mk('div', { 'class': 'crumbs' }); cr.appendChild(mk('a', { href: '#/' }, 'Estudos')); cr.appendChild(document.createTextNode(' / Administração')); root.appendChild(cr);
     root.appendChild(mk('h1', {}, 'Administração'));
     root.appendChild(mk('p', { 'class': 'sm muted' }, 'Sua função: ' + ROLES[adm] + '. Você vê só as seções permitidas para ela. Alterações valem para todos os usuários.'));
+    root.appendChild(mk('p', { 'class': 'sm' })).appendChild(mk('a', { href: 'doc/' }, 'Documentação técnica do Estudos'));
     var acc = mk('div', { 'class': 'acc' }); root.appendChild(acc);
     if (can('notice')) secNotice(acc); if (can('catalog')) secCatalog(acc); if (can('courses')) secCourses(acc); if (can('stats')) secStats(acc); if (can('users')) secUsers(acc);
     app.appendChild(root);
