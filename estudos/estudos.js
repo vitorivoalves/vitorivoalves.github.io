@@ -10,7 +10,7 @@
     { id: 'az104', file: 'data/az104.json' },
     { id: 'ingles', file: 'data/ingles.json' }
   ];
-  var KEY = 'estudos:v1';
+  var KEY = 'estudos:v1', VER = '20261224b';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -78,10 +78,10 @@
     if (id in cache) return Promise.resolve(cache[id]);
     var f = TRACKS.filter(function (t) { return t.id === id; })[0];
     if (!f) return Promise.resolve(null);
-    return fetch(f.file).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-      return fetch('data/meta-' + id + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (x) {
+    return fetch(f.file + '?v=' + VER).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      return fetch('data/meta-' + id + '.json?v=' + VER).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (x) {
         d.x = x || {};
-        return fetch('data/labs-' + id + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (lb) {
+        return fetch('data/labs-' + id + '.json?v=' + VER).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (lb) {
           if (lb && lb.length) d.labs = lb; cache[id] = d; index(d); return d;
         });
       });
