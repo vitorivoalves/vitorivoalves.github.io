@@ -1,5 +1,5 @@
 /* Login obrigatório (e-mail/senha ou Google) e sincronização do progresso com Firebase (Auth + Firestore).
-   O usuário (username) é a chave única da conta: usernames/{usuario} aponta para o uid.
+   A conta é identificada pelo e-mail (único no Firebase Authentication); os dados ficam em users/{uid}.
    Local primeiro: o progresso é gravado no navegador e mesclado com a nuvem. */
 (function () {
   'use strict';
@@ -56,8 +56,7 @@
     'auth/popup-closed-by-user': 'Login com Google cancelado.', 'auth/cancelled-popup-request': 'Login com Google cancelado.', 'auth/popup-blocked': 'O navegador bloqueou a janela do Google. Libere pop-ups e tente de novo.',
     'auth/account-exists-with-different-credential': 'Já existe uma conta com este e-mail usando senha. Entre com e-mail e senha.', 'auth/user-disabled': 'Conta desativada.'
   };
-  function errText(e) { return MSG[e && e.code] || (e && e.message === 'username-taken' ? 'Este usuário já existe. Escolha outro.' : 'Não foi possível concluir. ' + (e && e.code ? '(' + e.code + ')' : '')); }
-  var UNAME = /^[a-z0-9_]{3,20}$/;
+  function errText(e) { return MSG[e && e.code] || 'Não foi possível concluir. ' + (e && e.code ? '(' + e.code + ')' : ''); }
   var PWMIN = 10;
 
   function localMem() { return window.EstudosStore.get(); }
@@ -98,19 +97,11 @@
   function getProfile(L, uid) {
     return L.F.getDoc(L.F.doc(L.db, 'users', uid, 'profile', 'main')).then(function (d) { return d.exists() ? d.data() : null; });
   }
-  /* reserva o usuário (create-only nas regras) e grava o perfil */
-  function claim(L, user, name) {
-    var ref = L.F.doc(L.db, 'usernames', name);
-    return L.F.getDoc(ref).then(function (d) {
-      if (d.exists()) throw new Error('username-taken');
-      return L.F.setDoc(ref, { uid: user.uid });
-    }).catch(function (e) {
-      if (e && e.code === 'permission-denied') throw new Error('username-taken');
-      throw e;
-    }).then(function () {
-      var dn = String(user.displayName || '').trim().replace(/\s+/g, ' ').slice(0, 40) || name;
-      return L.F.setDoc(L.F.doc(L.db, 'users', user.uid, 'profile', 'main'), { username: name, c: Date.now(), n: dn, p: '', la: Date.now() });
-    });
+  /* cria o perfil na primeira entrada (nome padrão: nome do Google ou parte local do e-mail) */
+  function ensureProfile(L, user) {
+    var dn = String(S.pendingName || user.displayName || '').trim().replace(/\s+/g, ' ').slice(0, 40) || String(user.email || '').split('@')[0].slice(0, 40) || 'estudante';
+    var p = { c: Date.now(), n: dn, p: '', la: Date.now() };
+    return L.F.setDoc(L.F.doc(L.db, 'users', user.uid, 'profile', 'main'), p).then(function () { S.pendingName = ''; return p; });
   }
   function isPasswordUser(u) { return (u.providerData || []).some(function (p) { return p.providerId === 'password'; }); }
 
@@ -142,7 +133,7 @@
     function busyBtns(b) { Array.prototype.forEach.call(c.querySelectorAll('button'), function (x) { x.disabled = b; }); }
     function act(fn) {
       say('Aguarde...', true); (document.getElementById('g-m') || msg).style.color = 'var(--muted)'; busyBtns(true);
-      return lib().then(fn).then(function () { busyBtns(false); }, function (e) { busyBtns(false); say(e && (e.code || e.message === 'username-taken') ? errText(e) : 'Não foi possível carregar o serviço de login. Verifique a conexão.'); });
+      return lib().then(fn).then(function () { busyBtns(false); }, function (e) { busyBtns(false); say(e && e.code ? errText(e) : 'Não foi possível carregar o serviço de login. Verifique a conexão.'); });
     }
     function google(L) { return L.A.signInWithPopup(L.auth, new L.A.GoogleAuthProvider()); }
     function gbtn(label) { var b = el('button', { type: 'button', 'class': 'gbtn' }); b.innerHTML = GLOGO; b.appendChild(document.createTextNode(' ' + label)); b.addEventListener('click', function () { act(google); }); return b; }
@@ -173,23 +164,17 @@
           act(function (L) { return L.A.signInWithEmailAndPassword(L.auth, v, p); });
         });
       } else {
-        f.appendChild(field('g-n', 'Usuário (3 a 20: letras minúsculas, números e _)', 'text', 'username', { maxlength: '20' }));
+        var nf = field('g-n', 'Nome (opcional)', 'text', 'name', { maxlength: '40' }); nf.querySelector('input').removeAttribute('required'); f.appendChild(nf);
         f.appendChild(field('g-e', 'E-mail', 'email', 'email'));
         f.appendChild(pwField('g-p', 'Senha (mínimo ' + PWMIN + ' caracteres)', 'new-password'));
         f.appendChild(msg);
         f.appendChild(el('button', { type: 'submit', 'class': 'pri full' }, 'Criar conta'));
         f.addEventListener('submit', function (ev) {
-          ev.preventDefault(); var n = f.querySelector('#g-n').value.trim().toLowerCase(), e = f.querySelector('#g-e').value.trim(), p = f.querySelector('#g-p').value;
-          if (!UNAME.test(n)) { say('Usuário inválido. Use 3 a 20 caracteres: a-z, 0-9 e _.'); return; }
+          ev.preventDefault(); var n = f.querySelector('#g-n').value.trim(), e = f.querySelector('#g-e').value.trim(), p = f.querySelector('#g-p').value;
           if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { say('E-mail inválido.'); return; }
           if (p.length < PWMIN) { say('Use uma senha com pelo menos ' + PWMIN + ' caracteres.'); return; }
-          act(function (L) {
-            return L.F.getDoc(L.F.doc(L.db, 'usernames', n)).then(function (d) { if (d.exists()) throw new Error('username-taken'); })
-              .then(function () { return L.A.createUserWithEmailAndPassword(L.auth, e, p); })
-              .then(function (cr) {
-                return claim(L, cr.user, n).then(function () { return L.A.sendEmailVerification(cr.user).catch(function () {}); }, function (er) { return cr.user.delete().catch(function () {}).then(function () { throw er; }); });
-              });
-          });
+          S.pendingName = n;
+          act(function (L) { return L.A.createUserWithEmailAndPassword(L.auth, e, p).then(function (cr) { return L.A.sendEmailVerification(cr.user).catch(function () {}); }); });
         });
       }
       c.appendChild(f);
@@ -204,20 +189,6 @@
       rv.addEventListener('click', function () { act(function (L) { return L.A.sendEmailVerification(L.auth.currentUser).then(function () { say('E-mail reenviado.', true); }); }); });
       var so = el('button', { type: 'button', 'class': 'ghost sm' }, 'Sair'); so.style.marginTop = '.6rem'; so.addEventListener('click', function () { signOut(); });
       c.appendChild(ok); c.appendChild(rv); c.appendChild(so);
-    } else if (view === 'username') {
-      c.appendChild(el('h2', { 'class': 'gate-h' }, 'Escolha seu usuário'));
-      c.appendChild(el('p', { 'class': 'sm muted' }, 'O usuário identifica sua conta e não pode ser alterado depois.'));
-      var f2 = el('form', { novalidate: 'novalidate' });
-      f2.appendChild(field('g-n', 'Usuário (3 a 20: a-z, 0-9 e _)', 'text', 'username', { maxlength: '20' }));
-      f2.appendChild(msg);
-      f2.appendChild(el('button', { type: 'submit', 'class': 'pri full' }, 'Continuar'));
-      f2.addEventListener('submit', function (ev) {
-        ev.preventDefault(); var n = f2.querySelector('#g-n').value.trim().toLowerCase();
-        if (!UNAME.test(n)) { say('Usuário inválido. Use 3 a 20 caracteres: a-z, 0-9 e _.'); return; }
-        act(function (L) { return claim(L, L.auth.currentUser, n).then(function () { return handle(L.auth.currentUser); }); });
-      });
-      c.appendChild(f2);
-      var so2 = el('button', { type: 'button', 'class': 'ghost sm' }, 'Sair'); so2.style.marginTop = '.6rem'; so2.addEventListener('click', function () { signOut(); }); c.appendChild(so2);
     } else if (view === 'error') {
       c.appendChild(el('p', {}, 'Não foi possível carregar o serviço de login. Verifique a conexão e tente de novo.'));
       var rt = el('button', { type: 'button', 'class': 'pri full' }, 'Tentar de novo'); rt.addEventListener('click', function () { location.reload(); }); c.appendChild(rt);
@@ -242,9 +213,8 @@
   function handle(u) {
     return lib().then(function (L) {
       if (isPasswordUser(u) && !u.emailVerified) { S.user = null; gate('verify', u.email); return; }
-      return getProfile(L, u.uid).then(function (p) {
-        if (!p) { S.user = null; gate('username'); return; }
-        S.user = u; S.profile = p; S.username = p.username; unlock(); widget(); S.refresh(); bindUser(u.uid);
+      return getProfile(L, u.uid).then(function (p) { return p || ensureProfile(L, u); }).then(function (p) {
+        S.user = u; S.profile = p; unlock(); widget(); S.refresh(); bindUser(u.uid);
         if (!p.la || Date.now() - p.la > 864e5) { p.la = Date.now(); L.F.updateDoc(L.F.doc(L.db, 'users', u.uid, 'profile', 'main'), { la: p.la }).catch(function () {}); }
         setStatus('Sincronizando...'); pull().catch(function () { setStatus('Falha ao sincronizar.'); });
       });
@@ -252,7 +222,7 @@
   }
 
   /* ---------- perfil e conta ---------- */
-  function dispName() { var p = S.profile || {}; return (p.n || S.username || '').trim(); }
+  function dispName() { var p = S.profile || {}; return (p.n || String((S.user && S.user.email) || '').split('@')[0] || '').trim(); }
   S.greeting = function () { return S.user ? dispName().split(' ')[0] : ''; };
   S.refresh = function () { var h = location.hash; if (h === '' || h === '#' || h === '#/') window.dispatchEvent(new HashChangeEvent('hashchange')); };
   function validPhoto(p) { return typeof p === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p) && p.length < 40000; }
@@ -308,7 +278,7 @@
     }).then(function (snap) {
       var jobs = []; snap.forEach(function (d) { jobs.push(F.deleteDoc(d.ref || F.doc(L.db, 'users', uid, 'tracks', d.id))); });
       return Promise.all(jobs);
-    }).then(function () { return F.deleteDoc(F.doc(L.db, 'usernames', S.username)); })
+    }).then(function () { return (S.profile && S.profile.username) ? F.deleteDoc(F.doc(L.db, 'usernames', S.profile.username)).catch(function () {}) : null; })
       .then(function () { return F.deleteDoc(F.doc(L.db, 'users', uid, 'profile', 'main')); })
       .then(function () { return L.A.deleteUser(u); });
   }
@@ -320,7 +290,7 @@
     var c = el('div', { 'class': 'dlg-in card acct' });
     c.appendChild(el('h3', { id: 'acct-t' }, 'Minha conta'));
     var top = el('div', { 'class': 'acct-top' }); var av = avatar(64); top.appendChild(av);
-    var who = el('div', {}); var u1 = el('div', {}); u1.appendChild(el('b', {}, '@' + S.username)); who.appendChild(u1); who.appendChild(el('div', { 'class': 'sm muted' }, S.user.email || '')); top.appendChild(who); c.appendChild(top);
+    var who = el('div', {}); var u1 = el('div', {}); u1.appendChild(el('b', {}, dispName())); who.appendChild(u1); who.appendChild(el('div', { 'class': 'sm muted' }, S.user.email || '')); top.appendChild(who); c.appendChild(top);
     var msg = el('p', { 'class': 'sm', role: 'status', 'aria-live': 'polite' }); msg.style.minHeight = '1.3em';
     function say(t, ok) { msg.style.color = ok ? 'var(--ok)' : 'var(--bad)'; msg.textContent = t || ''; }
     var f = el('div', { 'class': 'field' }); f.appendChild(el('label', { 'for': 'p-n' }, 'Nome de exibição (aparece em "Olá, ...")'));
@@ -345,14 +315,14 @@
     var pv = el('p', { 'class': 'sm' }); var al = el('a', { href: 'privacidade.html', target: '_blank', rel: 'noopener' }, 'Política de privacidade'); pv.appendChild(al); c.appendChild(pv);
     c.appendChild(el('hr', { 'class': 'sepl' }));
     var dz = el('details', { 'class': 'danger' }); dz.appendChild(el('summary', {}, 'Excluir minha conta'));
-    dz.appendChild(el('p', { 'class': 'sm' }, 'Apaga seu perfil, foto, progresso e libera o usuário @' + S.username + '. Não dá para desfazer.'));
-    var cf = el('div', { 'class': 'field' }); cf.appendChild(el('label', { 'for': 'p-c' }, 'Digite seu usuário (' + S.username + ') para confirmar')); var ci = el('input', { id: 'p-c', type: 'text', autocomplete: 'off', autocapitalize: 'none' }); cf.appendChild(ci); dz.appendChild(cf);
+    dz.appendChild(el('p', { 'class': 'sm' }, 'Apaga seu perfil, foto e progresso. Não dá para desfazer.'));
+    var cf = el('div', { 'class': 'field' }); cf.appendChild(el('label', { 'for': 'p-c' }, 'Digite seu e-mail (' + S.user.email + ') para confirmar')); var ci = el('input', { id: 'p-c', type: 'text', autocomplete: 'off', autocapitalize: 'none' }); cf.appendChild(ci); dz.appendChild(cf);
     var pwi = null;
     if (isPasswordUser(S.user)) { var pf = el('div', { 'class': 'field' }); pf.appendChild(el('label', { 'for': 'p-pw' }, 'Senha atual')); pwi = el('input', { id: 'p-pw', type: 'password', autocomplete: 'current-password' }); pf.appendChild(pwi); dz.appendChild(pf); }
     else dz.appendChild(el('p', { 'class': 'sm muted' }, 'Você confirmará com sua conta Google em uma janela.'));
     var del = el('button', { type: 'button', 'class': 'danger-btn' }, 'Excluir conta definitivamente');
     del.addEventListener('click', function () {
-      if (ci.value.trim().toLowerCase() !== S.username) { say('O usuário digitado não confere.'); return; }
+      if (ci.value.trim().toLowerCase() !== String(S.user.email || '').toLowerCase()) { say('O e-mail digitado não confere.'); return; }
       if (pwi && !pwi.value) { say('Digite a senha atual.'); return; }
       del.disabled = true; say('Excluindo...', true);
       lib().then(function (L) { return deleteAccount(L, pwi ? pwi.value : null); }).then(function () { wipeLocal(); location.reload(); }, function (e) { del.disabled = false; say(e && e.code ? errText(e) : 'Não foi possível excluir. Tente sair e entrar novamente.'); });

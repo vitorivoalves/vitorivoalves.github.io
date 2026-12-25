@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="estudos.css?v=20261225c">
+<link rel="stylesheet" href="estudos.css?v=20261225d">
 </head>
 <body>
 <header class="top"><a class="brand" href="./">Estudos</a><div class="topright"><a class="lnk" href="./">Voltar para Estudos</a></div></header>
@@ -25,8 +25,7 @@
 <table>
 <thead><tr><th>Dado</th><th>Para que serve</th><th>Onde fica</th></tr></thead>
 <tbody>
-<tr><td>E-mail</td><td>Criar a conta, entrar, confirmar o e-mail e redefinir a senha</td><td>Firebase Authentication e Firestore</td></tr>
-<tr><td>Usuário (identificador único)</td><td>Identificar sua conta de forma única (o login é feito pelo e-mail). O registro público do usuário guarda apenas o código interno da conta, nunca o e-mail</td><td>Firestore</td></tr>
+<tr><td>E-mail</td><td>Identificar sua conta (o e-mail é único), entrar, confirmar o e-mail e redefinir a senha</td><td>Firebase Authentication e Firestore</td></tr>
 <tr><td>Senha</td><td>Autenticação. Nunca é lida pelo site; o Firebase guarda apenas um hash protegido</td><td>Firebase Authentication</td></tr>
 <tr><td>Nome de exibição e foto (opcionais)</td><td>Personalizar a tela ("Olá, ...")</td><td>Firestore. A foto é reduzida para 160 x 160 pixels e guardada só neste formato</td></tr>
 <tr><td>Progresso de estudo (lições, provas, simulados, laboratórios)</td><td>Salvar e sincronizar seu andamento entre dispositivos</td><td>Firestore e, temporariamente, no navegador</td></tr>
@@ -42,7 +41,7 @@
 <ul>
 <li><b>Conta ativa:</b> os dados ficam guardados enquanto a conta existir.</li>
 <li><b>Conta sem acesso:</b> contas sem nenhum login por <b>24 meses</b> são excluídas junto com todos os dados. A data do último acesso é registrada para isso. A limpeza é feita pelo responsável pelo site, de forma periódica, e não por um processo automático.</li>
-<li><b>Exclusão a seu pedido:</b> em Minha conta, Excluir minha conta, apaga na hora o perfil, a foto, o progresso e o registro do usuário, e remove o login. O usuário volta a ficar livre.</li>
+<li><b>Exclusão a seu pedido:</b> em Minha conta, Excluir minha conta, apaga na hora o perfil, a foto e o progresso, e remove o login.</li>
 <li><b>Neste navegador:</b> o progresso guardado localmente é apagado quando você sai da conta ou exclui a conta.</li>
 <li><b>Provedor:</b> depois da exclusão, cópias residuais podem permanecer nos sistemas do Google por prazo limitado, conforme os termos de processamento de dados do Firebase.</li>
 </ul>
