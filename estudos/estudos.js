@@ -42,7 +42,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261226f';
+  var KEY = 'estudos:v1', VER = '20261226g';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -228,7 +228,7 @@
     }).join('') + '<a href="#/cursos"' + (h[0] === 'cursos' ? ' class="on"' : '') + '>Catálogo</a><a href="#/relatorio"' + (h[0] === 'relatorio' ? ' class="on"' : '') + '>Relatório geral</a>' + (window.Admin && window.Admin.isAdmin() ? '<a href="#/admin"' + (h[0] === 'admin' ? ' class="on"' : '') + '>Admin</a>' : '');
   }
   /* banners gerados (WebP 16:9) têm prioridade sobre as capas em SVG quando existem */
-  var BANNERS = ['az900', 'ccna', 'trt23', 'seguranca-digital'];
+  var BANNERS = ['az900', 'ccna', 'trt23', 'seguranca-digital', 'ingles', 'lgpd-cidadao', 'educacao-financeira', 'python-intro', 'empreendedorismo-mei'];
   function coverUrl(id) { var c = CAT[id], k = c && c.c; if (BANNERS.indexOf(id) >= 0) return 'img/banners/' + id + '.webp?v=' + VER; if (COVERS.indexOf(k) < 0) k = (baseOf(id) && baseOf(id).cv) || (COVERS.indexOf(id) >= 0 ? id : 'livre1'); return 'img/capas/' + k + '.svg?v=' + VER; }
   function navName(id, title) { var c = CAT[id]; if (c && c.a) return c.a; return { trt23: 'TRT-23', ccna: 'CCNA', az900: 'AZ-900', az104: 'AZ-104', ingles: 'Inglês' }[id] || (baseOf(id) && baseOf(id).nm) || (cache[id] && (cache[id].short || cache[id].title)) || title || id; }
 
