@@ -1,0 +1,956 @@
+{
+ "m1u1": {
+  "alt": "Mensagem em massa leva a conta invadida e a prejuízos para você e seus contatos",
+  "strip": [
+   {
+    "i": "mail",
+    "t": "Mensagem em massa"
+   },
+   {
+    "i": "user",
+    "t": "Alguém cai"
+   },
+   {
+    "i": "key",
+    "t": "Conta invadida",
+    "hl": true
+   },
+   {
+    "i": "money",
+    "t": "Dinheiro e dívidas"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "O que ele consegue",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "Se passar por você",
+      "Pedir dinheiro aos contatos"
+     ],
+     [
+      "Usar seus dados",
+      "Abrir cadastros no seu nome"
+     ],
+     [
+      "Gastar seu dinheiro",
+      "Pix ou compras no cartão"
+     ],
+     [
+      "Criar dívidas",
+      "Empréstimo com seu CPF"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m1u2": {
+  "alt": "Segurança em camadas: pessoa, contas, aparelhos, celular e rede, dados e resposta",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Você"
+   },
+   {
+    "i": "key",
+    "t": "Contas"
+   },
+   {
+    "i": "laptop",
+    "t": "Aparelhos"
+   },
+   {
+    "i": "wifi",
+    "t": "Celular e rede"
+   },
+   {
+    "i": "shield",
+    "t": "Dados e resposta",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "Camadas",
+     "rows": [
+      "Você",
+      "Contas",
+      "Aparelhos",
+      "Celular e rede",
+      "Dados e resposta"
+     ],
+     "hl": [
+      0
+     ]
+    },
+    {
+     "t": "Onde no curso",
+     "rows": [
+      "Módulo 2",
+      "Módulo 3",
+      "Módulo 4",
+      "Módulo 5",
+      "Módulo 6"
+     ]
+    }
+   ]
+  }
+ },
+ "m1u3": {
+  "alt": "Checklist de cinco itens para começar a proteger sua vida digital",
+  "strip": [
+   {
+    "i": "key",
+    "t": "Contas protegidas"
+   },
+   {
+    "i": "gear",
+    "t": "Aparelhos atualizados"
+   },
+   {
+    "i": "lock",
+    "t": "Celular travado"
+   },
+   {
+    "i": "money",
+    "t": "Limites reduzidos"
+   },
+   {
+    "i": "bulb",
+    "t": "Desconfiar e verificar",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Contas: senha forte e duas etapas",
+    "Aparelhos: atualização e antivírus",
+    "Celular: bloqueio, PIN e localização",
+    "Banco: limites e alertas",
+    {
+     "t": "Regra de ouro: verificar antes",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m2u1": {
+  "alt": "Emoção e pressa levam ao golpe; pausa e verificação o interrompem",
+  "strip": [
+   {
+    "i": "speech",
+    "t": "Ameaça, pressa, vantagem"
+   },
+   {
+    "i": "clock",
+    "t": "Emoção sem pausa"
+   },
+   {
+    "i": "cross",
+    "t": "Golpe"
+   },
+   {
+    "i": "check",
+    "t": "Desconfiar e verificar",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Sinal",
+     "Como aparece"
+    ],
+    "r": [
+     [
+      "Ameaça",
+      "Conta será bloqueada"
+     ],
+     [
+      "Pressa",
+      "Poucos minutos para agir"
+     ],
+     [
+      "Apelo afetivo",
+      "Parente em apuros"
+     ],
+     [
+      "Vantagem boa demais",
+      "Prêmio, dinheiro fácil"
+     ],
+     [
+      "Autoridade",
+      "Diz ser banco ou órgão"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m2u2": {
+  "alt": "Isca chega por mensagem; digitar o endereço ou usar o app oficial evita a página falsa",
+  "strip": [
+   {
+    "i": "mail",
+    "t": "Mensagem com link"
+   },
+   {
+    "i": "globe",
+    "t": "Página falsa"
+   },
+   {
+    "i": "cross",
+    "t": "Dados roubados"
+   },
+   {
+    "i": "shield",
+    "t": "Endereço digitado, app oficial",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Não acesse qualquer link",
+    "Digite você mesmo o endereço",
+    "Instale apps só em lojas oficiais",
+    "Procure o perfil oficial no site da empresa",
+    {
+     "t": "Não responda: denuncie e bloqueie",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m2u3": {
+  "alt": "Pedido urgente de suposto banco ou parente: interromper e confirmar por contato conhecido",
+  "strip": [
+   {
+    "i": "phone",
+    "t": "Pedido urgente"
+   },
+   {
+    "i": "speech",
+    "t": "Diz ser banco ou parente"
+   },
+   {
+    "i": "swap",
+    "t": "Confirmar por outro canal",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Só então agir"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Situação",
+     "Reação segura"
+    ],
+    "r": [
+     [
+      "Ligação pede código",
+      "Encerrar e ligar ao banco"
+     ],
+     [
+      "Número novo pede Pix",
+      "Ligar para o número antigo"
+     ],
+     [
+      "Áudio de ajuda urgente",
+      "Usar a senha combinada"
+     ],
+     [
+      "App de segurança indicado",
+      "Recusar e procurar o banco"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u4": {
+  "alt": "Antes de pagar, conferir valor, recebedor e plataforma",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Boleto, Pix ou compra"
+   },
+   {
+    "i": "check",
+    "t": "Conferir valor e recebedor",
+    "hl": true
+   },
+   {
+    "i": "money",
+    "t": "Pagar"
+   },
+   {
+    "i": "lock",
+    "t": "Só na plataforma original"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Forma",
+     "O que conferir"
+    ],
+    "r": [
+     [
+      "Pix e QR Code",
+      "Valor e recebedor (nome, CNPJ)"
+     ],
+     [
+      "Boleto",
+      "Despesa devida e CNPJ do fornecedor"
+     ],
+     [
+      "Cartão",
+      "Prefira cartão virtual"
+     ],
+     [
+      "Pix por engano",
+      "Devolver pelo app do banco"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u1": {
+  "alt": "O e-mail principal recupera outras contas: se for invadido, o efeito é em cadeia",
+  "strip": [
+   {
+    "i": "mail",
+    "t": "E-mail principal",
+    "hl": true
+   },
+   {
+    "i": "key",
+    "t": "Recupera outras contas"
+   },
+   {
+    "i": "user",
+    "t": "Rede social"
+   },
+   {
+    "i": "money",
+    "t": "Banco e compras"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Conta",
+     "Risco se invadida"
+    ],
+    "r": [
+     [
+      "E-mail",
+      "Pedir recuperação de outras senhas"
+     ],
+     [
+      "Rede social",
+      "Prejudicar imagem e enganar amigos"
+     ],
+     [
+      "Banco e comércio",
+      "Ver extrato e fazer compras"
+     ],
+     [
+      "Computador",
+      "Apagar arquivos e instalar malware"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m3u2": {
+  "alt": "Senha longa e imprevisível, única em cada serviço, trocada quando houver suspeita",
+  "strip": [
+   {
+    "i": "key",
+    "t": "Longa e imprevisível"
+   },
+   {
+    "i": "lock",
+    "t": "Uma por serviço",
+    "hl": true
+   },
+   {
+    "i": "clock",
+    "t": "Trocar se houver suspeita"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Quando trocar",
+     "Situação"
+    ],
+    "r": [
+     [
+      "Imediatamente",
+      "Suspeita de senha descoberta ou aparelho infectado"
+     ],
+     [
+      "Rapidamente",
+      "Aparelho furtado ou senha repetida"
+     ],
+     [
+      "Regularmente",
+      "Nos demais casos"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m3u3": {
+  "alt": "Senha mais uma segunda prova: do método mais seguro ao menos seguro",
+  "strip": [
+   {
+    "i": "key",
+    "t": "Algo que você sabe"
+   },
+   {
+    "i": "phone",
+    "t": "Algo que você tem"
+   },
+   {
+    "i": "user",
+    "t": "Algo que você é"
+   },
+   {
+    "i": "shield",
+    "t": "Duas etapas",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "Mais seguro ao menos",
+     "rows": [
+      "Chave de segurança física",
+      "Aplicativo gerador de códigos",
+      "SMS ou ligação de voz"
+     ],
+     "hl": [
+      0
+     ]
+    },
+    {
+     "t": "Cuidados",
+     "rows": [
+      "Nunca repasse códigos",
+      "Negue login que você não iniciou",
+      "Guarde códigos de backup"
+     ],
+     "hl": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ "m3u4": {
+  "alt": "Guardar senhas com segurança, preparar recuperação e trocar após vazamento",
+  "strip": [
+   {
+    "i": "folder",
+    "t": "Gerenciador, arquivo ou papel"
+   },
+   {
+    "i": "mail",
+    "t": "Contatos de recuperação"
+   },
+   {
+    "i": "cross",
+    "t": "Vazamento"
+   },
+   {
+    "i": "key",
+    "t": "Trocar na hora",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Guarde senhas com segurança",
+    "Atualize contatos de recuperação",
+    "Observe avisos de login",
+    "Soube de vazamento?",
+    {
+     "t": "Troque a senha imediatamente",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m4u1": {
+  "alt": "Códigos maliciosos entram por links, anexos, apps falsos e falhas sem correção",
+  "strip": [
+   {
+    "i": "mail",
+    "t": "Link ou anexo"
+   },
+   {
+    "i": "cube",
+    "t": "App falso"
+   },
+   {
+    "i": "code",
+    "t": "Falha sem correção"
+   },
+   {
+    "i": "cross",
+    "t": "Malware",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "O que faz"
+    ],
+    "r": [
+     [
+      "Trojan",
+      "Parece legítimo, faz outras coisas"
+     ],
+     [
+      "Ransomware",
+      "Torna dados inacessíveis e cobra resgate"
+     ],
+     [
+      "Spyware",
+      "Monitora atividades"
+     ],
+     [
+      "Worm",
+      "Espalha-se sozinho pelas redes"
+     ],
+     [
+      "Scareware",
+      "Assusta com falsos alertas"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m4u2": {
+  "alt": "Atualização, antimalware, firewall e conta comum protegem o computador",
+  "strip": [
+   {
+    "i": "gear",
+    "t": "Atualização automática"
+   },
+   {
+    "i": "shield",
+    "t": "Antimalware"
+   },
+   {
+    "i": "firewall",
+    "t": "Firewall"
+   },
+   {
+    "i": "user",
+    "t": "Conta comum"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Ative atualizações automáticas",
+    "Mantenha o antimalware ativo",
+    "Deixe o firewall ligado",
+    "Suspeita de infecção? Execute o antivírus",
+    {
+     "t": "Persistiu: reinstale o sistema",
+     "hl": true
+    },
+    "Troque as senhas em outro aparelho"
+   ]
+  }
+ },
+ "m4u3": {
+  "alt": "Backup recupera os dados; criptografia e restauração de fábrica protegem no descarte",
+  "strip": [
+   {
+    "i": "disk",
+    "t": "Backup automático"
+   },
+   {
+    "i": "lock",
+    "t": "Disco criptografado"
+   },
+   {
+    "i": "laptop",
+    "t": "Restaurar de fábrica",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Situação",
+     "O que fazer"
+    ],
+    "r": [
+     [
+      "Manutenção",
+      "Backup antes e conferir proteções depois"
+     ],
+     [
+      "Vender o computador",
+      "Restaurar de fábrica apagando tudo"
+     ],
+     [
+      "Vender o celular",
+      "Sair da conta e apagar os dados"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u1": {
+  "alt": "Celular protegido por bloqueio, PIN no chip, apps oficiais e permissões mínimas",
+  "strip": [
+   {
+    "i": "lock",
+    "t": "Bloqueio forte"
+   },
+   {
+    "i": "phone",
+    "t": "PIN no chip"
+   },
+   {
+    "i": "cube",
+    "t": "Apps de loja oficial"
+   },
+   {
+    "i": "check",
+    "t": "Permissões mínimas",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Senha longa e bloqueio automático curto",
+    "Mensagens ocultas na tela bloqueada",
+    "PIN no chip, trocando o padrão",
+    "Atualizações automáticas",
+    "Só apps da loja oficial",
+    {
+     "t": "Só as permissões necessárias",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m5u2": {
+  "alt": "Preparar o celular antes do furto e agir na ordem certa depois",
+  "strip": [
+   {
+    "i": "shield",
+    "t": "Preparar antes"
+   },
+   {
+    "i": "phone",
+    "t": "Furto"
+   },
+   {
+    "i": "flag",
+    "t": "Bloquear e registrar BO",
+    "hl": true
+   },
+   {
+    "i": "key",
+    "t": "Trocar senhas"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Avise bancos e bloqueie cartões",
+    "Operadora: desativar chip e bloquear IMEI",
+    "Registre o boletim de ocorrência",
+    {
+     "t": "Bloqueie ou apague remotamente",
+     "hl": true
+    },
+    "Saia das contas e troque as senhas",
+    "Monitore e conteste fraudes"
+   ]
+  }
+ },
+ "m5u3": {
+  "alt": "Roteador com senhas trocadas e criptografia; rede de convidados e cuidado no Wi-Fi público",
+  "strip": [
+   {
+    "i": "router",
+    "t": "Senhas de fábrica trocadas"
+   },
+   {
+    "i": "lock",
+    "t": "WPA3 ou WPA2/WPA3"
+   },
+   {
+    "i": "people",
+    "t": "Rede para convidados",
+    "hl": true
+   },
+   {
+    "i": "wifi",
+    "t": "Wi-Fi público com cuidado"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Item",
+     "Cuidado"
+    ],
+    "r": [
+     [
+      "Senha do roteador",
+      "Trocar a de fábrica"
+     ],
+     [
+      "Senha do Wi-Fi",
+      "Trocar a padrão"
+     ],
+     [
+      "Criptografia",
+      "WPA3 ou WPA2/WPA3, nunca WEP"
+     ],
+     [
+      "Firmware",
+      "Manter atualizado"
+     ],
+     [
+      "Wi-Fi público",
+      "Confirmar a rede e usar https"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m6u1": {
+  "alt": "Menos exposição reduz o material que golpistas usam contra você",
+  "strip": [
+   {
+    "i": "people",
+    "t": "Contatos selecionados"
+   },
+   {
+    "i": "lock",
+    "t": "Conta privada"
+   },
+   {
+    "i": "user",
+    "t": "Menos dados expostos",
+    "hl": true
+   },
+   {
+    "i": "shield",
+    "t": "Golpes menos críveis"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Conta privada quando possível",
+    "Aceite contatos com seletividade",
+    "Só dados obrigatórios em cadastros",
+    "Cookies: só os necessários",
+    {
+     "t": "Dúvida com dados? Canal oficial, depois ANPD",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m6u2": {
+  "alt": "Checar fonte, data e imagens antes de compartilhar; na dúvida, não compartilhe",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Fonte original"
+   },
+   {
+    "i": "calendar",
+    "t": "Data"
+   },
+   {
+    "i": "monitor",
+    "t": "Imagem ou vídeo"
+   },
+   {
+    "i": "check",
+    "t": "Cruzar fontes",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Vá à fonte original",
+    "Confira a data",
+    "Desconfie do título",
+    "Examine imagens e vídeos",
+    "Desconfie de áudios",
+    {
+     "t": "Cruze várias fontes",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m6u3": {
+  "alt": "Plano de resposta depois de um golpe, por situação",
+  "strip": [
+   {
+    "i": "cross",
+    "t": "Golpe"
+   },
+   {
+    "i": "phone",
+    "t": "Cortar contato"
+   },
+   {
+    "i": "doc",
+    "t": "Evidências e BO",
+    "hl": true
+   },
+   {
+    "i": "key",
+    "t": "Trocar senhas e acionar MED"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Situação",
+     "O que fazer"
+    ],
+    "r": [
+     [
+      "Golpista em contato",
+      "Cortar e bloquear"
+     ],
+     [
+      "Senha digitada",
+      "Trocar e ativar duas etapas"
+     ],
+     [
+      "Fez Pix",
+      "Acionar o MED pelo app do banco"
+     ],
+     [
+      "Cartão",
+      "Contestar e bloquear"
+     ],
+     [
+      "App instalado",
+      "Restaurar de fábrica no celular"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m6u4": {
+  "alt": "BC Protege+ e Proteção do CPF bloqueiam aberturas no seu nome; monitore alertas e score",
+  "strip": [
+   {
+    "i": "shield",
+    "t": "BC Protege+",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "Proteção do CPF no Redesim"
+   },
+   {
+    "i": "chart",
+    "t": "Alertas e score"
+   },
+   {
+    "i": "check",
+    "t": "Registrato"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Ative o BC Protege+",
+    "Proteja o CPF no Redesim",
+    "Reduza limites de transferência",
+    "Ative alertas de movimentação",
+    {
+     "t": "Acompanhe score e Registrato",
+     "hl": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,1652 @@
+{
+ "id": "lgpd-cidadao",
+ "title": "LGPD e privacidade para o cidadão",
+ "subtitle": "Dados pessoais, direitos do titular, como reclamar e hábitos de proteção, em linguagem simples.",
+ "kind": "livre",
+ "lang": "pt-BR",
+ "exam": {
+  "name": "LGPD e privacidade para o cidadão",
+  "questions": null,
+  "minutes": null,
+  "passPercent": null,
+  "note": "Curso livre e educativo, sem prova oficial nem certificação. Conteúdo conferido em 26/12/2026 no texto da Lei 13.709/2018 (Planalto), nas páginas da ANPD e do gov.br citadas em cada lição e nos fascículos do CERT.br. Não foi possível ler o texto integral do Guia do consumidor da ANPD (o arquivo PDF não pôde ser lido), por isso ele não foi usado como fonte de fatos. Não foram incluídos detalhes de regulamentos específicos da ANPD (prazos gerais de resposta e comunicação de incidentes) nem da legislação sobre crianças no ambiente digital, que exigem revisão periódica. Não constitui aconselhamento jurídico.",
+  "sourceUrl": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+ },
+ "modules": [
+  {
+   "id": "m1",
+   "title": "Introdução: o que é a LGPD e por onde começar",
+   "summary": "Apresenta a lei, quem são os personagens (titular, controlador, operador, encarregado e ANPD) e como estudar o curso.",
+   "units": [
+    {
+     "id": "m1u1",
+     "title": "O que é a LGPD e por que ela existe",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"A LGPD protege dados de pessoas quando empresas e órgãos os usam\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pessoa e seus dados</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Cadastro em loja ou órgão</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">LGPD define as regras</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Uso com limites</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Situação</th><th>LGPD se aplica?</th></tr><tr><td>Loja pede CPF e endereço</td><td class=\"hl\">Sim</td></tr><tr><td>Agenda pessoal de amigos</td><td>Em regra não</td></tr><tr><td>Órgão público guarda cadastro</td><td class=\"hl\">Sim</td></tr></table></div><p><b>Objetivo:</b> entender o que é a LGPD, a quem ela se aplica e que ideia de proteção ela traz para a vida de qualquer pessoa.</p>\n<h4>Uma lei sobre o uso de informações de pessoas</h4>\n<p>LGPD é a sigla da Lei Geral de Proteção de Dados Pessoais, a Lei nº 13.709, de 2018. Ela trata de como organizações e pessoas podem usar informações sobre outras pessoas: coletar, guardar, consultar, compartilhar ou apagar. A lei vale para empresas privadas e para órgãos públicos, e vale tanto para o meio digital quanto para o papel.</p>\n<p>Pense na ficha de cadastro de uma loja, no formulário da clínica ou no cadastro do aplicativo de entregas. Em todos esses casos alguém está usando informações sobre você, e a LGPD diz quais são as regras do jogo.</p>\n<h4>Em que ideias a lei se apoia</h4>\n<p>O artigo 2º lista os fundamentos da lei. Os mais úteis para o dia a dia são:</p>\n<ul>\n<li><b>Respeito à privacidade</b> e inviolabilidade da intimidade, da honra e da imagem.</li>\n<li><b>Autodeterminação informativa:</b> em linguagem simples, a pessoa deve ter voz sobre o que é feito com as próprias informações. A página da ANPD (a autoridade que cuida do tema) descreve os direitos do titular justamente como ferramentas dessa autodeterminação.</li>\n<li><b>Defesa do consumidor</b>, liberdade de expressão e de informação, desenvolvimento econômico e inovação, entre outros. A lei procura equilibrar a proteção da pessoa com o funcionamento da economia.</li>\n</ul>\n<h4>Quando a LGPD se aplica</h4>\n<p>O artigo 3º diz que a lei vale para qualquer operação com dados feita por pessoa física ou jurídica, pública ou privada, seja qual for o meio ou o país da sede da empresa, quando: a operação acontece no Brasil, ou tem o objetivo de oferecer produtos ou serviços a pessoas que estão no Brasil, ou envolve dados coletados no Brasil. Ou seja, uma empresa estrangeira que vende para brasileiros também entra na regra.</p>\n<h4>Quando ela não se aplica</h4>\n<p>O artigo 4º traz exceções. As duas que mais aparecem no cotidiano são o uso feito por pessoa física para fins exclusivamente particulares e não econômicos, e o uso exclusivamente jornalístico, artístico ou acadêmico. O mesmo artigo prevê outras exceções, que não são tratadas neste curso.</p>\n<table><thead><tr><th>Situação (exemplo)</th><th>A LGPD, em regra, se aplica?</th></tr></thead><tbody>\n<tr><td>Uma loja virtual pede seu CPF e endereço para entregar uma compra</td><td>Sim: uso por empresa, com fim econômico</td></tr>\n<tr><td>Você anota o telefone de amigos na agenda do seu celular</td><td>Em regra não: uso particular e não econômico</td></tr>\n<tr><td>Um órgão público guarda o cadastro de quem usa um serviço</td><td>Sim: a lei vale também para o poder público</td></tr>\n</tbody></table>\n<p><i>Aviso:</i> este curso é educativo. Ele explica a lei em linguagem simples, mas não substitui a orientação de um profissional habilitado para o seu caso.</p>",
+     "basis": "Lei 13.709/2018 (arts. 1 a 4) no texto compilado do Planalto, página Titular de Dados da ANPD e página LGPD Cidadão do Governo Digital.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Titular de Dados",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados"
+      },
+      {
+       "title": "Governo Digital - LGPD Cidadão",
+       "url": "https://www.gov.br/governodigital/pt-br/lgpd-pagina-do-cidadao"
+      }
+     ]
+    },
+    {
+     "id": "m1u2",
+     "title": "Quem é quem: titular, controlador, operador, encarregado e ANPD",
+     "minutes": "8 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Papéis na LGPD: titular, controlador, operador, encarregado e ANPD\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"110.0\" y1=\"38\" x2=\"170.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"250.0\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"450.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"530.0\" y1=\"38\" x2=\"590.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(38.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"70.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Titular</text><rect x=\"174.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(178.8,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"210.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Controlador</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"8\" y=\"6\" width=\"32\" height=\"10\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"11\" r=\"1.6\" fill=\"#1d4ed8\"/><line x1=\"22\" y1=\"11\" x2=\"34\" y2=\"11\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"8\" y=\"19\" width=\"32\" height=\"10\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"24\" r=\"1.6\" fill=\"#1d4ed8\"/><line x1=\"22\" y1=\"24\" x2=\"34\" y2=\"24\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"8\" y=\"32\" width=\"32\" height=\"10\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"37\" r=\"1.6\" fill=\"#1d4ed8\"/><line x1=\"22\" y1=\"37\" x2=\"34\" y2=\"37\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Operador</text><g transform=\"translate(458.8,8) scale(1.3)\"><path d=\"M7,10 H41 V32 H22 L13,40 V32 H7 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,18 H34 M14,25 H28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"490.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Encarregado</text><g transform=\"translate(598.8,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"630.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">ANPD</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Quem</th><th>Papel</th></tr><tr><td>Titular</td><td>Pessoa a quem os dados se referem</td></tr><tr><td>Controlador</td><td>Decide sobre o uso dos dados</td></tr><tr><td>Operador</td><td>Trata dados em nome do controlador</td></tr><tr><td>Encarregado</td><td class=\"hl\">Canal entre organização, titular e ANPD</td></tr><tr><td>ANPD</td><td>Fiscaliza e recebe reclamações</td></tr></table></div><p><b>Objetivo:</b> reconhecer os personagens da LGPD e saber a quem cada pedido ou reclamação deve ser dirigido.</p>\n<h4>Os personagens</h4>\n<table><thead><tr><th>Quem</th><th>O que é (resumo da lei)</th></tr></thead><tbody>\n<tr><td><b>Titular</b></td><td>A pessoa natural a quem os dados se referem. Em algum contexto, todos nós somos titulares.</td></tr>\n<tr><td><b>Controlador</b></td><td>Quem toma as decisões sobre o uso dos dados (a empresa ou o órgão com quem você se relaciona).</td></tr>\n<tr><td><b>Operador</b></td><td>Quem trata os dados em nome do controlador (por exemplo, um prestador de serviço contratado por ele).</td></tr>\n<tr><td><b>Encarregado</b></td><td>Pessoa indicada pelo controlador (e pelo operador) para ser o canal de comunicação entre a organização, os titulares e a ANPD.</td></tr>\n<tr><td><b>ANPD</b></td><td>Autoridade Nacional de Proteção de Dados, órgão federal que cuida da aplicação da lei.</td></tr>\n</tbody></table>\n<p>Controlador e operador, juntos, são chamados de agentes de tratamento.</p>\n<h4>Um exemplo para fixar</h4>\n<p>Imagine uma academia (exemplo ilustrativo) que guarda seus dados de matrícula e contrata uma empresa de software para armazenar as fichas. A academia decide para que os dados servem: ela é a controladora. A empresa de software só executa o serviço em nome dela: é a operadora. Você é a titular. Se quiser saber que dados a academia guarda sobre você, o pedido vai para a academia, por meio do encarregado, e não para a empresa de software.</p>\n<h4>O encarregado</h4>\n<p>O artigo 41 manda o controlador indicar um encarregado e divulgar publicamente a identidade e os dados de contato dele, de preferência no site da organização. É o primeiro lugar para procurar quando você quer exercer um direito. Segundo a ANPD, o titular pode dirigir seus pedidos ao encarregado.</p>\n<h4>E a ANPD?</h4>\n<p>Pelas perguntas frequentes da própria ANPD, o órgão zela pela proteção de dados pessoais, fiscaliza o cumprimento da LGPD, pode aplicar sanções (com direito de defesa), recebe reclamações, promove o conhecimento sobre o tema e edita regulamentos.</p>\n<p><b>Dado conferido em 26/12/2026:</b> o artigo 52 da LGPD lista as sanções administrativas que a ANPD pode aplicar, entre elas advertência, multa simples (de até 2% do faturamento da empresa no Brasil, limitada a R$ 50 milhões por infração), multa diária, divulgação da infração, bloqueio ou eliminação dos dados e suspensão parcial de atividades de tratamento. Fonte: Lei 13.709/2018, art. 52, texto compilado no Planalto. Valores e a lista de sanções podem ser alterados por lei, então confira o texto vigente.</p>",
+     "basis": "Lei 13.709/2018 (arts. 5, 41 e 52), página Titular de Dados da ANPD e perguntas frequentes da ANPD sobre o papel do órgão.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Titular de Dados",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados"
+      },
+      {
+       "title": "ANPD - Perguntas frequentes sobre a LGPD",
+       "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/201105-faq-anpd-finalrev.pdf/@@download/file"
+      }
+     ]
+    },
+    {
+     "id": "m1u3",
+     "title": "Por onde começar e como estudar este curso",
+     "minutes": "6 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Trilha do curso: do conceito aos direitos, reclamação e proteção\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M24,12 Q14,8 6,11 V37 Q14,34 24,38 Q34,34 42,37 V11 Q34,8 24,12 Z\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,12 V38\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Entender a lei</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Conhecer direitos</text><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Saber reclamar</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Proteger-se</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Introdução</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Dados</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Direitos</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Consentimento</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Como reclamar</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Hábitos de proteção</span></div></div><p><b>Objetivo:</b> saber como o curso está organizado, o que ele promete e o que ele não é, e começar com um pequeno exercício prático.</p>\n<h4>O caminho do curso</h4>\n<ol>\n<li><b>Introdução</b> (este módulo): o que é a LGPD e quem são os personagens.</li>\n<li><b>Dados pessoais e dados sensíveis:</b> o que a lei protege.</li>\n<li><b>Direitos do titular:</b> o que você pode pedir.</li>\n<li><b>Consentimento e bases legais:</b> quando uma organização pode usar seus dados e quando precisa da sua autorização.</li>\n<li><b>Como reclamar:</b> empresa, encarregado, ANPD e outros caminhos.</li>\n<li><b>Hábitos de proteção:</b> o que fazer no dia a dia para reduzir riscos.</li>\n</ol>\n<h4>Como estudar</h4>\n<ul>\n<li>Leia a lição e faça as questões logo depois. Errar é útil: a explicação de cada questão mostra o que reler.</li>\n<li>Em cada lição há uma lista de fontes. Abra pelo menos o texto da lei (artigos citados) uma vez; ele é público e gratuito.</li>\n<li>Observe os parágrafos marcados como <b>Dado conferido</b>: são pontos que podem mudar (prazos, exigências de sites, valores). Antes de agir, confira a página oficial indicada.</li>\n</ul>\n<h4>O que este curso não é</h4>\n<p>É um curso educativo e introdutório. Ele não dá orientação jurídica para casos concretos, não analisa contratos e não promete resultado de nenhum pedido. Os direitos do titular existem, mas, como lembra o próprio serviço oficial da ANPD no gov.br, não são absolutos e nem sempre podem ser atendidos (por exemplo, quando a organização é obrigada por lei a guardar certos dados).</p>\n<h4>Exercício de abertura: três perguntas</h4>\n<p>Escolha um serviço que você usa (um aplicativo de banco, uma loja, um plano de saúde) e responda, mesmo que só pelo que você imagina:</p>\n<ol>\n<li>Quais informações minhas essa organização tem?</li>\n<li>Para que ela diz usá-las?</li>\n<li>Como eu faria para pedir uma informação ou uma correção?</li>\n</ol>\n<p>Ao fim do curso você terá as ferramentas para responder às três perguntas com segurança, e saberá o que fazer se a resposta não vier.</p>",
+     "basis": "Estrutura da Lei 13.709/2018 (texto compilado do Planalto), página Titular de Dados da ANPD e serviço gov.br de requerimento relacionado à LGPD.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Titular de Dados",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados"
+      },
+      {
+       "title": "gov.br - Abrir requerimento relacionado à LGPD",
+       "url": "https://www.gov.br/pt-br/servicos/abrir-requerimento-relacionado-a-lgpd"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Dados pessoais e dados sensíveis",
+   "summary": "Mostra o que a lei considera dado pessoal, dado sensível, tratamento e anonimização.",
+   "units": [
+    {
+     "id": "m2u1",
+     "title": "O que é dado pessoal",
+     "minutes": "6 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Dado pessoal é informação sobre pessoa natural identificada ou identificável\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Informação</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pessoa natural</text><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Identificada ou identificável</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Informação</th><th>Dado pessoal?</th></tr><tr><td>Nome completo e CPF</td><td class=\"hl\">Sim</td></tr><tr><td>Compras ligadas a um cliente</td><td>Sim</td></tr><tr><td>Total de visitantes no mês</td><td>Em regra não</td></tr><tr><td>Razão social de empresa</td><td>Não</td></tr></table></div><p><b>Objetivo:</b> reconhecer o que conta como dado pessoal, inclusive quando ele não traz o nome da pessoa.</p>\n<h4>A definição</h4>\n<p>Pelo artigo 5º, dado pessoal é a informação relacionada a pessoa natural identificada ou identificável. Pessoa natural é a pessoa física, o ser humano. Por isso, uma informação que fala só de uma empresa não se encaixa nessa definição.</p>\n<h4>Identificada e identificável</h4>\n<ul>\n<li><b>Identificada:</b> o dado aponta diretamente para uma pessoa, como o nome completo ou o CPF.</li>\n<li><b>Identificável:</b> sozinho o dado não diz quem é a pessoa, mas é possível chegar nela, por exemplo juntando informações. Um endereço residencial com o horário em que alguém chega em casa pode apontar para uma só pessoa, ainda que nenhum nome apareça.</li>\n</ul>\n<h4>Exemplos citados pela ANPD</h4>\n<p>As perguntas frequentes da ANPD citam como dados pessoais: nome, RG, CPF e endereço, mas também hábitos de consumo, aparência e aspectos da personalidade, além de informações usadas para montar o perfil de comportamento de uma pessoa identificada.</p>\n<table><thead><tr><th>Informação</th><th>É dado pessoal?</th></tr></thead><tbody>\n<tr><td>Nome completo e CPF de um cliente</td><td>Sim: identifica a pessoa</td></tr>\n<tr><td>Lista de compras de uma conta de cliente com nome cadastrado</td><td>Sim: hábitos de consumo ligados a uma pessoa identificada</td></tr>\n<tr><td>Número total de visitantes de uma loja no mês</td><td>Em regra não: não se refere a ninguém em particular</td></tr>\n<tr><td>Dados de cadastro de uma empresa (razão social)</td><td>Não pela definição: refere-se a pessoa jurídica, não a pessoa natural</td></tr>\n</tbody></table>\n<h4>Por que isso importa para você</h4>\n<p>Saber que muita informação do dia a dia é dado pessoal ajuda a perceber quando você pode exercer direitos. Quando uma loja registra o que você compra e usa isso para oferecer produtos, esse registro é sobre você e entra no alcance da lei.</p>",
+     "basis": "Lei 13.709/2018 (art. 5, inciso I) no texto compilado do Planalto e perguntas frequentes da ANPD.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Perguntas frequentes sobre a LGPD",
+       "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/201105-faq-anpd-finalrev.pdf/@@download/file"
+      },
+      {
+       "title": "Governo Digital - LGPD Cidadão",
+       "url": "https://www.gov.br/governodigital/pt-br/lgpd-pagina-do-cidadao"
+      }
+     ]
+    },
+    {
+     "id": "m2u2",
+     "title": "Dados pessoais sensíveis",
+     "minutes": "6 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Dados sensíveis têm proteção maior e regras mais restritas\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Dado sobre a pessoa</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Dado sensível</text><g transform=\"translate(552.1,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Consentimento específico</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Exemplo</th><th>Tipo</th></tr><tr><td>Endereço de entrega</td><td>Comum</td></tr><tr><td>Digital na catraca</td><td class=\"hl\">Sensível (biométrico)</td></tr><tr><td>Exame médico</td><td class=\"hl\">Sensível (saúde)</td></tr><tr><td>Filiação sindical</td><td>Sensível</td></tr></table></div><p><b>Objetivo:</b> identificar os dados sensíveis e entender por que a lei os protege mais.</p>\n<h4>Quais são</h4>\n<p>O artigo 5º, inciso II, define dado pessoal sensível como o dado pessoal sobre:</p>\n<ul>\n<li>origem racial ou étnica;</li>\n<li>convicção religiosa;</li>\n<li>opinião política;</li>\n<li>filiação a sindicato ou a organização de caráter religioso, filosófico ou político;</li>\n<li>saúde ou vida sexual;</li>\n<li>dado genético ou biométrico, quando ligado a uma pessoa natural.</li>\n</ul>\n<h4>Por que têm proteção maior</h4>\n<p>A ANPD explica que são dados ligados a aspectos íntimos da personalidade. Pense no uso errado: um dado de saúde nas mãos de quem decide uma contratação, ou a religião de alguém usada para tratá-lo de forma diferente. O risco de discriminação é maior, por isso as regras são mais exigentes.</p>\n<h4>A regra do artigo 11</h4>\n<p>Os dados sensíveis só podem ser tratados nas hipóteses listadas no artigo 11. A principal: quando o titular ou seu responsável legal consente, de forma específica e destacada, para finalidades específicas. Sem consentimento, só nos casos que a própria lei lista como indispensáveis, como cumprimento de obrigação legal, políticas públicas, pesquisa, exercício de direitos em processos e tutela da saúde.</p>\n<table><thead><tr><th>Exemplo (ilustrativo)</th><th>Dado comum ou sensível?</th></tr></thead><tbody>\n<tr><td>Seu endereço de entrega</td><td>Comum</td></tr>\n<tr><td>Uma digital usada para liberar a catraca de uma academia</td><td>Sensível (biométrico)</td></tr>\n<tr><td>Um exame médico enviado a um plano de saúde</td><td>Sensível (saúde)</td></tr>\n<tr><td>Sua filiação a um sindicato, informada à empresa</td><td>Sensível (filiação sindical)</td></tr>\n</tbody></table>\n<h4>Dica prática</h4>\n<p>Quando um serviço pedir um dado sensível (digital, rosto, informação de saúde), vale perguntar: isso é mesmo necessário para o serviço? Em quais condições será guardado? Você tem direito a essas informações, como veremos nos módulos seguintes.</p>",
+     "basis": "Lei 13.709/2018 (art. 5, inciso II, e art. 11) no texto compilado do Planalto e perguntas frequentes da ANPD.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Perguntas frequentes sobre a LGPD",
+       "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/201105-faq-anpd-finalrev.pdf/@@download/file"
+      }
+     ]
+    },
+    {
+     "id": "m2u3",
+     "title": "Tratamento, banco de dados e anonimização",
+     "minutes": "6 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Tratamento vai da coleta ao uso; anonimizar tira a ligação com a pessoa\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Coleta</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M9,12 V36 C9,42 39,42 39,36 V12\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"12\" rx=\"15\" ry=\"6\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9,24 C9,30 39,30 39,24\" fill=\"none\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Banco de dados</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"none\" stroke=\"#374151\" stroke-width=\"7\" stroke-dasharray=\"4.7 4.7\"/><circle cx=\"24\" cy=\"24\" r=\"13\" fill=\"#e5e7eb\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Tratamento</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Anonimização</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Situação</th><th>Ainda é dado pessoal?</th></tr><tr><td>Lista com nome e telefone</td><td>Sim</td></tr><tr><td>Código com tabela que liga ao nome</td><td>Provavelmente sim</td></tr><tr><td>Estatística sem como chegar a ninguém</td><td class=\"hl\">Não</td></tr></table></div><p><b>Objetivo:</b> entender o que a lei chama de tratamento de dados, o que é um banco de dados e como funciona a anonimização.</p>\n<h4>Tratamento: bem mais que guardar</h4>\n<p>O artigo 5º define tratamento como toda operação realizada com dados pessoais, como as que se referem à coleta, entre outras que a lei lista. Na prática, desde o momento em que uma organização pede seu dado no formulário, e durante todo o tempo em que ela o usa, o guarda ou o compartilha, existe tratamento. Consultar o dado também conta.</p>\n<h4>Banco de dados</h4>\n<p>É o conjunto estruturado de dados pessoais, mantido em um ou em vários locais. Pode ser uma planilha, um sistema da empresa ou uma pasta de fichas em papel, desde que seja um conjunto organizado.</p>\n<h4>Dado anonimizado</h4>\n<p>Dado anonimizado é o dado relativo a um titular que não pode ser identificado, considerando meios técnicos razoáveis disponíveis no momento do tratamento. A anonimização é a utilização desses meios técnicos para que o dado perca a ligação com a pessoa. Exemplo ilustrativo: um relatório que mostra apenas que 40% dos clientes de uma loja compraram no fim de semana, sem nenhum nome ou CPF.</p>\n<h4>Por que isso importa</h4>\n<ul>\n<li>O titular pode pedir a anonimização de dados desnecessários, excessivos ou tratados em desacordo com a lei (veremos no módulo 3).</li>\n<li>O direito de levar os dados para outro fornecedor (portabilidade) não alcança dados já anonimizados pela organização (art. 18, § 7º).</li>\n</ul>\n<table><thead><tr><th>Situação</th><th>Ainda é dado pessoal?</th></tr></thead><tbody>\n<tr><td>Lista de clientes com nome e telefone</td><td>Sim</td></tr>\n<tr><td>Lista em que o nome foi trocado por um código, mas a empresa tem a tabela que liga o código ao nome</td><td>Provavelmente sim: a pessoa ainda pode ser identificada com meios disponíveis à organização</td></tr>\n<tr><td>Estatística final sem como chegar a ninguém</td><td>Não, se de fato ninguém puder ser identificado</td></tr>\n</tbody></table>",
+     "basis": "Lei 13.709/2018 (art. 5, incisos III, IV, X e XI, e art. 18, § 7º) no texto compilado do Planalto e página LGPD Cidadão do Governo Digital.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "Governo Digital - LGPD Cidadão",
+       "url": "https://www.gov.br/governodigital/pt-br/lgpd-pagina-do-cidadao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Direitos do titular",
+   "summary": "Explica os direitos previstos na lei e os princípios que as organizações devem seguir.",
+   "units": [
+    {
+     "id": "m3u1",
+     "title": "Visão geral dos direitos e dos princípios",
+     "minutes": "8 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Direitos do titular e princípios que a organização deve seguir\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Titular</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Direitos</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Princípios do art. 6</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Uso dentro da lei</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"stacks\"><div class=\"stk\"><div class=\"st\">Direitos</div><div class=\"sl hl\">Confirmar e acessar</div><div class=\"sl\">Corrigir</div><div class=\"sl\">Anonimizar, bloquear ou eliminar</div><div class=\"sl\">Portabilidade</div><div class=\"sl\">Revisar decisões automatizadas</div></div><div class=\"stk\"><div class=\"st\">Princípios</div><div class=\"sl\">Finalidade</div><div class=\"sl hl\">Necessidade</div><div class=\"sl\">Transparência</div><div class=\"sl\">Segurança</div><div class=\"sl\">Não discriminação</div></div></div></div><p><b>Objetivo:</b> ter o mapa completo dos direitos do titular e conhecer os princípios que a lei exige de quem usa dados.</p>\n<h4>Os direitos em uma lista</h4>\n<p>A página LGPD Cidadão, do Governo Digital, resume assim o que a pessoa pode pedir:</p>\n<ol>\n<li>Confirmar se há tratamento de dados seus.</li>\n<li>Acessar esses dados.</li>\n<li>Corrigir dados incompletos, inexatos ou desatualizados.</li>\n<li>Pedir anonimização, bloqueio ou eliminação nos casos previstos em lei.</li>\n<li>Pedir portabilidade para outro fornecedor.</li>\n<li>Saber com quem os dados foram compartilhados.</li>\n<li>Saber que pode negar o consentimento e quais as consequências.</li>\n<li>Pedir revisão de decisões tomadas só por tratamento automatizado.</li>\n<li>Revogar o consentimento.</li>\n</ol>\n<p>Nas próximas lições vamos agrupar esses direitos e ver como cada um funciona.</p>\n<h4>Regras gerais para pedir</h4>\n<ul>\n<li>O pedido é feito de forma expressa, pelo titular ou por seu representante legal, ao agente de tratamento (art. 18, § 3º).</li>\n<li>O exercício dos direitos é gratuito, segundo a ANPD.</li>\n<li>Os direitos não são absolutos: há situações em que a organização pode ter de manter dados por obrigação legal.</li>\n</ul>\n<h4>Os princípios: o que você pode esperar de quem usa seus dados</h4>\n<p>O artigo 6º manda observar a boa-fé e dez princípios. Em palavras simples:</p>\n<table><thead><tr><th>Princípio</th><th>O que significa para você</th></tr></thead><tbody>\n<tr><td>Finalidade</td><td>O uso deve ter propósito legítimo, específico e informado a você</td></tr>\n<tr><td>Adequação</td><td>O uso deve combinar com a finalidade informada</td></tr>\n<tr><td>Necessidade</td><td>Usar o mínimo necessário para aquela finalidade</td></tr>\n<tr><td>Livre acesso</td><td>Consulta facilitada e gratuita sobre a forma e a duração do tratamento</td></tr>\n<tr><td>Qualidade dos dados</td><td>Dados exatos, claros, relevantes e atualizados</td></tr>\n<tr><td>Transparência</td><td>Informações claras, precisas e de fácil acesso</td></tr>\n<tr><td>Segurança</td><td>Medidas para proteger contra acessos não autorizados</td></tr>\n<tr><td>Prevenção</td><td>Evitar danos causados pelo tratamento</td></tr>\n<tr><td>Não discriminação</td><td>Sem fins discriminatórios ilícitos ou abusivos</td></tr>\n<tr><td>Responsabilização e prestação de contas</td><td>A organização precisa provar que adota medidas eficazes</td></tr>\n</tbody></table>",
+     "basis": "Lei 13.709/2018 (arts. 6 e 18) no texto compilado do Planalto, página LGPD Cidadão do Governo Digital, página Direitos dos Titulares da ANPD e página do Serpro sobre direitos na LGPD.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "Governo Digital - LGPD Cidadão",
+       "url": "https://www.gov.br/governodigital/pt-br/lgpd-pagina-do-cidadao"
+      },
+      {
+       "title": "ANPD - Direitos dos Titulares",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares"
+      },
+      {
+       "title": "Serpro - Quais são os seus direitos (LGPD)",
+       "url": "https://www.serpro.gov.br/lgpd/cidadao/quais-sao-os-seus-direitos-lgpd"
+      }
+     ]
+    },
+    {
+     "id": "m3u2",
+     "title": "Confirmação, acesso e correção",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Pedido de confirmação e acesso: respostas imediata e em até 15 dias\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pedido ao controlador</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,13 V24 L32,29\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Resposta simplificada</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Declaração completa</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Correção se preciso</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Identifique-se</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Peça confirmação ou acesso</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Guarde o comprovante</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Resposta imediata ou até 15 dias</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Peça correção, se houver erro</span></div></div><p><b>Objetivo:</b> saber pedir a uma organização que confirme se usa seus dados, mostre quais são e corrija o que estiver errado.</p>\n<h4>Confirmação e acesso</h4>\n<p>Você pode perguntar à organização se ela trata dados seus (confirmação) e pedir para ver esses dados (acesso). É o ponto de partida de quase tudo: sem saber o que existe, fica difícil pedir correção ou eliminação.</p>\n<p>O artigo 19 prevê dois tipos de resposta:</p>\n<ul>\n<li>uma resposta simplificada, de imediato;</li>\n<li>uma declaração clara e completa, que informe a origem dos dados, a inexistência de registro, os critérios usados e a finalidade, dentro de até 15 dias.</li>\n</ul>\n<p><b>Dado conferido em 26/12/2026:</b> prazos de resposta a pedidos de acesso: imediato para a resposta simplificada e até 15 dias para a declaração completa (art. 19 da LGPD, texto compilado no Planalto, e página Direitos dos Titulares da ANPD). Para os demais direitos, a lei remete os prazos a regulamento da ANPD; confira as páginas oficiais antes de contar prazos.</p>\n<h4>Correção</h4>\n<p>Se os dados forem incompletos, inexatos ou desatualizados, você pode pedir a correção (art. 18, III). Ligação com os princípios: a organização deve manter dados exatos e atualizados (princípio da qualidade dos dados).</p>\n<p>Exemplo ilustrativo: você mudou de endereço e a empresa continua mandando cobranças para o antigo. Um pedido de correção do endereço registra a mudança e, quando for o caso, evita problemas de comunicação.</p>\n<h4>Se a organização não puder atender na hora</h4>\n<p>O § 4º do artigo 18 diz que, se o controlador não puder atender imediatamente, ele deve responder informando que não é o agente de tratamento (e indicar quem é, quando possível) ou explicando as razões que impedem o atendimento. Silêncio não é a resposta esperada.</p>\n<h4>Como montar o pedido</h4>\n<ol>\n<li>Identifique-se (a organização precisa ter certeza de que é você).</li>\n<li>Diga o que pede: confirmação, acesso ou correção de um dado específico.</li>\n<li>Guarde comprovante: número de protocolo, e-mail enviado, captura de tela. A ANPD pede esse comprovante caso você precise recorrer a ela depois.</li>\n</ol>",
+     "basis": "Lei 13.709/2018 (arts. 18 e 19) no texto compilado do Planalto, página Direitos dos Titulares da ANPD e fluxo da petição do titular da ANPD.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Direitos dos Titulares",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares"
+      },
+      {
+       "title": "ANPD - Fluxo da petição do titular",
+       "url": "https://www.gov.br/anpd/pt-br/fluxo-da-peticao-do-titular"
+      }
+     ]
+    },
+    {
+     "id": "m3u3",
+     "title": "Anonimização, bloqueio, eliminação e portabilidade",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Anonimizar, eliminar ou levar os dados para outro fornecedor\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Anonimização</text><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Eliminação</text><rect x=\"547.3\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Portabilidade</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Quero...</th><th>Direito</th><th>Cuidado</th></tr><tr><td>Dado sem me identificar</td><td>Anonimização</td><td>Só dado excessivo ou irregular</td></tr><tr><td>Dado apagado</td><td>Eliminação</td><td>Pode haver obrigação legal</td></tr><tr><td>Levar dados a outro serviço</td><td class=\"hl\">Portabilidade</td><td>Depende de regulamento</td></tr></table></div><p><b>Objetivo:</b> distinguir os pedidos de anonimização, bloqueio, eliminação e portabilidade, e saber quando cada um faz sentido.</p>\n<h4>Dados desnecessários, excessivos ou tratados fora da lei</h4>\n<p>Pelo artigo 18, IV, o titular pode pedir anonimização, bloqueio ou eliminação de dados que sejam desnecessários, excessivos ou tratados em desacordo com a lei. Exemplo ilustrativo: um aplicativo de receitas que pede o número do seu documento de identidade, algo que não parece necessário para a finalidade dele.</p>\n<ul>\n<li><b>Anonimização:</b> o dado deixa de poder ser ligado a você (veja a lição sobre anonimização).</li>\n<li><b>Bloqueio:</b> medida prevista pela lei ao lado da anonimização e da eliminação; a definição exata está no artigo 5º da lei.</li>\n<li><b>Eliminação:</b> o dado é apagado.</li>\n</ul>\n<h4>Eliminação de dados tratados com consentimento</h4>\n<p>Se o uso dos seus dados se baseia no seu consentimento, você pode pedir a eliminação, salvo nas hipóteses do artigo 16 da lei, que funcionam como exceções (a ANPD faz essa ressalva). O serviço oficial de requerimentos no gov.br lembra que os direitos não são absolutos: por exemplo, uma empresa que tem obrigação legal de guardar certos dados pode não poder apagá-los.</p>\n<h4>Portabilidade</h4>\n<p>É o direito de pedir que seus dados sejam levados para outro fornecedor de serviço ou produto. A lei diz que isso segue a regulamentação da ANPD e respeita segredos comercial e industrial. Também não vale para dados que a organização já tenha anonimizado.</p>\n<table><thead><tr><th>Quero...</th><th>Direito</th><th>Cuidado</th></tr></thead><tbody>\n<tr><td>Que o dado não me identifique mais</td><td>Anonimização</td><td>Só para dados desnecessários, excessivos ou irregulares</td></tr>\n<tr><td>Que o dado seja apagado</td><td>Eliminação</td><td>Pode haver exceção por obrigação legal</td></tr>\n<tr><td>Levar meu histórico para outro serviço</td><td>Portabilidade</td><td>Depende de regulamentação e de segredo comercial</td></tr>\n</tbody></table>\n<h4>Quando você pede eliminação, o que mais acontece?</h4>\n<p>O artigo 18, § 6º, diz que o controlador deve informar de imediato os agentes com quem compartilhou os dados sobre a correção, eliminação, anonimização ou bloqueio, a menos que isso seja comprovadamente impossível ou exija esforço desproporcional.</p>",
+     "basis": "Lei 13.709/2018 (art. 18, incisos IV a VI, e § 7º) no texto compilado do Planalto, página Direitos dos Titulares da ANPD e serviço gov.br de requerimento relacionado à LGPD.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Direitos dos Titulares",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares"
+      },
+      {
+       "title": "gov.br - Abrir requerimento relacionado à LGPD",
+       "url": "https://www.gov.br/pt-br/servicos/abrir-requerimento-relacionado-a-lgpd"
+      }
+     ]
+    },
+    {
+     "id": "m3u4",
+     "title": "Compartilhamento, decisões automatizadas e oposição",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Compartilhamento, decisão automatizada e oposição a tratamento irregular\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Com quem compartilhou</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"none\" stroke=\"#374151\" stroke-width=\"7\" stroke-dasharray=\"4.7 4.7\"/><circle cx=\"24\" cy=\"24\" r=\"13\" fill=\"#e5e7eb\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Decisão automatizada</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pedido de revisão</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Oposição</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Quero...</th><th>Base</th></tr><tr><td>Saber com quem compartilharam</td><td>Art. 18, VII</td></tr><tr><td>Saber o que muda se eu recusar</td><td>Art. 18, VIII</td></tr><tr><td>Rever decisão automatizada</td><td class=\"hl\">Art. 20</td></tr><tr><td>Opor-me a tratamento irregular</td><td>Art. 18, § 2º</td></tr></table></div><p><b>Objetivo:</b> saber pedir informações sobre compartilhamento, pedir revisão de decisões automáticas e se opor a um tratamento irregular.</p>\n<h4>Com quem meus dados foram compartilhados?</h4>\n<p>Você pode pedir informação sobre as entidades públicas e privadas com as quais o controlador compartilhou seus dados (art. 18, VII). O artigo 9º também prevê que você tenha acesso, de forma clara, à finalidade do tratamento, à forma e duração, à identificação do controlador e ao uso compartilhado.</p>\n<h4>Posso recusar o consentimento?</h4>\n<p>Você tem direito de ser informado sobre a possibilidade de não fornecer consentimento e sobre as consequências da recusa (art. 18, VIII). Exemplo ilustrativo: um aplicativo avisa que sem acesso aos contatos não é possível usar a função de convidar amigos, mas o restante funciona normalmente.</p>\n<h4>Decisões tomadas só por máquina</h4>\n<p>O artigo 20 dá o direito de pedir a revisão de decisões tomadas unicamente com base em tratamento automatizado de dados pessoais que afetem seus interesses. A ANPD cita como exemplo a definição de perfil. Você também pode pedir informações claras sobre os critérios e procedimentos usados, respeitados os segredos comercial e industrial. Se a organização negar essas informações com base em segredo, a ANPD pode fazer auditoria para verificar se há discriminação.</p>\n<p>Exemplo ilustrativo: um pedido de cartão negado por um sistema automático. Você pode pedir que uma revisão seja feita e saber, em linhas gerais, os critérios usados.</p>\n<h4>Oposição</h4>\n<p>O artigo 18, § 2º, permite que o titular se oponha a um tratamento feito com base em uma das hipóteses de dispensa de consentimento, caso haja descumprimento da lei. Ou seja: mesmo quando a organização não precisa do seu consentimento, ela não está livre de cumprir a lei, e você pode se opor se perceber irregularidade.</p>\n<table><thead><tr><th>Quero saber ou fazer...</th><th>Base na lei</th></tr></thead><tbody>\n<tr><td>Com quem meus dados foram compartilhados</td><td>Art. 18, VII</td></tr>\n<tr><td>O que acontece se eu não consentir</td><td>Art. 18, VIII</td></tr>\n<tr><td>Revisão de decisão automatizada</td><td>Art. 20</td></tr>\n<tr><td>Opor-me a tratamento irregular</td><td>Art. 18, § 2º</td></tr>\n</tbody></table>",
+     "basis": "Lei 13.709/2018 (arts. 18, 20 e 9) no texto compilado do Planalto, página Direitos dos Titulares da ANPD e página LGPD Cidadão do Governo Digital.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Direitos dos Titulares",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares"
+      },
+      {
+       "title": "Governo Digital - LGPD Cidadão",
+       "url": "https://www.gov.br/governodigital/pt-br/lgpd-pagina-do-cidadao"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Consentimento e bases legais",
+   "summary": "Em linguagem simples: quando o consentimento é válido, as outras bases legais e as regras para dados sensíveis e de crianças.",
+   "units": [
+    {
+     "id": "m4u1",
+     "title": "Consentimento: como deve ser e como retirar",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Consentimento válido, regras do art. 8º e revogação\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"80.7\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(85.5,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Livre, informado, inequívoco</text><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Finalidade determinada</text><g transform=\"translate(552.1,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Revogável a qualquer momento</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Exemplo</th><th>Sinal de alerta?</th></tr><tr><td>Caixa marcada em texto longo</td><td>Sim</td></tr><tr><td>Autorização para qualquer finalidade</td><td>Sim</td></tr><tr><td>Pergunta separada com opção de dizer não</td><td class=\"hl\">Não</td></tr></table></div><p><b>Objetivo:</b> saber quando um consentimento é válido, o que a organização precisa provar e como você pode retirá-lo.</p>\n<h4>O que a lei chama de consentimento</h4>\n<p>Consentimento é a manifestação livre, informada e inequívoca pela qual o titular concorda com o tratamento de seus dados para uma finalidade determinada. Cada palavra conta:</p>\n<ul>\n<li><b>Livre:</b> sem pressão ou condição escondida.</li>\n<li><b>Informada:</b> você precisa saber para que serve. O artigo 9º garante acesso a informações claras sobre finalidade, forma e duração do uso, identificação do controlador, compartilhamento, responsabilidades e seus direitos.</li>\n<li><b>Inequívoca:</b> não pode haver dúvida de que você concordou.</li>\n</ul>\n<h4>Regras do artigo 8º</h4>\n<ul>\n<li>O consentimento deve ser dado por escrito ou por outro meio que demonstre a vontade do titular.</li>\n<li>Se for por escrito, deve aparecer em cláusula destacada das demais.</li>\n<li>Quem trata os dados é quem tem de provar que o consentimento foi obtido de forma regular.</li>\n<li>Consentimento com defeito não vale como base para o tratamento.</li>\n<li>Autorizações genéricas são nulas: o consentimento deve se referir a finalidades determinadas.</li>\n</ul>\n<h4>Retirar o consentimento</h4>\n<p>Você pode revogar o consentimento a qualquer momento, sem precisar justificar. O procedimento deve ser gratuito e facilitado. Os usos já feitos antes da revogação continuam válidos, a menos que você peça também a eliminação dos dados.</p>\n<table><thead><tr><th>Exemplo (ilustrativo)</th><th>Sinal de alerta?</th></tr></thead><tbody>\n<tr><td>Caixa já marcada com texto longo, misturada às regras do serviço</td><td>Sim: falta destaque e escolha clara</td></tr>\n<tr><td>Texto dizendo \"autorizo o uso dos meus dados para qualquer finalidade\"</td><td>Sim: autorização genérica</td></tr>\n<tr><td>Pergunta separada: \"Podemos usar seu e-mail para enviar ofertas?\", com opção de dizer não</td><td>Não: finalidade clara e escolha livre</td></tr>\n</tbody></table>\n<p>Lembre: o consentimento é apenas uma das bases que a lei prevê. Na próxima lição veremos as outras.</p>",
+     "basis": "Lei 13.709/2018 (arts. 5, XII, 8 e 9) no texto compilado do Planalto, página Direitos dos Titulares da ANPD e perguntas frequentes da ANPD.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Direitos dos Titulares",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares"
+      },
+      {
+       "title": "ANPD - Perguntas frequentes sobre a LGPD",
+       "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/201105-faq-anpd-finalrev.pdf/@@download/file"
+      }
+     ]
+    },
+    {
+     "id": "m4u2",
+     "title": "As outras bases legais, em linguagem simples",
+     "minutes": "8 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"O consentimento é só uma das bases legais do art. 7º\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Consentimento</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Contrato</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Obrigação legal</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Outras bases</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Base</th><th>Exemplo ilustrativo</th></tr><tr><td class=\"hl\">Contrato</td><td>Endereço para entregar a compra</td></tr><tr><td>Obrigação legal</td><td>Norma exige guardar certos dados</td></tr><tr><td>Tutela da saúde</td><td>Procedimento de profissionais de saúde</td></tr><tr><td>Proteção do crédito</td><td>Nos termos da legislação</td></tr></table></div><p><b>Objetivo:</b> entender que consentimento não é a única forma de uma organização usar dados e que, mesmo nas outras hipóteses, existem limites.</p>\n<h4>Por que existem bases legais</h4>\n<p>A lei só permite usar dados pessoais quando houver uma das hipóteses do artigo 7º, chamadas aqui de bases legais. O consentimento é a primeira, mas há outras nove. Se fosse sempre obrigatório pedir autorização, serviços básicos (entregar uma compra, pagar um funcionário) ficariam inviáveis.</p>\n<h4>As hipóteses do artigo 7º</h4>\n<table><thead><tr><th>Base</th><th>Em palavras simples (exemplo ilustrativo)</th></tr></thead><tbody>\n<tr><td>Consentimento do titular</td><td>Você autoriza, por exemplo, receber ofertas por e-mail</td></tr>\n<tr><td>Obrigação legal ou regulatória</td><td>A organização precisa guardar certos dados porque uma norma exige</td></tr>\n<tr><td>Administração pública</td><td>O poder público usa dados para executar políticas públicas previstas em lei</td></tr>\n<tr><td>Estudos por órgão de pesquisa</td><td>Uma instituição de pesquisa usa dados para estudos</td></tr>\n<tr><td>Contrato</td><td>A loja usa seu endereço porque você comprou e quer receber</td></tr>\n<tr><td>Exercício de direitos em processo</td><td>Dados são usados em processo judicial, administrativo ou arbitral</td></tr>\n<tr><td>Proteção da vida ou da integridade física</td><td>Situações de risco ao titular ou a terceiro</td></tr>\n<tr><td>Tutela da saúde</td><td>Em procedimento feito por profissionais de saúde</td></tr>\n<tr><td>Interesse legítimo</td><td>Atender a interesses legítimos do controlador ou de terceiro</td></tr>\n<tr><td>Proteção do crédito</td><td>Uso ligado à proteção do crédito, nos termos da legislação pertinente</td></tr>\n</tbody></table>\n<h4>O que continua valendo em qualquer base</h4>\n<p>Ter uma base não dá carta branca. Quem trata dados continua sujeito à boa-fé e aos princípios do artigo 6º (finalidade, necessidade, transparência, segurança, entre outros). E você mantém os seus direitos: pode pedir acesso, correção e informações, e pode se opor a tratamento que descumpra a lei.</p>\n<h4>Um cuidado de leitura</h4>\n<p>Quando um site afirma que usa seus dados por \"interesse legítimo\", isso é uma justificativa da própria organização. Ela precisa respeitar os princípios e poder explicá-la. Se você tiver dúvida, peça esclarecimentos ao encarregado.</p>\n<p>Também vale saber: a ANPD define o consentimento como apenas uma das bases legais para tratar dados pessoais.</p>",
+     "basis": "Lei 13.709/2018 (arts. 6 e 7) no texto compilado do Planalto e perguntas frequentes da ANPD.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Perguntas frequentes sobre a LGPD",
+       "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/201105-faq-anpd-finalrev.pdf/@@download/file"
+      }
+     ]
+    },
+    {
+     "id": "m4u3",
+     "title": "Dados sensíveis, crianças e adolescentes",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Dados sensíveis e de crianças têm regras reforçadas\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Dado sensível</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pais ou responsável</text><g transform=\"translate(552.1,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Consentimento em destaque</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Titular</th><th>Quem consente</th></tr><tr><td>Adulto, dado comum</td><td>O próprio adulto</td></tr><tr><td>Adulto, dado sensível</td><td>O adulto, de forma específica e destacada</td></tr><tr><td>Criança</td><td class=\"hl\">Pelo menos um dos pais ou responsável</td></tr></table></div><p><b>Objetivo:</b> saber que regras reforçadas valem para dados sensíveis e para dados de crianças e adolescentes.</p>\n<h4>Dados sensíveis: regra reforçada</h4>\n<p>O artigo 11 só permite o tratamento de dados sensíveis em hipóteses mais restritas. A regra geral é o consentimento do titular (ou do responsável legal), dado de forma específica e destacada, para finalidades específicas. Sem consentimento, o tratamento só pode ocorrer quando for indispensável em situações como cumprimento de obrigação legal, políticas públicas, pesquisa, exercício de direitos em processos e cuidados de saúde.</p>\n<h4>Crianças e adolescentes</h4>\n<p>Pelo artigo 14, o tratamento de dados de crianças e de adolescentes deve ser feito em seu melhor interesse. Para dados de crianças, a lei exige consentimento específico e em destaque, dado por pelo menos um dos pais ou pelo responsável legal. Os controladores também devem divulgar quais dados coletam, como os usam e como os direitos podem ser exercidos.</p>\n<h4>O que fazer na prática</h4>\n<p>O CERT.br, que cuida de segurança na internet no Brasil, traz recomendações úteis para famílias:</p>\n<ul>\n<li>respeitar a idade mínima exigida por redes sociais e jogos;</li>\n<li>evitar postagens que exponham a rotina dos filhos;</li>\n<li>evitar fotos de crianças com pouca roupa;</li>\n<li>usar controle parental com crianças, em dispositivos compartilhados.</li>\n</ul>\n<table><thead><tr><th>Quem é o titular</th><th>Quem consente</th></tr></thead><tbody>\n<tr><td>Adulto, dado comum</td><td>O próprio adulto (quando a base for consentimento)</td></tr>\n<tr><td>Adulto, dado sensível</td><td>O próprio adulto, de forma específica e destacada</td></tr>\n<tr><td>Criança</td><td>Pelo menos um dos pais ou o responsável legal, de forma específica e em destaque</td></tr>\n</tbody></table>\n<p>Atenção: existe legislação mais recente voltada à proteção de crianças e adolescentes no ambiente digital. Este curso não a detalha; consulte a página da ANPD sobre o assunto para se atualizar.</p>",
+     "basis": "Lei 13.709/2018 (arts. 11 e 14) no texto compilado do Planalto e fascículo Privacidade do CERT.br.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "CERT.br - Fascículo Privacidade",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-privacidade-egc.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "Como reclamar",
+   "summary": "Passo a passo: pedido ao controlador e ao encarregado, petição e denúncia à ANPD e outros caminhos.",
+   "units": [
+    {
+     "id": "m5u1",
+     "title": "Primeiro passo: pedir à própria organização",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Passos para pedir à própria organização antes de reclamar\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Achar o controlador</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M7,10 H41 V32 H22 L13,40 V32 H7 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,18 H34 M14,25 H28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Falar com o encarregado</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pedido por escrito</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M6,13 H19 L23,18 H42 V38 H6 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Guardar comprovantes</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Descubra o controlador</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Ache o canal do encarregado</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Faça pedido expresso</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Guarde provas</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Aguarde a resposta</span></div></div><p><b>Objetivo:</b> saber como fazer um pedido formal ao controlador antes de reclamar a qualquer órgão.</p>\n<h4>Por que começar pela organização</h4>\n<p>A ANPD orienta que o titular primeiro peça diretamente ao controlador o exercício do direito e, só depois, se o pedido não for resolvido, recorra a ela. Pelas perguntas frequentes da ANPD, o controlador deve responder de imediato ou indicar as razões para não agir.</p>\n<h4>Passo a passo</h4>\n<ol>\n<li><b>Descubra quem é o controlador.</b> Normalmente é a empresa com quem você se relaciona. A política de privacidade do site costuma trazer essa informação.</li>\n<li><b>Ache o canal do encarregado.</b> O artigo 41 manda divulgar a identidade e o contato do encarregado, de preferência no site.</li>\n<li><b>Faça um pedido expresso, por escrito.</b> Diga quem você é, o que pede (acesso, correção, eliminação, etc.) e sobre quais dados.</li>\n<li><b>Guarde as provas.</b> Número de protocolo, respostas, mensagens e e-mails. Se precisar ir à ANPD, esse comprovante será pedido.</li>\n<li><b>Aguarde a resposta</b> e registre a data em que ela chegou, ou o silêncio.</li>\n</ol>\n<h4>Exemplo de texto (ilustrativo)</h4>\n<pre>Prezados,\nSou cliente (nome completo, CPF) e, com base na LGPD,\nsolicito a confirmação de que tratam dados pessoais meus\ne o acesso a esses dados, com informação sobre com quem foram compartilhados.\nPeço que a resposta seja enviada para (e-mail).\nData e assinatura.</pre>\n<h4>Regras que ajudam</h4>\n<ul>\n<li>O pedido é gratuito (art. 18, § 5º).</li>\n<li>Se a organização não for o agente de tratamento, deve dizer isso e, se possível, indicar quem é (art. 18, § 4º).</li>\n</ul>\n<p><b>Dado conferido em 26/12/2026:</b> a lei prevê que os pedidos são atendidos nos prazos e nos termos de regulamento, e a página de direitos da ANPD informa que prazos serão estabelecidos em regulamento; a exceção é o pedido de acesso (resposta imediata ou em até 15 dias, art. 19). Confirme na página Direitos dos Titulares da ANPD se algum regulamento novo foi publicado.</p>",
+     "basis": "Lei 13.709/2018 (arts. 18 e 41) no texto compilado do Planalto, página Titular de Dados da ANPD, fluxo da petição do titular e perguntas frequentes da ANPD.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Titular de Dados",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados"
+      },
+      {
+       "title": "ANPD - Fluxo da petição do titular",
+       "url": "https://www.gov.br/anpd/pt-br/fluxo-da-peticao-do-titular"
+      },
+      {
+       "title": "ANPD - Perguntas frequentes sobre a LGPD",
+       "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/201105-faq-anpd-finalrev.pdf/@@download/file"
+      }
+     ]
+    },
+    {
+     "id": "m5u2",
+     "title": "Petição de titular e denúncia à ANPD",
+     "minutes": "8 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Petição de titular e denúncia à ANPD pelo gov.br\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pedido ao controlador</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M6,13 H19 L23,18 H42 V38 H6 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Comprovante</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"6\" y=\"9\" width=\"36\" height=\"25\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,41 H30 M24,34 V41\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Serviço gov.br</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">ANPD analisa</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th></th><th>Petição de titular</th><th>Denúncia</th></tr><tr><td>Quem faz</td><td>O titular</td><td>Qualquer pessoa</td></tr><tr><td>Contato prévio</td><td class=\"hl\">Sim, com comprovante</td><td>Não</td></tr><tr><td>Anônima</td><td>Não indicado</td><td>Sim</td></tr></table></div><p><b>Objetivo:</b> distinguir petição de titular e denúncia, e conhecer o caminho para registrar um requerimento na ANPD.</p>\n<h4>Dois instrumentos</h4>\n<table><thead><tr><th></th><th>Petição de titular</th><th>Denúncia</th></tr></thead><tbody>\n<tr><td>Quem faz</td><td>O próprio titular</td><td>Qualquer pessoa, física ou jurídica</td></tr>\n<tr><td>Sobre o quê</td><td>Violação dos direitos do titular por um controlador específico</td><td>Suposta violação da LGPD que não seja uma petição de titular</td></tr>\n<tr><td>Exige contato prévio com o controlador?</td><td>Sim, com comprovante</td><td>Não</td></tr>\n<tr><td>Pode ser anônima?</td><td>Não indicado</td><td>Sim, segundo o serviço gov.br</td></tr>\n</tbody></table>\n<h4>Antes de registrar</h4>\n<p>Reúna: sua identificação, a identificação do representante (se houver) e a do controlador, além do comprovante do pedido que você já fez a ele.</p>\n<h4>Como registrar</h4>\n<ol>\n<li>Acesse o serviço \"Abrir requerimento relacionado à LGPD\", no portal gov.br.</li>\n<li>Entre com a conta gov.br no nível exigido.</li>\n<li>Escolha entre petição de titular e denúncia, preencha o formulário e anexe os comprovantes.</li>\n<li>Acompanhe o resultado na aba \"Minhas solicitações\".</li>\n</ol>\n<p><b>Dado conferido em 26/12/2026:</b> o serviço é gratuito e exige conta gov.br de nível Prata ou Ouro; a etapa de registro tem prazo de até 30 dias úteis, e o prazo da etapa de resultado ainda não era estimado. Fonte: serviço gov.br Abrir requerimento relacionado à LGPD. Se o sistema estiver indisponível, a página indica o e-mail ctr.sfi@anpd.gov.br. O fluxo da ANPD menciona ainda o peticionamento eletrônico (SEI).</p>\n<h4>O que esperar</h4>\n<p>A ANPD explica que sua área de fiscalização analisa as petições em conjunto, e que as respostas costumam ser padronizadas: os casos individuais podem não ser tratados um a um, mas as petições ajudam a definir os temas que o órgão vai fiscalizar. Por isso, vale resolver, sempre que possível, diretamente com a organização.</p>\n<h4>Para tirar dúvidas gerais</h4>\n<p>Para esclarecer dúvidas sobre a atuação da ANPD e sobre a lei, existe o serviço de esclarecimento no gov.br, pela plataforma Fala.BR. Ele não inclui consultoria, análise de casos concretos ou interpretação de normas.</p>\n<p><b>Dado conferido em 26/12/2026:</b> o serviço de esclarecimento de dúvidas é gratuito, aceita contas gov.br dos níveis Bronze, Prata ou Ouro, com resposta em até 30 dias corridos, prorrogáveis uma vez por mais 30 (fonte: gov.br, Esclarecer dúvidas sobre proteção de dados pessoais).</p>",
+     "basis": "Página Titular de Dados da ANPD, fluxo da petição do titular da ANPD e serviços gov.br de requerimento relacionado à LGPD e de esclarecimento de dúvidas.",
+     "sources": [
+      {
+       "title": "ANPD - Titular de Dados",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados"
+      },
+      {
+       "title": "ANPD - Fluxo da petição do titular",
+       "url": "https://www.gov.br/anpd/pt-br/fluxo-da-peticao-do-titular"
+      },
+      {
+       "title": "gov.br - Abrir requerimento relacionado à LGPD",
+       "url": "https://www.gov.br/pt-br/servicos/abrir-requerimento-relacionado-a-lgpd"
+      },
+      {
+       "title": "gov.br - Esclarecer dúvidas sobre proteção de dados pessoais",
+       "url": "https://www.gov.br/pt-br/servicos/esclarecer-duvidas-sobre-protecao-de-dados-pessoais"
+      }
+     ]
+    },
+    {
+     "id": "m5u3",
+     "title": "Outros caminhos: consumidor, vazamentos e polícia",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Caminhos conforme o problema: ANPD, consumidor, polícia e orientação jurídica\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">ANPD</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Defesa do consumidor</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Boletim de ocorrência</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,12 Q14,8 6,11 V37 Q14,34 24,38 Q34,34 42,37 V11 Q34,8 24,12 Z\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,12 V38\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Orientação jurídica</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Situação</th><th>Caminho possível</th></tr><tr><td>Empresa ignorou pedido de acesso</td><td class=\"hl\">Petição à ANPD</td></tr><tr><td>Problema numa compra ou serviço</td><td>Órgão de defesa do consumidor</td></tr><tr><td>Suspeita de fraude</td><td>Boletim de ocorrência</td></tr><tr><td>Prejuízo concreto</td><td>Orientação jurídica</td></tr></table></div><p><b>Objetivo:</b> saber que, além da ANPD, existem outros caminhos, e escolher o mais adequado ao problema.</p>\n<h4>Órgãos de defesa do consumidor</h4>\n<p>O artigo 18, § 8º, diz que o direito de peticionar contra o controlador também pode ser exercido perante os órgãos de defesa do consumidor. A ANPD lembra que isso vale quando o tratamento ocorre em uma relação de consumo. A Agência Brasil, ao noticiar o guia do consumidor da ANPD e do Ministério da Justiça, destaca também o consumidor.gov.br, serviço público e gratuito para resolver conflitos de consumo.</p>\n<h4>Vazamentos e incidentes de segurança</h4>\n<p>Incidente de segurança é um evento adverso confirmado que viola a segurança dos dados pessoais, como acesso não autorizado, perda, alteração ou vazamento. O artigo 48 manda o controlador comunicar a ANPD e os titulares quando o incidente puder causar risco ou dano relevante. A ANPD recomenda cautela: comunicar mesmo em caso de dúvida.</p>\n<h4>Suspeita de fraude</h4>\n<p>No fluxo da petição, a ANPD indica registrar boletim de ocorrência na polícia quando houver suspeita de fraude ou vazamento de dados. A mesma página sugere cadastrar o número no site naomeperturbe.com.br quando o problema forem ligações indesejadas de empresas de telecomunicações ou financeiras.</p>\n<h4>Reparação de danos</h4>\n<p>O artigo 42 prevê que o controlador ou o operador que, ao tratar dados, causar dano a alguém tem o dever de repará-lo. Se você acha que sofreu prejuízo, procure orientação jurídica profissional: esta lição apenas informa que a lei prevê essa possibilidade.</p>\n<table><thead><tr><th>Situação</th><th>Caminho possível</th></tr></thead><tbody>\n<tr><td>A empresa ignorou meu pedido de acesso</td><td>Petição de titular à ANPD, com comprovante</td></tr>\n<tr><td>Problema com dados numa compra ou serviço</td><td>Órgão de defesa do consumidor</td></tr>\n<tr><td>Suspeita de fraude após vazamento</td><td>Boletim de ocorrência</td></tr>\n<tr><td>Prejuízo concreto causado pelo tratamento</td><td>Orientação jurídica profissional</td></tr>\n<tr><td>Chamadas indesejadas de telecom ou financeiras</td><td>Cadastro no naomeperturbe.com.br (sugestão da ANPD)</td></tr>\n</tbody></table>",
+     "basis": "Lei 13.709/2018 (arts. 18, § 8º, 42 e 48), páginas da ANPD sobre direitos dos titulares, fluxo da petição e incidentes de segurança, e notícia da Agência Brasil sobre o guia do consumidor.",
+     "sources": [
+      {
+       "title": "Lei 13.709/2018 (LGPD), texto compilado - Planalto",
+       "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm"
+      },
+      {
+       "title": "ANPD - Direitos dos Titulares",
+       "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares"
+      },
+      {
+       "title": "ANPD - Fluxo da petição do titular",
+       "url": "https://www.gov.br/anpd/pt-br/fluxo-da-peticao-do-titular"
+      },
+      {
+       "title": "ANPD - Incidentes de segurança com dados pessoais",
+       "url": "https://www.gov.br/anpd/pt-br/semana-da-protecao-de-dados-2022/incidentes-de-seguranca-com-dados-pessoais"
+      },
+      {
+       "title": "Agência Brasil - Guia orienta consumidores na proteção de dados pessoais",
+       "url": "https://agenciabrasil.ebc.com.br/geral/noticia/2021-09/guia-orienta-consumidores-na-protecao-de-dados-pessoais"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "Hábitos de proteção no dia a dia",
+   "summary": "Senhas, verificação em duas etapas, privacidade em redes e aplicativos, golpes, backup e descarte de aparelhos.",
+   "units": [
+    {
+     "id": "m6u1",
+     "title": "Senhas fortes e verificação em duas etapas",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Senha forte e segundo fator protegem a conta\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Senha longa e única</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"14\" y=\"5\" width=\"20\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21,37 H27\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Segundo fator</text><g transform=\"translate(552.1,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Conta protegida</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Tipo de fator</th><th>Exemplos</th></tr><tr><td>Algo que só você sabe</td><td>Outra senha, PIN</td></tr><tr><td>Algo que só você possui</td><td class=\"hl\">Código, autenticador, token</td></tr><tr><td>Algo que você é</td><td>Digital, rosto, voz</td></tr></table></div><p><b>Objetivo:</b> criar e guardar senhas melhores e entender como a verificação em duas etapas protege suas contas.</p>\n<h4>Como criar uma boa senha</h4>\n<ul>\n<li>Evite dados previsíveis: nomes, datas, números de documentos, placas e telefones, e informações que você mesmo publica nas redes.</li>\n<li>Evite sequências do teclado e palavras de listas conhecidas, como times, músicas e personagens.</li>\n<li>Prefira senhas longas, com combinação de caracteres, ou crie uma a partir de uma frase que só você lembre.</li>\n<li>Não repita a mesma senha em serviços diferentes. Se uma vazar, todas as outras ficam expostas.</li>\n</ul>\n<h4>Como usar e guardar</h4>\n<ul>\n<li>Nunca forneça sua senha a ninguém, mesmo a quem se diga representante de uma instituição por telefone ou e-mail.</li>\n<li>Evite digitá-la em computadores ou celulares de outras pessoas.</li>\n<li>Guarde as senhas de forma segura: um gerenciador de senhas, um arquivo criptografado ou papel em local seguro.</li>\n<li>Troque a senha imediatamente se suspeitar que foi descoberta.</li>\n</ul>\n<h4>Verificação em duas etapas</h4>\n<p>Ela acrescenta uma segunda prova de identidade à senha. Mesmo que alguém descubra a senha, ainda precisa passar pela segunda etapa. O CERT.br agrupa os segundos fatores em três tipos:</p>\n<table><thead><tr><th>Tipo</th><th>Exemplos</th></tr></thead><tbody>\n<tr><td>Algo que só você sabe</td><td>Outra senha, PIN, pergunta de segurança</td></tr>\n<tr><td>Algo que só você possui</td><td>Código de verificação, aplicativo autenticador, token, celular confiável</td></tr>\n<tr><td>Algo que você é</td><td>Biometria: digital, rosto, voz</td></tr>\n</tbody></table>\n<p>Cuidados: nunca informe códigos por telefone ou e-mail; guarde em lugar seguro a lista de códigos de backup e a chave de recuperação, e não no mesmo aparelho; se perder o celular, remova-o da lista de dispositivos confiáveis e revogue autorizações.</p>\n<p>A recomendação do CERT.br é ativar a verificação em duas etapas em todas as contas em que for possível.</p>",
+     "basis": "Fascículos Senhas, Verificação em duas etapas e Proteção de Dados do CERT.br.",
+     "sources": [
+      {
+       "title": "CERT.br - Fascículo Senhas",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-senhas-egc-saida-grafica.pdf"
+      },
+      {
+       "title": "CERT.br - Fascículo Verificação em duas etapas",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-verificacao-duas-etapas-egc-saida-grafica.pdf"
+      },
+      {
+       "title": "CERT.br - Fascículo Proteção de Dados",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-protecao-de-dados-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m6u2",
+     "title": "Redes sociais, aplicativos, cookies e cadastros",
+     "minutes": "7 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Reduza a exposição: permissões, cookies e cadastros\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><rect x=\"14\" y=\"5\" width=\"20\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21,37 H27\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Aplicativo pede acesso</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Só o que combina com a função</text><g transform=\"translate(552.1,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Menos dados expostos</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Situação</th><th>Atitude sugerida</th></tr><tr><td>Formulário pede CPF para brinde</td><td>Questionar a necessidade</td></tr><tr><td>Banner de cookies</td><td class=\"hl\">Escolher só os essenciais</td></tr><tr><td>App pede localização e contatos</td><td>Negar o que não combina</td></tr></table></div><p><b>Objetivo:</b> reduzir a quantidade de dados que você entrega sem perceber, nas redes, nos aplicativos e nos cadastros.</p>\n<h4>Antes de postar</h4>\n<ul>\n<li>Pense antes de publicar: o conteúdo pode ser copiado e permanecer online mesmo depois de apagado.</li>\n<li>Configure a conta como privada, quando possível, e revise as configurações de privacidade, pois os padrões costumam ser permissivos.</li>\n<li>Verifique quem pede para entrar na sua rede e bloqueie e denuncie perfis falsos.</li>\n<li>Peça autorização antes de postar imagens em que outras pessoas aparecem.</li>\n</ul>\n<h4>Aplicativos e permissões</h4>\n<p>Ao instalar um aplicativo, autorize apenas os acessos (câmera, microfone, localização, contatos) que combinam com a finalidade dele. Exemplo ilustrativo: uma lanterna que pede acesso aos seus contatos merece desconfiança. Apague aplicativos que você não usa mais.</p>\n<h4>Cookies e navegação</h4>\n<ul>\n<li>Quando o site oferecer escolha, aceite apenas os cookies essenciais.</li>\n<li>Configure o navegador para não aceitar cookies de terceiros.</li>\n<li>Use navegação anônima quando possível.</li>\n</ul>\n<h4>Cadastros e descontos em troca de dados</h4>\n<ul>\n<li>Forneça só o que for necessário e questione pedidos abusivos.</li>\n<li>Antes de usar um serviço, veja quais dados ele coleta, para quê e com quem compartilha. Se não concordar com os termos, não use o serviço.</li>\n<li>Antes de trocar seus dados por desconto, avalie para que serão usados, com quem serão compartilhados e se o desconto compensa a exposição.</li>\n</ul>\n<table><thead><tr><th>Situação</th><th>Atitude sugerida</th></tr></thead><tbody>\n<tr><td>Formulário pede CPF para um brinde simples</td><td>Questionar se é necessário</td></tr>\n<tr><td>Banner de cookies com duas opções</td><td>Escolher apenas os essenciais</td></tr>\n<tr><td>App de fotos pede localização e contatos</td><td>Negar o que não combina com a função</td></tr>\n</tbody></table>\n<p>Em caso de abuso, procure primeiro o canal oficial da organização (o encarregado) e, se não houver resposta, a ANPD.</p>",
+     "basis": "Fascículos Privacidade e Proteção de Dados do CERT.br.",
+     "sources": [
+      {
+       "title": "CERT.br - Fascículo Privacidade",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-privacidade-egc.pdf"
+      },
+      {
+       "title": "CERT.br - Fascículo Proteção de Dados",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-protecao-de-dados-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m6u3",
+     "title": "Golpes, vazamentos, backup e descarte de aparelhos",
+     "minutes": "8 min",
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Hábitos contra golpes, perda de dados e descarte de aparelhos\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Link suspeito</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#cffafe\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,24 H40 M10,15 H38 M10,33 H38\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Digitar o endereço oficial</text><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"6\" y=\"12\" width=\"36\" height=\"24\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"24\" r=\"7\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"24\" r=\"2\" fill=\"#047857\"/><circle cx=\"36\" cy=\"30\" r=\"1.8\" fill=\"#047857\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Backup offline</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"14\" y=\"5\" width=\"20\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21,37 H27\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Restaurar ao descartar</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Desconecte a conta</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Restaure o padrão de fábrica</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Retire cartão e chip</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Remova da lista de confiáveis</span></div></div><p><b>Objetivo:</b> reconhecer tentativas de golpe, saber o que fazer diante de uma suspeita de vazamento e cuidar dos aparelhos que guardam seus dados.</p>\n<h4>Mensagens e links suspeitos</h4>\n<ul>\n<li>Não clique em todos os links recebidos: analise o contexto e, na dúvida, não clique. Desconfie também de mensagens de conhecidos.</li>\n<li>Desconfie de anexos e verifique-os com antivírus. Leia QR codes só de fontes confiáveis.</li>\n<li>Acesse sites digitando o endereço no navegador e use conexões seguras (https).</li>\n<li>Confirme perfis antes de aceitar ou seguir, por exemplo pelo selo de conta verificada.</li>\n</ul>\n<h4>Se você suspeita de vazamento</h4>\n<ol>\n<li>Troque imediatamente a senha da conta, e das outras que usem o mesmo padrão ou a mesma senha.</li>\n<li>Ative a verificação em duas etapas e as notificações de login.</li>\n<li>Se a organização tiver exposto seus dados, peça informações a ela pelo encarregado; a ANPD informa que o controlador deve comunicar titulares e ANPD quando houver risco ou dano relevante.</li>\n<li>Se suspeitar de fraude, registre boletim de ocorrência.</li>\n</ol>\n<h4>Atualizações e backup</h4>\n<ul>\n<li>Instale atualizações de segurança e ative a atualização automática quando possível.</li>\n<li>Use antivírus e firewall pessoal.</li>\n<li>Faça cópias dos dados (nuvem, disco externo) e tenha pelo menos um backup offline.</li>\n<li>Evite colocar arquivos confidenciais na nuvem, ou criptografe-os antes.</li>\n</ul>\n<h4>Ao vender, doar ou descartar um aparelho</h4>\n<ol>\n<li>Desconecte sua conta do sistema.</li>\n<li>Restaure as configurações de fábrica.</li>\n<li>Retire cartões de memória e o chip.</li>\n<li>Remova o aparelho da lista de dispositivos confiáveis das suas contas.</li>\n</ol>\n<table><thead><tr><th>Risco</th><th>Hábito</th></tr></thead><tbody>\n<tr><td>Link falso em mensagem</td><td>Digitar o endereço oficial no navegador</td></tr>\n<tr><td>Perda de arquivos</td><td>Backup, com pelo menos uma cópia offline</td></tr>\n<tr><td>Dados no aparelho antigo</td><td>Restaurar o padrão de fábrica e desconectar a conta</td></tr>\n</tbody></table>",
+     "basis": "Fascículos Proteção de Dados, Privacidade e Senhas do CERT.br e página da ANPD sobre incidentes de segurança.",
+     "sources": [
+      {
+       "title": "CERT.br - Fascículo Proteção de Dados",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-protecao-de-dados-egc.pdf"
+      },
+      {
+       "title": "CERT.br - Fascículo Privacidade",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-privacidade-egc.pdf"
+      },
+      {
+       "title": "CERT.br - Fascículo Senhas",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-senhas-egc-saida-grafica.pdf"
+      },
+      {
+       "title": "ANPD - Incidentes de segurança com dados pessoais",
+       "url": "https://www.gov.br/anpd/pt-br/semana-da-protecao-de-dados-2022/incidentes-de-seguranca-com-dados-pessoais"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "lgpd-cidadao-001",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo o curso, a LGPD é a lei que trata de quê?",
+   "options": [
+    "Apenas de crimes cometidos pela internet",
+    "Somente de dados guardados por bancos",
+    "Da cobrança de impostos sobre serviços digitais",
+    "Como pessoas e organizações podem usar informações sobre outras pessoas"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A LGPD regula o uso (tratamento) de dados pessoais por pessoas e organizações, públicas ou privadas, em meio digital ou físico."
+  },
+  {
+   "id": "lgpd-cidadao-002",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Uma empresa estrangeira vende produtos pela internet para pessoas que moram no Brasil. A LGPD, em regra, se aplica a ela?",
+   "options": [
+    "Sim, porque a operação visa oferecer produtos a pessoas no Brasil",
+    "Não, porque a sede da empresa fica fora do país",
+    "Só se a empresa tiver loja física no Brasil",
+    "Só se a venda for feita por um órgão público"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O art. 3º aplica a lei a operações que tenham o objetivo de oferecer bens ou serviços a pessoas localizadas no Brasil, seja qual for o país da sede."
+  },
+  {
+   "id": "lgpd-cidadao-003",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destas situações, em regra, fica fora da LGPD?",
+   "options": [
+    "Uma loja guardar o CPF de clientes",
+    "Um órgão público manter cadastro de usuários",
+    "Uma pessoa guardar o telefone de amigos na agenda do próprio celular, só para uso pessoal",
+    "Uma clínica registrar dados de pacientes em planilha"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O art. 4º exclui o uso por pessoa física para fins exclusivamente particulares e não econômicos."
+  },
+  {
+   "id": "lgpd-cidadao-004",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "O que significa, em linguagem simples, a ideia de autodeterminação informativa?",
+   "options": [
+    "A empresa decide sozinha como usar os dados dos clientes",
+    "Só o governo pode usar dados pessoais",
+    "Os dados pessoais passam a ser públicos para qualquer um",
+    "A pessoa deve ter voz sobre o que é feito com suas próprias informações"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "É um dos fundamentos da lei: a pessoa tem poder de decisão e controle sobre o uso dos seus dados."
+  },
+  {
+   "id": "lgpd-cidadao-005",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Na LGPD, quem é o titular dos dados?",
+   "options": [
+    "A empresa que guarda os dados",
+    "A pessoa natural a quem os dados se referem",
+    "O órgão que fiscaliza a lei",
+    "O prestador de serviço contratado pela empresa"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Titular é a pessoa a quem se referem os dados pessoais tratados."
+  },
+  {
+   "id": "lgpd-cidadao-006",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Uma academia decide quais dados de alunos coletar e contrata uma empresa de software só para armazená-los. Quem é o controlador?",
+   "options": [
+    "A empresa de software",
+    "O aluno",
+    "A academia",
+    "A ANPD"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O controlador é quem toma as decisões sobre o tratamento. A empresa de software, que age em nome da academia, é a operadora."
+  },
+  {
+   "id": "lgpd-cidadao-007",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a função principal do encarregado?",
+   "options": [
+    "Ser o canal de comunicação entre a organização, os titulares e a ANPD",
+    "Aplicar multas às empresas",
+    "Escolher quais dados a empresa vai coletar",
+    "Substituir o titular nos pedidos judiciais"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O encarregado é indicado pelo controlador para atuar como canal de comunicação e atende, entre outras coisas, reclamações de titulares."
+  },
+  {
+   "id": "lgpd-cidadao-008",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Qual destas atribuições é da ANPD?",
+   "options": [
+    "Escolher o encarregado de cada empresa",
+    "Fiscalizar o cumprimento da LGPD e receber reclamações",
+    "Decidir quais dados cada empresa pode ter",
+    "Guardar os dados pessoais de todos os cidadãos"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A ANPD fiscaliza a lei, pode aplicar sanções, recebe reclamações e edita regulamentos."
+  },
+  {
+   "id": "lgpd-cidadao-009",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a natureza deste curso, segundo a lição 'Por onde começar'?",
+   "options": [
+    "Consultoria jurídica personalizada",
+    "Treinamento para advogados especialistas",
+    "Garantia de resultado nos pedidos feitos",
+    "Educativa e introdutória, sem orientação jurídica para casos concretos"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O curso explica a lei em linguagem simples, mas não substitui a orientação de profissional habilitado."
+  },
+  {
+   "id": "lgpd-cidadao-010",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Por que os direitos do titular nem sempre podem ser atendidos?",
+   "options": [
+    "Porque não são absolutos; por exemplo, a organização pode ter de guardar certos dados por lei",
+    "Porque a lei só vale para empresas grandes",
+    "Porque o titular precisa pagar para exercê-los",
+    "Porque a ANPD proíbe pedidos sem advogado"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O serviço oficial da ANPD no gov.br lembra que os direitos não são absolutos, como no caso de dados que o controlador é obrigado a guardar."
+  },
+  {
+   "id": "lgpd-cidadao-011",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual das perguntas abaixo faz parte do exercício de abertura do curso?",
+   "options": [
+    "Quanto custa processar uma empresa?",
+    "Qual é o faturamento da empresa?",
+    "Para que a organização diz usar meus dados?",
+    "Quantos funcionários a ANPD tem?"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "As três perguntas do exercício são: que informações a organização tem, para que as usa e como pedir informação ou correção."
+  },
+  {
+   "id": "lgpd-cidadao-012",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo a LGPD, dado pessoal é a informação relacionada a:",
+   "options": [
+    "Qualquer empresa registrada no país",
+    "Apenas pessoas que têm CPF ativo",
+    "Somente dados de saúde",
+    "Pessoa natural identificada ou identificável"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Esse é o conceito do art. 5º, inciso I."
+  },
+  {
+   "id": "lgpd-cidadao-013",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual exemplo se enquadra em dado pessoal?",
+   "options": [
+    "O total de visitantes de uma loja num mês",
+    "Hábitos de compra ligados à conta de um cliente identificado",
+    "A razão social de uma empresa",
+    "Uma estatística geral sem ligação com ninguém"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A ANPD cita hábitos de consumo e perfil de comportamento, quando se referem a pessoa identificada."
+  },
+  {
+   "id": "lgpd-cidadao-014",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "O que quer dizer pessoa 'identificável'?",
+   "options": [
+    "Alguém que já morreu",
+    "Uma pessoa que concordou em aparecer",
+    "Alguém que pode ser alcançado, por exemplo, ao juntar informações, mesmo sem o nome",
+    "Uma empresa sem CNPJ"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Identificável é quem pode ser identificado por meio das informações disponíveis, ainda que o dado isolado não traga o nome."
+  },
+  {
+   "id": "lgpd-cidadao-015",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destes é um dado pessoal sensível?",
+   "options": [
+    "Dado de saúde",
+    "Endereço de entrega",
+    "Número de pedido de uma compra",
+    "Nome de um produto comprado"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Saúde está na lista do art. 5º, II, junto com origem racial ou étnica, convicção religiosa, opinião política, entre outros."
+  },
+  {
+   "id": "lgpd-cidadao-016",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma digital usada para liberar a catraca de uma academia é considerada:",
+   "options": [
+    "Dado comum, igual ao nome",
+    "Dado biométrico, portanto sensível",
+    "Dado anonimizado",
+    "Dado público de livre uso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Dado biométrico ligado a uma pessoa natural é sensível, conforme o art. 5º, II."
+  },
+  {
+   "id": "lgpd-cidadao-017",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é a regra principal do artigo 11 para tratar dados sensíveis?",
+   "options": [
+    "Não precisa de nenhuma condição",
+    "Só pode ser feito por órgãos públicos",
+    "Depende apenas de a empresa ser grande",
+    "Consentimento específico e destacado, ou uma das hipóteses listadas na lei"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O art. 11 restringe o tratamento: exige consentimento específico e destacado para finalidades específicas, ou os casos indispensáveis listados na lei."
+  },
+  {
+   "id": "lgpd-cidadao-018",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Por que a ANPD diz que os dados sensíveis têm proteção maior?",
+   "options": [
+    "Porque se ligam a aspectos íntimos da personalidade",
+    "Porque sempre são mais caros",
+    "Porque só existem na internet",
+    "Porque nunca podem ser tratados"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A proteção reforçada se explica pela intimidade envolvida e pelo risco de uso discriminatório."
+  },
+  {
+   "id": "lgpd-cidadao-019",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "O que a LGPD chama de tratamento de dados?",
+   "options": [
+    "Somente o ato de apagar dados",
+    "Somente a venda dos dados",
+    "Toda operação realizada com dados pessoais, como a coleta",
+    "Apenas o ato de guardar em servidor"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O art. 5º, X, define tratamento como toda operação com dados pessoais, incluindo coleta e outras listadas."
+  },
+  {
+   "id": "lgpd-cidadao-020",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "O que é um dado anonimizado?",
+   "options": [
+    "Dado com o nome escondido, mas com tabela que permite descobrir a pessoa",
+    "Dado que o titular não quer compartilhar",
+    "Dado guardado em papel",
+    "Dado relativo a um titular que não pode ser identificado, considerando meios técnicos razoáveis"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Se a organização ainda consegue identificar a pessoa com os meios disponíveis, o dado não está de fato anonimizado."
+  },
+  {
+   "id": "lgpd-cidadao-021",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "A portabilidade, segundo o art. 18, § 7º, não inclui:",
+   "options": [
+    "Dados cadastrais comuns",
+    "Dados já anonimizados pela organização",
+    "Dados fornecidos pelo titular",
+    "Dados de contato"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A lei exclui da portabilidade os dados que já tenham sido anonimizados pelo controlador."
+  },
+  {
+   "id": "lgpd-cidadao-022",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo a página LGPD Cidadão, o titular pode:",
+   "options": [
+    "Apenas reclamar sem poder pedir nada",
+    "Cobrar valores de qualquer empresa",
+    "Confirmar se há tratamento, acessar, corrigir e pedir informações sobre compartilhamento, entre outros",
+    "Proibir qualquer uso de dados em todos os casos"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A página lista nove direitos, que incluem confirmação, acesso, correção, portabilidade, informações e revisão de decisões automatizadas."
+  },
+  {
+   "id": "lgpd-cidadao-023",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "O que o princípio da necessidade exige?",
+   "options": [
+    "Usar o mínimo de dados necessário para a finalidade",
+    "Coletar todos os dados possíveis, por segurança",
+    "Usar os dados apenas uma vez",
+    "Guardar os dados para sempre"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O art. 6º, III, limita o tratamento ao mínimo necessário para a finalidade."
+  },
+  {
+   "id": "lgpd-cidadao-024",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Como a ANPD descreve o exercício dos direitos do titular quanto ao custo?",
+   "options": [
+    "Cobrado de acordo com o número de pedidos",
+    "É gratuito",
+    "Só é gratuito para quem tem advogado",
+    "Pago pelo titular à ANPD"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A página Direitos dos Titulares informa que o exercício é gratuito (e o art. 18, § 5º, prevê pedido sem custo)."
+  },
+  {
+   "id": "lgpd-cidadao-025",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o prazo para a declaração completa, no pedido de acesso a dados (art. 19)?",
+   "options": [
+    "Até 24 horas",
+    "Até 6 meses",
+    "Não há nenhum prazo em qualquer situação",
+    "Até 15 dias"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A resposta simplificada é imediata e a declaração completa vem em até 15 dias, segundo o art. 19 e a ANPD."
+  },
+  {
+   "id": "lgpd-cidadao-026",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Você mudou de endereço e a empresa usa o antigo. Qual direito você exerce ao pedir a atualização?",
+   "options": [
+    "Correção de dados incompletos, inexatos ou desatualizados",
+    "Portabilidade",
+    "Revisão de decisão automatizada",
+    "Revogação de consentimento"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O art. 18, III, garante a correção de dados incompletos, inexatos ou desatualizados."
+  },
+  {
+   "id": "lgpd-cidadao-027",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Se a organização não puder atender o pedido imediatamente, o art. 18, § 4º, diz que ela deve:",
+   "options": [
+    "Ignorar o pedido",
+    "Pedir pagamento antecipado",
+    "Responder indicando que não é o agente de tratamento ou explicando as razões",
+    "Exigir que o titular vá à ANPD"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A lei espera uma resposta, seja informando que não é o agente de tratamento, seja explicando por que não pode agir."
+  },
+  {
+   "id": "lgpd-cidadao-028",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Por que guardar o comprovante do pedido (protocolo, e-mail)?",
+   "options": [
+    "Porque a lei exige que o titular guarde por 10 anos",
+    "Para a empresa poder cobrar",
+    "Só para uso em redes sociais",
+    "Pode ser necessário se for preciso recorrer à ANPD depois"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A ANPD pede comprovante do contato prévio com o controlador em caso de petição."
+  },
+  {
+   "id": "lgpd-cidadao-029",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual direito permite levar seus dados para outro fornecedor de serviço?",
+   "options": [
+    "Anonimização",
+    "Portabilidade",
+    "Oposição",
+    "Bloqueio"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Portabilidade é o direito de pedir a transferência dos dados a outro fornecedor, nos termos da regulamentação."
+  },
+  {
+   "id": "lgpd-cidadao-030",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Um aplicativo de receitas pede seu documento de identidade, algo que parece desnecessário. Que pedido faz sentido?",
+   "options": [
+    "Portabilidade para outro aplicativo",
+    "Consentimento para o uso de câmeras",
+    "Anonimização, bloqueio ou eliminação de dado desnecessário ou excessivo",
+    "Nenhum pedido é possível"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O art. 18, IV, trata de dados desnecessários, excessivos ou tratados em desconformidade com a lei."
+  },
+  {
+   "id": "lgpd-cidadao-031",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Por que uma empresa pode, em alguns casos, não apagar seus dados mesmo após o pedido?",
+   "options": [
+    "Porque os direitos não são absolutos; ela pode ter obrigação legal de guardá-los",
+    "Porque eliminar é sempre proibido",
+    "Porque o titular perdeu o direito ao pedir",
+    "Porque a ANPD proíbe qualquer eliminação"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O serviço da ANPD no gov.br lembra que há situações, como obrigação legal de guarda, em que o pedido pode não ser atendido."
+  },
+  {
+   "id": "lgpd-cidadao-032",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo o art. 20, o titular pode pedir revisão de decisões tomadas:",
+   "options": [
+    "Por qualquer atendente",
+    "Unicamente com base em tratamento automatizado de dados",
+    "Somente por juiz",
+    "Apenas por órgãos públicos"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O direito de revisão vale para decisões tomadas só por tratamento automatizado que afetem os interesses do titular."
+  },
+  {
+   "id": "lgpd-cidadao-033",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Se a organização recusa informar os critérios da decisão automatizada alegando segredo comercial, o que a lei prevê?",
+   "options": [
+    "Nada, o segredo é absoluto",
+    "O titular deve ser multado",
+    "A decisão é anulada automaticamente",
+    "A ANPD pode fazer auditoria para verificar aspectos discriminatórios"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O art. 20, § 2º, permite à ANPD auditar para verificar possíveis aspectos discriminatórios."
+  },
+  {
+   "id": "lgpd-cidadao-034",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "O que o direito de oposição (art. 18, § 2º) permite?",
+   "options": [
+    "Opor-se a tratamento feito sem consentimento quando houver descumprimento da lei",
+    "Impedir qualquer tratamento de dados do titular",
+    "Obrigar a empresa a pagar indenização imediata",
+    "Dispensar a empresa de cumprir a lei"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Mesmo quando o consentimento é dispensado, a organização deve cumprir a lei e o titular pode se opor se houver irregularidade."
+  },
+  {
+   "id": "lgpd-cidadao-035",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual direito permite saber com quem seus dados foram compartilhados?",
+   "options": [
+    "Portabilidade",
+    "Anonimização",
+    "Informação sobre entidades públicas e privadas com as quais houve compartilhamento",
+    "Oposição"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O art. 18, VII, garante essa informação ao titular."
+  },
+  {
+   "id": "lgpd-cidadao-036",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Para ser válido, o consentimento deve ser:",
+   "options": [
+    "Dado de forma automática ao entrar num site",
+    "Genérico, para qualquer finalidade",
+    "Dado por terceiros sem aviso",
+    "Livre, informado e inequívoco, para finalidade determinada"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Esses são os requisitos do conceito de consentimento no art. 5º, XII, reforçados pelo art. 8º."
+  },
+  {
+   "id": "lgpd-cidadao-037",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Quem tem de provar que o consentimento foi obtido de forma regular?",
+   "options": [
+    "O titular",
+    "Quem trata os dados (o controlador)",
+    "A ANPD",
+    "Um terceiro escolhido pelo titular"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O art. 8º põe o ônus da prova do consentimento no controlador."
+  },
+  {
+   "id": "lgpd-cidadao-038",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Uma autorização para 'qualquer finalidade' é:",
+   "options": [
+    "Válida se estiver em letras pequenas",
+    "Válida se o titular assinar",
+    "Nula, porque autorizações genéricas não valem",
+    "Sempre válida em contratos de adesão"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O consentimento deve se referir a finalidades determinadas; autorizações genéricas são nulas."
+  },
+  {
+   "id": "lgpd-cidadao-039",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Sobre a revogação do consentimento, é correto afirmar:",
+   "options": [
+    "Pode ser feita a qualquer momento, por procedimento gratuito e facilitado",
+    "Só pode ser feita uma vez por ano",
+    "Exige pagamento de taxa",
+    "Só vale se o titular for cliente há mais de dez anos"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Segundo o art. 8º e a ANPD, a revogação é livre, gratuita e deve ser facilitada."
+  },
+  {
+   "id": "lgpd-cidadao-040",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "O consentimento é a única base legal para tratar dados pessoais?",
+   "options": [
+    "Sim, sempre",
+    "Não, o art. 7º traz várias outras hipóteses",
+    "Sim, exceto para órgãos públicos",
+    "Só em contratos escritos"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O art. 7º lista dez hipóteses, entre elas obrigação legal, contrato e proteção do crédito."
+  },
+  {
+   "id": "lgpd-cidadao-041",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "A loja usa seu endereço para entregar o produto que você comprou. Qual base legal combina com o exemplo?",
+   "options": [
+    "Proteção da vida",
+    "Estudos por órgão de pesquisa",
+    "Exercício de direitos em processo",
+    "Execução de contrato"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O uso do endereço é necessário para executar o contrato de compra e entrega."
+  },
+  {
+   "id": "lgpd-cidadao-042",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Mesmo quando há uma base legal diferente do consentimento, a organização:",
+   "options": [
+    "Continua obrigada a seguir a boa-fé e os princípios da lei",
+    "Fica livre de qualquer regra",
+    "Pode usar os dados para qualquer fim",
+    "Não precisa informar nada ao titular"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O art. 6º vale para todo tratamento, e os direitos do titular continuam existindo."
+  },
+  {
+   "id": "lgpd-cidadao-043",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Para tratar dados de crianças, a LGPD exige consentimento:",
+   "options": [
+    "Dado pela própria criança, sem outra pessoa",
+    "Dado por qualquer vizinho",
+    "Específico e em destaque, dado por pelo menos um dos pais ou responsável legal",
+    "Dispensado em todos os casos"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "É o que diz o art. 14, § 1º."
+  },
+  {
+   "id": "lgpd-cidadao-044",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Qual o parâmetro geral do art. 14 para dados de crianças e adolescentes?",
+   "options": [
+    "Atender ao interesse comercial da empresa",
+    "Atender ao interesse da plataforma",
+    "Não há parâmetro nenhum",
+    "Atender ao melhor interesse deles"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O art. 14 exige que o tratamento seja feito em seu melhor interesse."
+  },
+  {
+   "id": "lgpd-cidadao-045",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destas recomendações do CERT.br ajuda a proteger crianças?",
+   "options": [
+    "Publicar a rotina para que todos vejam",
+    "Evitar postagens que exponham a rotina dos filhos",
+    "Ignorar a idade mínima das redes",
+    "Compartilhar a senha com amigos"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O fascículo de privacidade recomenda evitar postagens que exponham a rotina dos filhos e respeitar idades mínimas."
+  },
+  {
+   "id": "lgpd-cidadao-046",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o primeiro passo recomendado pela ANPD para exercer um direito?",
+   "options": [
+    "Ir direto à ANPD",
+    "Procurar um juiz sem contato prévio",
+    "Fazer o pedido diretamente ao controlador",
+    "Esperar a empresa procurar o titular"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A ANPD orienta pedir primeiro ao controlador e só depois recorrer a ela."
+  },
+  {
+   "id": "lgpd-cidadao-047",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Onde costuma estar divulgado o contato do encarregado?",
+   "options": [
+    "Preferencialmente no site da organização",
+    "Apenas no Diário Oficial",
+    "Só no balcão de atendimento",
+    "Em nenhum lugar público"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O art. 41, § 1º, manda divulgar publicamente a identidade e o contato do encarregado, de preferência no site."
+  },
+  {
+   "id": "lgpd-cidadao-048",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Por que é importante guardar protocolos, e-mails e mensagens do pedido?",
+   "options": [
+    "Porque a empresa é obrigada a apagá-los",
+    "Servem de comprovante caso seja preciso recorrer à ANPD",
+    "Para evitar pagar impostos",
+    "Para poder copiar o pedido de outra pessoa"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A ANPD exige comprovante do contato prévio com o controlador para a petição de titular."
+  },
+  {
+   "id": "lgpd-cidadao-049",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "O pedido de exercício de direitos feito ao controlador é:",
+   "options": [
+    "Cobrado por pedido",
+    "Cobrado só se a resposta for positiva",
+    "Pago à ANPD",
+    "Gratuito"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O art. 18, § 5º, e a ANPD indicam que o exercício dos direitos é gratuito."
+  },
+  {
+   "id": "lgpd-cidadao-050",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a diferença entre petição de titular e denúncia?",
+   "options": [
+    "A petição é do titular sobre violação de seus direitos por um controlador; a denúncia pode ser feita por qualquer pessoa",
+    "Não há diferença",
+    "A denúncia só vale para empresas públicas",
+    "A petição só pode ser feita por empresa"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A página da ANPD explica que a petição é feita pelo titular e a denúncia por qualquer pessoa, física ou jurídica."
+  },
+  {
+   "id": "lgpd-cidadao-051",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Para registrar a petição de titular, a pessoa precisa de:",
+   "options": [
+    "Autorização do controlador",
+    "Carta registrada em cartório",
+    "Comprovante de contato prévio com o controlador",
+    "Pagamento de taxa"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O serviço gov.br exige comprovante de contato prévio para petições de titular."
+  },
+  {
+   "id": "lgpd-cidadao-052",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Segundo o fluxo da ANPD, as petições de titulares são:",
+   "options": [
+    "Respondidas sempre com decisão individual em 24 horas",
+    "Descartadas sem análise",
+    "Encaminhadas automaticamente a um juiz",
+    "Analisadas em conjunto, com respostas em geral padronizadas"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A ANPD explica que a análise é agregada e que as petições ajudam a definir os temas de fiscalização."
+  },
+  {
+   "id": "lgpd-cidadao-053",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "O serviço gov.br para abrir requerimento relacionado à LGPD:",
+   "options": [
+    "É cobrado por R$ 50",
+    "É gratuito para o cidadão",
+    "Só funciona presencialmente",
+    "É exclusivo para advogados"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A página do serviço diz que é gratuito para o cidadão."
+  },
+  {
+   "id": "lgpd-cidadao-054",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O que o art. 18, § 8º, diz sobre os órgãos de defesa do consumidor?",
+   "options": [
+    "Eles substituem a ANPD",
+    "Eles não podem receber reclamações",
+    "O direito de peticionar contra o controlador também pode ser exercido perante eles",
+    "Só atendem empresas"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A lei prevê expressamente essa via, que a ANPD lembra valer em relações de consumo."
+  },
+  {
+   "id": "lgpd-cidadao-055",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Em caso de suspeita de fraude após vazamento, a ANPD indica:",
+   "options": [
+    "Registrar boletim de ocorrência na polícia",
+    "Apagar todas as contas",
+    "Esperar sem fazer nada",
+    "Contratar um hacker"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "No fluxo da petição, a ANPD indica o boletim de ocorrência para suspeita de fraude ou vazamento."
+  },
+  {
+   "id": "lgpd-cidadao-056",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O art. 42 trata de:",
+   "options": [
+    "Multa a pessoas que fazem pedidos",
+    "Dever de reparar dano causado ao tratar dados",
+    "Prazo para pedir anonimização",
+    "Criação do encarregado"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O controlador ou operador que causar dano em razão do tratamento deve repará-lo."
+  },
+  {
+   "id": "lgpd-cidadao-057",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual senha é a mais adequada, segundo as recomendações do CERT.br?",
+   "options": [
+    "O nome do cachorro com a data de nascimento",
+    "A mesma senha em todos os serviços",
+    "Uma sequência do teclado como qwerty",
+    "Uma senha longa e única para cada serviço"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Evitam-se dados previsíveis e a repetição, pois uma única senha vazada expõe todas as contas."
+  },
+  {
+   "id": "lgpd-cidadao-058",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "A verificação em duas etapas serve para:",
+   "options": [
+    "Exigir uma segunda prova de identidade, além da senha",
+    "Substituir a senha por completo",
+    "Apagar o histórico",
+    "Bloquear cookies"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Mesmo que a senha seja descoberta, o invasor ainda precisa passar pela segunda etapa."
+  },
+  {
+   "id": "lgpd-cidadao-059",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Onde guardar a lista de códigos de backup da verificação em duas etapas?",
+   "options": [
+    "No mesmo celular, em uma foto",
+    "Em um e-mail aberto",
+    "Em papel, em local seguro, e não no próprio dispositivo confiável",
+    "Em um grupo de mensagens"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O CERT.br recomenda guardar em papel, em local seguro, longe do dispositivo confiável."
+  },
+  {
+   "id": "lgpd-cidadao-060",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Ao instalar um aplicativo, o que se recomenda sobre permissões?",
+   "options": [
+    "Aceitar todas, sempre",
+    "Negar tudo, mesmo o necessário",
+    "Aceitar só se o app for gratuito",
+    "Autorizar apenas os acessos compatíveis com a finalidade do app"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O CERT.br recomenda dar apenas os acessos essenciais ao funcionamento."
+  },
+  {
+   "id": "lgpd-cidadao-061",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Um banner de cookies oferece 'aceitar todos' ou 'só os essenciais'. Qual é a recomendação?",
+   "options": [
+    "Aceitar todos para não perder tempo",
+    "Aceitar apenas os cookies essenciais, quando possível",
+    "Fechar o aplicativo",
+    "Enviar documento de identidade"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O fascículo recomenda aceitar só os cookies essenciais quando o site permitir a escolha."
+  },
+  {
+   "id": "lgpd-cidadao-062",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Antes de trocar seus dados por desconto, é recomendável:",
+   "options": [
+    "Fornecer o máximo de dados possível",
+    "Usar a mesma senha em todas as contas",
+    "Avaliar para que serão usados, com quem serão compartilhados e se compensa a exposição",
+    "Aceitar sem ler os termos"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A avaliação do uso e do compartilhamento dos dados evita trocar privacidade por vantagens pequenas."
+  },
+  {
+   "id": "lgpd-cidadao-063",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a atitude recomendada diante de um link em mensagem de origem duvidosa?",
+   "options": [
+    "Não clicar e acessar o site digitando o endereço oficial",
+    "Clicar para ver o que acontece",
+    "Encaminhar para todos os contatos",
+    "Informar a senha ao remetente"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O CERT.br recomenda não clicar em links duvidosos e acessar sites digitando o endereço no navegador."
+  },
+  {
+   "id": "lgpd-cidadao-064",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Se você suspeita que sua senha vazou, o que fazer primeiro?",
+   "options": [
+    "Esperar para ver se algo acontece",
+    "Trocar imediatamente a senha, e as demais que usem o mesmo padrão",
+    "Usar a mesma senha em outro serviço",
+    "Compartilhar com um amigo para guardar"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A troca imediata reduz o risco, e senhas repetidas ou com mesmo padrão também devem ser trocadas."
+  },
+  {
+   "id": "lgpd-cidadao-065",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Ao vender ou doar um celular, é recomendado:",
+   "options": [
+    "Entregar com tudo ligado, para o novo dono",
+    "Apenas apagar alguns aplicativos",
+    "Deixar a conta logada para facilitar",
+    "Desconectar a conta, restaurar o padrão de fábrica e retirar cartões e chip"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Essas etapas reduzem o risco de seus dados ficarem acessíveis ao novo dono."
+  },
+  {
+   "id": "lgpd-cidadao-066",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Em backups, a recomendação do CERT.br é:",
+   "options": [
+    "Ter pelo menos uma cópia offline",
+    "Guardar tudo em um único lugar",
+    "Nunca fazer backup",
+    "Deixar o backup no mesmo aparelho"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Manter uma cópia offline ajuda a recuperar os dados em caso de perda ou ataque."
+  }
+ ]
+}

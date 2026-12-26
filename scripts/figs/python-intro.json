@@ -1,0 +1,1041 @@
+{
+ "m1u1": {
+  "alt": "Instruções escritas em linguagem de programação rodam no computador e entregam um resultado",
+  "strip": [
+   {
+    "i": "pencil",
+    "t": "Instruções escritas"
+   },
+   {
+    "i": "code",
+    "t": "Linguagem de programação",
+    "hl": true
+   },
+   {
+    "i": "laptop",
+    "t": "Computador executa"
+   },
+   {
+    "i": "monitor",
+    "t": "Resultado na tela"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tarefa do tutorial",
+     "Ideia central"
+    ],
+    "r": [
+     [
+      "Buscar e substituir em arquivos",
+      "Mesma regra em todos"
+     ],
+     [
+      "Renomear fotos",
+      "Regra escrita uma vez"
+     ],
+     [
+      "Banco de dados pequeno",
+      "Dados do seu jeito"
+     ],
+     [
+      "Aplicação ou jogo simples",
+      "Ferramenta sob medida"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u2": {
+  "alt": "Características do Python: interpretada, interativa, blocos por indentação e biblioteca extensa",
+  "strip": [
+   {
+    "i": "terminal",
+    "t": "Interpretador interativo",
+    "hl": true
+   },
+   {
+    "i": "code",
+    "t": "Blocos por indentação"
+   },
+   {
+    "i": "cube",
+    "t": "Módulos reutilizáveis"
+   },
+   {
+    "i": "book",
+    "t": "Biblioteca extensa"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Opção",
+     "Segundo o tutorial"
+    ],
+    "r": [
+     [
+      "Shell e batch",
+      "Sem janelas ou jogos"
+     ],
+     [
+      "C, C++ e Java",
+      "Rascunho demorado"
+     ],
+     [
+      "Python",
+      "Mais simples e rápido"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u3": {
+  "alt": "Do download ao primeiro programa: instalar, abrir o interpretador, executar um arquivo",
+  "strip": [
+   {
+    "i": "disk",
+    "t": "Instalar o Python"
+   },
+   {
+    "i": "terminal",
+    "t": "Abrir o interpretador",
+    "hl": true
+   },
+   {
+    "i": "doc",
+    "t": "Salvar arquivo .py"
+   },
+   {
+    "i": "check",
+    "t": "Executar com python"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Ler a lição",
+    "Digitar os exemplos",
+    "Mudar um valor e prever",
+    "Provocar um erro de propósito",
+    {
+     "t": "Fazer as questões",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m2u1": {
+  "alt": "Entrada, processamento e saída no cálculo da média de duas notas",
+  "strip": [
+   {
+    "i": "pencil",
+    "t": "Entrada: N1 e N2"
+   },
+   {
+    "i": "gear",
+    "t": "Soma e divide por 2",
+    "hl": true
+   },
+   {
+    "i": "monitor",
+    "t": "Saída: a média"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Qualidade",
+     "Significa"
+    ],
+    "r": [
+     [
+      "Finito",
+      "A sequência tem fim"
+     ],
+     [
+      "Não ambíguo",
+      "Um único significado"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m2u2": {
+  "alt": "Três formas de representar um algoritmo: texto, fluxograma e pseudocódigo",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Descrição narrativa"
+   },
+   {
+    "i": "branch",
+    "t": "Fluxograma",
+    "hl": true
+   },
+   {
+    "i": "code",
+    "t": "Pseudocódigo"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Símbolo",
+     "Significado"
+    ],
+    "r": [
+     [
+      "Círculo ou oval",
+      "Início e fim"
+     ],
+     [
+      "Retângulo",
+      "Processo ou operação"
+     ],
+     [
+      "Losango",
+      "Decisão sim ou não"
+     ],
+     [
+      "Setas",
+      "Fluxo e ordem"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u3": {
+  "alt": "Três estruturas básicas: sequência, decisão e repetição, conferidas pelo teste de mesa",
+  "strip": [
+   {
+    "i": "queue",
+    "t": "Sequência: ordem"
+   },
+   {
+    "i": "branch",
+    "t": "Decisão: if e else"
+   },
+   {
+    "i": "swap",
+    "t": "Repetição: while",
+    "hl": true
+   },
+   {
+    "i": "table",
+    "t": "Teste de mesa"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Passo",
+     "n",
+     "soma"
+    ],
+    "r": [
+     [
+      "início",
+      "1",
+      "0"
+     ],
+     [
+      "volta 1",
+      "2",
+      "1"
+     ],
+     [
+      "volta 3",
+      "4",
+      "6"
+     ],
+     [
+      "volta 5",
+      "6",
+      "15"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m3u1": {
+  "alt": "print mostra valores; comentário com # é ignorado; arquivo só mostra o que passa por print",
+  "strip": [
+   {
+    "i": "terminal",
+    "t": "print mostra na tela",
+    "hl": true
+   },
+   {
+    "i": "pencil",
+    "t": "# comentário é ignorado"
+   },
+   {
+    "i": "doc",
+    "t": "Arquivo: só o que o print mostra"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Parâmetro",
+     "Efeito"
+    ],
+    "r": [
+     [
+      "sep",
+      "Separador entre valores"
+     ],
+     [
+      "end",
+      "Final no lugar da quebra"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u2": {
+  "alt": "Operadores aritméticos do Python e a limitação dos números decimais",
+  "strip": [
+   {
+    "i": "gear",
+    "t": "Operadores + - * / // % **"
+   },
+   {
+    "i": "swap",
+    "t": "/ sempre dá float",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "math.isclose para comparar"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Conta",
+     "Resultado"
+    ],
+    "r": [
+     [
+      "17 / 3",
+      "5.666666666666667"
+     ],
+     [
+      "17 // 3",
+      "5"
+     ],
+     [
+      "17 % 3",
+      "2"
+     ],
+     [
+      "2 ** 7",
+      "128"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u3": {
+  "alt": "Uma variável guarda um valor; o lado direito do = é calculado primeiro; tipos básicos",
+  "strip": [
+   {
+    "i": "tag",
+    "t": "Nome da variável"
+   },
+   {
+    "i": "swap",
+    "t": "= guarda o valor",
+    "hl": true
+   },
+   {
+    "i": "cube",
+    "t": "Tipo do valor"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "int",
+      "10"
+     ],
+     [
+      "float",
+      "2.5"
+     ],
+     [
+      "str",
+      "\"oi\""
+     ],
+     [
+      "bool",
+      "True"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u4": {
+  "alt": "Textos: posições começam em 0, fatia inclui o início e exclui o fim, texto não muda no lugar",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Texto entre aspas"
+   },
+   {
+    "i": "scale",
+    "t": "Posição a partir de 0"
+   },
+   {
+    "i": "pencil",
+    "t": "Fatia [início:fim]",
+    "hl": true
+   },
+   {
+    "i": "lock",
+    "t": "Imutável"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Expressão em Python",
+     "Resultado"
+    ],
+    "r": [
+     [
+      "palavra[0]",
+      "P"
+     ],
+     [
+      "palavra[-1]",
+      "n"
+     ],
+     [
+      "palavra[0:2]",
+      "Py"
+     ],
+     [
+      "palavra[2:5]",
+      "tho"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u5": {
+  "alt": "input devolve texto, int ou float convertem, f-string monta a mensagem",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Usuário digita"
+   },
+   {
+    "i": "doc",
+    "t": "input devolve str",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "int() ou float()"
+   },
+   {
+    "i": "monitor",
+    "t": "f-string na tela"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "nome = input()",
+    "qtd = int(input())",
+    "preco = float(input())",
+    "total = qtd * preco",
+    {
+     "t": "print(f\"... {total:.2f}\")",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m4u1": {
+  "alt": "Comparações resultam em True ou False e podem ser combinadas com not, and e or",
+  "strip": [
+   {
+    "i": "scale",
+    "t": "Comparação"
+   },
+   {
+    "i": "check",
+    "t": "True ou False",
+    "hl": true
+   },
+   {
+    "i": "branch",
+    "t": "and, or, not"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Valor",
+     "bool"
+    ],
+    "r": [
+     [
+      "0",
+      "False"
+     ],
+     [
+      "5",
+      "True"
+     ],
+     [
+      "texto vazio",
+      "False"
+     ],
+     [
+      "lista com item",
+      "True"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u2": {
+  "alt": "if testa a condição, elif testa outras, else cobre o restante; só um bloco roda",
+  "strip": [
+   {
+    "i": "branch",
+    "t": "if: primeira condição",
+    "hl": true
+   },
+   {
+    "i": "branch",
+    "t": "elif: outra condição"
+   },
+   {
+    "i": "flag",
+    "t": "else: o restante"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "nota",
+     "Resultado"
+    ],
+    "r": [
+     [
+      "7.5",
+      "Aprovado"
+     ],
+     [
+      "6",
+      "Recuperação"
+     ],
+     [
+      "4",
+      "Reprovado"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u3": {
+  "alt": "O while testa a condição, executa o bloco e volta a testar até a condição ser falsa",
+  "strip": [
+   {
+    "i": "check",
+    "t": "Testa a condição"
+   },
+   {
+    "i": "code",
+    "t": "Executa o bloco",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "Volta a testar"
+   },
+   {
+    "i": "flag",
+    "t": "Falsa: sai do laço"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "contador = 1",
+    "while contador <= 3",
+    "print(\"Volta\", contador)",
+    {
+     "t": "contador = contador + 1",
+     "hl": true
+    },
+    "volta ao teste",
+    "print(\"Fim\")"
+   ]
+  }
+ },
+ "m4u4": {
+  "alt": "for percorre itens, range gera números sem incluir o final, break e continue controlam o laço",
+  "strip": [
+   {
+    "i": "queue",
+    "t": "for percorre os itens"
+   },
+   {
+    "i": "calendar",
+    "t": "range(início, parada, passo)",
+    "hl": true
+   },
+   {
+    "i": "cross",
+    "t": "break encerra"
+   },
+   {
+    "i": "swap",
+    "t": "continue pula"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Chamada",
+     "Resultado"
+    ],
+    "r": [
+     [
+      "range(5)",
+      "0 a 4"
+     ],
+     [
+      "range(5, 10)",
+      "5 a 9"
+     ],
+     [
+      "range(0, 10, 3)",
+      "0, 3, 6, 9"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u1": {
+  "alt": "Listas são mutáveis; atribuir não copia; fatia ou copy() criam uma cópia",
+  "strip": [
+   {
+    "i": "table",
+    "t": "Lista entre colchetes"
+   },
+   {
+    "i": "pencil",
+    "t": "Mutável: append, pop",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "b = a não copia"
+   },
+   {
+    "i": "folder",
+    "t": "rgba[:] copia"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Método",
+     "O que faz"
+    ],
+    "r": [
+     [
+      "append(x)",
+      "Adiciona ao final"
+     ],
+     [
+      "pop()",
+      "Remove e devolve o último"
+     ],
+     [
+      "sort()",
+      "Ordena a própria lista"
+     ],
+     [
+      "sorted(lista)",
+      "Devolve nova lista"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u2": {
+  "alt": "Dicionário, tupla e conjunto: o que cada estrutura guarda e se pode mudar",
+  "strip": [
+   {
+    "i": "database",
+    "t": "Dicionário: chave e valor",
+    "hl": true
+   },
+   {
+    "i": "lock",
+    "t": "Tupla: não muda"
+   },
+   {
+    "i": "hexagon",
+    "t": "Conjunto: sem repetidos"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Estrutura",
+     "Mutável?",
+     "Característica"
+    ],
+    "r": [
+     [
+      "lista",
+      "sim",
+      "Sequência ordenada"
+     ],
+     [
+      "tupla",
+      "não",
+      "Não muda"
+     ],
+     [
+      "conjunto",
+      "sim",
+      "Sem repetidos"
+     ],
+     [
+      "dicionário",
+      "sim",
+      "Chave e valor"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u3": {
+  "alt": "Função definida com def recebe parâmetros e devolve um valor com return",
+  "strip": [
+   {
+    "i": "code",
+    "t": "def define a função"
+   },
+   {
+    "i": "swap",
+    "t": "Parâmetros entram"
+   },
+   {
+    "i": "check",
+    "t": "return devolve",
+    "hl": true
+   },
+   {
+    "i": "monitor",
+    "t": "print apenas mostra"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Item",
+     "Quem usa"
+    ],
+    "r": [
+     [
+      "print",
+      "Mostra na tela"
+     ],
+     [
+      "return",
+      "Entrega ao chamador"
+     ],
+     [
+      "Sem return",
+      "Devolve None"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m6u1": {
+  "alt": "Módulos importados trazem funções prontas; o teste de __main__ separa execução direta e importação",
+  "strip": [
+   {
+    "i": "folder",
+    "t": "Arquivo .py = módulo"
+   },
+   {
+    "i": "swap",
+    "t": "import traz o módulo",
+    "hl": true
+   },
+   {
+    "i": "book",
+    "t": "Biblioteca padrão"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Módulo",
+     "Serve para"
+    ],
+    "r": [
+     [
+      "math",
+      "Funções matemáticas"
+     ],
+     [
+      "random",
+      "Sorteios"
+     ],
+     [
+      "statistics",
+      "Média e mediana"
+     ],
+     [
+      "datetime",
+      "Datas"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m6u2": {
+  "alt": "try tenta, except trata a exceção, else roda sem erro e finally roda sempre",
+  "strip": [
+   {
+    "i": "code",
+    "t": "try tenta"
+   },
+   {
+    "i": "cross",
+    "t": "except trata o erro",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "else: sem erro"
+   },
+   {
+    "i": "flag",
+    "t": "finally: sempre"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Cláusula",
+     "Quando roda"
+    ],
+    "r": [
+     [
+      "except",
+      "Ocorreu a exceção"
+     ],
+     [
+      "else",
+      "Nenhuma exceção"
+     ],
+     [
+      "finally",
+      "Sempre"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m6u3": {
+  "alt": "open abre o arquivo, with o fecha sozinho; os modos r, w e a definem leitura, escrita e acréscimo",
+  "strip": [
+   {
+    "i": "folder",
+    "t": "open abre o arquivo"
+   },
+   {
+    "i": "doc",
+    "t": "read ou write",
+    "hl": true
+   },
+   {
+    "i": "lock",
+    "t": "with fecha sozinho"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Modo",
+     "Efeito"
+    ],
+    "r": [
+     [
+      "\"r\"",
+      "Ler (padrão)"
+     ],
+     [
+      "\"w\"",
+      "Escrever e apagar o anterior"
+     ],
+     [
+      "\"a\"",
+      "Acrescentar ao final"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m6u4": {
+  "alt": "Projeto: ler gastos, validar, somar, achar o maior e gravar em arquivo",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Lê nome e valor"
+   },
+   {
+    "i": "cross",
+    "t": "Valida a entrada"
+   },
+   {
+    "i": "gear",
+    "t": "Soma e acha o maior",
+    "hl": true
+   },
+   {
+    "i": "disk",
+    "t": "Grava no arquivo"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Ler nome do gasto",
+    "Ler valor com try/except",
+    "Guardar no dicionário",
+    "Somar e achar o maior",
+    {
+     "t": "Gravar gastos.txt",
+     "hl": true
+    }
+   ]
+  }
+ }
+}

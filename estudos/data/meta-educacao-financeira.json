@@ -1,0 +1,124 @@
+{
+ "intro": {
+  "about": "Curso introdutório de educação financeira pessoal para qualquer adulto, sem pré-requisitos. Ensina conceitos e fórmulas que ajudam a decidir melhor sobre o dinheiro: orçamento, juros simples e compostos, crédito e dívidas, reserva de emergência, investimentos em termos de risco e liquidez, seguros, previdência e proteção contra golpes. O curso é educativo: não fixa taxas, não recomenda produtos e não substitui orientação profissional.",
+  "objectives": [
+   "Montar um diagnóstico financeiro (patrimônio e fluxo de caixa) e um orçamento mensal acompanhado de revisões.",
+   "Calcular juros simples e compostos e comparar ofertas de crédito pelo Custo Efetivo Total.",
+   "Usar o cartão de crédito com consciência e reconhecer sinais de endividamento excessivo.",
+   "Entender reserva de emergência, inflação, poder de compra e rendimento real.",
+   "Avaliar investimentos pelos critérios de risco, liquidez e rentabilidade, sem indicação de produtos.",
+   "Conhecer seguros, previdência pública e complementar e reconhecer fraudes e golpes comuns."
+  ],
+  "how": [
+   "Leia uma lição por vez e responda às questões em seguida; errar mostra o que reler.",
+   "Refaça os exemplos numéricos com os seus próprios valores, em vez de apenas ler.",
+   "Ao fechar um módulo, faça a prova do capítulo sem consulta e revise as respostas comentadas.",
+   "Sempre que uma lição citar um valor, limite ou prazo, confira a fonte oficial indicada: taxas e regras mudam.",
+   "Use a Calculadora do Cidadão, do Banco Central, para conferir contas de juros e prestações."
+  ],
+  "exam": [
+   {
+    "label": "Natureza",
+    "value": "curso livre, sem prova oficial; as questões servem para treino e autoavaliação"
+   },
+   {
+    "label": "Pré-requisitos",
+    "value": "nenhum"
+   },
+   {
+    "label": "Fontes principais",
+    "value": "Banco Central do Brasil, Portal do Investidor (CVM), Susep, Ministério da Previdência Social, FGC, IBGE e Senacon"
+   },
+   {
+    "label": "Conferência das fontes",
+    "value": "26/12/2026"
+   },
+   {
+    "label": "Aviso",
+    "value": "conteúdo educativo; não é consultoria financeira, jurídica ou de investimento"
+   }
+  ],
+  "plan": [
+   "Faça o módulo 1 e o diagnóstico da sua situação financeira atual.",
+   "Monte seu orçamento no módulo 2 e acompanhe por um mês.",
+   "Estude juros, crédito e endividamento no módulo 3 antes de assumir novas parcelas.",
+   "Defina objetivos e uma reserva no módulo 4 e entenda a inflação.",
+   "Veja investimentos no módulo 5 apenas depois de organizar orçamento, dívidas e reserva.",
+   "Feche com seguros, previdência, golpes e o plano de objetivos do módulo 6, e revise o plano periodicamente."
+  ]
+ },
+ "links": [
+  {
+   "group": "Documentos oficiais",
+   "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+   "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf",
+   "desc": "Escopo oficial de temas de educação financeira: planejamento, crédito, investimento, risco e proteção."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Banco Central do Brasil - Jornada da Cidadania Financeira no Brasil (2018)",
+   "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Informacoes_gerais/jornada_educacao_financeira.pdf",
+   "desc": "Histórico e conceitos da cidadania financeira: inclusão, proteção e educação financeiras."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "CVM - Guia CVM de Planejamento Financeiro (2014)",
+   "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/guia-de-planejamento-financeiro/guia-planejamento-financeiro.pdf/@@download/file",
+   "desc": "Passo a passo de planejamento financeiro pessoal: patrimônio, fluxo de caixa, reserva e objetivos."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Banco Central do Brasil - Caderno de Cidadania Financeira (página de indicação)",
+   "url": "https://www.bcb.gov.br/pre/pef/port/caderno_cidadania_financeira.pdf",
+   "desc": "Página antiga que aponta o novo endereço do caderno e o Portal de Cidadania Financeira. O texto do caderno não foi aberto na elaboração do curso."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Banco Central do Brasil - Glossário Simplificado de Termos Financeiros (página de indicação)",
+   "url": "https://www.bcb.gov.br/pre/pef/port/glossario_cidadania_financeira.pdf",
+   "desc": "Página antiga que aponta o novo endereço do glossário. O texto do glossário não foi aberto na elaboração do curso."
+  },
+  {
+   "group": "Cursos e ferramentas",
+   "title": "Banco Central do Brasil - Aprender a administrar suas finanças pessoais (gov.br)",
+   "url": "https://www.gov.br/pt-br/servicos/aprender-a-administrar-suas-financas-pessoais",
+   "desc": "Curso gratuito do Banco Central na Escola Virtual de Governo, com sete módulos."
+  },
+  {
+   "group": "Cursos e ferramentas",
+   "title": "Banco Central do Brasil - Aprender Educação Financeira Pessoal no Aprender Valor (gov.br)",
+   "url": "https://www.gov.br/pt-br/servicos/aprender-educacao-financeira-pessoal-no-aprender-valor",
+   "desc": "Curso gratuito do Banco Central sobre planejar, poupar e usar o crédito com responsabilidade."
+  },
+  {
+   "group": "Cursos e ferramentas",
+   "title": "Banco Central do Brasil - Calculadora do Cidadão (gov.br)",
+   "url": "https://www.gov.br/pt-br/servicos/obter-auxilio-para-executar-calculos-financeiros",
+   "desc": "Calculadora gratuita do Banco Central para valor futuro, prestações e correção de valores."
+  },
+  {
+   "group": "Seguros, previdência e proteção",
+   "title": "Susep - Educação financeira (Meu Futuro Seguro)",
+   "url": "https://www.gov.br/susep/pt-br/assuntos/meu-futuro-seguro/educacao-financeira",
+   "desc": "Material de educação financeira da Susep: orçamento, consumo consciente, fraudes e endividamento."
+  },
+  {
+   "group": "Seguros, previdência e proteção",
+   "title": "Ministério da Previdência Social - O que é previdência complementar",
+   "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-complementar/o-que-e-previdencia-complementar-1",
+   "desc": "Explica previdência complementar aberta e fechada e quem fiscaliza cada uma."
+  },
+  {
+   "group": "Seguros, previdência e proteção",
+   "title": "FGC - Material de apoio, versão de dezembro de 2025",
+   "url": "https://fgc.org.br/documents/d/guest/material-para-corretoras_versao-dezembro2025",
+   "desc": "Material do FGC sobre produtos garantidos, produtos não garantidos e limites da garantia."
+  },
+  {
+   "group": "Seguros, previdência e proteção",
+   "title": "IBGE Explica - Inflação",
+   "url": "https://ibge.gov.br/explica/inflacao.php",
+   "desc": "Definição de inflação, IPCA e poder de compra, com índices atualizados pelo IBGE."
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "intro": {
+  "about": "Curso livre e gratuito de introdução à programação para quem nunca programou. Começa com lógica de programação (algoritmos, fluxograma, pseudocódigo e teste de mesa) e, depois, apresenta os fundamentos da linguagem Python: variáveis, números, textos, decisões, repetições, listas, dicionários, funções, módulos, erros, arquivos e um projeto final pequeno. O texto é da plataforma e se apoia no tutorial oficial do Python em português (documentação 3.15.3, consultada em 26/12/2026) e em materiais universitários de lógica de programação. Não exige nenhum conhecimento prévio.",
+  "objectives": [
+   "Explicar o que é um programa, uma linguagem de programação e um algoritmo.",
+   "Descrever um problema em entrada, processamento e saída e representá-lo em fluxograma ou pseudocódigo.",
+   "Usar variáveis, números, textos e entrada de dados em Python.",
+   "Fazer o programa decidir com if, elif e else e repetir tarefas com while e for.",
+   "Organizar dados com listas, dicionários, tuplas e conjuntos e reaproveitar código com funções e módulos.",
+   "Tratar erros com try e except, ler e gravar arquivos e montar um programa pequeno completo."
+  ],
+  "how": [
+   "Leia a lição e, em seguida, faça as questões dela. Errar ali custa pouco e mostra o que reler.",
+   "Digite os exemplos no interpretador ou em um arquivo em vez de apenas copiar, e mude valores para prever e conferir os resultados.",
+   "Provoque erros de propósito para se acostumar com as mensagens do Python.",
+   "Ao fechar um módulo, refaça sem consulta os exemplos principais, em um papel ou no computador.",
+   "Os exemplos foram testados em Python 3.13 e usam recursos de versões 3 recentes; se sua versão for muito antiga, alguns trechos podem não funcionar."
+  ],
+  "exam": [
+   {
+    "label": "Natureza",
+    "value": "curso livre, sem prova oficial e sem certificação"
+   },
+   {
+    "label": "Questões",
+    "value": "questões de estudo escritas pela plataforma em cada lição"
+   },
+   {
+    "label": "Pré-requisitos",
+    "value": "nenhum"
+   },
+   {
+    "label": "Documentação de referência",
+    "value": "tutorial do Python em português, versão 3.15.3, consultada em 26/12/2026"
+   }
+  ],
+  "plan": [
+   "Faça o módulo 1 para entender o objetivo e deixar o Python pronto para uso.",
+   "Estude o módulo 2 com papel e caneta: desenhe fluxogramas e faça testes de mesa antes de programar.",
+   "Nos módulos 3 e 4, pratique todo dia um pouco, digitando e alterando os exemplos.",
+   "No módulo 5, crie pequenos programas que usem listas, dicionários e funções sobre assuntos do seu dia a dia.",
+   "No módulo 6, refaça o projeto final com suas próprias melhorias e, depois, consulte o restante do tutorial oficial (classes, ambientes virtuais) para seguir adiante."
+  ]
+ },
+ "links": [
+  {
+   "group": "Documentação oficial",
+   "title": "O tutorial do Python (em português)",
+   "url": "https://docs.python.org/pt-br/3/tutorial/index.html",
+   "desc": "Fonte principal do curso: do interpretador a módulos, erros, arquivos e classes."
+  },
+  {
+   "group": "Documentação oficial",
+   "title": "Utilizando o interpretador Python",
+   "url": "https://docs.python.org/pt-br/3/tutorial/interpreter.html",
+   "desc": "Como abrir o interpretador, sair dele e executar arquivos."
+  },
+  {
+   "group": "Documentação oficial",
+   "title": "Estruturas de dados",
+   "url": "https://docs.python.org/pt-br/3/tutorial/datastructures.html",
+   "desc": "Listas, tuplas, conjuntos, dicionários e técnicas de laço."
+  },
+  {
+   "group": "Documentação oficial",
+   "title": "Erros e exceções",
+   "url": "https://docs.python.org/pt-br/3/tutorial/errors.html",
+   "desc": "try, except, else, finally e raise."
+  },
+  {
+   "group": "Documentação oficial",
+   "title": "Funções embutidas",
+   "url": "https://docs.python.org/pt-br/3/builtins/functions.html",
+   "desc": "Referência de print, input, int, float, len, range, sorted e outras."
+  },
+  {
+   "group": "Documentação oficial",
+   "title": "Aritmética de ponto flutuante: problemas e limitações",
+   "url": "https://docs.python.org/pt-br/3.15/tutorial/floatingpoint.html",
+   "desc": "Por que 0.1 + 0.1 + 0.1 não é exatamente 0.3 e o que fazer."
+  },
+  {
+   "group": "Instalação",
+   "title": "Utilizando Python no Windows",
+   "url": "https://docs.python.org/pt-br/3/using/windows.html",
+   "desc": "Instalação e execução de scripts no Windows."
+  },
+  {
+   "group": "Instalação",
+   "title": "python.org: Python For Beginners",
+   "url": "https://www.python.org/about/gettingstarted/",
+   "desc": "Página de iniciantes do site oficial, com instalação e caminhos de estudo."
+  },
+  {
+   "group": "Lógica de programação",
+   "title": "UDESC: Fundamentos para Construção de Algoritmos",
+   "url": "https://www.udesc.br/arquivos/ceplan/id_cpmenu/2159/02__Introducao_a_Programacao_17490558546324_2159.pdf",
+   "desc": "Algoritmo, pseudocódigo, fluxograma e estruturas básicas."
+  },
+  {
+   "group": "Lógica de programação",
+   "title": "UFU (Prof. André Backes): Algoritmos e Fluxogramas",
+   "url": "https://www.facom.ufu.br/~backes/gci007/Aula02-AlgoritmosFluxogramas.pdf",
+   "desc": "Características do algoritmo, formas de representação e teste de mesa."
+  }
+ ]
+}

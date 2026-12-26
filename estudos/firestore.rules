@@ -83,10 +83,15 @@ service cloud.firestore {
     match /catalog/{id} {
       allow read: if signed();
       allow write: if canCourses() && id.matches('^[a-z0-9-]{3,30}$')
-        && request.resource.data.keys().hasOnly(['t', 's', 'a', 'k', 'o', 'h', 'c', 'n', 'u'])
+        && request.resource.data.keys().hasOnly(['t', 's', 'a', 'k', 'o', 'h', 'c', 'n', 'u', 'g'])
         && (!('t' in request.resource.data) || (request.resource.data.t is string && request.resource.data.t.size() <= 80))
         && (!('s' in request.resource.data) || (request.resource.data.s is string && request.resource.data.s.size() <= 200))
-        && (!('a' in request.resource.data) || (request.resource.data.a is string && request.resource.data.a.size() <= 20));
+        && (!('a' in request.resource.data) || (request.resource.data.a is string && request.resource.data.a.size() <= 20))
+        && (!('g' in request.resource.data) || (request.resource.data.g is string && request.resource.data.g.size() >= 2 && request.resource.data.g.size() <= 40))
+        // visibilidade para os usuários (h = oculto): só o super admin libera; os demais papéis mantêm o valor atual (sem documento = oculto)
+        && (isSuper() || (resource == null
+          ? request.resource.data.get('h', true) == true
+          : request.resource.data.get('h', true) == resource.data.get('h', true)));
     }
     match /courses/{id} {
       allow read: if signed();

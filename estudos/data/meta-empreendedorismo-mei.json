@@ -1,0 +1,123 @@
+{
+ "intro": {
+  "about": "Curso livre e gratuito para quem pensa em abrir um pequeno negócio ou formalizar uma atividade. Parte da ideia e do cliente, passa por plano de negócio, custos, preço e fluxo de caixa, e chega às regras gerais do MEI (requisitos, contribuição mensal, obrigações, registro e baixa). Não exige nenhum conhecimento prévio. O conteúdo é educativo e não substitui a orientação de um contador ou de um advogado para o seu caso.",
+  "objectives": [
+   "Avaliar uma ideia de negócio com perguntas simples sobre cliente, concorrência e preço.",
+   "Montar um plano de negócio enxuto e um quadro Canvas.",
+   "Calcular custos, preço de venda, ponto de equilíbrio e acompanhar o fluxo de caixa.",
+   "Entender o que é o MEI, quem pode ser, como é a contribuição mensal e quais são as obrigações.",
+   "Saber como registrar, atualizar e encerrar o MEI no portal oficial.",
+   "Reconhecer cobranças indevidas e saber onde buscar apoio oficial e gratuito."
+  ],
+  "how": [
+   "Leia uma lição por vez e responda as questões logo em seguida; a explicação de cada resposta mostra o que reler.",
+   "Use uma ideia de negócio sua, ou fictícia, e aplique cada lição a ela, anotando em um caderno ou planilha.",
+   "Nas caixas \"Dado conferido em 26/12/2026\", abra a fonte indicada e confira a data: valores e regras do MEI mudam.",
+   "Ao fim de cada módulo, faça a prova do capítulo sem consulta e revise os erros antes de avançar.",
+   "Antes de agir na vida real, confirme as regras no Portal do Empreendedor ou com um contador."
+  ],
+  "exam": [
+   {
+    "label": "Natureza",
+    "value": "curso livre, sem exame oficial nem certificação"
+   },
+   {
+    "label": "Avaliação",
+    "value": "questões de verificação por lição, provas por capítulo e simulado interno de estudo"
+   },
+   {
+    "label": "Conferência das fontes",
+    "value": "26/12/2026 (gov.br, Ministério do Empreendedorismo, Planalto, Senado, Comitê Gestor do Simples Nacional e Sebrae)"
+   },
+   {
+    "label": "Dados que mudam",
+    "value": "limite de faturamento, contribuição mensal, carências e regras de empregados; ver as caixas datadas"
+   },
+   {
+    "label": "Observação legal",
+    "value": "a Lei Complementar nº 238/2026 altera o limite do MEI a partir de 2027 e 2028"
+   }
+  ],
+  "plan": [
+   "Comece pelo módulo 1 e defina a ideia que você vai usar como exemplo.",
+   "Faça os módulos 2 a 4 aplicando as lições à sua ideia, até chegar a custo, preço e ponto de equilíbrio.",
+   "No módulo 5, abra as fontes oficiais e confira os valores na data em que estiver estudando.",
+   "Termine pelo módulo 6 e monte o seu roteiro de primeiros passos.",
+   "Revise o curso a cada início de ano, quando limites e contribuições costumam ser atualizados."
+  ]
+ },
+ "links": [
+  {
+   "group": "Documentos oficiais",
+   "title": "Portal do Empreendedor (gov.br)",
+   "url": "https://www.gov.br/empreendedor",
+   "desc": "Serviços do MEI: formalização, declarações, consulta de CNPJ."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Teto do MEI (Ministério do Empreendedorismo)",
+   "url": "https://www.gov.br/memp/pt-br/teto-do-mei",
+   "desc": "Limite de faturamento e regras de desenquadramento; confira a data da página."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Registro como MEI (gov.br)",
+   "url": "https://www.gov.br/pt-br/servicos/realizar-registro-como-microempreendedor-individual-mei",
+   "desc": "Requisitos, documentos e etapas do registro, gratuito."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Declaração anual do MEI, DASN-SIMEI (gov.br)",
+   "url": "https://www.gov.br/pt-br/servicos/declarar-receita-bruta-anual-para-o-mei",
+   "desc": "Quem deve declarar, prazo e etapas."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Perguntas frequentes do MEI (gov.br/mei)",
+   "url": "https://www.gov.br/mei/pt-br/perguntas-frequentes",
+   "desc": "DAS, benefícios, nota fiscal, empregado, desenquadramento e baixa."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Lei Complementar nº 238/2026 (Planalto)",
+   "url": "https://www.planalto.gov.br/ccivil_03/Leis/LCP/Lcp238.htm",
+   "desc": "Texto da lei que altera o limite do MEI a partir de 2027 e 2028."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Perguntas e respostas MEI e Simei (Comitê Gestor do Simples Nacional)",
+   "url": "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoMEI.pdf",
+   "desc": "Documento de apoio sobre regras do MEI; alguns valores citam anos anteriores."
+  },
+  {
+   "group": "Documentos oficiais",
+   "title": "Cartilha Rede MEI (Ministério do Empreendedorismo)",
+   "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/rede-mei/conheca-rede-mei/cartilha-rede-mei/cartilha-rede-mei-1.pdf",
+   "desc": "Apresenta a Rede MEI e como entidades de apoio atuam."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Cursos online gratuitos do Sebrae para empreendedores",
+   "url": "https://agenciasebrae.com.br/cultura-empreendedora/quatro-cursos-online-e-gratuitos-para-quem-quer-ser-um-empreendedor/",
+   "desc": "Quatro cursos gratuitos, incluindo um sobre como se tornar MEI."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Cinco passos para montar um plano de negócio (Sebrae)",
+   "url": "https://agenciasebrae.com.br/cultura-empreendedora/cinco-passos-para-montar-um-plano-de-negocio-de-sucesso",
+   "desc": "Etapas do plano de negócio."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Sebrae Canvas",
+   "url": "https://sebraepr.com.br/sebrae-canvas-a-ferramenta-essencial-para-empreendedores/",
+   "desc": "Os nove blocos do modelo de negócio."
+  },
+  {
+   "group": "Estudo e prática",
+   "title": "Capital de giro e fluxo de caixa (Comunidade Sebrae)",
+   "url": "https://sebraepr.com.br/comunidade/artigo/capital-de-giro-e-fluxo-de-caixa",
+   "desc": "Diferença entre fluxo de caixa e capital de giro."
+  }
+ ]
+}

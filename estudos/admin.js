@@ -126,6 +126,17 @@
   function mk(tag, attrs, text) { return S.el(tag, attrs, text); }
   function docOf(id) { for (var i = 0; i < docs.length; i++) if (docs[i].id === id) return docs[i]; return null; }
   function putDoc(o) { var i; for (i = 0; i < docs.length; i++) if (docs[i].id === o.id) { docs[i] = o; break; } if (i === docs.length) docs.push(o); C.applyCatalog(docs); C.renderNav(); }
+  function isSuperRole() { return adm === 'super'; }
+  /* campo de categoria: escolhe uma existente ou digita uma nova */
+  function catField(id, cur) {
+    var f = mk('div', { 'class': 'field' }), dl = mk('datalist', { id: id + '-l' });
+    C.categories().forEach(function (g) { dl.appendChild(mk('option', { value: g })); });
+    f.appendChild(mk('label', { 'for': id }, 'Categoria'));
+    f.appendChild(mk('input', { id: id, type: 'text', list: id + '-l', maxlength: '40', autocomplete: 'off', value: cur || '', placeholder: 'Escolha uma existente ou digite uma nova' }));
+    f.appendChild(mk('p', { 'class': 'sm muted' }, 'Ao digitar um nome que ainda não existe, a categoria é criada junto com o curso.'));
+    return f;
+  }
+  function cleanCat(v) { v = String(v || '').replace(/\s+/g, ' ').trim(); return v.length >= 2 && v.length <= 40 ? v : ''; }
   function saveCat(o) { var id = o.id, b = {}; Object.keys(o).forEach(function (k) { if (k !== 'id') b[k] = o[k]; }); b.u = Date.now(); return L.F.setDoc(ref('catalog', id), b).then(function () { b.id = id; putDoc(b); }); }
 
   function view(h, setApp) {
@@ -165,7 +176,7 @@
   function secCatalog(acc) {
     var Sx = S.section(acc, 'catalogo', 'Catálogo de cursos', 'Ordem, nomes, capas e visibilidade', false);
     var list = mk('div', { 'class': 'cat-list' }); Sx.body.appendChild(list);
-    Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Cursos ocultos não aparecem no catálogo nem para inscrição. Os dados dos cursos originais não mudam; só o modo como são apresentados.'));
+    Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Cursos não visíveis aparecem apenas para quem gerencia cursos. Só o super admin libera um curso para os demais usuários. Categoria: escolha uma existente ou digite uma nova. Os dados dos cursos originais não mudam; só o modo como são apresentados.'));
     var all = C.ALL.slice();
     Promise.all(all.map(function (t) { return C.fetchTrack(t.id); })).then(function (ds) {
       all.forEach(function (t, i) {
@@ -179,7 +190,8 @@
         fld('t', 'Título', c.t || '', o0.title || ''); fld('a', 'Nome curto (menu)', c.a || '', o0.short || ''); fld('s', 'Subtítulo', c.s || '', o0.subtitle || '');
         var f4 = mk('div', { 'class': 'field' }); f4.appendChild(mk('label', { 'for': 'c-c-' + t.id }, 'Capa'));
         var sc = mk('select', { id: 'c-c-' + t.id, 'data-k': 'c' }); C.COVERS.forEach(function (k) { var op = mk('option', { value: k }, k); if ((c.c || (C.COVERS.indexOf(t.id) >= 0 ? t.id : 'livre1')) === k) op.selected = true; sc.appendChild(op); }); f4.appendChild(sc); row.appendChild(f4);
-        var lb = mk('label', { 'class': 'chk' }); var hid = mk('input', { type: 'checkbox', 'data-k': 'h' }); hid.checked = !!c.h; lb.appendChild(hid); lb.appendChild(document.createTextNode(' Ocultar do catálogo')); row.appendChild(lb);
+        var cf = catField('c-g-' + t.id, C.catOf(t.id)); cf.querySelector('input').setAttribute('data-k', 'g'); row.appendChild(cf);
+        var lb = mk('label', { 'class': 'chk' }); var hid = mk('input', { type: 'checkbox', 'data-k': 'h' }); hid.checked = !C.isHidden(t.id); if (!isSuperRole()) hid.disabled = true; lb.appendChild(hid); lb.appendChild(document.createTextNode(' Visível para os usuários' + (isSuperRole() ? '' : ' (só o super admin altera)'))); row.appendChild(lb);
         list.appendChild(row);
       });
     });
@@ -193,7 +205,7 @@
     sv.addEventListener('click', function () {
       var rows = Array.prototype.slice.call(list.querySelectorAll('.cat-row')); Sx.say('Salvando...', true);
       Promise.all(rows.map(function (row, i) {
-        var id = row.getAttribute('data-id'), prev = docOf(id) || {}, o = { id: id, o: i * 10, h: row.querySelector('[data-k=h]').checked, c: row.querySelector('[data-k=c]').value };
+        var id = row.getAttribute('data-id'), prev = docOf(id) || {}, o = { id: id, o: i * 10, h: isSuperRole() ? !row.querySelector('[data-k=h]').checked : C.isHidden(id), g: cleanCat(row.querySelector('[data-k=g]').value) || C.catOf(id), c: row.querySelector('[data-k=c]').value };
         ['t', 'a', 's'].forEach(function (k) { var v = row.querySelector('[data-k=' + k + ']').value.trim(); if (v) o[k] = v; });
         if (prev.k) o.k = prev.k; if (row.getAttribute('data-n') || prev.n) o.n = true;
         return saveCat(o);
@@ -210,21 +222,22 @@
       var mineList = docs.filter(function (c) { return c.n; });
       if (!mineList.length) box.appendChild(mk('p', { 'class': 'sm muted' }, 'Nenhum curso novo ainda.'));
       mineList.forEach(function (c) {
-        var row = mk('div', { 'class': 'row spread cat-row card' }); var t = mk('span', {}); t.appendChild(mk('b', {}, c.t || c.id)); t.appendChild(mk('span', { 'class': 'tag', style: 'margin-left:.5rem' }, c.h ? 'Rascunho' : 'Publicado')); row.appendChild(t);
+        var row = mk('div', { 'class': 'row spread cat-row card' }); var t = mk('span', {}); t.appendChild(mk('b', {}, c.t || c.id)); t.appendChild(mk('span', { 'class': 'tag', style: 'margin-left:.5rem' }, c.h ? 'Oculto' : 'Visível')); row.appendChild(t);
         var r = mk('span', { 'class': 'row' }); r.appendChild(mk('a', { 'class': 'btn', href: '#/admin/curso/' + c.id }, 'Editar')); r.appendChild(mk('a', { 'class': 'btn', href: '#/t/' + c.id }, 'Pré-visualizar')); row.appendChild(r); box.appendChild(row);
       });
       var f1 = S.field('n-t', 'Título do novo curso', 'text', 'off', { maxlength: '80' }); f1.querySelector('input').removeAttribute('required');
       var f2 = S.field('n-i', 'Identificador (letras minúsculas, números e hífen)', 'text', 'off', { maxlength: '30' }); f2.querySelector('input').removeAttribute('required');
-      box.appendChild(f1); box.appendChild(f2);
+      var f3 = catField('n-g', ''); box.appendChild(f1); box.appendChild(f2); box.appendChild(f3);
       var b = mk('button', { type: 'button', 'class': 'pri' }, 'Criar curso');
       b.addEventListener('click', function () {
         var t = f1.querySelector('input').value.trim(), id = f2.querySelector('input').value.trim().toLowerCase();
         if (!t) { Sx.say('Informe o título.'); return; }
         if (!/^[a-z0-9-]{3,30}$/.test(id)) { Sx.say('Identificador inválido (3 a 30 caracteres: a-z, 0-9 e hífen).'); return; }
         if (C.ALL.some(function (x) { return x.id === id; })) { Sx.say('Já existe um curso com esse identificador.'); return; }
+        var g = cleanCat(f3.querySelector('input').value); if (!g) { Sx.say('Informe a categoria (2 a 40 caracteres).'); return; }
         Sx.say('Criando...', true);
         L.F.setDoc(ref('courses', id), { j: JSON.stringify(blankCourse(id, t)), u: Date.now() }).then(function () {
-          return saveCat({ id: id, n: true, h: true, t: t, o: (docs.length + 10) * 10, c: 'livre1', k: 'livre' });
+          return saveCat({ id: id, n: true, h: true, g: g, t: t, o: (docs.length + 10) * 10, c: 'livre1', k: 'livre' });
         }).then(function () { location.hash = '#/admin/curso/' + id; }, function () { Sx.say('Não foi possível criar. As regras do Firestore já foram publicadas?'); });
       });
       var r = mk('div', { 'class': 'row' }); r.appendChild(b); box.appendChild(r); box.appendChild(Sx.msg);
@@ -344,8 +357,8 @@
     function inp(path, label, val, o) { o = o || {}; return '<div class="field"><label for="f-' + path + '">' + label + '</label>' + (o.area ? '<textarea id="f-' + path + '" data-p="' + path + '" rows="' + o.area + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>' + esc(val) + '</textarea>' : '<input id="f-' + path + '" data-p="' + path + '" type="' + (o.type || 'text') + '" value="' + esc(val) + '"' + (o.max ? ' maxlength="' + o.max + '"' : '') + '>') + '</div>'; }
     function body() {
       var h = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/admin">Administração</a> / Editar curso</div><h1>' + esc(m.title || id) + '</h1>';
-      h += '<p class="sm muted">' + (cat.h ? 'Rascunho: só aparece para você (pré-visualização). Publique para entrar no catálogo.' : 'Publicado no catálogo.') + '</p><div class="row bar-top"><button type="button" class="pri" data-act="save">Salvar rascunho</button><button type="button" data-act="publish">' + (cat.h ? 'Publicar' : 'Salvar e manter publicado') + '</button><a class="btn" href="#/t/' + id + '">Pré-visualizar</a><button type="button" class="ghost" data-act="export">Exportar JSON</button><button type="button" class="ghost" data-act="import">Importar JSON</button><input type="file" accept="application/json" hidden id="imp"></div><p class="sm" role="status" aria-live="polite" id="ed-m" style="min-height:1.3em"></p>';
-      h += '<div class="card">' + inp('title', 'Título', m.title, { max: 80 }) + inp('short', 'Nome curto (menu)', m.short || '', { max: 20 }) + inp('subtitle', 'Subtítulo', m.subtitle || '', { max: 200 }) + inp('about', 'Sobre o curso (página inicial)', m.about || '', { area: 3 }) + inp('pass', 'Nota mínima do simulado (%)', m.pass || 70, { type: 'number' }) + '</div>';
+      h += '<p class="sm muted">' + (cat.h ? 'Oculto: só aparece para quem gerencia cursos (pré-visualização). ' + (isSuperRole() ? 'Publique para liberar aos usuários.' : 'O super admin libera o curso para os usuários.') : 'Visível no catálogo para os usuários.') + '</p><div class="row bar-top"><button type="button" class="pri" data-act="save">Salvar rascunho</button>' + (isSuperRole() ? '<button type="button" data-act="publish">' + (cat.h ? 'Publicar' : 'Salvar e manter publicado') + '</button>' : '') + '<a class="btn" href="#/t/' + id + '">Pré-visualizar</a><button type="button" class="ghost" data-act="export">Exportar JSON</button><button type="button" class="ghost" data-act="import">Importar JSON</button><input type="file" accept="application/json" hidden id="imp"></div><p class="sm" role="status" aria-live="polite" id="ed-m" style="min-height:1.3em"></p>';
+      h += '<div class="card">' + inp('title', 'Título', m.title, { max: 80 }) + inp('short', 'Nome curto (menu)', m.short || '', { max: 20 }) + inp('subtitle', 'Subtítulo', m.subtitle || '', { max: 200 }) + inp('about', 'Sobre o curso (página inicial)', m.about || '', { area: 3 }) + inp('pass', 'Nota mínima do simulado (%)', m.pass || 70, { type: 'number' }) + '<div class="field"><label for="f-cat">Categoria</label><input id="f-cat" type="text" list="f-cat-l" maxlength="40" autocomplete="off" value="' + esc(C.catOf(id)) + '" placeholder="Escolha uma existente ou digite uma nova"><datalist id="f-cat-l">' + C.categories().map(function (g) { return '<option value="' + esc(g) + '">'; }).join('') + '</datalist><p class="sm muted">Escolha uma categoria existente ou digite um nome novo para criá-la.</p></div></div>';
       m.modules.forEach(function (mo, i) {
         h += '<div class="card ed-mod"><div class="row spread"><h2 style="margin:0">Capítulo ' + (i + 1) + '</h2><span class="row"><button type="button" class="ghost sm" data-act="mup" data-i="' + i + '" aria-label="Subir capítulo ' + (i + 1) + '">↑</button><button type="button" class="ghost sm" data-act="mdn" data-i="' + i + '" aria-label="Descer capítulo ' + (i + 1) + '">↓</button><button type="button" class="ghost sm" data-act="mdel" data-i="' + i + '">Remover</button></span></div>' + inp('modules.' + i + '.title', 'Título do capítulo', mo.title, { max: 80 }) + inp('modules.' + i + '.summary', 'Resumo', mo.summary || '', { max: 200 });
         mo.units.forEach(function (u, j) {
@@ -375,7 +388,8 @@
       var j = JSON.stringify(m); if (j.length > 900000) { say('O curso passou do limite de tamanho. Divida em cursos menores.'); return; }
       say('Salvando...', true);
       L.F.setDoc(ref('courses', id), { j: j, u: Date.now() }).then(function () {
-        var o = { id: id, n: true, h: publish ? false : (cat.h !== false), t: m.title, o: cat.o != null ? cat.o : 9999, c: cat.c || 'livre1', k: 'livre' };
+        var gi = document.getElementById('f-cat'), gv = cleanCat(gi ? gi.value : '') || C.catOf(id);
+        var o = { id: id, n: true, g: gv, h: publish && isSuperRole() ? false : (cat.h !== false), t: m.title, o: cat.o != null ? cat.o : 9999, c: cat.c || 'livre1', k: 'livre' };
         if (m.short) o.a = m.short; if (m.subtitle) o.s = m.subtitle; return saveCat(o);
       }).then(function () { cat = docOf(id) || cat; delete C.cache[id]; if (publish) paint(m, root, id); say(publish ? 'Curso publicado.' : 'Rascunho salvo.', true); }, function () { say('Não foi possível salvar. As regras do Firestore já foram publicadas?'); });
     }

@@ -1,0 +1,1950 @@
+{
+ "id": "seguranca-digital",
+ "title": "Segurança pessoal na internet: golpes, senhas e contas",
+ "subtitle": "Como reconhecer golpes, proteger contas e aparelhos e saber o que fazer depois de um golpe, com base na Cartilha de Segurança para Internet do CERT.br.",
+ "kind": "livre",
+ "lang": "pt-BR",
+ "exam": {
+  "name": "Segurança pessoal na internet: golpes, senhas e contas",
+  "questions": null,
+  "minutes": null,
+  "passPercent": null,
+  "note": "Curso livre introdutório, sem exame oficial nem certificação. Conteúdo conferido em 26/12/2026 nos fascículos da Cartilha de Segurança para Internet (CERT.br/NIC.br; os de golpes são de março e maio de 2026), no guia do MED (Banco Central, versão 4.4) e na página do BC Protege+ no gov.br. Não verificados e deixados de fora: o texto completo da seção de Wi-Fi do livro de 2012, a evolução recente dos prazos do MED (o histórico de revisões do guia não foi lido) e golpes específicos de data recente, pois o curso ensina princípios. Golpes, prazos e nomes de recursos mudam; reconfira nas fontes.",
+  "sourceUrl": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"
+ },
+ "modules": [
+  {
+   "id": "m1",
+   "title": "Introdução: segurança digital e por onde começar",
+   "summary": "O que é segurança digital, por que o usuário é o alvo, as camadas de proteção e um checklist de 5 itens para começar.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m1u1",
+     "title": "O que é segurança digital e por que você é o alvo",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Mensagem em massa leva a conta invadida e a prejuízos para você e seus contatos\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Mensagem em massa</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Alguém cai</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Conta invadida</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Dinheiro e dívidas</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>O que ele consegue</th><th>Exemplo</th></tr><tr><td class=\"hl\">Se passar por você</td><td>Pedir dinheiro aos contatos</td></tr><tr><td>Usar seus dados</td><td>Abrir cadastros no seu nome</td></tr><tr><td>Gastar seu dinheiro</td><td>Pix ou compras no cartão</td></tr><tr><td>Criar dívidas</td><td>Empréstimo com seu CPF</td></tr></table></div><p><b>Objetivo:</b> entender o que significa proteger sua vida digital, por que pessoas comuns são alvo de golpistas e o que está em jogo quando uma conta ou um aparelho é comprometido.</p><h4>O que é segurança digital pessoal</h4><p>Segurança digital pessoal é o conjunto de hábitos e configurações que protegem o que você tem online: suas contas (e-mail, banco, redes sociais, governo), seus aparelhos (celular e computador), seus dados (documentos, fotos, CPF) e o seu dinheiro. Não é coisa só de técnico: na maior parte dos casos, a defesa é uma decisão simples tomada na hora certa, como não clicar em um link ou ativar um recurso do celular.</p><h4>Por que você é o alvo</h4><p>Golpistas não escolhem vítimas famosas. Eles enviam mensagens em grande quantidade, por vários meios, e esperam que alguém caia. Para a CERT.br, os golpistas manipulam emoções e exploram brechas de segurança, e hoje conseguem parecer convincentes porque usam dados vazados ou públicos, além de recursos de inteligência artificial para imitar voz e rosto.</p><p>Isso significa que receber uma mensagem golpista não é sinal de que você foi \"escolhido\": é só estatística. O que decide o resultado é a sua reação.</p><h4>O que o golpista ganha com uma conta sua</h4><table><thead><tr><th>O que ele consegue</th><th>Exemplo do dia a dia</th></tr></thead><tbody><tr><td>Se passar por você</td><td>Pedir dinheiro a seus contatos em uma conta invadida</td></tr><tr><td>Usar seus dados</td><td>Abrir cadastros ou contratar serviços no seu nome</td></tr><tr><td>Gastar seu dinheiro</td><td>Fazer Pix ou compras com o seu cartão</td></tr><tr><td>Criar dívidas em seu nome</td><td>Pedir empréstimos usando seu CPF</td></tr><tr><td>Enganar quem confia em você</td><td>Mandar links maliciosos para amigos e familiares</td></tr></tbody></table><div class=\"callout tip\"><b>Ideia central.</b> Você não precisa entender de tecnologia para se proteger. Precisa de poucos hábitos firmes e da disciplina de parar antes de agir quando algo envolve dinheiro, dados ou pressa.</div><div class=\"callout\"><b>Dado conferido em 26/12/2026:</b> a CERT.br atualizou em 2026 seus fascículos sobre golpes (março de 2026 para \"Não se Deixe Enganar\" e \"Evite Fraudes\"). Fonte: fascículos listados nesta lição.</div>",
+     "basis": "Fascículos Golpes: Não se Deixe Enganar e Golpes: Evite Fraudes, da Cartilha de Segurança para Internet (CERT.br/NIC.br), edição de março de 2026.",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Não se Deixe Enganar (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes/fasciculo-golpes.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Evite Fraudes (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m1u2",
+     "title": "Segurança em camadas: pessoa, contas, aparelhos, rede e dados",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Segurança em camadas: pessoa, contas, aparelhos, celular e rede, dados e resposta\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"110.0\" y1=\"38\" x2=\"170.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"250.0\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"450.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"530.0\" y1=\"38\" x2=\"590.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(38.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"70.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Você</text><g transform=\"translate(178.8,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"210.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Contas</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"7\" y=\"9\" width=\"34\" height=\"23\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M3,38 H45 L41,32 H7 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Aparelhos</text><g transform=\"translate(458.8,8) scale(1.3)\"><path d=\"M8,19 Q24,5 40,19 M14,26 Q24,17 34,26 M19.5,32 Q24,28 28.5,32\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"38\" r=\"2.6\" fill=\"#1d4ed8\"/></g><text x=\"490.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Celular e rede</text><rect x=\"594.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(598.8,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"630.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Dados e resposta</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"stacks\"><div class=\"stk\"><div class=\"st\">Camadas</div><div class=\"sl hl\">Você</div><div class=\"sl\">Contas</div><div class=\"sl\">Aparelhos</div><div class=\"sl\">Celular e rede</div><div class=\"sl\">Dados e resposta</div></div><div class=\"stk\"><div class=\"st\">Onde no curso</div><div class=\"sl\">Módulo 2</div><div class=\"sl\">Módulo 3</div><div class=\"sl\">Módulo 4</div><div class=\"sl\">Módulo 5</div><div class=\"sl\">Módulo 6</div></div></div></div><p><b>Objetivo:</b> enxergar a segurança pessoal como camadas que se complementam e entender como este curso percorre cada uma delas.</p><h4>Nenhuma defesa sozinha basta</h4><p>Uma casa segura tem porta, fechadura, janela trancada e, às vezes, alarme. Se uma falha, as outras ainda ajudam. Na vida digital é igual: uma senha forte não adianta se você a entrega em uma página falsa, e um antivírus não impede que você faça um Pix para um golpista. Por isso pensamos em camadas.</p><h4>As camadas e onde estudar cada uma</h4><table><thead><tr><th>Camada</th><th>O que protege</th><th>Onde no curso</th></tr></thead><tbody><tr><td>Você</td><td>Sua capacidade de desconfiar e verificar antes de agir</td><td>Módulo 2</td></tr><tr><td>Contas</td><td>E-mail, banco, redes sociais, gov.br</td><td>Módulo 3</td></tr><tr><td>Aparelhos</td><td>Computador e programas sem códigos maliciosos</td><td>Módulo 4</td></tr><tr><td>Celular e rede</td><td>Aparelho de bolso, Wi-Fi de casa e Wi-Fi público</td><td>Módulo 5</td></tr><tr><td>Dados e resposta</td><td>Privacidade, boatos e o que fazer se algo der errado</td><td>Módulo 6</td></tr></tbody></table><h4>Por que a pessoa é a primeira camada</h4><p>Os fascículos da CERT.br repetem uma regra central: desconfiar, verificar e, na dúvida, não agir e denunciar. Os golpistas apostam na emoção e na pressa, e nenhuma tecnologia substitui um momento de pausa. As camadas técnicas existem para reduzir o estrago quando a pausa falha.</p><h4>Um exemplo para fixar</h4><p>Imagine que você recebe um link dizendo que sua encomenda está retida. Se você clicar e digitar seus dados, a camada \"pessoa\" falhou. Se sua conta tiver verificação em duas etapas, a camada \"contas\" ainda pode impedir o acesso. Se o celular estiver atualizado e você só instalar aplicativos de lojas oficiais, a camada \"aparelhos\" reduz o risco de um programa malicioso. E se mesmo assim houver prejuízo, o plano de resposta do módulo 6 limita o dano.</p><div class=\"callout ex\"><b>Exemplo.</b> Em um golpe do falso atendente de banco, você pode estar protegido por três camadas: desconfiar do contato (pessoa), não passar o código (conta) e ter reduzido o limite de transferências (dinheiro).</div>",
+     "basis": "Fascículos Golpes: Evite Fraudes, Computadores e Celulares e Tablets, da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Evite Fraudes (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Computadores (abril de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-computadores-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Celulares e Tablets (outubro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-celulares-e-tablets-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m1u3",
+     "title": "Por onde começar: checklist de 5 itens e como estudar o curso",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Checklist de cinco itens para começar a proteger sua vida digital\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"110.0\" y1=\"38\" x2=\"170.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"250.0\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"450.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"530.0\" y1=\"38\" x2=\"590.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(38.8,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"70.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Contas protegidas</text><g transform=\"translate(178.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"none\" stroke=\"#374151\" stroke-width=\"7\" stroke-dasharray=\"4.7 4.7\"/><circle cx=\"24\" cy=\"24\" r=\"13\" fill=\"#e5e7eb\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"210.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Aparelhos atualizados</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Celular travado</text><g transform=\"translate(458.8,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"490.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Limites reduzidos</text><rect x=\"594.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(598.8,8) scale(1.3)\"><path d=\"M24,6 A11,11 0 0 1 31,26 C29,28 29,30 29,33 H19 C19,30 19,28 17,26 A11,11 0 0 1 24,6 Z\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19,38 H29 M21,42 H27\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"630.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Desconfiar e</text><text x=\"630.0\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">verificar</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Contas: senha forte e duas etapas</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Aparelhos: atualização e antivírus</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Celular: bloqueio, PIN e localização</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Banco: limites e alertas</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Regra de ouro: verificar antes</span></div></div><p><b>Objetivo:</b> aplicar nesta semana cinco ações de maior retorno e organizar seu estudo do curso.</p><h4>Checklist de 5 itens para começar hoje</h4><p>Estas ações reúnem as recomendações mais repetidas pelos fascículos da CERT.br. Cada uma é detalhada em uma lição do curso.</p><ol><li><b>Proteja suas contas principais.</b> Use senhas fortes e diferentes entre si e ative a verificação em duas etapas, começando pelo e-mail, pelo banco e pelo gov.br (módulo 3).</li><li><b>Atualize e proteja seus aparelhos.</b> Ative as atualizações automáticas do sistema e dos aplicativos e mantenha um antivírus ou antimalware ativo no computador (módulo 4).</li><li><b>Trave bem o celular.</b> Use bloqueio de tela forte, proteja o chip com PIN e ative a localização remota (módulo 5).</li><li><b>Reduza o estrago possível no banco.</b> Diminua os limites de transferência e ative alertas de movimentação (módulos 2 e 6).</li><li><b>Adote a regra de ouro.</b> Antes de agir em qualquer pedido que envolva dinheiro, dados ou pressa: desconfie, informe-se e verifique por um canal oficial que você mesmo busque (módulo 2).</li></ol><h4>Como estudar o curso</h4><ul><li>Leia uma lição por vez; cada uma leva de 5 a 10 minutos.</li><li>Faça a verificação logo depois da leitura: se errar, releia o trecho indicado na explicação.</li><li>Depois de cada módulo, escolha uma ação do checklist e aplique de verdade no seu celular ou conta. Segurança se aprende fazendo.</li><li>Os módulos vão do mais simples ao mais exigente; o 6 reúne o plano de resposta que amarra tudo.</li></ul><div class=\"callout warn\"><b>Atenção.</b> Este curso é educativo e se baseia em orientações públicas da CERT.br e de órgãos oficiais. Ele não substitui o atendimento do seu banco, da operadora ou da polícia em um caso concreto.</div><div class=\"callout\"><b>Dado conferido em 26/12/2026:</b> as telas e nomes de menus de aplicativos mudam com frequência; por isso o curso ensina o princípio e o nome do recurso, e você deve procurar o caminho exato nas configurações do seu aparelho. Fonte: fascículo Celulares e Tablets (CERT.br/NIC.br).</div>",
+     "basis": "Fascículos Golpes: Evite Fraudes, Autenticação, Computadores, Celulares e Tablets e Proteja sua vida financeira, da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Evite Fraudes (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Autenticação (novembro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-autenticacao-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Computadores (abril de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-computadores-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Celulares e Tablets (outubro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-celulares-e-tablets-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Proteja sua vida financeira (abril de 2023)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-banco-via-internet-egc.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Golpes na internet e como reconhecê-los",
+   "summary": "Engenharia social, phishing, falsa central, vozes clonadas e golpes de pagamento e compras online.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m2u1",
+     "title": "Engenharia social: como golpistas manipulam emoções",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Emoção e pressa levam ao golpe; pausa e verificação o interrompem\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M7,10 H41 V32 H22 L13,40 V32 H7 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,18 H34 M14,25 H28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Ameaça, pressa, vantagem</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,13 V24 L32,29\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Emoção sem pausa</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Golpe</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Desconfiar e verificar</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Sinal</th><th>Como aparece</th></tr><tr><td>Ameaça</td><td>Conta será bloqueada</td></tr><tr><td class=\"hl\">Pressa</td><td>Poucos minutos para agir</td></tr><tr><td>Apelo afetivo</td><td>Parente em apuros</td></tr><tr><td>Vantagem boa demais</td><td>Prêmio, dinheiro fácil</td></tr><tr><td>Autoridade</td><td>Diz ser banco ou órgão</td></tr></table></div><p><b>Objetivo:</b> reconhecer os sinais de manipulação usados em golpes e aplicar a pausa \"desconfie, informe-se, verifique\".</p><h4>O golpe começa na emoção</h4><p>Engenharia social é a arte de convencer uma pessoa a fazer algo, como pagar, informar um código ou instalar um programa, usando psicologia em vez de tecnologia. A CERT.br lista as emoções exploradas: medo, obediência, confiança, carência, ganância, curiosidade e vontade de ajudar.</p><h4>Sinais de manipulação</h4><table><thead><tr><th>Sinal</th><th>Como aparece</th></tr></thead><tbody><tr><td>Ameaça</td><td>Sua conta será bloqueada, seu nome será negativado</td></tr><tr><td>Pressa</td><td>Você tem poucos minutos para agir</td></tr><tr><td>Apelo afetivo</td><td>Um \"parente\" em apuros pede ajuda</td></tr><tr><td>Constrangimento e segredo</td><td>Não conte a ninguém, é urgente</td></tr><tr><td>Vantagem boa demais</td><td>Prêmio, oportunidade exclusiva, dinheiro fácil</td></tr><tr><td>Autoridade</td><td>Alguém que se diz do banco, de órgão público ou da polícia</td></tr></tbody></table><h4>As três perguntas de alerta</h4><ol><li>Quem escreve diz ser alguém que eu conheço (pessoa ou organização)?</li><li>A mensagem envolve dinheiro, vantagem ou informações pessoais?</li><li>Estão me pedindo para agir sem tempo para pensar?</li></ol><p>Se a resposta for sim, trate como golpe até que se prove o contrário e siga os três passos: <b>desconfie</b>, <b>informe-se</b> (fontes oficiais, mais de uma fonte, conversa com outras pessoas) e <b>verifique</b> por um contato oficial que você mesmo procure.</p><h4>Questione se faz sentido</h4><p>Pergunte-se se a história se encaixa na sua vida: você tem conta naquele banco? O valor cobrado confere com algo que você contratou? Por que pagar antecipadamente em vez de o valor ser descontado do que você teria a receber? Golpes em massa falham justamente quando a história não combina com a vida da pessoa.</p><div class=\"callout warn\"><b>Atenção.</b> Dados corretos na mensagem não provam que ela é verdadeira. Golpistas usam informações vazadas ou públicas para parecer legítimos.</div><div class=\"callout ex\"><b>Exemplo.</b> Uma mensagem diz que há um valor a receber, mas exige uma taxa antes. Dinheiro, vantagem e pressa estão presentes: pare, procure o órgão pelo site oficial digitado por você e confirme.</div><div class=\"callout\"><b>Dado conferido em 26/12/2026:</b> a CERT.br cita como iscas frequentes temas como CPF cancelado, encomenda retida, oferta de emprego, pagamento pendente, pontos expirando e atualização de aplicativo, além de datas como eleições, promoções e impostos. Os temas mudam; o mecanismo (emoção, pressa, vantagem) é o mesmo. Fonte: fascículo Golpes: Não se Deixe Enganar, março de 2026.</div>",
+     "basis": "Fascículo Golpes: Não se Deixe Enganar, da Cartilha de Segurança para Internet (CERT.br/NIC.br), março de 2026.",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Não se Deixe Enganar (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes/fasciculo-golpes.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m2u2",
+     "title": "Phishing, links e sites falsos",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Isca chega por mensagem; digitar o endereço ou usar o app oficial evita a página falsa\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Mensagem com link</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#cffafe\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,24 H40 M10,15 H38 M10,33 H38\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Página falsa</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Dados roubados</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Endereço digitado, app</text><text x=\"612.5\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">oficial</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Não acesse qualquer link</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Digite você mesmo o endereço</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Instale apps só em lojas oficiais</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Procure o perfil oficial no site da empresa</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Não responda: denuncie e bloqueie</span></div></div><p><b>Objetivo:</b> entender o que é phishing e adotar hábitos que evitam cair em links, páginas, aplicativos e QR Codes falsos.</p><h4>O que é phishing</h4><p>Phishing é a fraude em que golpistas combinam engenharia social com recursos técnicos para obter dados pessoais e financeiros. O nome vem de \"fishing\" (pescar): a mensagem é a isca e a vítima, o peixe. A isca pode chegar por e-mail, SMS, aplicativo de mensagem, rede social ou até QR Code, e leva a uma página falsa que imita uma organização conhecida ou a um programa malicioso.</p><h4>Hábitos que cortam o risco</h4><ul><li><b>Não acesse qualquer link.</b> Confira o endereço antes de abrir; na dúvida, não abra.</li><li><b>Digite você mesmo o endereço</b> do banco, da loja ou do órgão no navegador, ou use o aplicativo oficial que você já tem.</li><li><b>Use conexão segura (https)</b> e, ao buscar na internet, confira se o endereço exibido é o legítimo. Anúncios e resultados podem levar a páginas imitadas.</li><li><b>Instale aplicativos só em lojas oficiais</b> e confira o nome do aplicativo e do desenvolvedor. Nunca instale um aplicativo recebido por mensagem ou link.</li><li><b>Encontre o perfil oficial</b> pelo site da própria empresa. Perfis falsos fingem ser empresas ou pessoas conhecidas; observe data de criação, publicações antigas e seguidores.</li><li><b>Não responda, denuncie.</b> Use o recurso de denúncia da plataforma e bloqueie o contato. Qualquer resposta a uma mensagem suspeita pode expor informações.</li></ul><h4>QR Code é um link</h4><p>Um QR Code é só outra forma de abrir um endereço. Os mesmos cuidados valem para ele. Em locais públicos, como restaurantes, estacionamentos e caixas eletrônicos, golpistas podem colar um código falso por cima do original. Antes de ler, procure sinais de adesivo sobreposto; na dúvida, não leia e avise o responsável pelo local.</p><h4>Mensagem de conhecido também pode ser golpe</h4><p>A conta do seu amigo pode ter sido invadida ou o aparelho dele infectado. Se a mensagem parecer estranha, confirme com a pessoa por outro meio, como uma ligação para o número que você já tem.</p><div class=\"callout tip\"><b>Dica.</b> Salve nos favoritos os sites que você usa para serviços sensíveis, como o banco. Assim você chega sempre ao endereço correto, sem depender de links recebidos.</div><div class=\"callout ex\"><b>Exemplo.</b> Chega um SMS dizendo que seu cadastro bancário expira e pedindo que você clique. Em vez de clicar, abra o aplicativo do banco que já está no seu celular e veja se há aviso por lá.</div>",
+     "basis": "Fascículos Golpes: Evite Fraudes e Proteção de Dados, da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Evite Fraudes (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Proteção de Dados (janeiro de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-protecao-de-dados-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m2u3",
+     "title": "Falsa central, falso parente e vozes clonadas",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Pedido urgente de suposto banco ou parente: interromper e confirmar por contato conhecido\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"14\" y=\"5\" width=\"20\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21,37 H27\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pedido urgente</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M7,10 H41 V32 H22 L13,40 V32 H7 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,18 H34 M14,25 H28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Diz ser banco ou parente</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Confirmar por outro canal</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Só então agir</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Situação</th><th>Reação segura</th></tr><tr><td>Ligação pede código</td><td class=\"hl\">Encerrar e ligar ao banco</td></tr><tr><td>Número novo pede Pix</td><td>Ligar para o número antigo</td></tr><tr><td>Áudio de ajuda urgente</td><td>Usar a senha combinada</td></tr><tr><td>App de segurança indicado</td><td>Recusar e procurar o banco</td></tr></table></div><p><b>Objetivo:</b> saber como reagir quando alguém se passa por banco, órgão ou pessoa próxima, inclusive com voz ou vídeo imitados por inteligência artificial.</p><h4>O princípio: confirme primeiro, aja depois</h4><p>Nesses golpes, o criminoso liga ou escreve fingindo ser quem você conhece ou respeita. Quase sempre há urgência e um pedido: transferir dinheiro, passar um código ou instalar um aplicativo. A defesa é sempre a mesma: interromper e confirmar por um contato que você mesmo busque.</p><h4>Falsa central de atendimento</h4><ul><li>Instituições financeiras não pedem senhas, códigos de verificação, tokens, QR Codes, dados de cartão ou informações pessoais por contato ativo deles.</li><li>Se a ligação já começou, encerre e procure o banco pelos canais oficiais indicados no aplicativo ou no site digitado por você.</li><li>Nunca instale aplicativo indicado por quem ligou: ele pode dar acesso remoto ao aparelho e alterar transferências sem que você perceba.</li></ul><h4>Falso parente e número novo</h4><p>Mensagem de \"foto conhecida, número diferente\" é sinal de alerta: golpistas usam fotos de redes sociais. Converse pelo contato habitual, não salve o novo número sem confirmar e desconfie de qualquer pedido de dinheiro, mesmo que pareça comum na família.</p><h4>Áudio, vídeo e deepfake</h4><p>Com inteligência artificial é possível imitar voz e rosto para pedir dinheiro, divulgar investimentos falsos ou explorar a imagem de famosos. Orientações da CERT.br:</p><ul><li>desconfie de contatos desconhecidos que dizem ser alguém próximo ou famoso;</li><li>converse com a pessoa por um contato já conhecido;</li><li>procure sinais de alteração no áudio ou vídeo;</li><li>faça uma pergunta que só a pessoa saberia;</li><li>combine antes uma \"senha\" de confirmação com família e amigos próximos.</li></ul><table><thead><tr><th>Situação</th><th>Reação segura</th></tr></thead><tbody><tr><td>Ligação de suposto banco pedindo código</td><td>Encerrar e ligar pelo canal oficial</td></tr><tr><td>Mensagem de filho com número novo pedindo Pix</td><td>Ligar para o número antigo e confirmar</td></tr><tr><td>Áudio pedindo ajuda urgente</td><td>Falar por contato conhecido e usar a senha combinada</td></tr><tr><td>Pedido de instalar aplicativo \"de segurança\"</td><td>Recusar e procurar o banco</td></tr></tbody></table><div class=\"callout tip\"><b>Dica.</b> Combine uma palavra de confirmação com a família agora, em uma conversa tranquila. Ela vale mais do que qualquer análise técnica de uma voz suspeita.</div>",
+     "basis": "Fascículos Golpes: Não se Deixe Enganar e Golpes: Evite Fraudes, e fascículo Proteja sua vida financeira, da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Não se Deixe Enganar (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes/fasciculo-golpes.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Evite Fraudes (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Proteja sua vida financeira (abril de 2023)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-banco-via-internet-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m2u4",
+     "title": "Dinheiro em risco: Pix, boletos e compras online",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Antes de pagar, conferir valor, recebedor e plataforma\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Boleto, Pix ou compra</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Conferir valor e recebedor</text><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pagar</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Só na plataforma original</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Forma</th><th>O que conferir</th></tr><tr><td>Pix e QR Code</td><td>Valor e recebedor (nome, CNPJ)</td></tr><tr><td>Boleto</td><td>Despesa devida e CNPJ do fornecedor</td></tr><tr><td>Cartão</td><td>Prefira cartão virtual</td></tr><tr><td>Pix por engano</td><td class=\"hl\">Devolver pelo app do banco</td></tr></table></div><p><b>Objetivo:</b> conferir os dados certos antes de pagar e evitar os golpes mais comuns de pagamento e de compra online.</p><h4>A regra: confira antes de confirmar</h4><p>Quase todo golpe financeiro termina em um pagamento que a própria vítima autoriza. Por isso, a melhor defesa é uma checagem curta imediatamente antes de apertar o botão.</p><table><thead><tr><th>Forma de pagamento</th><th>O que conferir</th></tr></thead><tbody><tr><td>Pix e QR Code de pagamento</td><td>Valor correto e recebedor (nome, CNPJ) igual ao esperado; prefira ler ou copiar o código direto de sites e aplicativos oficiais, nunca de mensagens</td></tr><tr><td>Boleto</td><td>A despesa é devida? Valor, nome e CNPJ são do fornecedor contratado? Prefira boleto eletrônico registrado; na dúvida, contate o fornecedor por canal oficial</td></tr><tr><td>Cartão</td><td>Prefira cartão virtual em compras não presenciais e ative notificações de uso</td></tr></tbody></table><h4>Pix recebido por engano</h4><p>Se alguém disser que enviou um Pix por engano e pedir devolução para outra conta, não faça. Confira no extrato se o valor realmente entrou. Devolva somente pela opção de devolução do aplicativo do seu banco e não faça um novo Pix. Assim, você evita o golpe em que o valor é recuperado pelo mecanismo de devolução do Pix e você acaba devolvendo duas vezes.</p><h4>Compras online</h4><ul><li>Preço muito abaixo do normal é o sinal clássico: depois do pagamento, o site some.</li><li>Compare preços e pesquise a reputação da loja em redes sociais, sites de reclamação e órgãos de defesa do consumidor, como o Procon.</li><li>Em marketplaces, verifique a pontuação do vendedor e leia avaliações sobre qualidade, prazo e trocas.</li><li><b>Pague e negocie apenas dentro da plataforma original.</b> Pedidos de taxa extra por outro canal, ou alegação de \"falha de sistema\" para pagar fora, são golpe.</li><li>Se você vende, confirme que o valor realmente caiu na sua conta antes de entregar o produto; comprovantes falsos existem.</li><li>Em promoções como a Black Friday, colocar no carrinho não garante o produto: é preciso confirmar o pagamento.</li></ul><div class=\"callout ex\"><b>Exemplo.</b> Um vendedor pede que você pague \"por fora\" da plataforma para ter desconto. Recuse: ao sair da plataforma você perde os recursos de segurança dela.</div><div class=\"callout\"><b>Dado conferido em 26/12/2026:</b> o Pix tem o Mecanismo Especial de Devolução (MED), descrito no guia do Banco Central (versão 4.4). Ele não promete devolução integral e depende de saldo na conta do recebedor. Detalhes na lição 6.3. Fonte: Guia MED, Banco Central do Brasil.</div>",
+     "basis": "Fascículos Golpes: Evite Fraudes e Comércio via Internet, da Cartilha de Segurança para Internet (CERT.br/NIC.br), e Guia MED do Banco Central.",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Evite Fraudes (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Comércio via Internet (novembro de 2023)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-comercio-via-internet-egc.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil: Guia de implementação dos procedimentos de devolução no Pix (MED), versão 4.4",
+       "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Contas e senhas",
+   "summary": "Por que contas importam, senhas fortes e únicas, verificação em duas etapas, guarda de senhas, recuperação e vazamentos.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m3u1",
+     "title": "Suas contas valem mais do que parecem",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"O e-mail principal recupera outras contas: se for invadido, o efeito é em cadeia\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"51.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">E-mail principal</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Recupera outras contas</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Rede social</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Banco e compras</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Conta</th><th>Risco se invadida</th></tr><tr><td class=\"hl\">E-mail</td><td>Pedir recuperação de outras senhas</td></tr><tr><td>Rede social</td><td>Prejudicar imagem e enganar amigos</td></tr><tr><td>Banco e comércio</td><td>Ver extrato e fazer compras</td></tr><tr><td>Computador</td><td>Apagar arquivos e instalar malware</td></tr></table></div><p><b>Objetivo:</b> entender por que contas são o alvo principal dos golpistas e quais merecem proteção reforçada.</p><h4>Conta é a chave da sua vida digital</h4><p>Quase tudo o que você faz online depende de uma conta: ver extrato, pedir transporte, conversar, acessar serviços públicos. A senha é o que comprova que a conta é sua. Se alguém a obtém, passa a agir como você.</p><h4>O que um invasor consegue em cada tipo de conta</h4><table><thead><tr><th>Conta</th><th>Riscos</th></tr></thead><tbody><tr><td>E-mail</td><td>Ler ou apagar mensagens, enviar golpes aos seus contatos e pedir a recuperação de senhas de outras contas</td></tr><tr><td>Rede social</td><td>Prejudicar sua imagem e enganar seus amigos</td></tr><tr><td>Banco e comércio</td><td>Ver saldo e extrato, alterar cadastro e fazer compras</td></tr><tr><td>Computador</td><td>Apagar arquivos e instalar programas maliciosos</td></tr></tbody></table><h4>Contas que merecem atenção redobrada</h4><ul><li><b>E-mail principal:</b> costuma ser usado para recuperar a senha de outras contas; se for invadido, o efeito dominó é grande.</li><li><b>Contas que dão acesso a vários serviços,</b> como o gov.br.</li><li><b>Contas usadas para entrar em outros serviços</b> (login social, \"entrar com...\"): se a principal for comprometida, tudo o que depende dela também é.</li></ul><h4>Como descobrem sua senha</h4><p>A CERT.br lista as formas mais comuns: computadores infectados, páginas falsas (phishing), adivinhação, captura na rede, acesso ao arquivo onde a senha foi guardada, engenharia social e simples observação de quem digita. Por isso o módulo combina várias defesas: senha forte, verificação em duas etapas, guarda segura e atenção a vazamentos.</p><div class=\"callout tip\"><b>Dica prática.</b> Faça uma lista das suas contas e ordene por importância: e-mail, banco, gov.br, redes sociais, compras. Proteja primeiro as do topo.</div>",
+     "basis": "Fascículos Senhas, Autenticação e Golpes: Evite Fraudes, da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Senhas (2020)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-senhas-egc-saida-grafica.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Autenticação (novembro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-autenticacao-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Evite Fraudes (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m3u2",
+     "title": "Senhas fortes e únicas",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Senha longa e imprevisível, única em cada serviço, trocada quando houver suspeita\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Longa e imprevisível</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Uma por serviço</text><g transform=\"translate(552.1,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,13 V24 L32,29\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Trocar se houver suspeita</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Quando trocar</th><th>Situação</th></tr><tr><td class=\"hl\">Imediatamente</td><td>Suspeita de senha descoberta ou aparelho infectado</td></tr><tr><td>Rapidamente</td><td>Aparelho furtado ou senha repetida</td></tr><tr><td>Regularmente</td><td>Nos demais casos</td></tr></table></div><p><b>Objetivo:</b> criar senhas difíceis de adivinhar, diferentes em cada serviço, e saber quando trocá-las.</p><h4>O que torna uma senha forte</h4><ul><li><b>Longa.</b> Quanto mais caracteres, melhor; uma frase com três palavras aleatórias é um bom caminho.</li><li><b>Imprevisível.</b> Nada de nomes, datas, documentos, placas, telefones, informações encontradas nas suas redes sociais, sequências do teclado ou palavras de listas conhecidas (músicas, times, personagens, dicionário).</li><li><b>Variada.</b> Misture letras maiúsculas e minúsculas, números e símbolos.</li></ul><h4>Três maneiras de criar sem decorar mil senhas</h4><ol><li>Pegue a primeira, a segunda ou a última letra de cada palavra de uma frase.</li><li>Crie uma frase longa e fácil de lembrar para você.</li><li>Defina um padrão de substituição de letras por números e símbolos (cuidado: se o padrão vazar, todas as senhas geradas por ele ficam expostas).</li></ol><h4>A regra mais importante: uma senha para cada serviço</h4><p>Quando você reaproveita a mesma senha, basta que um serviço vaze para o invasor testar a mesma combinação em todos os outros. Senhas únicas isolam o dano. Se você suspeita de uma senha reutilizada, troque-a em todos os lugares onde ela aparece.</p><h4>Organize por risco</h4><p>Dedique senhas fortes e exclusivas ao que é valioso (e-mail, banco, gov.br). Em contas de pouco risco, pode haver senhas mais simples, mas ainda diferentes. Separe senhas pessoais das profissionais.</p><h4>Quando trocar</h4><table><thead><tr><th>Quando</th><th>Situação</th></tr></thead><tbody><tr><td>Imediatamente</td><td>Suspeita de que a senha foi descoberta ou de que o computador onde foi usada foi invadido ou infectado</td></tr><tr><td>Rapidamente</td><td>Aparelho com a senha furtado ou perdido; senha repetida em mais de um lugar; padrão de formação possivelmente exposto; roteador ou modem novo com senha de fábrica</td></tr><tr><td>Regularmente</td><td>Nos demais casos</td></tr></tbody></table><div class=\"callout warn\"><b>Atenção.</b> Nunca informe sua senha a ninguém, inclusive a quem diga representar uma instituição. Nenhum atendente legítimo precisa dela.</div>",
+     "basis": "Fascículos Senhas (CERT.br/NIC.br, 2020) e Autenticação (novembro de 2022), da Cartilha de Segurança para Internet.",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Senhas (2020)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-senhas-egc-saida-grafica.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Autenticação (novembro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-autenticacao-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m3u3",
+     "title": "Verificação em duas etapas",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Senha mais uma segunda prova: do método mais seguro ao menos seguro\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Algo que você sabe</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"14\" y=\"5\" width=\"20\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21,37 H27\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Algo que você tem</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Algo que você é</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Duas etapas</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"stacks\"><div class=\"stk\"><div class=\"st\">Mais seguro ao menos</div><div class=\"sl hl\">Chave de segurança física</div><div class=\"sl\">Aplicativo gerador de códigos</div><div class=\"sl\">SMS ou ligação de voz</div></div><div class=\"stk\"><div class=\"st\">Cuidados</div><div class=\"sl\">Nunca repasse códigos</div><div class=\"sl hl\">Negue login que você não iniciou</div><div class=\"sl\">Guarde códigos de backup</div></div></div></div><p><b>Objetivo:</b> entender como a verificação em duas etapas protege a conta e escolher o método mais adequado.</p><h4>A ideia</h4><p>Só a senha é \"algo que você sabe\". A verificação em duas etapas acrescenta uma segunda prova de que é você mesmo. Assim, quem descobre a senha ainda precisa de outra informação para entrar. Os fascículos da CERT.br resumem os fatores assim:</p><ul><li><b>Algo que você sabe:</b> senha, resposta de perguntas de segurança.</li><li><b>Algo que você tem:</b> chave de segurança física, aplicativo gerador de códigos ou o celular que recebe SMS ou ligação.</li><li><b>Algo que você é:</b> como o reconhecimento facial usado para desbloquear aparelhos.</li></ul><h4>Métodos, do mais ao menos seguro</h4><table><thead><tr><th>Método</th><th>Observação</th></tr></thead><tbody><tr><td>Chave de segurança física (padrões U2F, FIDO, FIDO2)</td><td>Descrita como a opção mais segura; guarde em local seguro e avise o serviço se perder</td></tr><tr><td>Aplicativo gerador de códigos</td><td>Preferível ao SMS</td></tr><tr><td>SMS ou ligação de voz</td><td>Use somente se não houver outra opção</td></tr></tbody></table><h4>Cuidados que fazem a diferença</h4><ul><li><b>Nunca repasse códigos</b> por mensagem, e-mail ou ligação, nem sob pressão. Quem pede um código seu está tentando entrar na sua conta.</li><li><b>Negue todo pedido de aprovação de login que você não iniciou.</b> Ele indica que alguém já tem sua senha e está tentando entrar.</li><li><b>Gere códigos de backup</b> para quando os outros métodos falharem e guarde-os em local seguro. Se os perder ou suspeitar que alguém os viu, revogue e gere novos.</li><li><b>Atualize os contatos de recuperação</b> (celular e e-mail) e remova dispositivos de confiança que você perdeu ou trocou.</li></ul><h4>E se o serviço não oferecer?</h4><p>Reforce o resto: senha longa, única e guardada com segurança.</p><div class=\"callout ex\"><b>Exemplo.</b> Você recebe no celular um pedido para aprovar um login que não fez. A resposta certa é recusar e trocar a senha da conta imediatamente: a senha provavelmente vazou.</div><div class=\"callout\"><b>Dado conferido em 26/12/2026:</b> a hierarquia de métodos (chave física, aplicativo, SMS) é a descrita no fascículo Autenticação da CERT.br, edição de novembro de 2022. Serviços podem oferecer outros métodos; consulte as configurações do serviço e a Cartilha atualizada. Fonte: fascículo Autenticação.</div>",
+     "basis": "Fascículo Autenticação (novembro de 2022), da Cartilha de Segurança para Internet (CERT.br/NIC.br), e fascículo Proteção de Dados (janeiro de 2024).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Autenticação (novembro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-autenticacao-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Proteção de Dados (janeiro de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-protecao-de-dados-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m3u4",
+     "title": "Guardar senhas, recuperar contas e reagir a vazamentos",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Guardar senhas com segurança, preparar recuperação e trocar após vazamento\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M6,13 H19 L23,18 H42 V38 H6 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Gerenciador, arquivo ou</text><text x=\"87.5\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">papel</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Contatos de recuperação</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Vazamento</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Trocar na hora</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Guarde senhas com segurança</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Atualize contatos de recuperação</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Observe avisos de login</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Soube de vazamento?</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Troque a senha imediatamente</span></div></div><p><b>Objetivo:</b> guardar senhas sem perder o controle, preparar a recuperação de contas e saber o que fazer quando um serviço vaza dados.</p><h4>Onde guardar senhas</h4><p>A CERT.br cita três caminhos: um <b>gerenciador de senhas</b> (programa que guarda suas senhas protegidas por uma senha-mestra forte), um <b>arquivo criptografado</b> ou <b>papel guardado em local seguro</b>. Para contas importantes, como banco, e-mail e identidade digital, evite salvar a senha no navegador e não permita login automático. Evite também as opções \"lembrar de mim\" e \"continuar conectado\" em equipamentos que não sejam só seus.</p><div class=\"callout warn\"><b>Atenção.</b> Não guarde senhas no celular em notas, mensagens, e-mails ou fotos: se o aparelho for furtado ou infectado, o invasor encontra tudo de uma vez.</div><h4>Prepare a recuperação antes de precisar</h4><ul><li>Mantenha atualizados os números e e-mails que recebem códigos, e cadastre alternativas.</li><li>Cadastre um e-mail de recuperação que você acesse regularmente.</li><li>Em perguntas de segurança, escolha respostas difíceis de adivinhar (podem até ser inventadas); dicas devem ser vagas para outros e claras para você.</li><li>Se perder ou trocar um dispositivo de confiança, remova-o dos serviços onde estava cadastrado.</li></ul><h4>Acompanhe os avisos de login</h4><p>Veja data, local e horário dos últimos acessos. Se notar acesso estranho, entre na conta digitando o endereço (sem usar link), troque a senha e ative a verificação em duas etapas.</p><h4>Vazamento de dados: o que fazer</h4><ol><li>Se souber que uma senha foi exposta, troque-a <b>imediatamente</b> e em todos os lugares em que ela foi usada.</li><li>Acompanhe notícias sobre vazamentos dos serviços que você usa e use os recursos de verificação de senhas expostas, quando o sistema ou o navegador oferecerem.</li><li>Desconfie mais nos dias seguintes: com dados vazados, golpistas montam mensagens mais convincentes.</li></ol><h4>Computador de outras pessoas</h4><p>Evite digitar senhas em equipamentos de terceiros. Se não houver jeito, saia (logout) dos sites ao terminar, prefira navegação anônima, evite operações bancárias e, ao voltar a um aparelho seu, troque as senhas usadas.</p><div class=\"callout ex\"><b>Exemplo.</b> Uma loja onde você tem conta comunica um vazamento. Troque a senha dela agora e, se você usou a mesma em outro serviço, troque lá também.</div>",
+     "basis": "Fascículos Autenticação (novembro de 2022), Senhas (2020) e Furto de Celular (novembro de 2024), da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Autenticação (novembro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-autenticacao-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Senhas (2020)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-senhas-egc-saida-grafica.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Furto de Celular (novembro de 2024)",
+       "url": "https://cartilha.cert.br/fasciculos/furto-de-celular/fasciculo-furto-de-celular.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Códigos maliciosos e proteção do computador",
+   "summary": "Tipos de malware, atualizações, antimalware, firewall, backup, criptografia e descarte de aparelhos.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m4u1",
+     "title": "O que são códigos maliciosos (malware)",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Códigos maliciosos entram por links, anexos, apps falsos e falhas sem correção\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Link ou anexo</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M24,5 L42,14 V33 L24,43 L6,33 V14 Z\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6,14 L24,23 L42,14 M24,23 V43\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">App falso</text><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#f3e8ff\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,17 L11,24 L18,31 M30,17 L37,24 L30,31 M26,15 L22,33\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Falha sem correção</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Malware</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Tipo</th><th>O que faz</th></tr><tr><td>Trojan</td><td>Parece legítimo, faz outras coisas</td></tr><tr><td class=\"hl\">Ransomware</td><td>Torna dados inacessíveis e cobra resgate</td></tr><tr><td>Spyware</td><td>Monitora atividades</td></tr><tr><td>Worm</td><td>Espalha-se sozinho pelas redes</td></tr><tr><td>Scareware</td><td>Assusta com falsos alertas</td></tr></table></div><p><b>Objetivo:</b> reconhecer os principais tipos de código malicioso e como eles chegam ao seu aparelho.</p><h4>Em uma frase</h4><p>Código malicioso, ou malware, é qualquer programa feito para causar dano, espionar ou controlar um aparelho sem que o dono perceba. Conhecer os tipos ajuda a entender por que as defesas das próximas lições existem.</p><h4>Os principais tipos</h4><table><thead><tr><th>Tipo</th><th>O que faz</th></tr></thead><tbody><tr><td>Vírus</td><td>Torna-se parte de programas e arquivos e se espalha enviando cópias; o nome é muito usado como sinônimo de qualquer malware</td></tr><tr><td>Worm</td><td>Espalha-se sozinho pelas redes, explorando falhas</td></tr><tr><td>Trojan (cavalo de Troia)</td><td>Parece legítimo, mas faz outras coisas, em geral maliciosas</td></tr><tr><td>Backdoor e RAT</td><td>Permitem que o invasor volte ao aparelho ou aja como se fosse o usuário</td></tr><tr><td>Ransomware</td><td>Torna os dados inacessíveis, geralmente por criptografia, e exige resgate</td></tr><tr><td>Spyware</td><td>Monitora atividades; inclui keylogger (teclas), screenlogger (tela) e stalkerware (espionagem de pessoa)</td></tr><tr><td>Adware</td><td>Exibe propagandas</td></tr><tr><td>Bot e botnet</td><td>Aparelho controlado remotamente; rede deles serve para ataques, spam e outros abusos</td></tr><tr><td>Scareware</td><td>Assusta com falsos alertas e oferece uma \"solução\" que compromete o aparelho</td></tr></tbody></table><h4>Como a infecção acontece</h4><ul><li><b>Links maliciosos,</b> muitas vezes enviados de contas falsas ou invadidas.</li><li><b>Anexos de e-mail</b> com temas que despertam curiosidade.</li><li><b>Aplicativos falsos</b> que imitam legítimos, principalmente os recebidos por mensagem ou link.</li><li><b>Falhas não corrigidas</b> em sistemas e aplicativos desatualizados.</li></ul><h4>Sinais de que algo está errado</h4><p>A CERT.br cita lentidão, janelas de propaganda inesperadas, arquivos que somem e a abertura recente de arquivo ou link suspeito. Um alerta na tela dizendo que seu aparelho está infectado não prova nada; a ação seguinte, como baixar um \"falso antivírus\", é que pode causar a infecção.</p><div class=\"callout warn\"><b>Atenção.</b> Esta lição serve para reconhecer e prevenir. O foco do curso é a defesa do usuário.</div>",
+     "basis": "Fascículos Códigos Maliciosos (julho de 2023) e Computadores (abril de 2024), da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Códigos Maliciosos (julho de 2023)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-codigos-maliciosos-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Computadores (abril de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-computadores-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m4u2",
+     "title": "Atualizações, antimalware e firewall",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Atualização, antimalware, firewall e conta comum protegem o computador\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"none\" stroke=\"#374151\" stroke-width=\"7\" stroke-dasharray=\"4.7 4.7\"/><circle cx=\"24\" cy=\"24\" r=\"13\" fill=\"#e5e7eb\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Atualização automática</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Antimalware</text><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"5\" y=\"8\" width=\"38\" height=\"32\" fill=\"#fecaca\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"5\" y1=\"19\" x2=\"43\" y2=\"19\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"5\" y1=\"30\" x2=\"43\" y2=\"30\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"24\" y1=\"8\" x2=\"24\" y2=\"19\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"14\" y1=\"19\" x2=\"14\" y2=\"30\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"34\" y1=\"19\" x2=\"34\" y2=\"30\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"24\" y1=\"30\" x2=\"24\" y2=\"40\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Firewall</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Conta comum</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Ative atualizações automáticas</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Mantenha o antimalware ativo</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Deixe o firewall ligado</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Suspeita de infecção? Execute o antivírus</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Persistiu: reinstale o sistema</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Troque as senhas em outro aparelho</span></div></div><p><b>Objetivo:</b> manter o computador protegido com poucos hábitos de manutenção.</p><h4>Atualizações</h4><p>Falhas em sistemas e programas são portas abertas para o malware. Fabricantes corrigem essas falhas em atualizações, por isso ative as atualizações automáticas do sistema, do navegador e dos aplicativos e confira de vez em quando se elas estão sendo aplicadas. Uma infecção por malware pode até desativar as atualizações, por isso vale conferir periodicamente.</p><h4>Antimalware (antivírus)</h4><p>Habilite o antivírus nativo do sistema ou instale outro de sua preferência, mantenha-o atualizado (novas variantes surgem todos os dias) e deixe a verificação automática ligada. Verifique anexos antes de abri-los.</p><h4>Firewall pessoal</h4><p>O firewall bloqueia conexões de entrada não autorizadas. Use o nativo do sistema ou o que vem com o antivírus e mantenha-o ativado.</p><h4>Programas originais</h4><p>Compre licenças apenas do fabricante ou de revendedores autorizados. Programas não originais podem trazer malware, funcionar mal e não receber atualizações de segurança. Se o custo é um obstáculo, avalie licenças mais baratas ou alternativas gratuitas com funções parecidas.</p><h4>Contas de usuário</h4><ul><li>Crie uma conta para cada pessoa que usa o computador.</li><li>Dê perfil de administrador só a quem realmente precisa e entende as consequências.</li><li>Na conta de administrador, confirme apenas operações que você tem certeza que são legítimas, proteja bem a senha e ative a verificação em duas etapas na conta do sistema.</li><li>Se houver crianças, use controle parental.</li></ul><h4>Se suspeitar de infecção</h4><ol><li>Aja rápido e execute o antivírus (ou um serviço de verificação online).</li><li>Se o problema continuar, reinstale o sistema ou restaure as configurações de fábrica: nem sempre se tem certeza de que o malware foi totalmente removido.</li><li>Troque as senhas dos serviços acessados por aquele computador, de preferência usando outro aparelho seguro.</li></ol><table><thead><tr><th>Proteção</th><th>Para que serve</th></tr></thead><tbody><tr><td>Atualização automática</td><td>Fecha falhas conhecidas</td></tr><tr><td>Antimalware</td><td>Detecta e remove programas maliciosos</td></tr><tr><td>Firewall</td><td>Bloqueia conexões de entrada não autorizadas</td></tr><tr><td>Conta comum no dia a dia</td><td>Limita o estrago se algo for executado</td></tr></tbody></table>",
+     "basis": "Fascículos Computadores (abril de 2024) e Códigos Maliciosos (julho de 2023), da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Computadores (abril de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-computadores-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Códigos Maliciosos (julho de 2023)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-codigos-maliciosos-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m4u3",
+     "title": "Cópias de segurança, criptografia e descarte de aparelhos",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Backup recupera os dados; criptografia e restauração de fábrica protegem no descarte\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><rect x=\"6\" y=\"12\" width=\"36\" height=\"24\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"24\" r=\"7\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"24\" r=\"2\" fill=\"#047857\"/><circle cx=\"36\" cy=\"30\" r=\"1.8\" fill=\"#047857\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Backup automático</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Disco criptografado</text><rect x=\"547.3\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(552.1,8) scale(1.3)\"><rect x=\"7\" y=\"9\" width=\"34\" height=\"23\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M3,38 H45 L41,32 H7 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Restaurar de fábrica</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Situação</th><th>O que fazer</th></tr><tr><td>Manutenção</td><td>Backup antes e conferir proteções depois</td></tr><tr><td>Vender o computador</td><td class=\"hl\">Restaurar de fábrica apagando tudo</td></tr><tr><td>Vender o celular</td><td>Sair da conta e apagar os dados</td></tr></table></div><p><b>Objetivo:</b> garantir que seus arquivos possam ser recuperados e que nada vaze quando um aparelho for perdido, vendido ou consertado.</p><h4>Backup: seu seguro contra o pior dia</h4><p>Backup é uma cópia dos seus dados em outro lugar. Ele ajuda a recuperar arquivos após falha, perda, furto ou ransomware. Orientações da CERT.br:</p><ul><li>habilite backups automáticos;</li><li>faça um backup manual antes de atualizações grandes do sistema ou de enviar o aparelho para manutenção;</li><li>use a nuvem do sistema, a sincronização com outro equipamento ou um disco externo ou pen drive;</li><li>tenha ao menos uma cópia offline, e evite colocar arquivos confidenciais na nuvem sem protegê-los;</li><li>no celular, ative o backup nativo do sistema.</li></ul><h4>Criptografia: embaralhar os dados para quem não tem a chave</h4><p>Criptografar o disco (com recursos nativos, como BitLocker no Windows ou FileVault no macOS) protege os dados se o aparelho for perdido, furtado ou descartado. Vale também para discos externos e pen drives. Arquivos muito sensíveis podem ser criptografados antes de ir para a nuvem.</p><h4>Tela bloqueada</h4><p>Configure senha forte ou biometria para o computador e exija autenticação ao sair do modo de repouso ou do protetor de tela.</p><h4>Manutenção, venda e descarte</h4><table><thead><tr><th>Situação</th><th>O que fazer</th></tr></thead><tbody><tr><td>Levar para manutenção</td><td>Escolher empresa com boas referências, fazer backup antes e conferir depois se atualizações, antivírus e firewall continuam ativos</td></tr><tr><td>Vender ou descartar o computador</td><td>Restaurar as configurações de fábrica apagando todo o conteúdo; se o disco estiver criptografado, a proteção é maior</td></tr><tr><td>Vender ou repassar o celular</td><td>Sair da conta do sistema, apagar os dados, restaurar as configurações de fábrica e remover o aparelho da lista de dispositivos confiáveis</td></tr></tbody></table><div class=\"callout tip\"><b>Dica.</b> Teste de vez em quando se consegue abrir um arquivo do backup. Um backup que nunca foi testado é só uma esperança.</div>",
+     "basis": "Fascículos Computadores (abril de 2024), Proteção de Dados (janeiro de 2024) e Celulares e Tablets (outubro de 2022), da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Computadores (abril de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-computadores-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Proteção de Dados (janeiro de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-protecao-de-dados-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Celulares e Tablets (outubro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-celulares-e-tablets-egc.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "Segurança no celular e nas redes Wi-Fi",
+   "summary": "Bloqueio, chip e permissões, furto de celular, Wi-Fi de casa e Wi-Fi público.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m5u1",
+     "title": "Celular seguro: bloqueio, chip, aplicativos e permissões",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Celular protegido por bloqueio, PIN no chip, apps oficiais e permissões mínimas\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Bloqueio forte</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"14\" y=\"5\" width=\"20\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21,37 H27\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">PIN no chip</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,5 L42,14 V33 L24,43 L6,33 V14 Z\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6,14 L24,23 L42,14 M24,23 V43\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Apps de loja oficial</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Permissões mínimas</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Senha longa e bloqueio automático curto</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Mensagens ocultas na tela bloqueada</span><span class=\"fa\">&#9654;</span><span class=\"fb\">PIN no chip, trocando o padrão</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Atualizações automáticas</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Só apps da loja oficial</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Só as permissões necessárias</span></div></div><p><b>Objetivo:</b> configurar o celular para que ele resista a golpes, a olhares curiosos e a aplicativos abusivos.</p><h4>Bloqueio de tela</h4><ul><li>Prefira senha longa e, se possível, com letras e números. Se usar padrão de desenho, evite poucos pontos e formas simples.</li><li>Use o menor tempo possível para o bloqueio automático.</li><li>Desative a visualização de mensagens e os atalhos de configuração na tela bloqueada: eles podem expor dados e facilitar o acesso às suas contas.</li></ul><h4>Chip protegido</h4><p>Ative o bloqueio do chip (SIM) com PIN e troque o PIN padrão. Quem controla seu chip pode receber mensagens com códigos de verificação e tentar redefinir senhas.</p><h4>Atualizações e aplicativos</h4><ul><li>Ative as atualizações automáticas do sistema e dos aplicativos, e também as de acessórios inteligentes, como relógios e fones.</li><li>Instale aplicativos só pela loja oficial e confira o nome e o desenvolvedor. <b>Nunca instale aplicativo recebido por mensagem ou link.</b></li><li>Desinstale o que você não usa.</li></ul><h4>Permissões</h4><p>Conceda a cada aplicativo apenas as permissões que fazem sentido para o que ele faz (câmera, microfone, localização, contatos). Uma lanterna não precisa dos seus contatos.</p><h4>Bluetooth, aproximação e compartilhamento</h4><ul><li>Aceite pareamento apenas de acessórios seus; desligue o Bluetooth quando não usar.</li><li>Exija autenticação em pagamentos por aproximação.</li><li>Ative o compartilhamento por proximidade apenas quando necessário.</li><li>Se outras pessoas usam o aparelho, crie perfis separados e use a fixação de tela (Android) ou o Acesso Guiado (iOS) para limitar o uso a um aplicativo.</li></ul><h4>Comprando um aparelho</h4><table><thead><tr><th>Situação</th><th>Cuidado</th></tr></thead><tbody><tr><td>Novo</td><td>Prefira modelos atuais, pois os fabricantes oferecem atualizações por prazo limitado</td></tr><tr><td>Usado</td><td>Confirme que não está vinculado à conta do dono anterior, consulte o IMEI no portal Celular Legal da Anatel e restaure as configurações de fábrica</td></tr></tbody></table><div class=\"callout ex\"><b>Exemplo.</b> Você instalou um aplicativo de edição de fotos que pede acesso ao microfone e aos contatos. Se isso não combina com a função, negue a permissão.</div>",
+     "basis": "Fascículo Celulares e Tablets (outubro de 2022), da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Celulares e Tablets (outubro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-celulares-e-tablets-egc.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m5u2",
+     "title": "Furto ou perda do celular: antes e depois",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Preparar o celular antes do furto e agir na ordem certa depois\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Preparar antes</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"14\" y=\"5\" width=\"20\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21,37 H27\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Furto</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Bloquear e registrar BO</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Trocar senhas</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Avise bancos e bloqueie cartões</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Operadora: desativar chip e bloquear IMEI</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Registre o boletim de ocorrência</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Bloqueie ou apague remotamente</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Saia das contas e troque as senhas</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Monitore e conteste fraudes</span></div></div><p><b>Objetivo:</b> preparar o celular antes de um furto e seguir a ordem certa de ações se ele acontecer.</p><h4>Antes: prepare o aparelho</h4><ul><li>Senha forte, bloqueio automático curto e atualizações automáticas.</li><li>Bloqueio de aplicativos sensíveis (banco, e-mail) com biometria, quando o sistema oferecer.</li><li>Chip com PIN e tela bloqueada sem pré-visualização de mensagens.</li><li>Anote o IMEI (número de identificação do aparelho; costuma estar na nota fiscal, na caixa ou nas configurações) em local seguro.</li><li>Ative a localização remota e a proteção contra roubo do sistema.</li><li>Cadastre-se no serviço Celular Seguro, que avisa instituições financeiras e operadoras em caso de furto.</li><li>Reduza os limites de transferências (Pix, TED, entre contas).</li><li>Não guarde no celular senhas, nem fotos de documentos e cartões.</li><li>Deixe preparados códigos de backup da verificação em duas etapas e faça backups, para recuperar contas depois.</li></ul><h4>Depois: a ordem das ações</h4><ol><li><b>Avise as instituições financeiras</b> e peça o bloqueio do acesso às contas e dos cartões usados no aparelho.</li><li><b>Contate a operadora</b> para desativar o chip e bloquear o IMEI.</li><li><b>Registre um boletim de ocorrência,</b> informando o IMEI e o número de série.</li><li><b>Bloqueie ou apague o aparelho remotamente,</b> se a localização remota estiver configurada.</li><li><b>Saia das contas e troque as senhas,</b> começando por e-mail, redes sociais, instituições financeiras e conta do sistema.</li><li><b>Monitore e conteste</b> movimentações indevidas; se necessário, registre reclamação no Banco Central.</li></ol><div class=\"callout warn\"><b>Atenção.</b> Se você usou o aparelho emprestado de alguém, troque as senhas digitadas nele assim que estiver em um aparelho confiável.</div><div class=\"callout\"><b>Dado conferido em 26/12/2026:</b> os nomes dos recursos de proteção contra roubo e de localização remota mudam entre fabricantes e versões; procure por esses nomes nas configurações do seu aparelho. O fascículo é de novembro de 2024. Fonte: fascículo Furto de Celular, CERT.br/NIC.br.</div>",
+     "basis": "Fascículo Furto de Celular (novembro de 2024), da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Furto de Celular (novembro de 2024)",
+       "url": "https://cartilha.cert.br/fasciculos/furto-de-celular/fasciculo-furto-de-celular.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m5u3",
+     "title": "Wi-Fi de casa e Wi-Fi público",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Roteador com senhas trocadas e criptografia; rede de convidados e cuidado no Wi-Fi público\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"5\" y=\"26\" width=\"38\" height=\"13\" rx=\"3\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"12\" cy=\"32.5\" r=\"1.7\" fill=\"#c2410c\"/><circle cx=\"18\" cy=\"32.5\" r=\"1.7\" fill=\"#c2410c\"/><line x1=\"14\" y1=\"26\" x2=\"10\" y2=\"10\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"34\" y1=\"26\" x2=\"38\" y2=\"10\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,16 C21,12 27,12 30,16\" fill=\"none\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Senhas de fábrica trocadas</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">WPA3 ou WPA2/WPA3</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Rede para convidados</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M8,19 Q24,5 40,19 M14,26 Q24,17 34,26 M19.5,32 Q24,28 28.5,32\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"38\" r=\"2.6\" fill=\"#1d4ed8\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Wi-Fi público com cuidado</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Item</th><th>Cuidado</th></tr><tr><td>Senha do roteador</td><td>Trocar a de fábrica</td></tr><tr><td>Senha do Wi-Fi</td><td>Trocar a padrão</td></tr><tr><td>Criptografia</td><td class=\"hl\">WPA3 ou WPA2/WPA3, nunca WEP</td></tr><tr><td>Firmware</td><td>Manter atualizado</td></tr><tr><td>Wi-Fi público</td><td>Confirmar a rede e usar https</td></tr></table></div><p><b>Objetivo:</b> configurar o Wi-Fi de casa com segurança e usar redes públicas com cuidado.</p><h4>Wi-Fi de casa: o que configurar</h4><table><thead><tr><th>Item</th><th>Cuidado</th></tr></thead><tbody><tr><td>Senha de administração do roteador</td><td>Trocar a senha de fábrica por uma forte e guardá-la em local seguro</td></tr><tr><td>Senha do Wi-Fi</td><td>Trocar a senha padrão; trocar de novo se suspeitar que vazou ou se um aparelho conectado for furtado</td></tr><tr><td>Nome da rede (SSID)</td><td>Trocar o nome padrão e não usar seu nome, endereço ou dados do equipamento ou do provedor</td></tr><tr><td>Criptografia</td><td>Usar WPA3 ou, se necessário, WPA2/WPA3; não usar WEP nem WPA, antigos e inseguros</td></tr><tr><td>Atualização do roteador</td><td>Manter o firmware atualizado, com atualização automática quando possível</td></tr><tr><td>Firewall</td><td>Conferir se o firewall da rede está ativado</td></tr></tbody></table><h4>Visitantes e aparelhos inseguros</h4><p>Compartilhe a rede apenas com quem confia: visitantes podem ter aparelhos infectados e você pode ser responsabilizado pelo que é feito pela sua rede. Prefira a <b>rede para convidados</b>, com senha própria e criptografia, e use-a também para aparelhos potencialmente inseguros, como itens de automação residencial. Quando possível, mantenha esses aparelhos em um segmento separado da rede principal, com regras de firewall que impeçam a comunicação entre eles.</p><h4>Wi-Fi público</h4><ul><li>Verifique se a rede é legítima: confirme o nome com o estabelecimento ou procure indicações no local.</li><li>Use conexões seguras (https) e considere usar uma VPN.</li><li>Para operações financeiras, prefira redes em que você confia, como a sua rede ou os dados móveis.</li></ul><div class=\"callout ex\"><b>Exemplo.</b> Em um café, aparecem duas redes com nomes parecidos. Pergunte ao atendente qual é a correta antes de conectar, e evite abrir o aplicativo do banco ali.</div><div class=\"callout\"><b>Dado conferido em 26/12/2026:</b> os protocolos recomendados (WPA3, ou WPA2/WPA3 se necessário) são os do fascículo Redes de agosto de 2024. Roteadores antigos podem não oferecer WPA3; nesse caso, consulte o provedor. Fonte: fascículo Redes, CERT.br/NIC.br.</div>",
+     "basis": "Fascículos Redes (agosto de 2024) e Celulares e Tablets (outubro de 2022), da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Redes (agosto de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-redes-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Celulares e Tablets (outubro de 2022)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-celulares-e-tablets-egc.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "Privacidade e plano de resposta",
+   "summary": "Privacidade e redes sociais, boatos, o que fazer após um golpe e proteção do CPF e do dinheiro.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m6u1",
+     "title": "Privacidade e redes sociais",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Menos exposição reduz o material que golpistas usam contra você\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Contatos selecionados</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Conta privada</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Menos dados expostos</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Golpes menos críveis</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Conta privada quando possível</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Aceite contatos com seletividade</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Só dados obrigatórios em cadastros</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Cookies: só os necessários</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Dúvida com dados? Canal oficial, depois ANPD</span></div></div><p><b>Objetivo:</b> reduzir a exposição de dados pessoais e configurar redes sociais de forma consciente.</p><h4>Por que privacidade também é segurança</h4><p>Quanto mais o golpista sabe sobre você, mais convincente ele fica. Nome de familiares, local de trabalho, rotina e fotos alimentam golpes de falso parente, perfis falsos e adivinhação de senhas e respostas de recuperação. Conteúdo publicado dificilmente é totalmente apagado depois.</p><h4>Hábitos nas redes sociais</h4><ul><li>Configure a conta como privada, quando a plataforma permitir, e escolha o público de cada publicação.</li><li>Revise de tempos em tempos as configurações de segurança e privacidade.</li><li>Seja seletivo ao aceitar contatos: quanto maior a rede, maior a exposição de dados e o risco de abuso.</li><li>Confirme a identidade de quem pede para entrar na sua rede; bloqueie e denuncie perfis falsos e avise seus contatos se alguém se passar por você.</li><li>Evite divulgar telefone e outras informações pessoais; peça permissão antes de postar imagens de outras pessoas.</li><li>Proteja a conta com senha forte e verificação em duas etapas e ative alertas de acesso.</li></ul><h4>Cadastros, navegador e aplicativos</h4><ul><li>Em cadastros, informe apenas os dados obrigatórios.</li><li>Configure a privacidade do navegador: aceite só cookies necessários e bloqueie cookies de terceiros.</li><li>Autorize apenas as permissões essenciais dos aplicativos.</li><li>Antes de aderir a descontos em troca de dados, veja para que eles serão usados, com quem serão compartilhados e se vale o risco.</li><li>Prefira aplicativos de mensagem com criptografia ponta a ponta.</li></ul><h4>Seus direitos como titular de dados</h4><p>A LGPD (Lei Geral de Proteção de Dados) trata de como organizações usam dados pessoais. Para reclamar, comece pelos canais oficiais da organização, como o encarregado de dados. Se não resolver, é possível recorrer à ANPD, a autoridade nacional de proteção de dados. A lei não se aplica ao uso puramente particular de dados.</p><div class=\"callout tip\"><b>Dica.</b> Antes de postar, pergunte-se: quem terá acesso a isso e o que pode acontecer com essa informação daqui a cinco anos?</div><div class=\"callout ex\"><b>Exemplo.</b> Uma foto da viagem com a data de volta e a casa vazia mostra quando você estará fora. Publicar depois do retorno reduz o risco.</div>",
+     "basis": "Fascículos Proteção de Dados (janeiro de 2024), Redes Sociais (fevereiro de 2023) e Golpes: Não se Deixe Enganar (março de 2026), da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Proteção de Dados (janeiro de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-protecao-de-dados-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Redes Sociais (fevereiro de 2023)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-redes-sociais-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Não se Deixe Enganar (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes/fasciculo-golpes.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m6u2",
+     "title": "Boatos, deepfakes e checagem de informações",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Checar fonte, data e imagens antes de compartilhar; na dúvida, não compartilhe\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Fonte original</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Data</text><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"6\" y=\"9\" width=\"36\" height=\"25\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,41 H30 M24,34 V41\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Imagem ou vídeo</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Cruzar fontes</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Vá à fonte original</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Confira a data</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Desconfie do título</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Examine imagens e vídeos</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Desconfie de áudios</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Cruze várias fontes</span></div></div><p><b>Objetivo:</b> identificar conteúdo falso ou enganoso e checar antes de compartilhar.</p><h4>Por que isso entra em um curso de segurança</h4><p>Boatos e conteúdo manipulado também servem de isca para golpes: doações falsas, investimentos milagrosos, pedidos de Pix e links maliciosos viajam junto com notícias chamativas. Compartilhar sem checar pode atrair golpes para a sua rede.</p><h4>Sinais de alerta</h4><ul><li>título chamativo ou alarmista;</li><li>pedido para encaminhar a muita gente;</li><li>autor omitido ou fonte desconhecida;</li><li>data ou local do fato ausente;</li><li>notícia antiga ou imagem fora de contexto;</li><li>fato sem evidência, apresentado como notícia inédita.</li></ul><h4>Passo a passo de checagem</h4><ol><li><b>Vá à fonte original:</b> quem escreveu, onde foi publicado, se a conta ou o site é oficial.</li><li><b>Confira a data:</b> conteúdo antigo é reaproveitado como se fosse novo.</li><li><b>Desconfie do título:</b> busque as palavras dele e veja se veículos conhecidos noticiaram.</li><li><b>Examine imagens e vídeos:</b> observe lábios fora de sincronia, piscadas pouco naturais, sombras inconsistentes, cortes bruscos e distorções; procure a versão original.</li><li><b>Desconfie de áudios:</b> veja se a voz é natural, se há cortes e pesquise trechos.</li><li><b>Cruze com várias fontes,</b> incluindo agências de checagem.</li></ol><h4>O que não compartilhar</h4><ul><li>o que você não conseguiu verificar (na dúvida, não compartilhe);</li><li>notícias lidas só pelo título;</li><li>correntes e pedidos de disseminação em massa;</li><li>links, arquivos ou chaves Pix duvidosas, inclusive de campanhas de doação: confirme em canais oficiais;</li><li>conteúdo de contas falsas ou de robôs.</li></ul><div class=\"callout warn\"><b>Atenção.</b> Sinais visuais de manipulação ajudam, mas nem sempre bastam, porque a tecnologia evolui. A verificação por fonte oficial e por contato conhecido continua sendo a defesa mais confiável.</div>",
+     "basis": "Fascículos Boatos (julho de 2024) e Golpes: Não se Deixe Enganar (março de 2026), da Cartilha de Segurança para Internet (CERT.br/NIC.br).",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Boatos (julho de 2024)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-boatos-egc.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Não se Deixe Enganar (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes/fasciculo-golpes.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m6u3",
+     "title": "Caiu em um golpe? O plano de resposta",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Plano de resposta depois de um golpe, por situação\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Golpe</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"14\" y=\"5\" width=\"20\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21,37 H27\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Cortar contato</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Evidências e BO</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Trocar senhas e acionar</text><text x=\"612.5\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">MED</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Situação</th><th>O que fazer</th></tr><tr><td>Golpista em contato</td><td>Cortar e bloquear</td></tr><tr><td>Senha digitada</td><td>Trocar e ativar duas etapas</td></tr><tr><td>Fez Pix</td><td class=\"hl\">Acionar o MED pelo app do banco</td></tr><tr><td>Cartão</td><td>Contestar e bloquear</td></tr><tr><td>App instalado</td><td>Restaurar de fábrica no celular</td></tr></table></div><p><b>Objetivo:</b> saber o que fazer, em ordem, nas primeiras horas depois de um golpe.</p><h4>Primeiro: não se culpe, aja</h4><p>Qualquer pessoa pode cair em um golpe. Agir rápido reduz o prejuízo e ajuda a evitar que outras pessoas sejam enganadas. Vários passos podem ser feitos ao mesmo tempo.</p><h4>Plano por situação</h4><table><thead><tr><th>Situação</th><th>O que fazer</th></tr></thead><tbody><tr><td>O golpista continua em contato</td><td>Cortar contato, bloquear, não enviar mais dinheiro nem dados e não tentar negociar</td></tr><tr><td>Digitou ou passou senhas</td><td>Trocar a senha em todas as contas onde era usada, ativar a verificação em duas etapas, recusar pedidos de login que você não iniciou e encerrar sessões em outros aparelhos</td></tr><tr><td>Fez Pix, pagou QR Code falso ou comprou em site falso</td><td>Acionar o MED pelo aplicativo do banco ou outro canal oficial, o quanto antes</td></tr><tr><td>Envolveu cartão</td><td>Contestar compras não reconhecidas e bloquear o cartão (virtual ou físico, desativando compras online)</td></tr><tr><td>Instalou um aplicativo indicado pelo golpista</td><td>No celular, restaurar as configurações de fábrica e recuperar os dados de backup confiável; no computador, verificar com antivírus, remover programas indevidos e reinstalar o sistema se necessário</td></tr></tbody></table><h4>Guarde evidências</h4><p>Salve links, mensagens, nomes de perfis, telefones, capturas de tela, comprovantes, protocolos de atendimento, nomes de atendentes e horários. Anote o que você fez. Isso é útil para estornos, boletim de ocorrência e reclamações.</p><h4>Registre o boletim de ocorrência</h4><p>Ele registra oficialmente o que aconteceu, é importante quando há prejuízo ou uso de dados, e na maioria dos casos pode ser feito online. Anexe as evidências.</p><h4>Avise e denuncie</h4><ul><li>Denuncie perfis, mensagens e anúncios na própria plataforma.</li><li>Avise seus contatos se sua conta foi invadida ou se criaram um perfil falso; oriente-os a confirmar por um número conhecido ou por uma \"senha\" combinada.</li></ul><h4>Se não resolver</h4><p>Avalie registrar reclamação no Banco Central, procurar o Procon do seu estado ou consultar um advogado.</p><div class=\"callout warn\"><b>Atenção.</b> A recuperação do dinheiro não é garantida. Segundo o guia do Banco Central, o MED depende, entre outros fatores, de haver saldo na conta que recebeu o valor, e o prazo para iniciar o processo é limitado. Por isso a rapidez importa.</div><div class=\"callout\"><b>Dado conferido em 26/12/2026:</b> o guia do Banco Central (versão 4.4) cita, para o fluxo de fraude, transações de até 80 dias para a recuperação de valores, e prazos curtos de análise (por exemplo, bloqueio cautelar de até 72 horas). Prazos e regras do MED podem ser alterados; confirme no aplicativo do seu banco e no Banco Central. Fonte: Guia MED, Banco Central do Brasil.</div>",
+     "basis": "Fascículo Golpes: Caiu? Veja o que fazer (maio de 2026), da Cartilha de Segurança para Internet (CERT.br/NIC.br), e Guia de implementação dos procedimentos de devolução no Pix (MED), do Banco Central.",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Caiu? Veja o que fazer (maio de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-o-que-fazer/fasciculo-golpes-o-que-fazer.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil: Guia de implementação dos procedimentos de devolução no Pix (MED), versão 4.4",
+       "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m6u4",
+     "title": "Proteger o CPF e o dinheiro: ferramentas oficiais e monitoramento contínuo",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"BC Protege+ e Proteção do CPF bloqueiam aberturas no seu nome; monitore alertas e score\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"51.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">BC Protege+</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Proteção do CPF no Redesim</text><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"5\" y=\"7\" width=\"38\" height=\"28\" rx=\"2\" fill=\"white\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"22\" width=\"6\" height=\"9\" fill=\"#0f766e\"/><rect x=\"21\" y=\"15\" width=\"6\" height=\"16\" fill=\"#0f766e\"/><rect x=\"31\" y=\"11\" width=\"6\" height=\"20\" fill=\"#c99a1a\"/><path d=\"M16,41 H32\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Alertas e score</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Registrato</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Ative o BC Protege+</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Proteja o CPF no Redesim</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Reduza limites de transferência</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Ative alertas de movimentação</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Acompanhe score e Registrato</span></div></div><p><b>Objetivo:</b> usar proteções oficiais gratuitas contra uso indevido do CPF e montar uma rotina simples de monitoramento.</p><h4>Contas e empresas abertas no seu nome</h4><p>Com dados vazados, fraudadores podem abrir contas bancárias, pedir empréstimos e até criar empresas no nome de outras pessoas, para aplicar golpes ou lavar dinheiro. Duas ferramentas oficiais ajudam, segundo a CERT.br:</p><ul><li><b>BC Protege+:</b> serviço gratuito do Banco Central que avisa as instituições financeiras que você não quer abrir contas nem ser incluído em contas de terceiros. Enquanto estiver ativo, as instituições não podem abrir conta em seu nome. Se precisar abrir uma, você desativa por um período e volta a ativar.</li><li><b>Proteção do CPF no Redesim:</b> bloqueia a abertura de empresas com o seu CPF.</li></ul><div class=\"callout\"><b>Dado conferido em 26/12/2026:</b> segundo a página do BC Protege+ no gov.br, é preciso ter conta gov.br nível Prata ou Ouro, com verificação em duas etapas ativada, e acessar o Meu BC; a desativação pode ser feita por até 30 dias ou por prazo determinado; o serviço é gratuito. As regras podem mudar; confirme na página oficial. Fonte: gov.br, Proteger-se com o BC Protege+.</div><h4>Reduza o estrago possível</h4><ul><li>Diminua os limites de transferência (Pix, TED, entre contas) e reavalie limites de crédito pré-aprovado.</li><li>Use cartão virtual em compras não presenciais e reduza o limite dele.</li><li>Ative alertas de movimentação e revise extratos e faturas com regularidade.</li><li>Use um e-mail exclusivo para cadastros financeiros.</li><li>Compartilhe dados financeiros apenas com instituições autorizadas no Open Finance.</li></ul><h4>Rotina de monitoramento</h4><p>Os efeitos de uma fraude podem aparecer meses depois. A CERT.br sugere:</p><ol><li>manter alertas e notificações ativos;</li><li>conferir transações em contas e faturas;</li><li>verificar históricos de login e sessões ativas, procurando aparelhos desconhecidos;</li><li>acompanhar o score de crédito: quedas inexplicáveis podem indicar uso indevido do CPF;</li><li>consultar seus registros financeiros no Banco Central pelo sistema Registrato.</li></ol><h4>Monte seu plano pessoal</h4><p>Para fechar o curso, escolha três ações deste módulo e marque uma data para fazê-las. Em seguida, releia o checklist da lição 1.3 e confirme que cada item foi aplicado.</p>",
+     "basis": "Fascículos Golpes: Evite Fraudes (março de 2026), Golpes: Caiu? Veja o que fazer (maio de 2026) e Proteja sua vida financeira (abril de 2023), da Cartilha de Segurança para Internet (CERT.br/NIC.br), e página do BC Protege+ no gov.br.",
+     "sources": [
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Evite Fraudes (março de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Golpes: Caiu? Veja o que fazer (maio de 2026)",
+       "url": "https://cartilha.cert.br/fasciculos/golpes-o-que-fazer/fasciculo-golpes-o-que-fazer.pdf"
+      },
+      {
+       "title": "Cartilha de Segurança para Internet (CERT.br/NIC.br): fascículo Proteja sua vida financeira (abril de 2023)",
+       "url": "https://cartilha.cert.br/guardiao/fasciculo-banco-via-internet-egc.pdf"
+      },
+      {
+       "title": "Governo Federal (gov.br): Proteger-se com o BC Protege+",
+       "url": "https://www.gov.br/pt-br/servicos/proteger-se-com-o-bc-protege"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "seguranca-digital-001",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo a CERT.br, como os golpistas costumam agir ao procurar vítimas?",
+   "options": [
+    "Escolhem apenas pessoas famosas",
+    "Só atacam quem tem muitos seguidores",
+    "Enviam mensagens em massa, por vários meios, esperando que alguém caia",
+    "Atuam apenas por ligação telefônica"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Os golpes são lançados em grande escala; por isso receber uma mensagem golpista não significa que você foi escolhido."
+  },
+  {
+   "id": "seguranca-digital-002",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destas situações é uma consequência possível de ter uma conta sua invadida?",
+   "options": [
+    "Contatos receberem pedidos de dinheiro como se fossem seus",
+    "O aparelho passa a durar mais",
+    "O provedor reduz sua conta de internet",
+    "Suas senhas ficam mais fortes"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Com acesso à conta, o golpista pode se passar por você e enganar seus contatos, além de usar seus dados e seu dinheiro."
+  },
+  {
+   "id": "seguranca-digital-003",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "tf",
+   "level": 1,
+   "q": "Para se proteger de golpes digitais é indispensável ter conhecimentos avançados de informática.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Os hábitos básicos (desconfiar, verificar, proteger contas) bastam para evitar a maior parte dos golpes; o curso parte do zero."
+  },
+  {
+   "id": "seguranca-digital-004",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Por que mensagens golpistas podem parecer convincentes mesmo trazendo seus dados corretos?",
+   "options": [
+    "Porque só o banco tem esses dados",
+    "Porque dados corretos provam que a mensagem é verdadeira",
+    "Porque os celulares revelam os dados automaticamente",
+    "Porque golpistas podem usar dados vazados ou públicos"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Dados vazados ou públicos são reaproveitados para dar aparência de legitimidade; ter os dados certos não prova que a mensagem é oficial."
+  },
+  {
+   "id": "seguranca-digital-005",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Por que o curso trata a segurança em camadas?",
+   "options": [
+    "Porque cada tecnologia é infalível",
+    "Porque se uma defesa falha, as outras ainda reduzem o estrago",
+    "Porque basta uma boa senha",
+    "Porque só o antivírus funciona"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Defesas independentes se complementam: a falha de uma não deixa tudo desprotegido."
+  },
+  {
+   "id": "seguranca-digital-006",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a primeira camada de proteção segundo a lógica deste curso?",
+   "options": [
+    "O roteador",
+    "O antivírus",
+    "A operadora de telefonia",
+    "A capacidade da própria pessoa de desconfiar e verificar antes de agir"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Golpistas apostam na emoção e na pressa; a pausa para verificar é a defesa que nenhuma tecnologia substitui."
+  },
+  {
+   "id": "seguranca-digital-007",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "tf",
+   "level": 1,
+   "q": "Um antivírus atualizado impede que você faça um Pix para um golpista por engano.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O antivírus protege o aparelho contra códigos maliciosos, mas a decisão de transferir dinheiro é sua; por isso a camada humana é essencial."
+  },
+  {
+   "id": "seguranca-digital-008",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Você clicou em um link suspeito, mas sua conta tinha verificação em duas etapas e o invasor não conseguiu entrar. Que camada funcionou?",
+   "options": [
+    "A camada de rede",
+    "Nenhuma, foi sorte",
+    "A camada de contas",
+    "A camada de aparelhos"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A verificação em duas etapas é uma proteção da conta: mesmo com a senha obtida, falta o segundo fator."
+  },
+  {
+   "id": "seguranca-digital-009",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destas ações faz parte do checklist de 5 itens do curso?",
+   "options": [
+    "Ativar a verificação em duas etapas nas contas principais",
+    "Compartilhar suas senhas com amigos de confiança",
+    "Desligar as atualizações do celular",
+    "Usar a mesma senha em todos os sites"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A verificação em duas etapas é uma das ações de maior retorno para proteger e-mail, banco e gov.br."
+  },
+  {
+   "id": "seguranca-digital-010",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a regra de ouro antes de agir em um pedido que envolve dinheiro, dados ou pressa?",
+   "options": [
+    "Responder rápido para não perder a oportunidade",
+    "Desconfiar, informar-se e verificar por um canal oficial",
+    "Encaminhar a mensagem para os contatos",
+    "Usar o link recebido para conferir"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A abordagem da CERT.br é desconfiar, buscar informação e verificar antes de agir, por canal que você mesmo procure."
+  },
+  {
+   "id": "seguranca-digital-011",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS ações protegem o celular, segundo o checklist? (Selecione duas.)",
+   "options": [
+    "Anotar a senha do banco na tela inicial",
+    "Proteger o chip com PIN",
+    "Instalar aplicativos recebidos por mensagem",
+    "Ativar a localização remota"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "Trave bem o celular com PIN no chip e localização remota; as outras duas aumentam o risco."
+  },
+  {
+   "id": "seguranca-digital-012",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "tf",
+   "level": 1,
+   "q": "O curso ensina o caminho exato de cada menu de todos os celulares.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Menus mudam com frequência; o curso ensina o princípio e o nome do recurso, e você procura o caminho nas configurações do seu aparelho."
+  },
+  {
+   "id": "seguranca-digital-013",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "O que é engenharia social, no contexto de golpes?",
+   "options": [
+    "Um programa que invade o computador",
+    "Um tipo de antivírus",
+    "Convencer alguém a agir usando psicologia, como medo, pressa ou ganância",
+    "Uma falha do roteador"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Engenharia social explora emoções e comportamento da pessoa em vez de depender de uma falha técnica."
+  },
+  {
+   "id": "seguranca-digital-014",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS destas são sinais de manipulação típicos de golpes? (Selecione duas.)",
+   "options": [
+    "Pressa para agir",
+    "Mensagem sem pedido algum",
+    "Aviso de que não há prazo",
+    "Vantagem boa demais"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explain": "Pressa e vantagem boa demais estão entre os sinais descritos pela CERT.br, junto com ameaça, apelo afetivo e pedido de segredo."
+  },
+  {
+   "id": "seguranca-digital-015",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Uma mensagem traz seu nome e seu CPF corretos e pede um pagamento urgente. O que isso prova?",
+   "options": [
+    "Que a mensagem é verdadeira",
+    "Que o remetente é seu banco",
+    "Que você deve pagar rápido",
+    "Nada: golpistas usam dados vazados ou públicos"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Dados corretos não provam legitimidade; é preciso confirmar a história por um contato oficial."
+  },
+  {
+   "id": "seguranca-digital-016",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Quais são os três passos recomendados pela CERT.br diante de um pedido suspeito?",
+   "options": [
+    "Responda, pague, confirme",
+    "Desconfie, informe-se, verifique",
+    "Ignore, apague, esqueça",
+    "Compartilhe, comente, marque"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A abordagem central do fascículo é desconfiar, buscar informação em fontes confiáveis e verificar antes de agir."
+  },
+  {
+   "id": "seguranca-digital-017",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "O que é phishing?",
+   "options": [
+    "Uma fraude que combina engenharia social e recursos técnicos para obter dados",
+    "Um tipo de antivírus",
+    "Um aplicativo de mensagens",
+    "Uma falha de energia"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Phishing usa iscas (mensagens, páginas falsas) para obter dados pessoais e financeiros."
+  },
+  {
+   "id": "seguranca-digital-018",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a forma mais segura de acessar o site do seu banco?",
+   "options": [
+    "Clicar no link de um SMS",
+    "Procurar em um anúncio patrocinado",
+    "Abrir o link enviado por um conhecido",
+    "Digitar o endereço no navegador ou usar o aplicativo oficial já instalado"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Digitar o endereço você mesmo ou usar o app oficial evita páginas imitadas."
+  },
+  {
+   "id": "seguranca-digital-019",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "tf",
+   "level": 2,
+   "q": "Uma mensagem vinda de um amigo é sempre segura para clicar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A conta do amigo pode estar invadida ou o aparelho infectado; confirme por outro meio antes de clicar."
+  },
+  {
+   "id": "seguranca-digital-020",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Em um restaurante, você vê um QR Code do cardápio com um adesivo colado por cima de outro. O que fazer?",
+   "options": [
+    "Não ler e avisar um responsável pelo local",
+    "Ler normalmente",
+    "Ler e digitar seus dados",
+    "Compartilhar o código com amigos"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Golpistas podem substituir códigos originais; sinais de adesivo sobreposto pedem cautela."
+  },
+  {
+   "id": "seguranca-digital-021",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Alguém liga dizendo ser do seu banco e pede o código de verificação recebido por SMS. O que fazer?",
+   "options": [
+    "Passar o código para evitar bloqueio",
+    "Pedir que a pessoa mande o código também",
+    "Encerrar a ligação e procurar o banco por canais oficiais",
+    "Instalar o aplicativo que ela indicar"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Instituições financeiras não pedem senhas nem códigos por contato; a conversa deve ser encerrada e o banco procurado pelo canal oficial."
+  },
+  {
+   "id": "seguranca-digital-022",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Chega uma mensagem com a foto do seu filho, de um número novo, pedindo dinheiro. Qual é o primeiro passo?",
+   "options": [
+    "Transferir e perguntar depois",
+    "Confirmar por um contato que você já conhece, como o número antigo",
+    "Salvar o número novo",
+    "Responder pedindo mais detalhes"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Foto conhecida com número diferente é sinal de alerta; a confirmação deve ser feita por contato habitual antes de qualquer pagamento."
+  },
+  {
+   "id": "seguranca-digital-023",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS medidas ajudam contra áudios e vídeos falsos criados por inteligência artificial? (Selecione duas.)",
+   "options": [
+    "Confiar na voz, se parecer a mesma",
+    "Combinar uma senha de confirmação com conhecidos",
+    "Falar com a pessoa por um contato já conhecido",
+    "Responder ao áudio com seus dados"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "Uma senha combinada e a conversa por contato conhecido são recomendações da CERT.br; a semelhança da voz não é prova."
+  },
+  {
+   "id": "seguranca-digital-024",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "tf",
+   "level": 2,
+   "q": "Aplicativos indicados por quem se diz do banco podem dar acesso remoto ao seu aparelho.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Apps falsos podem permitir acesso remoto e induzir transferências sem que a vítima perceba; só instale aplicativos de lojas oficiais por conta própria."
+  },
+  {
+   "id": "seguranca-digital-025",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Você recebe um boleto de uma empresa que contratou. O que conferir antes de pagar?",
+   "options": [
+    "Apenas a cor do boleto",
+    "Se a despesa é devida e se valor, nome e CNPJ são do fornecedor contratado",
+    "Se o boleto chegou por mensagem",
+    "Se o valor é o menor possível"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Boletos falsos desviam o dinheiro para conta do golpista; conferir beneficiário, valor e se a cobrança é devida é essencial."
+  },
+  {
+   "id": "seguranca-digital-026",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Alguém pede que você devolva um Pix recebido por engano para outra conta. O que fazer?",
+   "options": [
+    "Devolver na hora para a conta indicada",
+    "Fazer um novo Pix com o mesmo valor",
+    "Ignorar o extrato",
+    "Conferir o extrato e devolver só pela opção de devolução do app do banco"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Devolver para outra conta pode gerar devolução em duplicidade; a devolução deve ser feita pela função do próprio aplicativo."
+  },
+  {
+   "id": "seguranca-digital-027",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "tf",
+   "level": 1,
+   "q": "Preços muito abaixo do normal são um sinal clássico de golpe em lojas online.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Após o pagamento, o site some e o produto não chega; compare preços e pesquise a reputação."
+  },
+  {
+   "id": "seguranca-digital-028",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "O vendedor diz que houve \"falha de sistema\" e pede que você pague por fora da plataforma. Qual é a conduta mais segura?",
+   "options": [
+    "Manter a compra e o pagamento dentro da plataforma original",
+    "Pagar por fora para garantir o produto",
+    "Mandar seus dados de cartão por mensagem",
+    "Pagar metade agora"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Fora da plataforma você perde os recursos de segurança; pedir pagamento por outro canal é prática de golpe."
+  },
+  {
+   "id": "seguranca-digital-029",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Por que o e-mail principal merece proteção reforçada?",
+   "options": [
+    "Porque guarda apenas propagandas",
+    "Porque não pode ter senha",
+    "Porque costuma ser usado para recuperar senhas de outras contas",
+    "Porque é sempre público"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Quem invade o e-mail pode pedir a recuperação de senha de outras contas, causando efeito dominó."
+  },
+  {
+   "id": "seguranca-digital-030",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS são formas comuns de alguém descobrir uma senha, segundo a CERT.br? (Selecione duas.)",
+   "options": [
+    "Reiniciar o roteador",
+    "Mudar o tema do celular",
+    "Phishing (páginas falsas)",
+    "Computador infectado"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "Computadores infectados e páginas falsas estão entre as formas listadas, junto com adivinhação, engenharia social e observação."
+  },
+  {
+   "id": "seguranca-digital-031",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "tf",
+   "level": 1,
+   "q": "Se a conta principal usada para login social é comprometida, os serviços vinculados a ela também ficam expostos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Por isso a conta principal deve receber proteção reforçada."
+  },
+  {
+   "id": "seguranca-digital-032",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Por qual conta você começaria a proteção, se pudesse fazer apenas uma hoje?",
+   "options": [
+    "Um jogo antigo",
+    "Uma loja que você nunca usou",
+    "O e-mail usado para recuperar outras contas",
+    "Um site de receitas"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O e-mail de recuperação é a chave de várias contas; protegê-lo primeiro reduz o maior risco."
+  },
+  {
+   "id": "seguranca-digital-033",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual senha é a mais adequada segundo as orientações da CERT.br?",
+   "options": [
+    "Uma frase longa e imprevisível, ou três palavras aleatórias",
+    "123456",
+    "Seu nome e ano de nascimento",
+    "O nome do seu time"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Senhas longas e imprevisíveis, sem dados pessoais ou palavras de listas conhecidas, são mais difíceis de adivinhar."
+  },
+  {
+   "id": "seguranca-digital-034",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Por que não se deve reutilizar a mesma senha em vários serviços?",
+   "options": [
+    "Porque o navegador não aceita",
+    "Porque senhas repetidas expiram",
+    "Porque é proibido por lei",
+    "Porque, se um serviço vazar, o invasor pode testar a senha nos demais"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Senhas únicas impedem que o vazamento de um serviço comprometa os outros."
+  },
+  {
+   "id": "seguranca-digital-035",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Você suspeita que o computador onde digitou uma senha estava infectado. Quando trocar a senha?",
+   "options": [
+    "Em alguns meses",
+    "Imediatamente",
+    "Apenas se houver prejuízo",
+    "Nunca"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A orientação é trocar imediatamente quando há suspeita de que a senha foi descoberta ou o equipamento foi comprometido."
+  },
+  {
+   "id": "seguranca-digital-036",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "tf",
+   "level": 2,
+   "q": "Um atendente de banco pode pedir sua senha por telefone se disser que é para sua segurança.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Nunca se deve informar a senha a ninguém, mesmo a quem diga representar uma instituição."
+  },
+  {
+   "id": "seguranca-digital-037",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "O que a verificação em duas etapas acrescenta à senha?",
+   "options": [
+    "Uma senha mais curta",
+    "Uma propaganda",
+    "Um novo e-mail",
+    "Uma segunda prova de que é você"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Mesmo que a senha seja descoberta, o invasor ainda precisa do segundo fator."
+  },
+  {
+   "id": "seguranca-digital-038",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual método de segunda etapa a CERT.br descreve como o menos seguro entre os citados?",
+   "options": [
+    "Chave de segurança física",
+    "Aplicativo gerador de códigos",
+    "SMS ou ligação de voz",
+    "Reconhecimento facial"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "SMS e voz devem ser usados somente se não houver alternativa, pois são o método mais fraco entre os citados."
+  },
+  {
+   "id": "seguranca-digital-039",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Você recebe pedido de aprovação de login que não fez. O que fazer?",
+   "options": [
+    "Negar o pedido e trocar a senha",
+    "Aprovar para ver o que acontece",
+    "Ignorar sem fazer nada",
+    "Enviar o código a um amigo"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O pedido indica que alguém tem sua senha; negar e trocar a senha é a conduta indicada."
+  },
+  {
+   "id": "seguranca-digital-040",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS práticas fazem parte do uso seguro dos códigos de backup? (Selecione duas.)",
+   "options": [
+    "Guardá-los em local seguro",
+    "Revogar e gerar novos se forem perdidos",
+    "Publicá-los em rede social",
+    "Enviar por e-mail a conhecidos"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "Códigos de reserva devem ser guardados com segurança e substituídos se perdidos ou expostos."
+  },
+  {
+   "id": "seguranca-digital-041",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "multi",
+   "level": 1,
+   "q": "Quais DUAS são formas de guardar senhas citadas pela CERT.br? (Selecione duas.)",
+   "options": [
+    "Bilhete colado no monitor à vista de todos",
+    "Gerenciador de senhas",
+    "Foto da senha na galeria do celular",
+    "Arquivo criptografado"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "Gerenciador, arquivo criptografado ou papel guardado em local seguro são as opções citadas."
+  },
+  {
+   "id": "seguranca-digital-042",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "O que fazer ao saber que uma senha sua foi exposta em um vazamento?",
+   "options": [
+    "Esperar para ver se há prejuízo",
+    "Trocar imediatamente, em todos os lugares onde foi usada",
+    "Trocar só no fim do ano",
+    "Avisar o golpista"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Trocar a senha imediatamente, inclusive em outros serviços onde ela se repete, limita o dano."
+  },
+  {
+   "id": "seguranca-digital-043",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "tf",
+   "level": 2,
+   "q": "Para contas importantes, é recomendado salvar a senha no navegador e permitir login automático.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Para banco, e-mail e identidade digital, a recomendação é evitar salvar senhas no navegador e não permitir login automático."
+  },
+  {
+   "id": "seguranca-digital-044",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual prática prepara melhor a recuperação de uma conta?",
+   "options": [
+    "Usar um e-mail de recuperação que você nunca abre",
+    "Deixar o telefone antigo cadastrado",
+    "Manter atualizados e cadastrar contatos alternativos que você acessa",
+    "Responder perguntas de segurança com dados públicos"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Contatos de recuperação atualizados e acessíveis permitem receber códigos e recuperar a conta."
+  },
+  {
+   "id": "seguranca-digital-045",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "O que faz um ransomware?",
+   "options": [
+    "Exibe propagandas",
+    "Apenas deixa o computador mais rápido",
+    "Atualiza o sistema",
+    "Torna os dados inacessíveis, em geral por criptografia, e exige resgate"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Ransomware sequestra os dados e cobra resgate, por isso o backup é tão importante."
+  },
+  {
+   "id": "seguranca-digital-046",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Qual tipo de código malicioso parece ter função legítima, mas executa outras ações sem o seu conhecimento?",
+   "options": [
+    "Adware",
+    "Trojan (cavalo de Troia)",
+    "Firewall",
+    "Worm"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O trojan se apresenta como algo útil e faz funções extras, normalmente maliciosas."
+  },
+  {
+   "id": "seguranca-digital-047",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS são formas comuns de infecção? (Selecione duas.)",
+   "options": [
+    "Instalar aplicativos falsos recebidos por mensagem",
+    "Atualizar o sistema com frequência",
+    "Usar bloqueio de tela",
+    "Clicar em links maliciosos"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "explain": "Links maliciosos e aplicativos falsos estão entre as principais portas de entrada de malware."
+  },
+  {
+   "id": "seguranca-digital-048",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "tf",
+   "level": 2,
+   "q": "Um alerta na tela dizendo que o aparelho está infectado prova que há infecção.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "No scareware, o alerta é a isca; o que pode infectar é a ação seguinte, como instalar o falso antivírus."
+  },
+  {
+   "id": "seguranca-digital-049",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Por que ativar atualizações automáticas?",
+   "options": [
+    "Porque as atualizações corrigem falhas que o malware explora",
+    "Para deixar o aparelho mais lento",
+    "Para apagar arquivos antigos",
+    "Para trocar senhas"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Falhas não corrigidas são portas de entrada; as atualizações as fecham."
+  },
+  {
+   "id": "seguranca-digital-050",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "O que o firewall pessoal faz?",
+   "options": [
+    "Cria senhas fortes",
+    "Faz backup dos arquivos",
+    "Remove propagandas das páginas",
+    "Bloqueia conexões de entrada não autorizadas"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O firewall controla conexões de entrada e reduz a exposição a acessos indevidos."
+  },
+  {
+   "id": "seguranca-digital-051",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Qual risco existe ao usar programas piratas ou não originais?",
+   "options": [
+    "Podem conter malware e não receber atualizações de segurança",
+    "Nenhum, funcionam melhor",
+    "Ficam mais rápidos",
+    "Têm suporte garantido"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Programas não originais podem trazer malware, funcionar mal e não receber atualizações."
+  },
+  {
+   "id": "seguranca-digital-052",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Você não conseguiu remover o malware com o antivírus. Qual é a medida mais recomendada?",
+   "options": [
+    "Ignorar, se o computador ainda liga",
+    "Desligar o firewall",
+    "Reinstalar o sistema ou restaurar as configurações de fábrica",
+    "Instalar mais programas de origem desconhecida"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Nem sempre é possível ter certeza de que o código foi removido; reinstalar o sistema é a solução mais recomendável."
+  },
+  {
+   "id": "seguranca-digital-053",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Para que serve o backup?",
+   "options": [
+    "Para deixar o aparelho mais rápido",
+    "Para recuperar arquivos após falha, furto, perda ou ransomware",
+    "Para aumentar o sinal de Wi-Fi",
+    "Para trocar senhas"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Ter cópias permite restaurar os dados quando o original se perde ou é sequestrado."
+  },
+  {
+   "id": "seguranca-digital-054",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Qual prática é recomendada pela CERT.br sobre cópias de segurança?",
+   "options": [
+    "Manter uma única cópia dentro do próprio aparelho",
+    "Ter pelo menos um backup offline",
+    "Nunca fazer backup do celular",
+    "Apagar o backup após uma semana"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Uma cópia offline não é alcançada por ataques que atingem a nuvem ou o aparelho conectado."
+  },
+  {
+   "id": "seguranca-digital-055",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "tf",
+   "level": 1,
+   "q": "Antes de vender o celular, basta apagar alguns aplicativos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "É preciso sair da conta do sistema, apagar os dados, restaurar as configurações de fábrica e remover o aparelho da lista de confiáveis."
+  },
+  {
+   "id": "seguranca-digital-056",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Qual recurso protege os dados do disco caso o computador seja furtado?",
+   "options": [
+    "Papel de parede",
+    "Protetor de tela animado",
+    "Mais memória RAM",
+    "Criptografia do disco"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Criptografar o disco, com BitLocker ou FileVault, impede o acesso aos dados por quem não tem a chave."
+  },
+  {
+   "id": "seguranca-digital-057",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Por que proteger o chip (SIM) com PIN?",
+   "options": [
+    "Para impedir que outra pessoa o use para receber SMS de verificação e redefinir senhas",
+    "Para aumentar a velocidade da internet",
+    "Para gastar menos bateria",
+    "Para trocar de operadora"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Quem controla o chip pode receber códigos e tentar redefinir senhas."
+  },
+  {
+   "id": "seguranca-digital-058",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Onde instalar aplicativos com mais segurança?",
+   "options": [
+    "Em links recebidos por mensagem",
+    "Em sites desconhecidos",
+    "Na loja oficial do sistema ou do fabricante",
+    "Em pen drives de terceiros"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Lojas oficiais reduzem o risco; mesmo nelas, confira nome e desenvolvedor."
+  },
+  {
+   "id": "seguranca-digital-059",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Um aplicativo de lanterna pede acesso aos seus contatos e ao microfone. O que fazer?",
+   "options": [
+    "Conceder tudo",
+    "Compartilhar o aplicativo com amigos",
+    "Negar permissões que não fazem sentido para a função",
+    "Desativar o bloqueio de tela"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Conceda só as permissões necessárias ao funcionamento do aplicativo."
+  },
+  {
+   "id": "seguranca-digital-060",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "tf",
+   "level": 2,
+   "q": "Deixar a visualização de mensagens ativa na tela bloqueada é uma boa prática de segurança.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Mensagens visíveis na tela bloqueada podem expor dados e facilitar o acesso às suas contas, como códigos de verificação."
+  },
+  {
+   "id": "seguranca-digital-061",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é uma das primeiras ações após o furto do celular, segundo a CERT.br?",
+   "options": [
+    "Avisar as instituições financeiras para bloquear acessos e cartões",
+    "Esperar uma semana",
+    "Postar nas redes pedindo ajuda com a senha",
+    "Comprar um celular igual antes de qualquer outra coisa"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Bloquear o acesso às contas e aos cartões limita as fraudes enquanto o aparelho está nas mãos de outra pessoa."
+  },
+  {
+   "id": "seguranca-digital-062",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Para que serve o IMEI no caso de furto?",
+   "options": [
+    "Para desbloquear a tela",
+    "Para recuperar senhas",
+    "Para acelerar a internet",
+    "Para identificar o aparelho no bloqueio junto à operadora e no boletim de ocorrência"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O IMEI é informado ao bloquear o aparelho e ao registrar o boletim de ocorrência."
+  },
+  {
+   "id": "seguranca-digital-063",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS medidas preventivas reduzem o prejuízo em caso de furto? (Selecione duas.)",
+   "options": [
+    "Guardar fotos de cartões na galeria",
+    "Reduzir os limites de transferência",
+    "Ativar a localização remota",
+    "Desativar o bloqueio de tela"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "explain": "Limites menores e localização remota ajudam a conter o dano e a bloquear ou apagar o aparelho."
+  },
+  {
+   "id": "seguranca-digital-064",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "tf",
+   "level": 2,
+   "q": "Após o furto, trocar as senhas das contas principais faz parte da resposta recomendada.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Sair das contas e trocar as senhas, começando por e-mail, redes e bancos, impede o uso do aparelho para acessá-las."
+  },
+  {
+   "id": "seguranca-digital-065",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "O que fazer com a senha de administração do roteador ao instalá-lo?",
+   "options": [
+    "Manter a senha de fábrica",
+    "Trocar por uma senha forte e guardá-la em local seguro",
+    "Usar o endereço da casa como senha",
+    "Compartilhar com os vizinhos"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Senhas padrão são conhecidas e facilitam invasões e alterações de configuração."
+  },
+  {
+   "id": "seguranca-digital-066",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Qual criptografia de Wi-Fi a CERT.br recomenda quando disponível?",
+   "options": [
+    "WEP",
+    "WPA antigo",
+    "Nenhuma criptografia",
+    "WPA3 ou, se necessário, WPA2/WPA3"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "WPA3 é a versão mais atual; WEP e WPA são antigos e inseguros."
+  },
+  {
+   "id": "seguranca-digital-067",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Para que serve a rede para convidados do roteador?",
+   "options": [
+    "Aumentar a velocidade",
+    "Apagar o histórico de acesso",
+    "Separar visitantes e aparelhos pouco seguros da rede principal",
+    "Bloquear todos os sites"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A rede de convidados, com senha própria, isola visitantes e dispositivos potencialmente inseguros."
+  },
+  {
+   "id": "seguranca-digital-068",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "tf",
+   "level": 1,
+   "q": "Em Wi-Fi público, o ideal é fazer operações financeiras sem nenhum cuidado extra.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Para transações financeiras, prefira redes em que você confia; em Wi-Fi público, confirme a rede e use conexões seguras."
+  },
+  {
+   "id": "seguranca-digital-069",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Por que reduzir a exposição de dados pessoais ajuda contra golpes?",
+   "options": [
+    "Porque golpistas aprendem sobre a vítima com o que ela divulga",
+    "Porque as redes ficam mais rápidas",
+    "Porque dispensa a senha",
+    "Porque impede vazamentos em bancos"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Quanto mais você se expõe, mais os golpistas aprendem sobre você e mais convincentes ficam."
+  },
+  {
+   "id": "seguranca-digital-070",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Um desconhecido pede para entrar na sua rede social. Qual é a melhor conduta?",
+   "options": [
+    "Aceitar para ter mais seguidores",
+    "Verificar a identidade e ser seletivo antes de aceitar",
+    "Enviar seus dados a ele",
+    "Compartilhar sua senha"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Aceitar qualquer pedido facilita a ação de pessoas mal-intencionadas e de perfis falsos."
+  },
+  {
+   "id": "seguranca-digital-071",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Segundo a CERT.br, a quem recorrer primeiro ao reclamar do uso de seus dados por uma organização?",
+   "options": [
+    "Direto ao Judiciário",
+    "A um amigo",
+    "Aos canais oficiais da organização, como o encarregado de dados",
+    "A nenhum canal"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Se não resolver, é possível recorrer à ANPD."
+  },
+  {
+   "id": "seguranca-digital-072",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS são boas práticas de privacidade? (Selecione duas.)",
+   "options": [
+    "Aceitar todos os cookies sem ler",
+    "Dar todas as permissões aos apps",
+    "Informar só os dados obrigatórios em cadastros",
+    "Bloquear cookies de terceiros"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "explain": "Informar o mínimo e limitar cookies reduz a coleta de dados."
+  },
+  {
+   "id": "seguranca-digital-073",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o primeiro passo para checar uma informação suspeita?",
+   "options": [
+    "Compartilhar para outros opinarem",
+    "Aceitar se tiver muitas curtidas",
+    "Confiar no título",
+    "Ir à fonte original e ver se ela é oficial e confiável"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Descobrir quem escreveu e onde foi publicado é o ponto de partida da checagem."
+  },
+  {
+   "id": "seguranca-digital-074",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destes é sinal típico de boato?",
+   "options": [
+    "Fonte oficial citada, com data",
+    "Autor omitido e pedido para encaminhar a muita gente",
+    "Notícia confirmada por vários veículos",
+    "Link para o site oficial"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Autor omitido, fonte desconhecida e pedidos de encaminhamento em massa são sinais de alerta."
+  },
+  {
+   "id": "seguranca-digital-075",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "tf",
+   "level": 2,
+   "q": "Se você não conseguiu verificar um conteúdo, o recomendado é não compartilhar.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Na dúvida, não compartilhe; isso evita ajudar boatos e golpes a circularem."
+  },
+  {
+   "id": "seguranca-digital-076",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Um vídeo pede doação por Pix para uma tragédia. O que fazer antes de transferir?",
+   "options": [
+    "Confirmar os dados em canais oficiais",
+    "Transferir rápido, por ser urgente",
+    "Compartilhar a chave Pix para ajudar",
+    "Responder ao vídeo com seus dados"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Chaves Pix de origem duvidosa, inclusive em campanhas de doação, devem ser confirmadas em canais oficiais."
+  },
+  {
+   "id": "seguranca-digital-077",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "O golpista continua mandando mensagens depois do golpe. O que fazer?",
+   "options": [
+    "Negociar para recuperar o dinheiro",
+    "Enviar o comprovante a ele",
+    "Pagar para ele parar",
+    "Cortar o contato e bloquear, sem enviar mais dinheiro ou dados"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Continuar a conversa pode expor mais informações e abrir espaço para novas tentativas."
+  },
+  {
+   "id": "seguranca-digital-078",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Você fez um Pix para um golpista. Qual caminho a CERT.br indica?",
+   "options": [
+    "Acionar o MED pelo aplicativo do banco ou outro canal oficial, o quanto antes",
+    "Esperar sem fazer nada",
+    "Fazer outro Pix para cobrir",
+    "Apagar o comprovante"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Quanto mais cedo a contestação for feita, maior a chance de recuperar o valor."
+  },
+  {
+   "id": "seguranca-digital-079",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Você digitou sua senha em uma página falsa. Qual é a ação mais importante?",
+   "options": [
+    "Esperar para ver se houve acesso",
+    "Apagar o histórico do navegador",
+    "Trocar a senha em todas as contas em que ela é usada e ativar a verificação em duas etapas",
+    "Reiniciar o roteador"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Se a senha foi exposta, qualquer conta que a use está em risco; trocar e ativar a segunda etapa limita o dano."
+  },
+  {
+   "id": "seguranca-digital-080",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "multi",
+   "level": 2,
+   "q": "Quais DUAS informações devem ser guardadas como evidência? (Selecione duas.)",
+   "options": [
+    "Capturas de tela das conversas",
+    "Comprovantes de pagamento e protocolos",
+    "Apenas a data de nascimento",
+    "Senhas de outras pessoas"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "explain": "Capturas, comprovantes e protocolos sustentam estornos, boletim de ocorrência e reclamações."
+  },
+  {
+   "id": "seguranca-digital-081",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "O que o BC Protege+ faz?",
+   "options": [
+    "Aumenta o limite do cartão",
+    "Impede a abertura de contas em seu nome enquanto estiver ativo",
+    "Troca suas senhas",
+    "Apaga dívidas"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "É um serviço gratuito do Banco Central que avisa as instituições que você não quer abrir contas nem ser incluído em contas de terceiros."
+  },
+  {
+   "id": "seguranca-digital-082",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é um dos requisitos para usar o BC Protege+ segundo a página oficial?",
+   "options": [
+    "Ter conta em todos os bancos",
+    "Conta gov.br Prata ou Ouro com verificação em duas etapas",
+    "Pagar uma taxa mensal",
+    "Ter mais de 60 anos"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O serviço exige conta gov.br nível Prata ou Ouro, com verificação em duas etapas ativada."
+  },
+  {
+   "id": "seguranca-digital-083",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Qual sinal pode indicar uso indevido do seu CPF, segundo a CERT.br?",
+   "options": [
+    "Aumento de seguidores",
+    "Bateria do celular durando mais",
+    "Receber um e-mail de promoção",
+    "Queda inexplicável no score de crédito"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Quedas inexplicáveis no score podem indicar o uso do CPF por fraudadores."
+  },
+  {
+   "id": "seguranca-digital-084",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "tf",
+   "level": 1,
+   "q": "Ativar alertas de movimentação e revisar extratos faz parte do monitoramento recomendado.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Os efeitos de uma fraude podem aparecer depois; alertas e revisões regulares ajudam a detectá-los cedo."
+  }
+ ]
+}

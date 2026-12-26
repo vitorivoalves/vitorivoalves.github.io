@@ -1,0 +1,119 @@
+{
+ "intro": {
+  "about": "Curso livre e introdutório sobre a Lei Geral de Proteção de Dados (LGPD) do ponto de vista de quem é o titular dos dados: o que são dados pessoais, quais direitos a lei garante, como pedir e reclamar e como se proteger no dia a dia. É feito para qualquer pessoa adulta, sem formação jurídica ou técnica. Não há pré-requisitos. O conteúdo é educativo e não substitui orientação jurídica para casos concretos.",
+  "objectives": [
+   "Explicar o que é a LGPD, a quem ela se aplica e quem são o titular, o controlador, o operador, o encarregado e a ANPD.",
+   "Distinguir dado pessoal, dado sensível e dado anonimizado.",
+   "Reconhecer os direitos do titular e saber como fazer um pedido formal a uma organização.",
+   "Entender o consentimento e as outras bases legais em linguagem simples.",
+   "Conhecer os caminhos para reclamar: encarregado, ANPD, órgãos de defesa do consumidor e polícia, conforme o caso.",
+   "Adotar hábitos de proteção: senhas, verificação em duas etapas, privacidade em redes e aplicativos, backup e descarte seguro."
+  ],
+  "how": [
+   "Leia uma lição por vez (de 6 a 8 minutos) e faça as questões logo em seguida; a explicação de cada questão mostra o que reler.",
+   "Abra ao menos uma vez o texto da lei e as páginas oficiais listadas em cada lição: elas são públicas e gratuitas.",
+   "Atenção aos parágrafos marcados como Dado conferido: são prazos e exigências que podem mudar. Confira a página oficial antes de agir.",
+   "Ao fim do módulo 5, tente montar um pedido de acesso a dados para uma organização real que você usa (o curso traz um modelo de texto).",
+   "Use o módulo 6 como lista de verificação para revisar suas contas e aparelhos."
+  ],
+  "exam": [
+   {
+    "label": "Tipo",
+    "value": "Curso livre e educativo, sem prova oficial nem certificado"
+   },
+   {
+    "label": "Fonte principal",
+    "value": "Lei 13.709/2018 (LGPD), texto compilado no Planalto"
+   },
+   {
+    "label": "Conferência das fontes",
+    "value": "26/12/2026"
+   },
+   {
+    "label": "Aviso",
+    "value": "Conteúdo educativo; não é aconselhamento jurídico"
+   }
+  ],
+  "plan": [
+   "Faça o módulo 1 para entender a lei e os personagens.",
+   "Estude os módulos 2 e 3 para saber o que é protegido e quais direitos você tem.",
+   "Veja o módulo 4 para entender consentimento e bases legais.",
+   "Treine o módulo 5, montando o pedido e conhecendo os canais oficiais.",
+   "Finalize com o módulo 6 e revise as senhas, a verificação em duas etapas e as permissões dos seus aplicativos."
+  ]
+ },
+ "links": [
+  {
+   "group": "Legislação",
+   "title": "Lei 13.709/2018 (LGPD), texto compilado",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709compilado.htm",
+   "desc": "Texto oficial da lei no site do Planalto."
+  },
+  {
+   "group": "ANPD",
+   "title": "ANPD - Titular de Dados",
+   "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados",
+   "desc": "Página para o cidadão: petição de titular, denúncia e encarregado."
+  },
+  {
+   "group": "ANPD",
+   "title": "ANPD - Direitos dos Titulares",
+   "url": "https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados-1/direito-dos-titulares",
+   "desc": "Lista dos direitos do titular e como são descritos pela autoridade."
+  },
+  {
+   "group": "ANPD",
+   "title": "ANPD - Fluxo da petição do titular",
+   "url": "https://www.gov.br/anpd/pt-br/fluxo-da-peticao-do-titular",
+   "desc": "Passo a passo antes de recorrer à ANPD, com a importância do comprovante."
+  },
+  {
+   "group": "ANPD",
+   "title": "ANPD - Incidentes de segurança com dados pessoais",
+   "url": "https://www.gov.br/anpd/pt-br/semana-da-protecao-de-dados-2022/incidentes-de-seguranca-com-dados-pessoais",
+   "desc": "O que é um incidente e quando deve ser comunicado."
+  },
+  {
+   "group": "ANPD",
+   "title": "ANPD - Perguntas frequentes",
+   "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/201105-faq-anpd-finalrev.pdf/@@download/file",
+   "desc": "Respostas sobre dado pessoal, sensível, consentimento e reclamações."
+  },
+  {
+   "group": "Serviços gov.br",
+   "title": "Abrir requerimento relacionado à LGPD",
+   "url": "https://www.gov.br/pt-br/servicos/abrir-requerimento-relacionado-a-lgpd",
+   "desc": "Serviço para registrar petição de titular ou denúncia."
+  },
+  {
+   "group": "Serviços gov.br",
+   "title": "Esclarecer dúvidas sobre proteção de dados pessoais",
+   "url": "https://www.gov.br/pt-br/servicos/esclarecer-duvidas-sobre-protecao-de-dados-pessoais",
+   "desc": "Canal para dúvidas gerais, pelo Fala.BR."
+  },
+  {
+   "group": "Governo Digital",
+   "title": "LGPD Cidadão",
+   "url": "https://www.gov.br/governodigital/pt-br/lgpd-pagina-do-cidadao",
+   "desc": "Direitos do cidadão e como gerenciar o uso dos dados."
+  },
+  {
+   "group": "Segurança e privacidade",
+   "title": "CERT.br - Fascículo Proteção de Dados",
+   "url": "https://cartilha.cert.br/guardiao/fasciculo-protecao-de-dados-egc.pdf",
+   "desc": "Recomendações práticas de proteção e privacidade."
+  },
+  {
+   "group": "Segurança e privacidade",
+   "title": "CERT.br - Fascículo Senhas",
+   "url": "https://cartilha.cert.br/guardiao/fasciculo-senhas-egc-saida-grafica.pdf",
+   "desc": "Como criar, usar e guardar senhas."
+  },
+  {
+   "group": "Segurança e privacidade",
+   "title": "Guia do consumidor: como proteger seus dados pessoais",
+   "url": "https://www.gov.br/anpd/pt-br/documentos-e-publicacoes/documentos-de-publicacoes/guia-do-consumidor_como-proteger-seus-dados-pessoais-final.pdf",
+   "desc": "Guia da ANPD e do Ministério da Justiça para o consumidor (leitura complementar)."
+  }
+ ]
+}
