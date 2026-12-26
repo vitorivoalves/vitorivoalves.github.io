@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="../estudos.css?v=20261225s">
+<link rel="stylesheet" href="../estudos.css?v=20261226a">
 <style>
 .doc{max-width:60rem;overflow-wrap:anywhere}
 .doc h2{margin-top:2.2rem}
@@ -77,6 +77,7 @@ Navegador (SPA estática, GitHub Pages)
 <tr><td><code>sw.js</code></td><td>Service worker. Cache primeiro para arquivos versionados (<code>?v=</code>) e para o SDK do Firebase; rede primeiro para o resto. Não intercepta chamadas ao Firestore e ao Auth.</td></tr>
 <tr><td><code>estudos.css</code></td><td>Estilos (tema claro e escuro, painel, onboarding, impressão).</td></tr>
 <tr><td><code>data/*.json</code></td><td>Cursos originais: <code>trt23</code>, <code>ccna</code>, <code>az900</code>, <code>az104</code>, <code>ingles</code>; arquivos <code>meta-*</code> com introdução e links; <code>labs-ccna.json</code> com os laboratórios.</td></tr>
+<tr><td><code>../scripts/estudos-figs.py</code>, <code>../scripts/figs/*.json</code></td><td>Gerador das figuras das lições (faixa com ícones, fluxo, tabela ou camadas) a partir de especificações em JSON; o comando <code>apply</code> grava as figuras em <code>data/&lt;curso&gt;.json</code> e é repetível.</td></tr>
 <tr><td><code>img/capas/*.svg</code></td><td>Capas dos cursos.</td></tr>
 <tr><td><code>privacidade.html</code></td><td>Política de privacidade, com a tabela de dados tratados e o acesso do administrador.</td></tr>
 <tr><td><code>SINCRONIZACAO.md</code></td><td>Passo a passo de configuração do Firebase.</td></tr>
@@ -203,7 +204,7 @@ Navegador (SPA estática, GitHub Pages)
 <h3>Publicar o site</h3>
 <ol>
 <li>As mudanças entram por pull request na branch <code>main</code>; o GitHub Pages publica sozinho, em cerca de um minuto.</li>
-<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261225s</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
+<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261226a</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
 <li>Depois do merge, a pessoa atualiza com Ctrl+F5.</li>
 </ol>
 <h3>Publicar as regras do Firestore</h3>

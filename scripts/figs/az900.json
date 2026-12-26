@@ -1,0 +1,1352 @@
+{
+ "m1u1": {
+  "alt": "Divisão de responsabilidades entre cliente e provedor de nuvem",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Dados, config. e identidades",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "Muda: SO, rede, apps"
+   },
+   {
+    "i": "server",
+    "t": "Infra física: provedor"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Área",
+     "On-prem",
+     "IaaS",
+     "PaaS"
+    ],
+    "r": [
+     [
+      "Sistema operacional",
+      "Cliente",
+      "Cliente",
+      "Microsoft"
+     ],
+     [
+      "Controles de rede",
+      "Cliente",
+      "Cliente",
+      "Compartilhado"
+     ],
+     [
+      "Aplicações",
+      "Cliente",
+      "Cliente",
+      "Compartilhado"
+     ],
+     [
+      "Hosts e datacenter físicos",
+      "Cliente",
+      "Microsoft",
+      "Microsoft"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m1u2": {
+  "alt": "Comparação entre nuvem pública, privada, híbrida e multicloud",
+  "strip": [
+   {
+    "i": "cloud",
+    "t": "Pública: sem capex"
+   },
+   {
+    "i": "lock",
+    "t": "Privada: controle"
+   },
+   {
+    "i": "swap",
+    "t": "Híbrida: mistura",
+    "hl": true
+   },
+   {
+    "i": "cloud",
+    "t": "Multicloud: 2+"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Critério",
+     "Pública",
+     "Privada",
+     "Híbrida"
+    ],
+    "r": [
+     [
+      "Hardware inicial",
+      "Não",
+      "Sim",
+      "Parcial"
+     ],
+     [
+      "Controle total",
+      "Não",
+      "Sim",
+      "Por carga"
+     ],
+     [
+      "Flexibilidade",
+      "Alta",
+      "Menor",
+      "A maior"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      3
+     ]
+    ]
+   }
+  }
+ },
+ "m1u3": {
+  "alt": "CapEx versus OpEx e o modelo de consumo com serverless",
+  "strip": [
+   {
+    "i": "money",
+    "t": "CapEx: gasto inicial"
+   },
+   {
+    "i": "clock",
+    "t": "OpEx: gasto contínuo",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Paga só o que usa"
+   },
+   {
+    "i": "code",
+    "t": "Serverless: paga a execução"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Evento dispara a função",
+    "Recursos são alocados",
+    "Código executa",
+    "Recursos são desalocados",
+    {
+     "t": "Cobra só o tempo de CPU",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m1u4": {
+  "alt": "Quatro benefícios da nuvem: disponibilidade, escala, confiabilidade e previsibilidade",
+  "strip": [
+   {
+    "i": "clock",
+    "t": "Alta disponibilidade"
+   },
+   {
+    "i": "chart",
+    "t": "Escalabilidade",
+    "hl": true
+   },
+   {
+    "i": "shield",
+    "t": "Confiabilidade"
+   },
+   {
+    "i": "bulb",
+    "t": "Previsibilidade"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Benefício",
+     "Ideia central"
+    ],
+    "r": [
+     [
+      "Alta disponibilidade",
+      "Máximo tempo no ar"
+     ],
+     [
+      "Escala vertical",
+      "Mais CPU ou RAM na VM"
+     ],
+     [
+      "Escala horizontal",
+      "Mais ou menos instâncias"
+     ],
+     [
+      "Confiabilidade",
+      "Recuperar-se de falhas"
+     ],
+     [
+      "Previsibilidade",
+      "Desempenho e custo"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u5": {
+  "alt": "Segurança, governança e os dois sentidos de gerenciabilidade",
+  "strip": [
+   {
+    "i": "shield",
+    "t": "Modelos, auditoria, patches"
+   },
+   {
+    "i": "firewall",
+    "t": "Proteção contra DDoS"
+   },
+   {
+    "i": "gear",
+    "t": "Gerenciar a nuvem",
+    "hl": true
+   },
+   {
+    "i": "terminal",
+    "t": "Gerenciar na nuvem",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Gerenciamento",
+     "Exemplos"
+    ],
+    "r": [
+     [
+      "Da nuvem (recursos)",
+      "Escalar, modelos, alertas"
+     ],
+     [
+      "Na nuvem (você)",
+      "Portal, CLI, APIs, PowerShell"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m1u6": {
+  "alt": "IaaS, PaaS e SaaS ordenados pelo controle do cliente",
+  "strip": [
+   {
+    "i": "server",
+    "t": "IaaS: máximo controle"
+   },
+   {
+    "i": "cube",
+    "t": "PaaS: plataforma pronta",
+    "hl": true
+   },
+   {
+    "i": "mail",
+    "t": "SaaS: app pronto"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Controle do cliente",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "IaaS",
+      "Maior",
+      "Azure Virtual Machines"
+     ],
+     [
+      "PaaS",
+      "Intermediário",
+      "Azure App Service"
+     ],
+     [
+      "SaaS",
+      "Menor",
+      "E-mail corporativo"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u1": {
+  "alt": "Regiões, pares de regiões e regiões soberanas do Azure",
+  "strip": [
+   {
+    "i": "globe",
+    "t": "Região: datacenters próximos"
+   },
+   {
+    "i": "swap",
+    "t": "Par: 480 km ou mais",
+    "hl": true
+   },
+   {
+    "i": "lock",
+    "t": "Soberana: isolada"
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "Região",
+     "rows": [
+      "Um ou mais datacenters",
+      "Rede de baixa latência"
+     ]
+    },
+    {
+     "t": "Par de regiões",
+     "rows": [
+      "Mesma geografia",
+      "Recuperação priorizada",
+      "Atualização uma por vez"
+     ],
+     "hl": [
+      1
+     ]
+    },
+    {
+     "t": "Soberana",
+     "rows": [
+      "Governo dos EUA",
+      "China (21Vianet)"
+     ]
+    }
+   ]
+  }
+ },
+ "m2u2": {
+  "alt": "Datacenters formam zonas de disponibilidade, que formam regiões",
+  "strip": [
+   {
+    "i": "server",
+    "t": "Datacenter"
+   },
+   {
+    "i": "cube",
+    "t": "Zona de disponibilidade",
+    "hl": true
+   },
+   {
+    "i": "globe",
+    "t": "Região com 3+ zonas"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Conceito",
+     "Protege contra"
+    ],
+    "r": [
+     [
+      "Zonas de disponibilidade",
+      "Falha de um datacenter ou zona"
+     ],
+     [
+      "Pares de regiões",
+      "Evento que afeta a região inteira"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u3": {
+  "alt": "Hierarquia do Azure de grupos de gerenciamento até recursos",
+  "strip": [
+   {
+    "i": "folder",
+    "t": "Grupo de gerenciamento"
+   },
+   {
+    "i": "tag",
+    "t": "Assinatura"
+   },
+   {
+    "i": "folder",
+    "t": "Grupo de recursos",
+    "hl": true
+   },
+   {
+    "i": "cube",
+    "t": "Recurso"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Tenant Root Group",
+    "Grupos de gerenciamento",
+    "Assinaturas",
+    "Grupos de recursos",
+    {
+     "t": "Recursos",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m2u4": {
+  "alt": "Opções de VM: VMs, scale sets, conjuntos de disponibilidade e AVD",
+  "strip": [
+   {
+    "i": "server",
+    "t": "VM: controle total"
+   },
+   {
+    "i": "chart",
+    "t": "Scale sets: escala auto"
+   },
+   {
+    "i": "shield",
+    "t": "Conjunto de disponibilidade",
+    "hl": true
+   },
+   {
+    "i": "monitor",
+    "t": "Virtual Desktop"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Item",
+     "Para que serve"
+    ],
+    "r": [
+     [
+      "Máquinas virtuais",
+      "IaaS com controle do SO"
+     ],
+     [
+      "VM Scale Sets",
+      "Instâncias por demanda"
+     ],
+     [
+      "Conjunto de disponib.",
+      "Domínios de falha e atualização"
+     ],
+     [
+      "Azure Virtual Desktop",
+      "Desktops e apps Windows"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m2u5": {
+  "alt": "Contêineres, Azure Functions e App Service como opções de hospedagem",
+  "strip": [
+   {
+    "i": "server",
+    "t": "VMs: máximo controle"
+   },
+   {
+    "i": "cube",
+    "t": "Contêineres: leves"
+   },
+   {
+    "i": "globe",
+    "t": "App Service: web apps",
+    "hl": true
+   },
+   {
+    "i": "code",
+    "t": "Functions: por evento"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Opção",
+     "Característica"
+    ],
+    "r": [
+     [
+      "Container Instances",
+      "Mais simples, PaaS"
+     ],
+     [
+      "Container Apps",
+      "PaaS com escala integrada"
+     ],
+     [
+      "AKS",
+      "Orquestra frotas de contêineres"
+     ],
+     [
+      "Azure Functions",
+      "Serverless por evento"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m2u6": {
+  "alt": "Serviços de rede do Azure: VNet, VPN Gateway, ExpressRoute, DNS e Private Link",
+  "strip": [
+   {
+    "i": "network",
+    "t": "VNet: rede privada"
+   },
+   {
+    "i": "lock",
+    "t": "VPN Gateway: túnel"
+   },
+   {
+    "i": "cable",
+    "t": "ExpressRoute: privado",
+    "hl": true
+   },
+   {
+    "i": "key",
+    "t": "Private Link: PaaS na VNet"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Serviço",
+     "Como conecta"
+    ],
+    "r": [
+     [
+      "VNet peering",
+      "Liga VNets entre si"
+     ],
+     [
+      "VPN Gateway",
+      "Túnel criptografado pela internet"
+     ],
+     [
+      "ExpressRoute",
+      "Privado, sem internet"
+     ],
+     [
+      "Private Link",
+      "Endpoint privado na VNet"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u7": {
+  "alt": "Serviços do Azure Storage e camadas de acesso de blobs",
+  "strip": [
+   {
+    "i": "folder",
+    "t": "Blobs: objetos"
+   },
+   {
+    "i": "doc",
+    "t": "Files: SMB e NFS"
+   },
+   {
+    "i": "queue",
+    "t": "Queues: mensagens"
+   },
+   {
+    "i": "table",
+    "t": "Tables: NoSQL"
+   },
+   {
+    "i": "disk",
+    "t": "Disks: discos de VM"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Camada",
+     "Uso",
+     "Retenção"
+    ],
+    "r": [
+     [
+      "Hot",
+      "Acesso frequente",
+      "Não informada"
+     ],
+     [
+      "Cool",
+      "Pouco frequente",
+      "30 dias"
+     ],
+     [
+      "Cold",
+      "Pouco frequente",
+      "90 dias"
+     ],
+     [
+      "Archive",
+      "Raramente acessado",
+      "180 dias"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m2u8": {
+  "alt": "Opções de redundância de armazenamento: LRS, ZRS, GRS e GZRS",
+  "strip": [
+   {
+    "i": "disk",
+    "t": "LRS: 1 datacenter"
+   },
+   {
+    "i": "cube",
+    "t": "ZRS: 3 zonas"
+   },
+   {
+    "i": "globe",
+    "t": "GRS: região pareada"
+   },
+   {
+    "i": "shield",
+    "t": "GZRS: zonas e geo",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Opção",
+     "Como replica",
+     "Noves/ano"
+    ],
+    "r": [
+     [
+      "LRS",
+      "3 cópias, 1 datacenter",
+      "11"
+     ],
+     [
+      "ZRS",
+      "3 cópias, 3 zonas",
+      "12"
+     ],
+     [
+      "GRS",
+      "LRS + secundária",
+      "16"
+     ],
+     [
+      "GZRS",
+      "ZRS + secundária",
+      "16"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u9": {
+  "alt": "Ferramentas para mover arquivos e migrar dados para o Azure",
+  "strip": [
+   {
+    "i": "terminal",
+    "t": "AzCopy: linha de comando"
+   },
+   {
+    "i": "swap",
+    "t": "File Sync: bidirecional",
+    "hl": true
+   },
+   {
+    "i": "server",
+    "t": "Migrate: servidores e apps"
+   },
+   {
+    "i": "cube",
+    "t": "Data Box: físico"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Ferramenta",
+     "Uso"
+    ],
+    "r": [
+     [
+      "AzCopy",
+      "CLI, sincronia unidirecional"
+     ],
+     [
+      "Storage Explorer",
+      "Interface gráfica"
+     ],
+     [
+      "Azure File Sync",
+      "Servidor Windows, bidirecional"
+     ],
+     [
+      "Azure Migrate",
+      "Avalia e migra o datacenter"
+     ],
+     [
+      "Azure Data Box",
+      "Dispositivo de até 80 TB"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u10": {
+  "alt": "Microsoft Entra ID, Domain Services, Connect e identidades externas",
+  "strip": [
+   {
+    "i": "server",
+    "t": "AD local"
+   },
+   {
+    "i": "swap",
+    "t": "Entra Connect sincroniza"
+   },
+   {
+    "i": "key",
+    "t": "Entra ID: identidade",
+    "hl": true
+   },
+   {
+    "i": "network",
+    "t": "Domain Services: legado"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Identidade externa",
+     "Como funciona"
+    ],
+    "r": [
+     [
+      "B2B collaboration",
+      "Convidado no seu diretório"
+     ],
+     [
+      "B2B direct connect",
+      "Confiança mútua entre tenants"
+     ],
+     [
+      "External ID",
+      "Aplicativos para consumidores"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u11": {
+  "alt": "SSO, MFA, autenticação sem senha e Acesso Condicional",
+  "strip": [
+   {
+    "i": "key",
+    "t": "SSO: uma entrada"
+   },
+   {
+    "i": "phone",
+    "t": "MFA: fator extra"
+   },
+   {
+    "i": "lock",
+    "t": "Sem senha"
+   },
+   {
+    "i": "shield",
+    "t": "Acesso Condicional",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "MFA: fatores",
+     "rows": [
+      "Algo que sabe",
+      "Algo que tem",
+      "Algo que é"
+     ]
+    },
+    {
+     "t": "Sem senha",
+     "rows": [
+      "Hello for Business",
+      "Authenticator",
+      "Chave FIDO2"
+     ],
+     "hl": [
+      1
+     ]
+    },
+    {
+     "t": "Acesso Condicional",
+     "rows": [
+      "Lê os sinais",
+      "Concede ou bloqueia",
+      "Pode exigir MFA"
+     ],
+     "hl": [
+      2
+     ]
+    }
+   ]
+  }
+ },
+ "m2u12": {
+  "alt": "RBAC, Zero Trust, defesa em profundidade e Defender for Cloud",
+  "strip": [
+   {
+    "i": "user",
+    "t": "RBAC: quem faz o quê"
+   },
+   {
+    "i": "check",
+    "t": "Zero Trust: verificar"
+   },
+   {
+    "i": "shield",
+    "t": "Camadas de defesa",
+    "hl": true
+   },
+   {
+    "i": "chart",
+    "t": "Defender for Cloud"
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "Zero Trust",
+     "rows": [
+      "Verificar explicitamente",
+      "Privilégio mínimo",
+      "Presumir violação"
+     ]
+    },
+    {
+     "t": "Defesa em profundidade",
+     "rows": [
+      "Segurança física",
+      "Identidade e acesso",
+      "Perímetro e rede",
+      "Computação e aplicação",
+      "Dados"
+     ],
+     "hl": [
+      4
+     ]
+    }
+   ]
+  }
+ },
+ "m3u1": {
+  "alt": "Fatores de custo no Azure e calculadora de preços",
+  "strip": [
+   {
+    "i": "tag",
+    "t": "Tipo, região e consumo"
+   },
+   {
+    "i": "money",
+    "t": "Reservas, savings plan, Spot"
+   },
+   {
+    "i": "scale",
+    "t": "Calculadora de preços",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Desconto",
+     "Como funciona"
+    ],
+    "r": [
+     [
+      "Reservas",
+      "Compromisso de 1 ou 3 anos"
+     ],
+     [
+      "Savings plan",
+      "Gasto por hora, 1 ou 3 anos"
+     ],
+     [
+      "VMs Spot",
+      "Capacidade ociosa, pode remover"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u2": {
+  "alt": "Cost Management para analisar custos e tags para organizar recursos",
+  "strip": [
+   {
+    "i": "chart",
+    "t": "Análise de custo"
+   },
+   {
+    "i": "flag",
+    "t": "Orçamentos e alertas"
+   },
+   {
+    "i": "tag",
+    "t": "Tags nome/valor",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Aplicar tag CostCenter",
+    "Recursos recebem a tag",
+    {
+     "t": "Agrupar gasto por tag",
+     "hl": true
+    },
+    "Financeiro vê o custo do projeto"
+   ]
+  }
+ },
+ "m3u3": {
+  "alt": "SLA de VMs: conjunto de disponibilidade versus zonas de disponibilidade",
+  "strip": [
+   {
+    "i": "clock",
+    "t": "SLA: tempo de atividade"
+   },
+   {
+    "i": "shield",
+    "t": "Conjunto: 99,95%"
+   },
+   {
+    "i": "cube",
+    "t": "Zonas: 99,99%",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Configuração de VMs",
+     "SLA"
+    ],
+    "r": [
+     [
+      "Conjunto de disponib., 2+ VMs",
+      "99,95%"
+     ],
+     [
+      "2+ VMs em 2+ zonas",
+      "99,99%"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u4": {
+  "alt": "Microsoft Purview governa seus dados e o Service Trust Portal publica documentos de conformidade",
+  "strip": [
+   {
+    "i": "database",
+    "t": "Purview: seus dados",
+    "hl": true
+   },
+   {
+    "i": "doc",
+    "t": "Service Trust Portal"
+   },
+   {
+    "i": "check",
+    "t": "Documentos de conformidade"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Serviço",
+     "Para que serve"
+    ],
+    "r": [
+     [
+      "Microsoft Purview",
+      "Descobrir, classificar, linhagem"
+     ],
+     [
+      "Service Trust Portal",
+      "Docs de segurança da Microsoft"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m3u5": {
+  "alt": "Azure Policy avalia a conformidade dos recursos e difere do RBAC",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Definição de política"
+   },
+   {
+    "i": "check",
+    "t": "Avalia os recursos",
+    "hl": true
+   },
+   {
+    "i": "cross",
+    "t": "Efeito: audit, deny..."
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "",
+     "Azure Policy",
+     "Azure RBAC"
+    ],
+    "r": [
+     [
+      "Foco",
+      "Propriedades dos recursos",
+      "Ações dos usuários"
+     ],
+     [
+      "Pergunta",
+      "Está em conformidade?",
+      "Pode fazer isto aqui?"
+     ],
+     [
+      "Quem mudou",
+      "Irrelevante",
+      "Central"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m3u6": {
+  "alt": "Bloqueios Delete e ReadOnly e a escolha entre RBAC, Policy e locks",
+  "strip": [
+   {
+    "i": "user",
+    "t": "RBAC: quem pode agir"
+   },
+   {
+    "i": "doc",
+    "t": "Policy: o que cumprir"
+   },
+   {
+    "i": "lock",
+    "t": "Lock: protege recurso",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Necessidade",
+     "Ferramenta"
+    ],
+    "r": [
+     [
+      "Permissão de leitura na assinatura",
+      "Azure RBAC"
+     ],
+     [
+      "Tag obrigatória, regiões aprovadas",
+      "Azure Policy"
+     ],
+     [
+      "Banco não excluído, nem por Owner",
+      "Lock Delete"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u7": {
+  "alt": "Portal, Cloud Shell, Azure CLI e PowerShell para interagir com o Azure",
+  "strip": [
+   {
+    "i": "monitor",
+    "t": "Portal: interface gráfica"
+   },
+   {
+    "i": "terminal",
+    "t": "Cloud Shell: no navegador",
+    "hl": true
+   },
+   {
+    "i": "terminal",
+    "t": "CLI e PowerShell"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Ferramenta",
+     "Quando usar"
+    ],
+    "r": [
+     [
+      "Portal",
+      "Tarefas visuais, painéis"
+     ],
+     [
+      "Cloud Shell",
+      "Linha de comando sem instalar"
+     ],
+     [
+      "CLI / PowerShell",
+      "Automação e scripts"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u8": {
+  "alt": "Azure Arc, infraestrutura como código, ARM, modelos ARM e Bicep",
+  "strip": [
+   {
+    "i": "cloud",
+    "t": "Arc: gestão fora do Azure"
+   },
+   {
+    "i": "code",
+    "t": "IaC: infra por código"
+   },
+   {
+    "i": "gear",
+    "t": "ARM recebe requisições",
+    "hl": true
+   },
+   {
+    "i": "doc",
+    "t": "Modelo ARM ou Bicep"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Portal, CLI, PowerShell, APIs",
+    "Azure Resource Manager",
+    {
+     "t": "Autentica e autoriza",
+     "hl": true
+    },
+    "Envia ao serviço correspondente"
+   ]
+  }
+ },
+ "m3u9": {
+  "alt": "Três visões de saúde do Azure, da global à do recurso individual",
+  "strip": [
+   {
+    "i": "globe",
+    "t": "Azure Status: global"
+   },
+   {
+    "i": "cloud",
+    "t": "Service Health: seus serviços"
+   },
+   {
+    "i": "server",
+    "t": "Resource Health: recurso",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Visão",
+     "Escopo"
+    ],
+    "r": [
+     [
+      "Azure Status",
+      "Todos os serviços e regiões"
+     ],
+     [
+      "Service Health",
+      "Serviços e regiões que você usa"
+     ],
+     [
+      "Resource Health",
+      "Recursos individuais, como VM"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u10": {
+  "alt": "Azure Monitor, Log Analytics, alertas e Application Insights",
+  "strip": [
+   {
+    "i": "chart",
+    "t": "Monitor: métricas e logs",
+    "hl": true
+   },
+   {
+    "i": "table",
+    "t": "Log Analytics: consultas"
+   },
+   {
+    "i": "flag",
+    "t": "Alertas: regra e ações"
+   },
+   {
+    "i": "monitor",
+    "t": "Application Insights"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Application Insights na aplicação",
+    "Azure Monitor coleta dados",
+    "Regra de alerta no tempo de resposta",
+    {
+     "t": "Grupo de ações envia e-mail",
+     "hl": true
+    },
+    "Log Analytics investiga a causa"
+   ]
+  }
+ }
+}

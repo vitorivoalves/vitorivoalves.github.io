@@ -1,0 +1,1206 @@
+{
+ "m1u01": {
+  "alt": "Cabo direto liga dispositivos diferentes, crossover liga iguais, Auto-MDIX corrige e PoE leva energia no cabo",
+  "strip": [
+   {
+    "i": "laptop",
+    "t": "PC ao switch: direto"
+   },
+   {
+    "i": "swap",
+    "t": "Switches: crossover"
+   },
+   {
+    "i": "check",
+    "t": "Auto-MDIX corrige",
+    "hl": true
+   },
+   {
+    "i": "cable",
+    "t": "PoE: dados e energia"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Padrão PoE",
+     "Potência"
+    ],
+    "r": [
+     [
+      "802.3at, PoE+",
+      "30 W"
+     ],
+     [
+      "Cisco UPOE",
+      "60 W, quatro pares"
+     ],
+     [
+      "802.3bt Type 3",
+      "60 W"
+     ],
+     [
+      "802.3bt Type 4",
+      "90 W"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u02": {
+  "alt": "Duplex mismatch: um lado half e outro full gera erros nos contadores mesmo com o link ativo",
+  "strip": [
+   {
+    "i": "swap",
+    "t": "Half de um lado, full do outro",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Link aparece conectado"
+   },
+   {
+    "i": "chart",
+    "t": "FCS, Align, runts, Late-Col"
+   },
+   {
+    "i": "gear",
+    "t": "speed auto nos dois lados"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Contador",
+     "Leitura"
+    ],
+    "r": [
+     [
+      "Late-Col",
+      "visto no lado half-duplex"
+     ],
+     [
+      "FCS-Err / Align-Err",
+      "mismatch ou problema físico"
+     ],
+     [
+      "CRC alto",
+      "pode indicar mismatch"
+     ],
+     [
+      "Runts",
+      "podem vir de mismatch"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u03": {
+  "alt": "Máquina virtual tem SO próprio sobre hipervisor; contêiner compartilha o kernel do host",
+  "strip": [
+   {
+    "i": "server",
+    "t": "Hardware físico"
+   },
+   {
+    "i": "cube",
+    "t": "Hipervisor"
+   },
+   {
+    "i": "monitor",
+    "t": "VM: SO próprio",
+    "hl": true
+   },
+   {
+    "i": "folder",
+    "t": "Contêiner: kernel host"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Característica",
+     "VM",
+     "Contêiner"
+    ],
+    "r": [
+     [
+      "Sistema operacional",
+      "Um por VM",
+      "Compartilha o kernel"
+     ],
+     [
+      "Hipervisor",
+      "Necessário",
+      "Não usa"
+     ],
+     [
+      "Peso",
+      "Maior sobrecarga",
+      "Mais leve"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m1u04": {
+  "alt": "Máscara separa rede e host; CIDR usa prefixo; RFC 1918 define os três blocos privados",
+  "strip": [
+   {
+    "i": "globe",
+    "t": "32 bits em 4 octetos"
+   },
+   {
+    "i": "scale",
+    "t": "Bits 1 rede, bits 0 host",
+    "hl": true
+   },
+   {
+    "i": "tag",
+    "t": "CIDR: endereço/prefixo"
+   },
+   {
+    "i": "lock",
+    "t": "Blocos privados RFC 1918"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Bloco privado",
+     "Faixa"
+    ],
+    "r": [
+     [
+      "10.0.0.0/8",
+      "10.0.0.0 a 10.255.255.255"
+     ],
+     [
+      "172.16.0.0/12",
+      "172.16.0.0 a 172.31.255.255"
+     ],
+     [
+      "192.168.0.0/16",
+      "192.168.0.0 a 192.168.255.255"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m1u05": {
+  "alt": "Roteiro: ipconfig /all, ping ao gateway, e só depois rotas, ACL e NAT",
+  "strip": [
+   {
+    "i": "terminal",
+    "t": "ipconfig /all",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Host e gateway na mesma sub-rede"
+   },
+   {
+    "i": "router",
+    "t": "ping ao gateway"
+   },
+   {
+    "i": "shield",
+    "t": "Rotas, ACLs e NAT"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Sintoma",
+     "Causa provável"
+    ],
+    "r": [
+     [
+      "Ping ao gateway falha",
+      "Sub-redes diferentes"
+     ],
+     [
+      "Remoto retorna pontos (.)",
+      "Sem rota de volta, interface inativa ou ACL"
+     ],
+     [
+      "Interna ok, internet não",
+      "Privado sem NAT ou sem rota padrão"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u06": {
+  "alt": "Endereço IPv6: formato, tipos sem broadcast e formação por SLAAC com EUI-64",
+  "strip": [
+   {
+    "i": "globe",
+    "t": "128 bits, oito grupos hex"
+   },
+   {
+    "i": "network",
+    "t": "Sem broadcast em IPv6"
+   },
+   {
+    "i": "router",
+    "t": "RA traz o prefixo"
+   },
+   {
+    "i": "key",
+    "t": "Prefixo + EUI-64 = endereço global",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "MAC 00:1A:2B:3C:4D:5E",
+    "Insere FFFE no meio",
+    "Inverte o bit universal/local",
+    "021A:2BFF:FE3C:4D5E",
+    {
+     "t": "Prefixo + ID: 2001:db8:10:1:21a:2bff:fe3c:4d5e",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m1u07": {
+  "alt": "SLAAC exige prefixo e identificador somando 128 bits; DAD testa o endereço antes do uso",
+  "strip": [
+   {
+    "i": "router",
+    "t": "RA com prefixo /64"
+   },
+   {
+    "i": "key",
+    "t": "Prefixo + ID = 128 bits",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "DAD testa o endereço"
+   },
+   {
+    "i": "cross",
+    "t": "Duplicado não é atribuído"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Sintoma",
+     "Ação"
+    ],
+    "r": [
+     [
+      "Host só tem FE80::",
+      "Conferir o prefixo no roteador"
+     ],
+     [
+      "Sem IPv6 após ativar",
+      "Trocar endereço ou identificador"
+     ],
+     [
+      "Roteador não encaminha",
+      "ipv6 unicast-routing"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u08": {
+  "alt": "Em 2,4 GHz só os canais 1, 6 e 11 não se sobrepõem; 5 GHz tem mais canais e serve alta densidade",
+  "strip": [
+   {
+    "i": "wifi",
+    "t": "2,4 GHz: 1, 6, 11"
+   },
+   {
+    "i": "wifi",
+    "t": "5 GHz: 23 canais",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "Cocanal e adjacente"
+   },
+   {
+    "i": "check",
+    "t": "Site survey e canais"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Aspecto",
+     "2,4 GHz",
+     "5 GHz"
+    ],
+    "r": [
+     [
+      "Canais sem sobreposição",
+      "3 (1, 6, 11)",
+      "23 de 20 MHz"
+     ],
+     [
+      "Densidade",
+      "Pouco indicada",
+      "Indicada"
+     ],
+     [
+      "Tamanho da célula",
+      "Maior",
+      "Menor"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m1u09": {
+  "alt": "WPA3 troca o handshake PSK do WPA2 pelo SAE, com forward secrecy; OWE cifra redes abertas",
+  "strip": [
+   {
+    "i": "key",
+    "t": "WPA2: PSK, quatro vias"
+   },
+   {
+    "i": "shield",
+    "t": "WPA3: SAE",
+    "hl": true
+   },
+   {
+    "i": "lock",
+    "t": "Chave nova a cada conexão"
+   },
+   {
+    "i": "wifi",
+    "t": "Enhanced Open: OWE"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Característica",
+     "WPA2-Personal",
+     "WPA3-Personal"
+    ],
+    "r": [
+     [
+      "Troca de chaves",
+      "PSK, quatro vias",
+      "SAE"
+     ],
+     [
+      "Dicionário offline",
+      "Exposto",
+      "Bloqueado"
+     ],
+     [
+      "Forward secrecy",
+      "Não citada",
+      "Sim"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m1u10": {
+  "alt": "Cliente com fio: ipconfig, ping, nslookup. Sem fio: procurar estados fora de Run no controlador",
+  "strip": [
+   {
+    "i": "laptop",
+    "t": "Com fio: ipconfig /all"
+   },
+   {
+    "i": "router",
+    "t": "ping ao DNS por IP"
+   },
+   {
+    "i": "globe",
+    "t": "nslookup"
+   },
+   {
+    "i": "wifi",
+    "t": "Sem fio: estados fora de Run",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Estado ou sintoma",
+     "Onde olhar"
+    ],
+    "r": [
+     [
+      "Authenticating",
+      "Segurança da WLAN, RADIUS"
+     ],
+     [
+      "IP Learn",
+      "SVI, helper address, escopo DHCP"
+     ],
+     [
+      "Excluído",
+      "show wireless exclusionlist"
+     ],
+     [
+      "Com fio sem DNS",
+      "ipconfig /all, ping, nslookup"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u11": {
+  "alt": "DHCP em quatro mensagens; o relay com ip helper-address preenche o giaddr para o servidor escolher o pool",
+  "strip": [
+   {
+    "i": "laptop",
+    "t": "Cliente: DHCPDISCOVER"
+   },
+   {
+    "i": "router",
+    "t": "Relay: ip helper-address",
+    "hl": true
+   },
+   {
+    "i": "server",
+    "t": "Servidor: DHCPOFFER"
+   },
+   {
+    "i": "check",
+    "t": "DHCPREQUEST e DHCPACK"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "DHCPDISCOVER (broadcast)",
+    "DHCPOFFER",
+    "DHCPREQUEST",
+    {
+     "t": "DHCPACK (lease concedido)",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m1u12": {
+  "alt": "Diagnóstico de DHCP: seguir a cadeia cliente, relay, servidor e rede",
+  "strip": [
+   {
+    "i": "laptop",
+    "t": "Cliente"
+   },
+   {
+    "i": "router",
+    "t": "Relay: helper address",
+    "hl": true
+   },
+   {
+    "i": "server",
+    "t": "Servidor: escopo livre"
+   },
+   {
+    "i": "network",
+    "t": "Rede: trunk e UDP 67/68"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Elemento",
+     "Verificação"
+    ],
+    "r": [
+     [
+      "Cliente",
+      "Estado no controlador ou captura"
+     ],
+     [
+      "Relay",
+      "Config. da interface do gateway"
+     ],
+     [
+      "Servidor",
+      "show ip dhcp binding e conflict"
+     ],
+     [
+      "Rede",
+      "show interfaces trunk, firewall"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u01": {
+  "alt": "VLAN é um domínio de broadcast lógico; porta de acesso é associada a um ID com switchport access vlan",
+  "strip": [
+   {
+    "i": "network",
+    "t": "VLAN = domínio de broadcast"
+   },
+   {
+    "i": "tag",
+    "t": "Faixas de ID"
+   },
+   {
+    "i": "switch",
+    "t": "switchport access vlan 10",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "show vlan"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Faixa",
+     "Observação"
+    ],
+    "r": [
+     [
+      "1",
+      "Padrão; não pode ser excluída"
+     ],
+     [
+      "2 a 1001",
+      "Normal; criar e excluir"
+     ],
+     [
+      "1002 a 1005",
+      "Reservadas por padrão"
+     ],
+     [
+      "1006 a 4094",
+      "Estendida; não propagada pelo VTP"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u02": {
+  "alt": "Trunk 802.1Q marca os quadros com tag de 4 bytes, exceto a VLAN nativa, que deve ser igual nos dois lados",
+  "strip": [
+   {
+    "i": "switch",
+    "t": "Switch A"
+   },
+   {
+    "i": "tag",
+    "t": "Tag 802.1Q de 4 bytes",
+    "hl": true
+   },
+   {
+    "i": "switch",
+    "t": "Switch B"
+   },
+   {
+    "i": "check",
+    "t": "Mesma VLAN nativa"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "TPID 0x8100 (16 bits)",
+    "Prioridade 802.1p (3 bits)",
+    "CFI (1 bit)",
+    {
+     "t": "VID (12 bits)",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m2u03": {
+  "alt": "EtherChannel junta portas físicas em uma lógica; LACP negocia com active e passive",
+  "strip": [
+   {
+    "i": "cable",
+    "t": "Várias portas físicas"
+   },
+   {
+    "i": "swap",
+    "t": "LACP: active ou passive",
+    "hl": true
+   },
+   {
+    "i": "hexagon",
+    "t": "Uma porta lógica"
+   },
+   {
+    "i": "check",
+    "t": "show etherchannel"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Modo",
+     "Comportamento"
+    ],
+    "r": [
+     [
+      "active",
+      "Inicia a negociação"
+     ],
+     [
+      "passive",
+      "Responde, não inicia"
+     ],
+     [
+      "on",
+      "Forma o canal sem LACP"
+     ],
+     [
+      "off",
+      "Nenhum canal é formado"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u04": {
+  "alt": "SVI é o gateway da VLAN; porta roteada usa no switchport; sem ip routing o switch não roteia",
+  "strip": [
+   {
+    "i": "laptop",
+    "t": "Host aponta para o SVI"
+   },
+   {
+    "i": "switch",
+    "t": "SVI: interface vlan N",
+    "hl": true
+   },
+   {
+    "i": "gear",
+    "t": "ip routing habilitado"
+   },
+   {
+    "i": "router",
+    "t": "Porta roteada: no switchport"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Item",
+     "SVI",
+     "Porta roteada"
+    ],
+    "r": [
+     [
+      "Camada",
+      "3, ligada a uma VLAN",
+      "3, ligada a enlace físico"
+     ],
+     [
+      "Papel típico",
+      "Gateway dos hosts",
+      "Enlace para o gateway"
+     ],
+     [
+      "Comando chave",
+      "interface vlan N",
+      "no switchport"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u05": {
+  "alt": "Porta de borda: VLAN de dados, VLAN de voz aprendida por CDP e PoE em auto",
+  "strip": [
+   {
+    "i": "phone",
+    "t": "Telefone IP"
+   },
+   {
+    "i": "switch",
+    "t": "access vlan 10 e voice vlan 20",
+    "hl": true
+   },
+   {
+    "i": "cable",
+    "t": "PoE: power inline auto"
+   },
+   {
+    "i": "laptop",
+    "t": "PC atrás do telefone"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Dispositivo",
+     "Configuração típica"
+    ],
+    "r": [
+     [
+      "PC, impressora, IoT",
+      "Modo access + VLAN de acesso"
+     ],
+     [
+      "Telefone IP",
+      "Acesso + voice vlan + PoE"
+     ],
+     [
+      "Access point",
+      "PoE"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u06": {
+  "alt": "AP e WLC trabalham juntos via CAPWAP; site tag define modo local ou FlexConnect",
+  "strip": [
+   {
+    "i": "wifi",
+    "t": "AP: quadros clientes"
+   },
+   {
+    "i": "swap",
+    "t": "CAPWAP: UDP 5246/7",
+    "hl": true
+   },
+   {
+    "i": "server",
+    "t": "WLC: autenticação"
+   },
+   {
+    "i": "tag",
+    "t": "Site tag: modo do AP"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "AP",
+     "WLC"
+    ],
+    "r": [
+     [
+      "Beacons e probe responses",
+      "Autenticação e associação 802.11"
+     ],
+     [
+      "Buffer para economia de energia",
+      "802.1X, EAP e RADIUS"
+     ],
+     [
+      "Cifra e decifra, QoS",
+      "Mobilidade e término do tráfego"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u07": {
+  "alt": "No Catalyst 9800 perfis são ligados por tags (policy, site, RF) aos APs",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Perfil de WLAN: o SSID"
+   },
+   {
+    "i": "doc",
+    "t": "Perfil de política"
+   },
+   {
+    "i": "tag",
+    "t": "Policy tag liga os dois",
+    "hl": true
+   },
+   {
+    "i": "wifi",
+    "t": "Tag atribuída ao AP"
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "Perfis",
+     "rows": [
+      "WLAN",
+      "Policy",
+      "AP join",
+      "Flex",
+      "RF"
+     ],
+     "hl": []
+    },
+    {
+     "t": "Tags",
+     "rows": [
+      "Policy tag: WLAN com policy",
+      "Site tag: AP join e flex",
+      "RF tag: perfil de RF"
+     ],
+     "hl": [
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "m2u08": {
+  "alt": "CDP é proprietário Cisco e LLDP segue o IEEE 802.1AB; ambos revelam vizinhos",
+  "strip": [
+   {
+    "i": "switch",
+    "t": "Switch de acesso"
+   },
+   {
+    "i": "network",
+    "t": "Anuncia aos vizinhos"
+   },
+   {
+    "i": "bulb",
+    "t": "Descobre portas e plataformas",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Valida a topologia"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Característica",
+     "CDP",
+     "LLDP"
+    ],
+    "r": [
+     [
+      "Padrão",
+      "Proprietário Cisco",
+      "IEEE 802.1AB"
+     ],
+     [
+      "Habilitar globalmente",
+      "cdp run",
+      "lldp run"
+     ],
+     [
+      "Ver vizinhos",
+      "show cdp neighbors",
+      "show lldp neighbors"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m2u09": {
+  "alt": "Switch aprende o MAC de origem, encaminha pelo destino ou inunda; ARP mapeia IP para MAC",
+  "strip": [
+   {
+    "i": "laptop",
+    "t": "ARP request: broadcast"
+   },
+   {
+    "i": "switch",
+    "t": "Aprende MAC e porta",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "Inunda desconhecido"
+   },
+   {
+    "i": "check",
+    "t": "ARP reply em unicast"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Evento",
+     "Resultado no switch"
+    ],
+    "r": [
+     [
+      "MAC de origem novo",
+      "Aprende MAC, porta e VLAN"
+     ],
+     [
+      "Destino conhecido",
+      "Encaminha pela porta correspondente"
+     ],
+     [
+      "Destino desconhecido ou broadcast",
+      "Inunda, menos a de entrada"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u10": {
+  "alt": "Ping, ping estendido e traceroute localizam onde o caminho falha; os show confirmam camadas 2 e 3",
+  "strip": [
+   {
+    "i": "terminal",
+    "t": "show: camadas 2 e 3"
+   },
+   {
+    "i": "router",
+    "t": "Ping: ! . U"
+   },
+   {
+    "i": "swap",
+    "t": "Ping estendido testa a volta",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "Traceroute localiza a falha"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Símbolo",
+     "Significado"
+    ],
+    "r": [
+     [
+      "!",
+      "Resposta recebida"
+     ],
+     [
+      ".",
+      "Tempo esgotado"
+     ],
+     [
+      "U",
+      "Destination unreachable"
+     ],
+     [
+      "M",
+      "Não foi possível fragmentar"
+     ],
+     [
+      "&",
+      "Tempo de vida excedido"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u11": {
+  "alt": "RSTP tem três estados e quatro papéis, converge por proposal e agreement; borda vai direto a forwarding",
+  "strip": [
+   {
+    "i": "branch",
+    "t": "Root bridge por VLAN"
+   },
+   {
+    "i": "swap",
+    "t": "Proposal e agreement",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "3 estados, 4 papéis"
+   },
+   {
+    "i": "flag",
+    "t": "Borda: PortFast"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "802.1D",
+     "RSTP"
+    ],
+    "r": [
+     [
+      "Disabled, blocking, listening",
+      "Discarding"
+     ],
+     [
+      "Learning",
+      "Learning"
+     ],
+     [
+      "Forwarding",
+      "Forwarding"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u12": {
+  "alt": "Root primary 24576 e secondary 28672; PortFast e BPDU guard na borda; root guard e loop guard contra falhas",
+  "strip": [
+   {
+    "i": "flag",
+    "t": "Root primary 24576",
+    "hl": true
+   },
+   {
+    "i": "laptop",
+    "t": "Borda: BPDU guard"
+   },
+   {
+    "i": "shield",
+    "t": "Root guard"
+   },
+   {
+    "i": "shield",
+    "t": "Loop guard"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Recurso",
+     "Reação"
+    ],
+    "r": [
+     [
+      "PortFast",
+      "Forwarding imediato"
+     ],
+     [
+      "BPDU guard",
+      "errdisable ao receber BPDU"
+     ],
+     [
+      "Root guard",
+      "root-inconsistent"
+     ],
+     [
+      "Loop guard",
+      "loop-inconsistent sem BPDUs"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ }
+}
