@@ -1,4 +1,4 @@
-/* Painel administrativo do Estudos.
+/* Painel administrativo do Cursário.
    Acesso: só quem tem o documento admins/<uid> (criado à mão no console do Firebase).
    As regras do Firestore são a proteção real; esta tela apenas some para quem não é admin. */
 (function () {
@@ -143,10 +143,10 @@
     if (h[1] === 'curso' && h[2]) { if (!can('courses')) { location.replace('#/admin'); return; } return editor(h[2], setApp); }
     setApp('', true);
     var app = document.getElementById('app'), root = mk('div', { 'class': 'acct-pg adm' });
-    var cr = mk('div', { 'class': 'crumbs' }); cr.appendChild(mk('a', { href: '#/' }, 'Estudos')); cr.appendChild(document.createTextNode(' / Administração')); root.appendChild(cr);
+    var cr = mk('div', { 'class': 'crumbs' }); cr.appendChild(mk('a', { href: '#/' }, 'Cursário')); cr.appendChild(document.createTextNode(' / Administração')); root.appendChild(cr);
     root.appendChild(mk('h1', {}, 'Administração'));
     root.appendChild(mk('p', { 'class': 'sm muted' }, 'Sua função: ' + ROLES[adm] + '. Você vê só as seções permitidas para ela. Alterações valem para todos os usuários.'));
-    root.appendChild(mk('p', { 'class': 'sm' })).appendChild(mk('a', { href: 'doc/' }, 'Documentação técnica do Estudos'));
+    root.appendChild(mk('p', { 'class': 'sm' })).appendChild(mk('a', { href: 'doc/' }, 'Documentação técnica do Cursário'));
     var acc = mk('div', { 'class': 'acc' }); root.appendChild(acc);
     if (can('notice')) secNotice(acc); if (can('catalog')) secCatalog(acc); if (can('courses')) secCourses(acc); if (can('stats')) secStats(acc); if (can('users')) secUsers(acc);
     app.appendChild(root);
@@ -159,7 +159,7 @@
     var f2 = S.field('a-l', 'Link opcional (https://...)', 'url', 'off', { maxlength: '300' }); f2.querySelector('input').removeAttribute('required'); f2.querySelector('input').value = n.l || '';
     var f3 = mk('div', { 'class': 'field' }); f3.appendChild(mk('label', { 'for': 'a-k' }, 'Tipo'));
     var sel = mk('select', { id: 'a-k' }); [['info', 'Informação'], ['warn', 'Atenção']].forEach(function (o) { var op = mk('option', { value: o[0] }, o[1]); if ((n.k || 'info') === o[0]) op.selected = true; sel.appendChild(op); }); f3.appendChild(sel);
-    var lab = mk('label', { 'class': 'chk' }); var on = mk('input', { type: 'checkbox', id: 'a-on' }); on.checked = !!n.on; lab.appendChild(on); lab.appendChild(document.createTextNode(' Mostrar o aviso no topo do Estudos'));
+    var lab = mk('label', { 'class': 'chk' }); var on = mk('input', { type: 'checkbox', id: 'a-on' }); on.checked = !!n.on; lab.appendChild(on); lab.appendChild(document.createTextNode(' Mostrar o aviso no topo do Cursário'));
     [f1, f2, f3, lab].forEach(function (x) { S1.body.appendChild(x); });
     var b = mk('button', { type: 'button', 'class': 'pri' }, 'Salvar aviso');
     b.addEventListener('click', function () {
@@ -263,7 +263,7 @@
 
   function secUsers(acc) {
     var Sx = S.section(acc, 'usuarios', 'Usuários', 'Contas, inscrições, bloqueio' + (can('roles') ? ' e funções' : ''), false), out = mk('div', {}), blocked = {}, rows = [], roles = {};
-    Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Mostra nome, e-mail, datas, cursos e lições concluídas. Anotações, respostas e fotos não são lidas. Bloquear impede a conta de ler e gravar dados no Estudos' + (can('roles') ? '. Em cada conta você também define a função administrativa' : '') + '; excluir o login ou redefinir senha continua sendo feito no console do Firebase (Authentication).'));
+    Sx.body.appendChild(mk('p', { 'class': 'sm muted' }, 'Mostra nome, e-mail, datas, cursos e lições concluídas. Anotações, respostas e fotos não são lidas. Bloquear impede a conta de ler e gravar dados no Cursário' + (can('roles') ? '. Em cada conta você também define a função administrativa' : '') + '; excluir o login ou redefinir senha continua sendo feito no console do Firebase (Authentication).'));
     var inv = mk('div', { 'class': 'card' }); inv.appendChild(mk('h3', {}, 'Adicionar usuário'));
     inv.appendChild(mk('p', { 'class': 'sm muted' }, 'Cria a conta com uma senha aleatória que ninguém vê e envia ao e-mail um link para a pessoa definir a própria senha. O nome e a foto ela preenche no primeiro acesso. Você continua conectado.'));
     var ie = S.field('u-new', 'E-mail da nova conta', 'email', 'off', { maxlength: '120' });
@@ -356,7 +356,7 @@
     var cat = docOf(id) || {}, keepY = window.scrollY;
     function inp(path, label, val, o) { o = o || {}; return '<div class="field"><label for="f-' + path + '">' + label + '</label>' + (o.area ? '<textarea id="f-' + path + '" data-p="' + path + '" rows="' + o.area + '"' + (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + '>' + esc(val) + '</textarea>' : '<input id="f-' + path + '" data-p="' + path + '" type="' + (o.type || 'text') + '" value="' + esc(val) + '"' + (o.max ? ' maxlength="' + o.max + '"' : '') + '>') + '</div>'; }
     function body() {
-      var h = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/admin">Administração</a> / Editar curso</div><h1>' + esc(m.title || id) + '</h1>';
+      var h = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/admin">Administração</a> / Editar curso</div><h1>' + esc(m.title || id) + '</h1>';
       h += '<p class="sm muted">' + (cat.h ? 'Oculto: só aparece para quem gerencia cursos (pré-visualização). ' + (isSuperRole() ? 'Publique para liberar aos usuários.' : 'O super admin libera o curso para os usuários.') : 'Visível no catálogo para os usuários.') + '</p><div class="row bar-top"><button type="button" class="pri" data-act="save">Salvar rascunho</button>' + (isSuperRole() ? '<button type="button" data-act="publish">' + (cat.h ? 'Publicar' : 'Salvar e manter publicado') + '</button>' : '') + '<a class="btn" href="#/t/' + id + '">Pré-visualizar</a><button type="button" class="ghost" data-act="export">Exportar JSON</button><button type="button" class="ghost" data-act="import">Importar JSON</button><input type="file" accept="application/json" hidden id="imp"></div><p class="sm" role="status" aria-live="polite" id="ed-m" style="min-height:1.3em"></p>';
       h += '<div class="card">' + inp('title', 'Título', m.title, { max: 80 }) + inp('short', 'Nome curto (menu)', m.short || '', { max: 20 }) + inp('subtitle', 'Subtítulo', m.subtitle || '', { max: 200 }) + inp('about', 'Sobre o curso (página inicial)', m.about || '', { area: 3 }) + inp('pass', 'Nota mínima do simulado (%)', m.pass || 70, { type: 'number' }) + '<div class="field"><label for="f-cat">Categoria</label><input id="f-cat" type="text" list="f-cat-l" maxlength="40" autocomplete="off" value="' + esc(C.catOf(id)) + '" placeholder="Escolha uma existente ou digite uma nova"><datalist id="f-cat-l">' + C.categories().map(function (g) { return '<option value="' + esc(g) + '">'; }).join('') + '</datalist><p class="sm muted">Escolha uma categoria existente ou digite um nome novo para criá-la.</p></div></div>';
       m.modules.forEach(function (mo, i) {

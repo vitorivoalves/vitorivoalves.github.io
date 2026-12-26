@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Documentação técnica | Estudos</title>
+<title>Documentação técnica | Cursário</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="../estudos.css?v=20261226i">
+<link rel="stylesheet" href="../estudos.css?v=20261226j">
 <style>
 .doc{max-width:60rem;overflow-wrap:anywhere}
 .doc h2{margin-top:2.2rem}
@@ -25,9 +25,9 @@
 </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="../">Estudos</a><div class="topright"><a class="lnk" href="../">Voltar para Estudos</a></div></header>
+<header class="top"><a class="brand" href="../">Cursário</a><div class="topright"><a class="lnk" href="../">Voltar para Cursário</a></div></header>
 <main class="policy doc" id="app">
-<h1>Documentação técnica do Estudos</h1>
+<h1>Documentação técnica do Cursário</h1>
 <p class="muted">Versão de 25/12/2026. Descreve o site, o banco de dados (Firestore), a segurança e a operação. Esta página não contém senhas, chaves privadas nem identificadores de contas.</p>
 
 <nav class="toc" aria-label="Índice">
@@ -51,7 +51,7 @@
 </nav>
 
 <h2 id="visao">1. Visão geral e arquitetura</h2>
-<p>O Estudos é um aplicativo de página única (SPA) escrito em HTML, CSS e JavaScript puro, sem etapa de build. É publicado como site estático no GitHub Pages, no endereço <code>/estudos/</code> do repositório <code>vitorivoalves.github.io</code>. Funciona sem conta, guardando o progresso no navegador. Com conta, o progresso é sincronizado pelo Firebase (Authentication e Cloud Firestore). O objetivo é servir de piloto para uma futura plataforma de cursos livres.</p>
+<p>O Cursário é um aplicativo de página única (SPA) escrito em HTML, CSS e JavaScript puro, sem etapa de build. É publicado como site estático no GitHub Pages, no endereço <code>/estudos/</code> do repositório <code>vitorivoalves.github.io</code>. Funciona sem conta, guardando o progresso no navegador. Com conta, o progresso é sincronizado pelo Firebase (Authentication e Cloud Firestore). O objetivo é servir de piloto para uma futura plataforma de cursos livres.</p>
 <pre tabindex="0">
 Navegador (SPA estática, GitHub Pages)
   |-- localStorage: progresso, tema, lembrete, aviso dispensado
@@ -191,7 +191,7 @@ Navegador (SPA estática, GitHub Pages)
 <li><strong>Estatísticas:</strong> contadores anônimos de contas, acessos, inscrições, lições e conclusões, por curso.</li>
 <li><strong>Usuários:</strong> lista com nome, e-mail, datas, cursos e lições concluídas; busca; adicionar usuário; bloquear e desbloquear; definir função (super admin).</li>
 </ul>
-<p>Limites do painel: excluir ou desativar o login de outra pessoa e redefinir a senha dela dependem de servidor ou do console do Firebase (Authentication). Bloquear impede apenas o acesso aos dados do Estudos.</p>
+<p>Limites do painel: excluir ou desativar o login de outra pessoa e redefinir a senha dela dependem de servidor ou do console do Firebase (Authentication). Bloquear impede apenas o acesso aos dados do Cursário.</p>
 
 <h2 id="seguranca">12. Práticas de segurança</h2>
 <ul>
@@ -209,7 +209,7 @@ Navegador (SPA estática, GitHub Pages)
 <h3>Publicar o site</h3>
 <ol>
 <li>As mudanças entram por pull request na branch <code>main</code>; o GitHub Pages publica sozinho, em cerca de um minuto.</li>
-<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261226i</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
+<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261226j</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
 <li>Depois do merge, a pessoa atualiza com Ctrl+F5.</li>
 </ol>
 <h3>Publicar as regras do Firestore</h3>

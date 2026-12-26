@@ -17,7 +17,7 @@
   function plain(html) { return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim(); }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   function A(href, text, cls) { return '<a' + (cls ? ' class="' + cls + '"' : '') + ' href="' + href + '">' + text + '</a>'; }
-  function crumbs(d, extra) { return '<div class="crumbs"><a href="#/">Estudos</a>' + (d ? ' / <a href="#/t/' + d.id + '">' + esc(C.navName(d.id)) + '</a>' : '') + (extra ? ' / ' + extra : '') + '</div>'; }
+  function crumbs(d, extra) { return '<div class="crumbs"><a href="#/">Cursário</a>' + (d ? ' / <a href="#/t/' + d.id + '">' + esc(C.navName(d.id)) + '</a>' : '') + (extra ? ' / ' + extra : '') + '</div>'; }
 
   /* ---------- aviso rápido (região viva) ---------- */
   function toast(msg) {
@@ -255,7 +255,7 @@
     var h = crumbs(d, 'Certificado') + '<h1 class="noprint">Certificado de conclusão</h1><div class="row noprint"><div class="field" style="margin:0"><label for="cn">Nome no certificado</label><input id="cn" type="text" maxlength="60" value="' + esc(nm) + '"></div><button class="pri" type="button" id="cp">Imprimir ou salvar em PDF</button></div>' +
       '<div class="cert"><p class="cert-k">Certificado de conclusão de estudo</p><p>Certificamos que</p><p class="cert-n" id="cname">' + esc(nm || 'Nome do estudante') + '</p><p>concluiu todas as lições e foi aprovado(a) em todas as provas de capítulo da trilha</p><p class="cert-t">' + esc(d.title) + '</p>' +
       '<p class="cert-m">' + m.order.length + ' lições · carga estimada de ' + C.fmtMin(mins) + ' · média nas provas de capítulo: ' + avg + '%' + (best ? ' · melhor simulado: ' + best + '%' : '') + '</p><p>Concluído em ' + new Date(when).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) + '</p>' +
-      '<p class="cert-f">Documento declaratório emitido pela plataforma pessoal de estudos (vitorivoalves.github.io/estudos). Não é certificação oficial de nenhuma instituição, banca ou fabricante e não tem validade para concursos ou processos seletivos.</p></div>';
+      '<p class="cert-f">Documento declaratório emitido pela plataforma Cursário (vitorivoalves.github.io/estudos). Não é certificação oficial de nenhuma instituição, banca ou fabricante e não tem validade para concursos ou processos seletivos.</p></div>';
     C.setApp(h);
     document.getElementById('cn').addEventListener('input', function (e) { document.getElementById('cname').textContent = e.target.value.trim() || 'Nome do estudante'; });
     document.getElementById('cp').addEventListener('click', function () { document.body.classList.add('certprint'); window.print(); setTimeout(function () { document.body.classList.remove('certprint'); }, 500); });

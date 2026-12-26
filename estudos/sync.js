@@ -141,7 +141,7 @@
     g = el('div', { id: 'gate', 'class': 'gate' });
     var outer = el('div', { 'class': 'gate-in', role: 'main' });
     var logo = el('div', { 'class': 'gate-logo', 'aria-hidden': 'true' }); logo.innerHTML = '<svg viewBox="0 0 64 64" focusable="false"><rect class="v-bg" width="64" height="64" rx="14"/><path class="v-mark" d="M16 20l16 28 16-28"/></svg>'; outer.appendChild(logo);
-    outer.appendChild(el('h1', { 'class': 'gate-t' }, view === 'new' ? 'Criar sua conta' : (view === 'login' ? 'Entrar no Estudos' : 'Estudos')));
+    outer.appendChild(el('h1', { 'class': 'gate-t' }, view === 'new' ? 'Criar sua conta' : (view === 'login' ? 'Entrar no Cursário' : 'Cursário')));
     var c = el('div', { 'class': 'gate-box' }); outer.appendChild(c);
     var msg = el('p', { 'class': 'sm', role: 'alert', 'aria-live': 'polite', id: 'g-m' }); msg.style.minHeight = '1.3em';
     function say(t, ok) { var m = document.getElementById('g-m') || msg; m.style.color = ok ? 'var(--ok)' : 'var(--bad)'; m.textContent = t || ''; }
@@ -192,7 +192,7 @@
       alt.appendChild(document.createTextNode(view === 'new' ? 'Já tem uma conta? ' : 'Novo por aqui? ')); alt.appendChild(lk); outer.appendChild(alt);
     } else if (view === 'blocked') {
       c.appendChild(el('h2', { 'class': 'gate-h' }, 'Conta bloqueada'));
-      c.appendChild(el('p', { 'class': 'sm' }, 'O acesso desta conta ao Estudos foi bloqueado pelo administrador. Se acha que foi um engano, responda ao e-mail de contato indicado na política de privacidade.'));
+      c.appendChild(el('p', { 'class': 'sm' }, 'O acesso desta conta ao Cursário foi bloqueado pelo administrador. Se acha que foi um engano, responda ao e-mail de contato indicado na política de privacidade.'));
       var bo = el('button', { type: 'button', 'class': 'pri full' }, 'Sair'); bo.addEventListener('click', function () { signOut(); }); c.appendChild(bo);
     } else if (view === 'verify') {
       c.appendChild(el('h2', { 'class': 'gate-h' }, 'Confirme seu e-mail'));
@@ -414,7 +414,7 @@
     if (!S.user) { location.hash = '#/'; return; }
     setApp('', true);
     var app = document.getElementById('app'), root = el('div', { 'class': 'acct-pg' });
-    var cr = el('div', { 'class': 'crumbs' }); var home = el('a', { href: '#/' }, 'Estudos'); cr.appendChild(home); cr.appendChild(document.createTextNode(' / Minha conta')); root.appendChild(cr);
+    var cr = el('div', { 'class': 'crumbs' }); var home = el('a', { href: '#/' }, 'Cursário'); cr.appendChild(home); cr.appendChild(document.createTextNode(' / Minha conta')); root.appendChild(cr);
     root.appendChild(el('h1', {}, 'Minha conta'));
     var top = el('div', { 'class': 'acct-top card' }); top.appendChild(avatar(64));
     var who = el('div', {}); who.appendChild(el('b', {}, dispName())); who.appendChild(el('div', { 'class': 'sm muted' }, S.user.email || '')); top.appendChild(who); root.appendChild(top);

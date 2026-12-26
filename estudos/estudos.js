@@ -42,7 +42,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261226i';
+  var KEY = 'estudos:v1', VER = '20261226j';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -271,7 +271,7 @@
       var cats = []; list.forEach(function (d) { var g = d.cat || catOf(d.id); if (cats.indexOf(g) < 0) cats.push(g); });
       var cur = ''; cats.forEach(function (g) { if (slug(g) === sel) cur = g; });
       var kinds = []; list.forEach(function (d) { if (kinds.indexOf(d.kind) < 0) kinds.push(d.kind); });
-      var html = '<div class="crumbs"><a href="#/">Estudos</a> / Catálogo' + (cur ? ' / ' + esc(cur) : '') + '</div><h1>' + (cur ? esc(cur) : 'Catálogo de cursos') + '</h1>' +
+      var html = '<div class="crumbs"><a href="#/">Cursário</a> / Catálogo' + (cur ? ' / ' + esc(cur) : '') + '</div><h1>' + (cur ? esc(cur) : 'Catálogo de cursos') + '</h1>' +
         '<p class="muted">Escolha uma categoria, busque pelo nome ou filtre por tipo. Inscreva-se para o curso passar a aparecer em Meus cursos, com progresso, relatório e simulados. Você pode cancelar a inscrição sem perder o progresso.</p>' +
         '<nav class="chips" aria-label="Categorias"><a class="chip' + (cur ? '' : ' on') + '" href="#/cursos"' + (cur ? '' : ' aria-current="page"') + '>Todas</a>' + cats.map(function (g) { var on = g === cur; return '<a class="chip' + (on ? ' on' : '') + '" href="#/cursos/' + slug(g) + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(g) + '</a>'; }).join('') + '</nav>' +
         '<div class="row cat-filters"><div class="field"><label for="cq">Buscar</label><input id="cq" type="search" autocomplete="off" placeholder="Nome ou assunto do curso"></div><div class="field"><label for="ck">Tipo</label><select id="ck"><option value="">Todos</option>' + kinds.map(function (k) { return '<option value="' + esc(k) + '">' + esc(kindName(k)) + '</option>'; }).join('') + '</select></div></div>' +
@@ -301,7 +301,7 @@
       var list = all.filter(function (d) { return enrolled(d.id); });
       nav([]);
       var gr = window.Sync && window.Sync.greeting ? window.Sync.greeting() : '';
-      var html = '<img class="banner" src="img/capas/banner-plataforma.svg?v=' + VER + '" alt="" width="1600" height="360" onerror="this.remove()"><h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Admin && window.Admin.isAdmin() ? '<p class="admin-short"><a class="btn pri" href="#/admin">Abrir painel de administração</a></p>' : '') + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Meus cursos</h2>' + (list.length ? '<div class="grid">' : '');
+      var html = '<img class="banner" src="img/capas/banner-plataforma.svg?v=' + VER + '" alt="" width="1600" height="360" onerror="this.remove()"><h1>' + (gr ? 'Olá, ' + esc(gr) : 'Cursário') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Admin && window.Admin.isAdmin() ? '<p class="admin-short"><a class="btn pri" href="#/admin">Abrir painel de administração</a></p>' : '') + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Meus cursos</h2>' + (list.length ? '<div class="grid">' : '');
       list.forEach(function (d) { html += cardMine(d); });
       html += list.length ? '</div>' : '<p class="empty">Você ainda não está inscrito em nenhum curso. Abra o catálogo abaixo para começar.</p>';
       var cats = categories(true), nOpen = all.filter(function (d) { return !enrolled(d.id); }).length;
@@ -373,7 +373,7 @@
     if (!viewed[d.id]) { viewed[d.id] = 1; stat('t_' + d.id, 'views'); }
     if (t.last && meta[d.id].units[t.last.u] && !t.done[t.last.u]) nu = t.last.u;
     var mins = d.modules.reduce(function (a, mod) { return a + chapMinutes(mod); }, 0);
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / ' + esc(navName(d.id)) + '</div><img class="herocover" src="' + coverUrl(d.id) + '" alt="" width="640" height="230" onerror="this.remove()"><div class="hero"><span class="tag">' + esc(kindName(d.kind)) + '</span><h1>' + esc(d.title) + '</h1><p class="lead">' + esc(intro.about || d.subtitle || '') + '</p>' +
+    var html = '<div class="crumbs"><a href="#/">Cursário</a> / ' + esc(navName(d.id)) + '</div><img class="herocover" src="' + coverUrl(d.id) + '" alt="" width="640" height="230" onerror="this.remove()"><div class="hero"><span class="tag">' + esc(kindName(d.kind)) + '</span><h1>' + esc(d.title) + '</h1><p class="lead">' + esc(intro.about || d.subtitle || '') + '</p>' +
       (!enrolled(d.id) ? '<div class="row noprint"><button type="button" class="pri big" data-enr="' + esc(d.id) + '">Inscrever-se neste curso</button><a class="btn big" href="#/t/' + d.id + '/fontes">Fontes e limites</a></div></div>' : '<div class="row noprint"><a class="btn pri big" href="' + (nu ? '#/t/' + d.id + '/u/' + nu : '#/t/' + d.id + '/sim') + '">' + ((s.done || t.last) ? (nu ? 'Continuar o curso' : 'Fazer o simulado final') : 'Começar o curso') + '</a><a class="btn big" href="#/t/' + d.id + '/links">Links úteis</a></div></div>');
     if (enrolled(d.id)) html += '<p class="noprint" style="margin:.2rem 0 0"><button type="button" class="ghost sm" data-unenr="' + esc(d.id) + '">Cancelar inscrição</button> <span class="sm muted">O progresso é mantido.</span></p>';
     html += '<div class="stat"><div><b>' + d.modules.length + '</b><span>capítulos</span></div><div><b>' + s.units + '</b><span>lições' + (mins ? ' · cerca de ' + fmtMin(mins) : '') + '</span></div><div><b>' + s.qs + '</b><span>questões no banco</span></div><div><b>' + pct(s.done, s.units) + '%</b><span>seu progresso</span></div></div>';
@@ -400,7 +400,7 @@
   /* ---------- links úteis ---------- */
   function viewLinks(d) {
     var x = d.x || {}, links = x.links || [];
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Links úteis</h1><p class="muted">Documentos oficiais e materiais de apoio para ' + esc(navName(d.id)) + '. Os links abrem em outra aba.</p>';
+    var html = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Links úteis</h1><p class="muted">Documentos oficiais e materiais de apoio para ' + esc(navName(d.id)) + '. Os links abrem em outra aba.</p>';
     if (!links.length) html += '<p class="empty">Ainda não há links cadastrados. Veja as páginas consultadas em <a href="#/t/' + d.id + '/fontes">Fontes e limites</a>.</p>';
     else {
       var groups = [], by = {};
@@ -419,7 +419,7 @@
   function viewLab(d, lid) {
     var labs = d.labs || [], t = ts(d.id);
     if (!lid) {
-      var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Laboratórios</h1><p class="lead">' + (labs.length && labs[0].exercises ? 'Pratique com exercícios interativos: monte frases, complete, corrija, ouça e escreva. As respostas são verificadas na hora e cada laboratório pede pelo menos 80% de acerto.' : 'Pratique configuração em um terminal Cisco IOS simulado, direto no navegador. Cada laboratório tem tarefas que são verificadas automaticamente.') + '</p>';
+      var html = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Laboratórios</h1><p class="lead">' + (labs.length && labs[0].exercises ? 'Pratique com exercícios interativos: monte frases, complete, corrija, ouça e escreva. As respostas são verificadas na hora e cada laboratório pede pelo menos 80% de acerto.' : 'Pratique configuração em um terminal Cisco IOS simulado, direto no navegador. Cada laboratório tem tarefas que são verificadas automaticamente.') + '</p>';
       if (!labs.length) return setApp(html + '<p class="empty">Esta trilha ainda não tem laboratórios.</p>');
       html += '<div class="syl">' + labs.map(function (l, i) { var st = t.labs[l.id], mod = l.module && d.modules.filter(function (x) { return x.id === l.module; })[0]; return '<a class="syl-r" href="#/t/' + d.id + '/lab/' + l.id + '"><span class="nd' + (st && st.done ? ' ok' : '') + '">' + (st && st.done ? '✓' : (i + 1)) + '</span><span class="syl-t"><b>' + esc(l.title) + '</b><span class="muted sm">' + (mod ? esc(mod.title) + ' · ' : '') + (l.minutes ? l.minutes + ' min · ' : '') + (l.exercises ? l.exercises.length + ' exercícios' : l.tasks.length + ' tarefas') + '</span></span><span class="muted sm">' + (st && st.done ? (st.helped ? 'concluído com ajuda' : 'concluído') : '') + '</span></a>'; }).join('') + '</div>' +
         (labs[0].exercises ? '<p class="sm muted" style="margin-top:1rem">Os exercícios são de estudo, com questões originais. A voz dos exercícios de áudio usa o sintetizador do seu navegador e pode soar diferente em cada aparelho.</p>' : '<p class="sm muted" style="margin-top:1rem">O simulador cobre um subconjunto de comandos IOS e confere a configuração, não o tráfego real. Não substitui o Packet Tracer nem equipamento físico. Verifique sempre a sintaxe na documentação da Cisco.</p>');
@@ -427,7 +427,7 @@
     }
     var lab = labs.filter(function (l) { return l.id === lid; })[0]; if (!lab) return viewLab(d);
     var ix = labs.indexOf(lab), nx = labs[ix + 1], st = t.labs[lab.id] || (t.labs[lab.id] = {});
-    var html2 = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / <a href="#/t/' + d.id + '/lab">Laboratórios</a></div><span class="tag">Laboratório ' + (ix + 1) + ' de ' + labs.length + '</span><h1>' + esc(lab.title) + '</h1>' +
+    var html2 = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / <a href="#/t/' + d.id + '/lab">Laboratórios</a></div><span class="tag">Laboratório ' + (ix + 1) + ' de ' + labs.length + '</span><h1>' + esc(lab.title) + '</h1>' +
       '<div class="lesson">' + safe(lab.briefing || '') + (lab.topology ? safe(lab.topology) : '') + '</div>' +
       (lab.exercises ? '<h2>Exercícios</h2><div id="labhost"></div>' : '<h2>Tarefas <span class="muted sm" id="lcount"></span></h2><ol class="tasks">' + lab.tasks.map(function (k, i) { return '<li id="lt' + i + '"><span class="bx" aria-hidden="true"></span><span>' + esc(k.text) + '</span></li>'; }).join('') + '</ol>' +
       '<h2>Terminal</h2><div id="labhost"></div>');
@@ -445,7 +445,7 @@
     var m = meta[d.id], mod = d.modules.filter(function (x) { return x.id === mid; })[0]; if (!mod) return viewIntro(d);
     var ix = d.modules.indexOf(mod), prev = d.modules[ix - 1], nxt = d.modules[ix + 1], t = ts(d.id), cs = chapState(d, mod), qn = m.byMod[mid].length;
     var nu = mod.units.filter(function (u) { return !t.done[u.id]; })[0];
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / Capítulo ' + (ix + 1) + '</div><span class="tag">Capítulo ' + (ix + 1) + ' de ' + d.modules.length + '</span><h1>' + esc(mod.title) + '</h1>' + (mod.summary ? '<p class="lead">' + esc(mod.summary) + '</p>' : '');
+    var html = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / Capítulo ' + (ix + 1) + '</div><span class="tag">Capítulo ' + (ix + 1) + ' de ' + d.modules.length + '</span><h1>' + esc(mod.title) + '</h1>' + (mod.summary ? '<p class="lead">' + esc(mod.summary) + '</p>' : '');
     html += '<div class="stat"><div><b>' + cs.done + '/' + cs.units + '</b><span>lições concluídas</span></div><div><b>' + fmtMin(chapMinutes(mod)) + '</b><span>tempo estimado</span></div><div><b>' + qn + '</b><span>questões do capítulo</span></div><div><b>' + (cs.exam ? cs.exam.best + '%' : '-') + '</b><span>melhor nota na prova</span></div></div>';
     html += '<div class="row noprint"><a class="btn pri big" href="#/t/' + d.id + '/u/' + (nu || mod.units[0].id) + '">' + (cs.done ? (nu ? 'Continuar o capítulo' : 'Rever a primeira lição') : 'Começar o capítulo') + '</a></div>';
     html += '<h2>Lições</h2><div class="syl">' + mod.units.map(function (u, i) {
@@ -474,7 +474,7 @@
     var nextHref = nextU ? '#/t/' + d.id + '/u/' + nextU.id : '#/t/' + d.id + '/m/' + mod.id + '#prova';
     var nextLabel = nextU ? 'Próxima lição' : 'Ir para a prova do capítulo';
     var cs = chapState(d, mod);
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / <a href="#/t/' + d.id + '/m/' + mod.id + '">Capítulo ' + (ix + 1) + ': ' + esc(mod.title) + '</a></div>' +
+    var html = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / <a href="#/t/' + d.id + '/m/' + mod.id + '">Capítulo ' + (ix + 1) + ': ' + esc(mod.title) + '</a></div>' +
       '<p class="sm muted" style="margin:0 0 .3rem">Lição ' + (k + 1) + ' de ' + mod.units.length + (u.minutes ? ' · ' + u.minutes + ' min' : '') + '</p><div class="bar" style="max-width:260px;margin-bottom:.8rem" aria-hidden="true"><i style="width:' + pct(cs.done, cs.units) + '%"></i></div><h1>' + esc(u.title) + '</h1>' +
       '<div class="lesson">' + safe(u.html) + '</div>';
     var src = '';
@@ -540,7 +540,7 @@
 
   /* ---------- verificação de módulo / reforço / erros (feedback imediato) ---------- */
   function sessionView(d, title, qs, back) {
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>' + esc(title) + '</h1>';
+    var html = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>' + esc(title) + '</h1>';
     if (!qs.length) return setApp(html + '<p class="empty">Não há questões para esta seleção.</p><p><a class="btn" href="' + back + '">Voltar</a></p>');
     html += '<p class="muted">' + qs.length + ' questões com correção imediata. <span id="prog"></span></p><div id="qs"></div><div id="end"></div>';
     setApp(html);
@@ -576,7 +576,7 @@
   /* ---------- simulado ---------- */
   function viewSimSetup(d) {
     var e = d.exam || {}, total = d.questions.length, defN = Math.min(e.questions || 40, total), defMin = e.minutes || Math.max(10, Math.round(defN * 1.5));
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Simulado</h1>' +
+    var html = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Simulado</h1>' +
       '<p class="muted">Modo prova: a correção só aparece no fim. Você pode marcar questões para revisar e navegar livremente.</p>' +
       '<div class="card"><div class="field"><label for="sn">Número de questões (máximo ' + total + ')</label><input id="sn" type="number" min="5" max="' + total + '" value="' + defN + '"></div>' +
       '<div class="field"><label for="sm">Tempo em minutos (0 para sem limite)</label><input id="sm" type="number" min="0" max="600" value="' + defMin + '"></div>' +
@@ -665,7 +665,7 @@
   function viewResult(d, rec, items, ans, timeout) {
     var target = rec.chapter ? PASS_CHAP : ((d.exam && d.exam.passPercent) || 70), p = pct(rec.correct, rec.n), ok = p >= target;
     var cmod = rec.chapter ? d.modules.filter(function (x) { return x.id === rec.chapter; })[0] : null;
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a>' + (cmod ? ' / <a href="#/t/' + d.id + '/m/' + cmod.id + '">' + esc(cmod.title) + '</a>' : '') + '</div><h1>' + (cmod ? 'Resultado da prova do capítulo' : 'Resultado do simulado') + '</h1>' + (timeout ? '<p class="muted">O tempo acabou e a prova foi encerrada.</p>' : '') +
+    var html = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a>' + (cmod ? ' / <a href="#/t/' + d.id + '/m/' + cmod.id + '">' + esc(cmod.title) + '</a>' : '') + '</div><h1>' + (cmod ? 'Resultado da prova do capítulo' : 'Resultado do simulado') + '</h1>' + (timeout ? '<p class="muted">O tempo acabou e a prova foi encerrada.</p>' : '') +
       '<div class="stat"><div><b class="score" style="font-size:1.8rem">' + p + '%</b><span>' + rec.correct + ' de ' + rec.n + ' acertos</span></div><div><b>' + fmtTime(rec.secs) + '</b><span>tempo gasto</span></div><div><b>' + target + '%</b><span>meta de referência</span></div><div><b>' + rec.unanswered + '</b><span>sem resposta</span></div></div>' +
       '<p>' + (cmod ? (ok ? 'Capítulo concluído com ' + p + '%. Você pode seguir para o próximo.' : 'Abaixo de ' + PASS_CHAP + '%. Revise as lições indicadas na revisão abaixo e refaça a prova.') : (ok ? 'Você ficou acima da meta de referência neste simulado.' : 'Você ficou abaixo da meta de referência neste simulado. Veja abaixo onde reforçar.')) + ' A meta é apenas uma referência de estudo' + (cmod || (d.exam && d.exam.passPercent) ? '' : ' (o critério oficial deve ser conferido no edital)') + '.</p>';
     if (cmod) {
@@ -712,7 +712,7 @@
   }
   function viewReport(d) {
     var t = ts(d.id), m = meta[d.id], s = trackSummary(d), st = modStats(d);
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Relatório: ' + esc(d.title) + '</h1><p class="muted sm">Gerado em ' + fmtDate(Date.now()) + '. Considera a última resposta dada a cada questão. Um módulo só é classificado depois de pelo menos 3 questões respondidas.</p>';
+    var html = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Relatório: ' + esc(d.title) + '</h1><p class="muted sm">Gerado em ' + fmtDate(Date.now()) + '. Considera a última resposta dada a cada questão. Um módulo só é classificado depois de pelo menos 3 questões respondidas.</p>';
     html += '<div class="stat"><div><b>' + pct(s.done, s.units) + '%</b><span>lições concluídas</span></div><div><b>' + s.seen + '/' + s.qs + '</b><span>questões já vistas</span></div><div><b>' + (s.acc == null ? '-' : s.acc + '%') + '</b><span>acerto geral</span></div><div><b>' + s.sims + '</b><span>simulados</span></div></div>';
     var strong = st.filter(function (x) { return x.cls === 'ok'; }), weak = st.filter(function (x) { return x.cls === 'bad'; }), mid = st.filter(function (x) { return x.cls === 'warn'; }), nod = st.filter(function (x) { return x.cls === 'none'; });
     html += '<h2>Pontos fortes</h2>' + (strong.length ? '<ul>' + strong.map(function (x) { return '<li><b>' + esc(x.mod.title) + '</b>: ' + x.acc + '% em ' + x.seen + ' questões</li>'; }).join('') + '</ul>' : '<p class="empty">Ainda nenhum módulo com 80% ou mais em pelo menos 3 questões.</p>');
@@ -757,7 +757,7 @@
     });
   }
   function viewSources(d) {
-    var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Fontes e limites</h1>';
+    var html = '<div class="crumbs"><a href="#/">Cursário</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Fontes e limites</h1>';
     if (d.exam && d.exam.sourceUrl) html += '<p>' + esc(d.exam.note || '') + ' <a href="' + esc(d.exam.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Fonte oficial</a></p>';
     if (d.notes && d.notes.length) html += '<ul>' + d.notes.map(function (n) { return '<li>' + esc(n).replace(/(https:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>') + '</li>'; }).join('') + '</ul>';
     var seen = {}, list = [];

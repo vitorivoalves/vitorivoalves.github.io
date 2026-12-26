@@ -1,6 +1,6 @@
 /* Página de tratamento das ações de e-mail do Firebase Authentication (redefinir senha, confirmar e-mail,
    desfazer troca de e-mail). O Firebase abre esta página com ?mode=...&oobCode=...&apiKey=...&lang=...
-   Tudo é escrito com textContent; o continueUrl só é seguido se for do mesmo site, em /estudos/. */
+   Tudo é escrito com textContent; o continueUrl só é seguido se for do mesmo site, na mesma pasta desta página. */
 (function () {
   'use strict';
   var cfg = window.FIREBASE_CONFIG, box = document.getElementById('box');
@@ -18,11 +18,11 @@
   function show() { box.textContent = ''; for (var i = 0; i < arguments.length; i++) box.appendChild(arguments[i]); }
   function safeNext() {
     var c = q.get('continueUrl');
-    try { var u = new URL(c, location.href); if (u.origin === location.origin && u.pathname.indexOf('/estudos/') === 0) return u.href; } catch (e) { }
+    try { var u = new URL(c, location.href); if (u.origin === location.origin && u.pathname.indexOf(location.pathname.replace(/[^\/]*$/, '')) === 0) return u.href; } catch (e) { }
     return './';
   }
   function done(title, text, ok) {
-    var go = el('a', { 'class': 'btn pri full', href: safeNext() }, ok ? 'Continuar' : 'Voltar ao Estudos');
+    var go = el('a', { 'class': 'btn pri full', href: safeNext() }, ok ? 'Continuar' : 'Voltar ao Cursário');
     go.style.textAlign = 'center';
     show(el('h1', { 'class': 'gate-t' }, title), el('p', { role: ok ? 'status' : 'alert' }, text), go);
     go.focus();

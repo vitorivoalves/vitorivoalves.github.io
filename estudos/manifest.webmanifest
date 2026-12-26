@@ -1,7 +1,7 @@
 {
-  "name": "Estudos | Vitor Alves",
-  "short_name": "Estudos",
-  "description": "Plataforma pessoal de estudos: li\u00e7\u00f5es, simulados e relat\u00f3rio.",
+  "name": "Cursário",
+  "short_name": "Cursário",
+  "description": "Cursos livres, simulados e relat\u00f3rio de progresso.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
