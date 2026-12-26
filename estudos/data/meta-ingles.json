@@ -1,20 +1,20 @@
 {
  "intro": {
-  "about": "Trilha de inglês técnico para profissionais de TI, do nível B2 ao C1 do CEFR, com 13 módulos de gramática, vocabulário de infraestrutura, redes, nuvem e segurança, leitura de documentação e escrita profissional. O simulado é interno, com questões originais, e não equivale a nenhum exame oficial nem certifica nível.",
+  "about": "Curso de inglês geral para adultos que querem subir de nível no CEFR, sem foco em nenhuma profissão. Tem um módulo de orientação e três etapas de cinco módulos (A2 para B1, B1 para B2, B2 para C1), cada uma com estruturas verbais, outras estruturas gramaticais, vocabulário, leitura e escrita, escuta e conversação. Cada módulo tem um laboratório de exercícios interativos. O simulado é interno, com questões originais, e não equivale a nenhum exame oficial nem certifica nível.",
   "objectives": [
-   "Usar com precisão tempos verbais, modais, condicionais, voz passiva e discurso indireto.",
-   "Construir orações relativas e usar conectores para dar coesão a textos técnicos.",
-   "Reconhecer e usar phrasal verbs, collocations e vocabulário de infraestrutura, redes, nuvem e segurança.",
-   "Evitar falsos cognatos e erros típicos de falantes de português.",
-   "Ler documentação técnica e linguagem de requisitos e escrever e-mails e relatos profissionais claros.",
-   "Participar de reuniões e entrevistas técnicas com vocabulário e estruturas adequados."
+   "Entender os níveis do CEFR, descobrir o seu e montar um plano para subir de nível.",
+   "Usar com mais precisão tempos verbais, modais, condicionais, voz passiva, discurso indireto e orações relativas.",
+   "Ampliar vocabulário por temas, collocations, phrasal verbs e formação de palavras, evitando falsos cognatos.",
+   "Ler e escrever textos mais longos e claros, de e-mails a ensaios.",
+   "Entender fala natural e conversar com mais fluência, com pronúncia e expressões de interação adequadas."
   ],
   "how": [
-   "Leia a lição e faça a verificação em seguida, anotando em um caderno as estruturas que errou.",
+   "Comece pelo módulo \"Comece aqui\" e faça a autoavaliação para escolher a etapa.",
+   "Leia a lição, faça a verificação e anote em um caderno as estruturas que errou.",
+   "Ao fim de cada módulo, faça o laboratório: exercícios de montar frases, completar, corrigir, ouvir, ditado e escrita guiada. A voz dos exercícios de escuta vem do seu navegador.",
    "Depois de cada capítulo, faça a prova do capítulo sem consulta e revise as respostas comentadas.",
    "Use o simulado de 40 questões e 50 minutos para medir o ritmo; ele é de estudo e não prevê o resultado de um exame oficial.",
-   "Leia o relatório para ver quais módulos precisam de revisão e pratique escrita e fala fora da plataforma com textos reais, como documentação e e-mails.",
-   "Complemente com os links de referência para ver mais exemplos e fazer exercícios extras."
+   "Complemente com os links de referência e pratique escrita e fala fora da plataforma."
   ],
   "exam": [
    {
@@ -35,19 +35,14 @@
    },
    {
     "label": "Referência de nível",
-    "value": "descritores B2 e C1 do CEFR, do Conselho da Europa"
-   },
-   {
-    "label": "Exames oficiais de referência",
-    "value": "EF SET: teste gratuito de 4 habilidades (90 min) ou 2 habilidades (50 min); Cambridge C1 Advanced: Listening cerca de 40 min, Reading and Use of English 1h30 e Writing 1h30, conforme a página de preparação; Speaking não informado pela fonte"
+    "value": "descritores A2, B1, B2 e C1 do CEFR, do Conselho da Europa"
    }
   ],
   "plan": [
-   "Comece pelos módulos de gramática (tempos verbais a voz passiva) e consolide com a prova de cada capítulo.",
-   "Passe aos módulos de vocabulário técnico e falsos cognatos, lendo documentação real em inglês no seu dia a dia.",
-   "Dedique sessões regulares à escrita e a reuniões e entrevistas, praticando em voz alta e relendo seus textos.",
-   "Faça o simulado e use o relatório para decidir o que revisar; repita o ciclo.",
-   "Se quiser um parecer externo de nível, faça um teste gratuito como o EF SET e compare com os descritores do CEFR."
+   "Faça o módulo 1 e a autoavaliação; comece na etapa que corresponde ao seu nível.",
+   "Em cada etapa, avance módulo a módulo: lição, verificação, laboratório e prova do capítulo.",
+   "Ao terminar uma etapa, faça o simulado e revise os módulos com mais erros antes de passar à próxima.",
+   "Pratique fora da plataforma: leia, ouça e escreva um pouco todos os dias."
   ]
  },
  "links": [
@@ -73,7 +68,7 @@
    "group": "Estudo e prática",
    "title": "British Council LearnEnglish: Passives (B1-B2)",
    "url": "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/passives?page=0",
-   "desc": "Explicações e exercícios sobre voz passiva."
+   "desc": "Explicação e exercícios de voz passiva."
   },
   {
    "group": "Estudo e prática",
@@ -98,24 +93,6 @@
    "title": "Oxford Learner's Dictionaries: back up (phrasal verb)",
    "url": "https://www.oxfordlearnersdictionaries.com/definition/english/back-up",
    "desc": "Exemplo de verbete de dicionário para consultar phrasal verbs de TI."
-  },
-  {
-   "group": "Estudo e prática",
-   "title": "Google SRE Book: Postmortem Culture",
-   "url": "https://sre.google/sre-book/postmortem-culture/",
-   "desc": "Texto técnico autêntico para treinar leitura e vocabulário de operações."
-  },
-  {
-   "group": "Ferramentas",
-   "title": "Google developer documentation style guide",
-   "url": "https://developers.google.com/style",
-   "desc": "Guia de estilo para escrever documentação técnica em inglês."
-  },
-  {
-   "group": "Ferramentas",
-   "title": "Microsoft Style Guide: Verbs",
-   "url": "https://learn.microsoft.com/en-us/style-guide/grammar/verbs",
-   "desc": "Orientação sobre uso de verbos e tempos em texto técnico."
   },
   {
    "group": "Ferramentas",

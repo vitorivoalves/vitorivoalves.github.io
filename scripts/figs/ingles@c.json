@@ -1,0 +1,982 @@
+{
+ "m12u1": {
+  "alt": "Os quatro tempos da narrativa e a escolha entre present perfect simple e continuous",
+  "strip": [
+   {
+    "i": "clock",
+    "t": "Past simple: eventos"
+   },
+   {
+    "i": "cloud",
+    "t": "Past continuous: cenário"
+   },
+   {
+    "i": "swap",
+    "t": "Past perfect: antes",
+    "hl": true
+   },
+   {
+    "i": "chart",
+    "t": "Present perfect: até agora"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tempo",
+     "Papel na história"
+    ],
+    "r": [
+     [
+      "Past simple",
+      "Acontecimentos principais"
+     ],
+     [
+      "Past continuous",
+      "Cenário, ação em andamento"
+     ],
+     [
+      "Past perfect",
+      "Algo anterior que explica"
+     ],
+     [
+      "Past perfect continuous",
+      "Atividade até um ponto do passado"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m12u2": {
+  "alt": "Future continuous mostra o que estará em andamento; future perfect, o que estará concluído",
+  "strip": [
+   {
+    "i": "calendar",
+    "t": "Momento futuro"
+   },
+   {
+    "i": "clock",
+    "t": "will be + -ing: em andamento",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "will have + particípio: concluído",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Forma",
+     "Pergunta que responde"
+    ],
+    "r": [
+     [
+      "will be + -ing",
+      "O que estará acontecendo?"
+     ],
+     [
+      "will have + particípio",
+      "O que já estará concluído?"
+     ],
+     [
+      "will have been + -ing",
+      "Há quanto tempo terá durado?"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m12u3": {
+  "alt": "Escala de certeza sobre o passado com modal + have + particípio e crítica com should have",
+  "strip": [
+   {
+    "i": "check",
+    "t": "must have: quase certo",
+    "hl": true
+   },
+   {
+    "i": "bulb",
+    "t": "might have: possível"
+   },
+   {
+    "i": "cross",
+    "t": "can't have: não aconteceu",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "should have: crítica"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Certeza",
+     "Forma"
+    ],
+    "r": [
+     [
+      "Aconteceu, quase certo",
+      "must have"
+     ],
+     [
+      "Possível",
+      "might / may / could have"
+     ],
+     [
+      "Não aconteceu, quase certo",
+      "can't / couldn't have"
+     ],
+     [
+      "Crítica ou lamento",
+      "should (not) have"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m12u4": {
+  "alt": "Condicionais mistas, invertidas com should, were e had, e uso de wish",
+  "strip": [
+   {
+    "i": "swap",
+    "t": "Passado e presente misturados"
+   },
+   {
+    "i": "pencil",
+    "t": "Sem if: Should, Were, Had",
+    "hl": true
+   },
+   {
+    "i": "bulb",
+    "t": "wish: desejo e lamento"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Substitui",
+     "Estrutura"
+    ],
+    "r": [
+     [
+      "First",
+      "Should + sujeito + infinitivo"
+     ],
+     [
+      "Second",
+      "Were + sujeito"
+     ],
+     [
+      "Third",
+      "Had + sujeito + particípio"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m13u1": {
+  "alt": "Passiva com be, modais e get, e estruturas impessoais com infinitivo simples, perfeito e contínuo",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "be + particípio"
+   },
+   {
+    "i": "gear",
+    "t": "modal + be + particípio"
+   },
+   {
+    "i": "speech",
+    "t": "It is said that / is said to",
+    "hl": true
+   },
+   {
+    "i": "clock",
+    "t": "Infinitivo mostra o tempo"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Infinitivo",
+     "Tempo da informação"
+    ],
+    "r": [
+     [
+      "to + verbo",
+      "Presente ou futuro"
+     ],
+     [
+      "to have + particípio",
+      "Passado"
+     ],
+     [
+      "to be + -ing",
+      "Em andamento"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m13u2": {
+  "alt": "Discurso indireto: recuo de tempos, perguntas em ordem de afirmação e padrões dos verbos de relato",
+  "strip": [
+   {
+    "i": "speech",
+    "t": "Fala original"
+   },
+   {
+    "i": "swap",
+    "t": "Recuo de tempos",
+    "hl": true
+   },
+   {
+    "i": "book",
+    "t": "Verbo de relato + padrão",
+    "hl": true
+   },
+   {
+    "i": "doc",
+    "t": "Frase relatada"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Padrão",
+     "Exemplos de verbos"
+    ],
+    "r": [
+     [
+      "+ infinitivo",
+      "promise, refuse, offer"
+     ],
+     [
+      "+ objeto + infinitivo",
+      "advise, warn, remind"
+     ],
+     [
+      "+ -ing",
+      "admit, deny, suggest"
+     ],
+     [
+      "+ preposição + -ing",
+      "apologise for, insist on"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m13u3": {
+  "alt": "Pronomes relativos, defining e non-defining, e orações com particípio",
+  "strip": [
+   {
+    "i": "user",
+    "t": "who: pessoas"
+   },
+   {
+    "i": "doc",
+    "t": "which: coisas"
+   },
+   {
+    "i": "tag",
+    "t": "Defining: sem vírgulas",
+    "hl": true
+   },
+   {
+    "i": "pencil",
+    "t": "Non-defining: entre vírgulas",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Regra"
+    ],
+    "r": [
+     [
+      "Defining",
+      "Sem vírgulas; that permitido"
+     ],
+     [
+      "Non-defining",
+      "Com vírgulas; sem that"
+     ],
+     [
+      "Particípio -ing",
+      "Ação simultânea, razão, resultado"
+     ],
+     [
+      "having + particípio",
+      "Ação anterior à principal"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m13u4": {
+  "alt": "Conectores de contraste, frases clivadas e inversão com advérbios negativos",
+  "strip": [
+   {
+    "i": "scale",
+    "t": "Contraste: although, whereas"
+   },
+   {
+    "i": "flag",
+    "t": "Ênfase: frases clivadas",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "Inversão: Rarely do we...",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Conector",
+     "Segue"
+    ],
+    "r": [
+     [
+      "although, even though",
+      "sujeito + verbo"
+     ],
+     [
+      "despite, in spite of",
+      "substantivo ou -ing"
+     ],
+     [
+      "whereas, while",
+      "sujeito + verbo"
+     ],
+     [
+      "Never, rarely, no sooner",
+      "auxiliar + sujeito"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m14u1": {
+  "alt": "Phrasal verbs: sem objeto, separáveis, inseparáveis e com duas partículas",
+  "strip": [
+   {
+    "i": "gear",
+    "t": "Verbo + partícula"
+   },
+   {
+    "i": "swap",
+    "t": "Separável: called it off",
+    "hl": true
+   },
+   {
+    "i": "lock",
+    "t": "Inseparável: looks after him"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "Sem objeto",
+      "I get up at seven."
+     ],
+     [
+      "Separável",
+      "They called it off."
+     ],
+     [
+      "Inseparável",
+      "She looks after him."
+     ],
+     [
+      "Duas partículas",
+      "I can't put up with it."
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m14u2": {
+  "alt": "Collocations com make, do, take, have, give e tell, e sufixos de formação de palavras",
+  "strip": [
+   {
+    "i": "tag",
+    "t": "Collocations: pares fixos",
+    "hl": true
+   },
+   {
+    "i": "pencil",
+    "t": "make, do, take, have"
+   },
+   {
+    "i": "gear",
+    "t": "Sufixos mudam a classe"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Verbo",
+     "Combina com"
+    ],
+    "r": [
+     [
+      "make",
+      "effort, change, a comment"
+     ],
+     [
+      "do",
+      "homework, research, work"
+     ],
+     [
+      "take",
+      "an exam, a photo"
+     ],
+     [
+      "have",
+      "a party"
+     ],
+     [
+      "tell",
+      "a joke, a lie"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m14u3": {
+  "alt": "Falsos cognatos de alto risco entre inglês e português",
+  "strip": [
+   {
+    "i": "book",
+    "t": "library: biblioteca"
+   },
+   {
+    "i": "cross",
+    "t": "Não é livraria",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "bookshop / bookstore",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Palavra inglesa",
+     "Falso par: português = inglês"
+    ],
+    "r": [
+     [
+      "actually",
+      "atualmente = currently"
+     ],
+     [
+      "eventually",
+      "eventualmente = occasionally"
+     ],
+     [
+      "pretend",
+      "pretender = intend"
+     ],
+     [
+      "attend",
+      "atender = answer, serve"
+     ],
+     [
+      "sensible",
+      "sensível = sensitive"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m14u4": {
+  "alt": "Escolha do artigo a, an, the ou nenhum, e preposições dependentes corretas",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Novo: a / an"
+   },
+   {
+    "i": "check",
+    "t": "Conhecido: the",
+    "hl": true
+   },
+   {
+    "i": "cross",
+    "t": "Geral e plural: nenhum"
+   },
+   {
+    "i": "tag",
+    "t": "Preposição junto ao verbo"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Errado",
+     "Correto"
+    ],
+    "r": [
+     [
+      "depend of",
+      "depend on"
+     ],
+     [
+      "married with",
+      "married to"
+     ],
+     [
+      "discuss about",
+      "discuss"
+     ],
+     [
+      "interested about",
+      "interested in"
+     ],
+     [
+      "listen music",
+      "listen to music"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m15u1": {
+  "alt": "Ler nas entrelinhas: separar a voz do autor, a cautela e o tom",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Quem fala?"
+   },
+   {
+    "i": "bulb",
+    "t": "Há sinais de cautela?",
+    "hl": true
+   },
+   {
+    "i": "speech",
+    "t": "Qual é o tom?"
+   },
+   {
+    "i": "book",
+    "t": "O que está implícito?"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Recurso",
+     "O que sugere"
+    ],
+    "r": [
+     [
+      "seems / appears to",
+      "Indício, não prova"
+     ],
+     [
+      "may, might, could",
+      "Possibilidade"
+     ],
+     [
+      "probably, potentially",
+      "Previsão cautelosa"
+     ],
+     [
+      "argue, suggest, claim",
+      "Posição de outros"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m15u2": {
+  "alt": "Plano de leitura de textos longos e diferença entre citação, paráfrase e resumo",
+  "strip": [
+   {
+    "i": "book",
+    "t": "Leia a ideia geral"
+   },
+   {
+    "i": "pencil",
+    "t": "Parafrasear com suas palavras",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Citar a fonte",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Rever título e subtítulos",
+    "Primeira leitura: ideia geral",
+    "Segunda: ideia de cada parágrafo",
+    "Escrever sem olhar o original",
+    {
+     "t": "Comparar e citar a fonte",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m15u3": {
+  "alt": "Estrutura do ensaio argumentativo: introdução, tese, evidência, contra-argumento e conclusão",
+  "strip": [
+   {
+    "i": "flag",
+    "t": "Tese clara",
+    "hl": true
+   },
+   {
+    "i": "chart",
+    "t": "Evidência por parágrafo"
+   },
+   {
+    "i": "scale",
+    "t": "Contra-argumento"
+   },
+   {
+    "i": "check",
+    "t": "Conclusão sem novidades"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Introdução e tese",
+    "Evidência 1",
+    "Evidência 2",
+    {
+     "t": "Contra-argumento",
+     "hl": true
+    },
+    "Conclusão"
+   ]
+  }
+ },
+ "m15u4": {
+  "alt": "Estrutura e tom de uma resposta formal a uma reclamação",
+  "strip": [
+   {
+    "i": "mail",
+    "t": "Agradecer"
+   },
+   {
+    "i": "cross",
+    "t": "Reconhecer e pedir desculpas",
+    "hl": true
+   },
+   {
+    "i": "gear",
+    "t": "Informar medidas"
+   },
+   {
+    "i": "money",
+    "t": "Compensar e fechar"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Agradecer",
+    "Reconhecer o problema",
+    "Pedir desculpas",
+    "Explicar o que será feito",
+    "Oferecer compensação",
+    "Fechar com cordialidade"
+   ]
+  }
+ },
+ "m16u1": {
+  "alt": "Estratégias de escuta: prever, ouvir palavras acentuadas, notar sinais e ouvir mais de uma vez",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "Prever o contexto"
+   },
+   {
+    "i": "speech",
+    "t": "Palavras acentuadas",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "Sinais de organização"
+   },
+   {
+    "i": "clock",
+    "t": "Ouvir duas vezes"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Palavras",
+     "Na fala"
+    ],
+    "r": [
+     [
+      "Conteúdo (verbos, substantivos)",
+      "Acentuadas"
+     ],
+     [
+      "Gramaticais (artigos, auxiliares)",
+      "Fracas"
+     ],
+     [
+      "fish and chips",
+      "fish 'n' chips"
+     ],
+     [
+      "should have",
+      "Ambos fracos"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m16u2": {
+  "alt": "Pronúncia para falantes de português: th, h, schwa, i curto e longo, e terminações -ed",
+  "strip": [
+   {
+    "i": "speech",
+    "t": "Th e /h/",
+    "hl": true
+   },
+   {
+    "i": "gear",
+    "t": "Schwa"
+   },
+   {
+    "i": "clock",
+    "t": "-ed: walked, rented"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Ponto",
+     "Exemplo para treinar"
+    ],
+    "r": [
+     [
+      "th",
+      "I think three of them"
+     ],
+     [
+      "/h/",
+      "Hi Harry, how was your holiday"
+     ],
+     [
+      "Schwa",
+      "about, father"
+     ],
+     [
+      "/iː/ x /ɪ/",
+      "feet / fit, leave / live"
+     ],
+     [
+      "-ed",
+      "walked, rented"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m16u3": {
+  "alt": "Discordar com polidez, suavizar e gerenciar a conversa",
+  "strip": [
+   {
+    "i": "people",
+    "t": "Reconhecer o ponto"
+   },
+   {
+    "i": "speech",
+    "t": "Discordar com cuidado",
+    "hl": true
+   },
+   {
+    "i": "book",
+    "t": "Pedir esclarecimento"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Função",
+     "Frase"
+    ],
+    "r": [
+     [
+      "Pedir desculpas antes",
+      "I'm afraid I disagree."
+     ],
+     [
+      "Expressar dúvida",
+      "I'm not convinced."
+     ],
+     [
+      "Reconhecer o ponto",
+      "I take your point, but..."
+     ],
+     [
+      "Pedir exemplo",
+      "Could you give an example?"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m16u4": {
+  "alt": "Erros típicos de falantes de português e estrutura de uma fala de dois minutos",
+  "strip": [
+   {
+    "i": "cross",
+    "t": "Reconhecer erros comuns"
+   },
+   {
+    "i": "check",
+    "t": "Corrigir um por vez"
+   },
+   {
+    "i": "speech",
+    "t": "Abertura, pontos, conclusão",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Abertura: tema e pontos",
+    "Ponto 1 com exemplo",
+    "Ponto 2 com exemplo",
+    {
+     "t": "Conclusão",
+     "hl": true
+    }
+   ]
+  }
+ }
+}

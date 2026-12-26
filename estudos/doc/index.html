@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="../estudos.css?v=20261226e">
+<link rel="stylesheet" href="../estudos.css?v=20261226h">
 <style>
 .doc{max-width:60rem;overflow-wrap:anywhere}
 .doc h2{margin-top:2.2rem}
@@ -71,12 +71,13 @@ Navegador (SPA estática, GitHub Pages)
 <tr><td><code>extras.js</code></td><td>Recursos de estudo: retomar de onde parou, revisão espaçada, busca, caderno, metas diárias e lembrete, selos, certificado, plano e domínios, menus de acessibilidade.</td></tr>
 <tr><td><code>sync.js</code></td><td>Tela de login e confirmação de e-mail, onboarding do perfil, página Minha conta, sincronização com o Firestore, bloqueio de contas.</td></tr>
 <tr><td><code>admin.js</code></td><td>Painel de administração por função: avisos, catálogo, cursos novos e editor, estatísticas, usuários e funções. Contadores anônimos de uso.</td></tr>
+<tr><td><code>englab.js</code></td><td>Motor de laboratórios de exercícios (montar frases, completar, corrigir, múltipla escolha, escuta, ditado e escrita guiada), usado no curso de inglês. A voz dos exercícios de escuta é a do navegador (<code>speechSynthesis</code>); não há arquivos de áudio.</td></tr>
 <tr><td><code>labs.js</code></td><td>Simulador de linha de comando Cisco IOS que roda no navegador, usado nos laboratórios do curso de CCNA.</td></tr>
 <tr><td><code>firebase-config.js</code></td><td>Configuração pública do projeto Firebase. Esses valores são públicos por desenho; a proteção está nas regras e no login.</td></tr>
 <tr><td><code>firestore.rules</code></td><td>Cópia versionada das regras de segurança. É publicada à mão no console do Firebase.</td></tr>
 <tr><td><code>sw.js</code></td><td>Service worker. Cache primeiro para arquivos versionados (<code>?v=</code>) e para o SDK do Firebase; rede primeiro para o resto. Não intercepta chamadas ao Firestore e ao Auth.</td></tr>
 <tr><td><code>estudos.css</code></td><td>Estilos (tema claro e escuro, painel, onboarding, impressão).</td></tr>
-<tr><td><code>data/*.json</code></td><td>Cursos originais: <code>trt23</code>, <code>ccna</code>, <code>az900</code>, <code>az104</code>, <code>ingles</code>; arquivos <code>meta-*</code> com introdução e links; <code>labs-ccna.json</code> com os laboratórios.</td></tr>
+<tr><td><code>data/*.json</code></td><td>Cursos originais: <code>trt23</code>, <code>ccna</code>, <code>az900</code>, <code>az104</code>, <code>ingles</code>; arquivos <code>meta-*</code> com introdução e links; <code>labs-ccna.json</code> e <code>labs-ingles.json</code> com os laboratórios; <code>img/banners/&lt;curso&gt;.webp</code> com os banners dos cursos (lista <code>BANNERS</code> em <code>estudos.js</code>), gerados com o Gemini e convertidos para WebP.</td></tr>
 <tr><td><code>../scripts/estudos-figs.py</code>, <code>../scripts/figs/*.json</code></td><td>Gerador das figuras das lições (faixa com ícones, fluxo, tabela ou camadas) a partir de especificações em JSON; o comando <code>apply</code> grava as figuras em <code>data/&lt;curso&gt;.json</code> e é repetível.</td></tr>
 <tr><td><code>img/capas/*.svg</code></td><td>Capas dos cursos.</td></tr>
 <tr><td><code>privacidade.html</code></td><td>Política de privacidade, com a tabela de dados tratados e o acesso do administrador.</td></tr>
@@ -207,7 +208,7 @@ Navegador (SPA estática, GitHub Pages)
 <h3>Publicar o site</h3>
 <ol>
 <li>As mudanças entram por pull request na branch <code>main</code>; o GitHub Pages publica sozinho, em cerca de um minuto.</li>
-<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261226e</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
+<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261226h</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
 <li>Depois do merge, a pessoa atualiza com Ctrl+F5.</li>
 </ol>
 <h3>Publicar as regras do Firestore</h3>

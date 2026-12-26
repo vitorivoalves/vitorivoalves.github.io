@@ -1,0 +1,959 @@
+{
+ "m7u1": {
+  "alt": "Resultado e quantidade pedem present perfect simple; atividade e duração pedem continuous",
+  "strip": [
+   {
+    "i": "check",
+    "t": "have + particípio"
+   },
+   {
+    "i": "chart",
+    "t": "Resultado: how many"
+   },
+   {
+    "i": "clock",
+    "t": "have been + -ing"
+   },
+   {
+    "i": "gear",
+    "t": "Atividade: how long",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Forma",
+     "Foco",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "have + particípio",
+      "Resultado",
+      "She has read ten books"
+     ],
+     [
+      "have been + -ing",
+      "Atividade e duração",
+      "She has been reading all day"
+     ],
+     [
+      "Momento terminado",
+      "Past simple",
+      "I saw her yesterday"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m7u2": {
+  "alt": "Past simple conta a sequência, past continuous o cenário e past perfect o que veio antes",
+  "strip": [
+   {
+    "i": "clock",
+    "t": "Past perfect: antes",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "Past simple: fatos"
+   },
+   {
+    "i": "gear",
+    "t": "Past continuous: cenário"
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "Papel na história",
+     "rows": [
+      "Past perfect: já tinha acontecido",
+      "Past simple: sequência de fatos",
+      "Past continuous: ação em andamento"
+     ],
+     "hl": [
+      0
+     ]
+    },
+    {
+     "t": "Exemplo",
+     "rows": [
+      "the film had already started",
+      "I opened the door",
+      "it was raining"
+     ]
+    }
+   ]
+  }
+ },
+ "m7u3": {
+  "alt": "Future continuous mostra ação em andamento; future perfect, ação concluída antes de um ponto futuro",
+  "strip": [
+   {
+    "i": "calendar",
+    "t": "Ponto no futuro"
+   },
+   {
+    "i": "gear",
+    "t": "will be + -ing: em andamento",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "will have + particípio: concluído",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Pergunta",
+     "Forma",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "Estará acontecendo?",
+      "will be + -ing",
+      "I'll be sitting in a meeting"
+     ],
+     [
+      "Já estará pronto?",
+      "will have + particípio",
+      "I'll have sent the report"
+     ],
+     [
+      "Decisão agora",
+      "will",
+      "I'll take the bus"
+     ],
+     [
+      "Plano feito",
+      "be going to",
+      "We are going to move"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m7u4": {
+  "alt": "Modais com have + particípio expressam grau de certeza e críticas sobre o passado",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "must have: quase certo"
+   },
+   {
+    "i": "speech",
+    "t": "might have: possível"
+   },
+   {
+    "i": "cross",
+    "t": "can't have: impossível"
+   },
+   {
+    "i": "flag",
+    "t": "should have: crítica",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Modal",
+     "Sentido",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "must have",
+      "Quase certo",
+      "Someone must have had a key"
+     ],
+     [
+      "might have",
+      "Possível",
+      "It might have been the dog"
+     ],
+     [
+      "can't have",
+      "Impossível",
+      "She can't have driven there"
+     ],
+     [
+      "should have",
+      "Arrependimento",
+      "I should have woken up earlier"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m8u1": {
+  "alt": "Cada condicional liga um tipo de situação, de fatos reais a hipóteses sobre o passado",
+  "strip": [
+   {
+    "i": "check",
+    "t": "Zero e first: real"
+   },
+   {
+    "i": "bulb",
+    "t": "Second: agora"
+   },
+   {
+    "i": "clock",
+    "t": "Third: passado",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "Mixed: os dois"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Forma",
+     "Uso"
+    ],
+    "r": [
+     [
+      "Zero",
+      "if + present, present",
+      "Fatos e regras"
+     ],
+     [
+      "First",
+      "if + present, will",
+      "Futuro real"
+     ],
+     [
+      "Second",
+      "if + past, would",
+      "Imaginário agora"
+     ],
+     [
+      "Third",
+      "if + past perfect, would have",
+      "Passado imaginado"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m8u2": {
+  "alt": "A passiva usa be mais particípio e só vale para verbos transitivos",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Quem faz: by + agente"
+   },
+   {
+    "i": "swap",
+    "t": "be + particípio",
+    "hl": true
+   },
+   {
+    "i": "doc",
+    "t": "O que recebe a ação"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "The hunter killed the lion",
+    {
+     "t": "be + particípio",
+     "hl": true
+    },
+    "The lion was killed by the hunter",
+    "by + agente só se for importante"
+   ]
+  }
+ },
+ "m8u3": {
+  "alt": "No discurso indireto o tempo recua um passo e pronomes e marcadores de tempo mudam",
+  "strip": [
+   {
+    "i": "speech",
+    "t": "Fala original"
+   },
+   {
+    "i": "swap",
+    "t": "Tempo recua",
+    "hl": true
+   },
+   {
+    "i": "clock",
+    "t": "now vira then"
+   },
+   {
+    "i": "speech",
+    "t": "Frase relatada"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Fala original",
+     "Relatado"
+    ],
+    "r": [
+     [
+      "present simple",
+      "past simple"
+     ],
+     [
+      "present perfect",
+      "past perfect"
+     ],
+     [
+      "tomorrow",
+      "the next day"
+     ],
+     [
+      "Where is it?",
+      "where it was"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m8u4": {
+  "alt": "Defining relative clauses são essenciais e sem vírgulas; non-defining são extras e entre vírgulas",
+  "strip": [
+   {
+    "i": "people",
+    "t": "who: pessoas"
+   },
+   {
+    "i": "tag",
+    "t": "which / that: coisas"
+   },
+   {
+    "i": "key",
+    "t": "Essencial: sem vírgulas"
+   },
+   {
+    "i": "pencil",
+    "t": "Extra: com vírgulas",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Vírgulas",
+     "That?"
+    ],
+    "r": [
+     [
+      "Defining (essencial)",
+      "Não",
+      "Sim"
+     ],
+     [
+      "Non-defining (extra)",
+      "Sim",
+      "Não"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m9u1": {
+  "alt": "Phrasal verbs podem ser separáveis, inseparáveis ou ter duas partículas, e o pronome segue regras",
+  "strip": [
+   {
+    "i": "swap",
+    "t": "Separável: called it off",
+    "hl": true
+   },
+   {
+    "i": "cable",
+    "t": "Inseparável: looks after her"
+   },
+   {
+    "i": "flag",
+    "t": "Duas partículas: put up with it"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "Sem objeto",
+      "I get up at seven"
+     ],
+     [
+      "Separável",
+      "They called it off"
+     ],
+     [
+      "Inseparável",
+      "She looks after her"
+     ],
+     [
+      "Duas partículas",
+      "I can't put up with it"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m9u2": {
+  "alt": "Collocations combinam verbo e substantivo: make, do, take, have e give",
+  "strip": [
+   {
+    "i": "pencil",
+    "t": "make a mistake"
+   },
+   {
+    "i": "book",
+    "t": "do homework"
+   },
+   {
+    "i": "monitor",
+    "t": "take a photo"
+   },
+   {
+    "i": "people",
+    "t": "have a party",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Errado",
+     "Natural"
+    ],
+    "r": [
+     [
+      "make a photo",
+      "take a photo"
+     ],
+     [
+      "say a comment",
+      "make a comment"
+     ],
+     [
+      "make a party",
+      "have a party"
+     ],
+     [
+      "say an example",
+      "give an example"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m9u3": {
+  "alt": "Prefixos mudam o sentido da palavra e sufixos mudam sua classe",
+  "strip": [
+   {
+    "i": "tag",
+    "t": "Prefixo: muda o sentido"
+   },
+   {
+    "i": "swap",
+    "t": "Sufixo: muda a classe",
+    "hl": true
+   },
+   {
+    "i": "folder",
+    "t": "Família de palavras"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "succeed (verbo)",
+    "success (substantivo)",
+    {
+     "t": "successful (adjetivo)",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m9u4": {
+  "alt": "Vocabulário organizado por situação e com o verbo que acompanha cada palavra",
+  "strip": [
+   {
+    "i": "globe",
+    "t": "Viagens: check in"
+   },
+   {
+    "i": "phone",
+    "t": "Saúde: make an appointment"
+   },
+   {
+    "i": "money",
+    "t": "Dinheiro: stick to a budget",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tema",
+     "Collocation"
+    ],
+    "r": [
+     [
+      "Viagens",
+      "book a flight"
+     ],
+     [
+      "Viagens",
+      "get a refund"
+     ],
+     [
+      "Saúde",
+      "make an appointment"
+     ],
+     [
+      "Dinheiro",
+      "save money"
+     ],
+     [
+      "Dinheiro",
+      "stick to a budget"
+     ]
+    ],
+    "hl": [
+     [
+      4,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m10u1": {
+  "alt": "Skim para a ideia geral, scan para o dado e leitura detalhada só do trecho decisivo",
+  "strip": [
+   {
+    "i": "book",
+    "t": "Skim: ideia geral"
+   },
+   {
+    "i": "table",
+    "t": "Scan: o dado",
+    "hl": true
+   },
+   {
+    "i": "pencil",
+    "t": "Ler de perto o trecho"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Skim: título e subtítulos",
+    "Scan: palavra-chave",
+    {
+     "t": "Ler de perto a frase",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m10u2": {
+  "alt": "Cinco caminhos para inferir o sentido de uma palavra nova a partir do contexto",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "Conhecimento geral"
+   },
+   {
+    "i": "tag",
+    "t": "Partes da palavra"
+   },
+   {
+    "i": "swap",
+    "t": "Palavras de ligação"
+   },
+   {
+    "i": "speech",
+    "t": "Explicação no texto",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Pista",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "Definição",
+      "which is a type of green tea"
+     ],
+     [
+      "Contraste",
+      "Unlike his cheerful sister"
+     ],
+     [
+      "Exemplo",
+      "such as wind and solar"
+     ],
+     [
+      "Prefixo",
+      "inter- = entre"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m10u3": {
+  "alt": "Conectores ligam ideias por função e o parágrafo traz uma ideia central",
+  "strip": [
+   {
+    "i": "flag",
+    "t": "Topic sentence"
+   },
+   {
+    "i": "swap",
+    "t": "Conectores",
+    "hl": true
+   },
+   {
+    "i": "doc",
+    "t": "Uma ideia por parágrafo"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Função",
+     "Conectores"
+    ],
+    "r": [
+     [
+      "Adição",
+      "also, in addition"
+     ],
+     [
+      "Contraste",
+      "however, although"
+     ],
+     [
+      "Causa",
+      "because, due to"
+     ],
+     [
+      "Resultado",
+      "so, as a result"
+     ],
+     [
+      "Exemplo",
+      "for example"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m10u4": {
+  "alt": "E-mails mantêm o mesmo registro do começo ao fim; o texto de opinião tem tese e contra-argumento",
+  "strip": [
+   {
+    "i": "mail",
+    "t": "E-mail: um só registro"
+   },
+   {
+    "i": "flag",
+    "t": "Tese na introdução",
+    "hl": true
+   },
+   {
+    "i": "scale",
+    "t": "Contra-argumento"
+   },
+   {
+    "i": "check",
+    "t": "Conclusão"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Registro",
+     "Abre",
+     "Fecha"
+    ],
+    "r": [
+     [
+      "Formal",
+      "Dear Mr Piper,",
+      "Yours sincerely,"
+     ],
+     [
+      "Informal",
+      "Hi Tim,",
+      "Cheers,"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m11u1": {
+  "alt": "Antecipar o tema, focar nas palavras de conteúdo e confirmar o que entendeu com uma pergunta",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "Antecipe o tema"
+   },
+   {
+    "i": "speech",
+    "t": "Foque no conteúdo"
+   },
+   {
+    "i": "check",
+    "t": "Resuma como pergunta",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Pensar no tema",
+    "Ouvir palavras de conteúdo",
+    {
+     "t": "Resumir como pergunta",
+     "hl": true
+    },
+    "Dividir em perguntas menores"
+   ]
+  }
+ },
+ "m11u2": {
+  "alt": "No ritmo do inglês, palavras de conteúdo são fortes e palavras gramaticais curtas são fracas",
+  "strip": [
+   {
+    "i": "speech",
+    "t": "Palavras de conteúdo: fortes",
+    "hl": true
+   },
+   {
+    "i": "clock",
+    "t": "Ritmo: stress-timed"
+   },
+   {
+    "i": "cross",
+    "t": "Palavras gramaticais: fracas"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Som do -ed",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "como t",
+      "liked"
+     ],
+     [
+      "como d",
+      "learned"
+     ],
+     [
+      "sílaba extra",
+      "wanted"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m11u3": {
+  "alt": "Reconhecer o outro, suavizar a discordância e pedir repetição com educação",
+  "strip": [
+   {
+    "i": "check",
+    "t": "I agree"
+   },
+   {
+    "i": "swap",
+    "t": "I see what you mean, but...",
+    "hl": true
+   },
+   {
+    "i": "cross",
+    "t": "I'm not so sure"
+   },
+   {
+    "i": "mail",
+    "t": "Could you say that again?"
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "Concordar e discordar",
+     "rows": [
+      "I agree",
+      "I see what you mean, but...",
+      "I'm not so sure"
+     ],
+     "hl": [
+      1
+     ]
+    },
+    {
+     "t": "Pedir repetição",
+     "rows": [
+      "I didn't quite catch that",
+      "Could you say that again?",
+      "One more time?"
+     ],
+     "hl": [
+      0
+     ]
+    }
+   ]
+  }
+ },
+ "m11u4": {
+  "alt": "Falsos amigos e erros comuns de falantes de português e a forma correta em inglês",
+  "strip": [
+   {
+    "i": "book",
+    "t": "library = biblioteca"
+   },
+   {
+    "i": "clock",
+    "t": "actually = na verdade",
+    "hl": true
+   },
+   {
+    "i": "cross",
+    "t": "Verbo omitido"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Palavra",
+     "Significa"
+    ],
+    "r": [
+     [
+      "library",
+      "biblioteca"
+     ],
+     [
+      "actually",
+      "na verdade"
+     ],
+     [
+      "eventually",
+      "no fim, com o tempo"
+     ],
+     [
+      "fabric",
+      "tecido"
+     ],
+     [
+      "parents",
+      "pai e mãe"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ }
+}

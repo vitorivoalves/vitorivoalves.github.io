@@ -1,0 +1,1088 @@
+{
+ "m1u1": {
+  "alt": "Seis níveis do CEFR em três faixas: básico, independente e proficiente",
+  "strip": [
+   {
+    "i": "book",
+    "t": "A2: frases comuns"
+   },
+   {
+    "i": "people",
+    "t": "B1: se vira em viagens",
+    "hl": true
+   },
+   {
+    "i": "speech",
+    "t": "B2: conversa sem esforço"
+   },
+   {
+    "i": "flag",
+    "t": "C1: fluência flexível"
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "Básico",
+     "rows": [
+      "A1",
+      "A2"
+     ],
+     "hl": [
+      1
+     ]
+    },
+    {
+     "t": "Independente",
+     "rows": [
+      "B1",
+      "B2"
+     ]
+    },
+    {
+     "t": "Proficiente",
+     "rows": [
+      "C1",
+      "C2"
+     ]
+    }
+   ]
+  }
+ },
+ "m1u2": {
+  "alt": "Hábitos de estudo: planejar, organizar, revisar, usar e consumir inglês",
+  "strip": [
+   {
+    "i": "calendar",
+    "t": "Planejar metas pequenas"
+   },
+   {
+    "i": "tag",
+    "t": "Organizar vocabulário"
+   },
+   {
+    "i": "pencil",
+    "t": "Usar: escrever e falar",
+    "hl": true
+   },
+   {
+    "i": "book",
+    "t": "Consumir o que você gosta"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Dia",
+     "Atividade"
+    ],
+    "r": [
+     [
+      "Seg",
+      "Lição e questões"
+     ],
+     [
+      "Ter",
+      "Reescrever exemplos"
+     ],
+     [
+      "Qua",
+      "Escuta com pausas"
+     ],
+     [
+      "Qui",
+      "Leitura curta"
+     ],
+     [
+      "Sex",
+      "Áudio de 1 minuto"
+     ],
+     [
+      "Sáb",
+      "Revisar vocabulário"
+     ]
+    ],
+    "hl": [
+     [
+      4,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u3": {
+  "alt": "Autoavaliação por habilidade e decisão de onde começar no curso",
+  "strip": [
+   {
+    "i": "check",
+    "t": "Marcar o que faz com facilidade"
+   },
+   {
+    "i": "scale",
+    "t": "Comparar A2 e B1",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "Escolher a etapa"
+   },
+   {
+    "i": "pencil",
+    "t": "Estudar e revisar"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Marque as frases can-do",
+    "Maioria de A2: Etapa 1",
+    "Quase tudo de B1: Etapa 2",
+    {
+     "t": "Habilidade fraca: mais tempo",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m2u1": {
+  "alt": "Present simple para rotina e fatos; present continuous para agora e temporário",
+  "strip": [
+   {
+    "i": "calendar",
+    "t": "Rotina e fatos"
+   },
+   {
+    "i": "clock",
+    "t": "Present simple",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "Agora ou temporário"
+   },
+   {
+    "i": "check",
+    "t": "Present continuous",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "",
+     "Present simple",
+     "Present continuous"
+    ],
+    "r": [
+     [
+      "Ideia",
+      "Rotina, fato, sempre",
+      "Agora, temporário"
+     ],
+     [
+      "Exemplo",
+      "I drink coffee every morning.",
+      "I'm drinking tea today."
+     ],
+     [
+      "Sinais",
+      "every day, usually",
+      "now, this week"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m2u2": {
+  "alt": "Past simple para ação terminada; past continuous para ação em andamento interrompida",
+  "strip": [
+   {
+    "i": "clock",
+    "t": "Ação longa: was/were + -ing"
+   },
+   {
+    "i": "flag",
+    "t": "Interrupção: past simple",
+    "hl": true
+   },
+   {
+    "i": "calendar",
+    "t": "While: ação longa"
+   },
+   {
+    "i": "check",
+    "t": "When: ação curta"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "While the kids were napping",
+    "I read a novel",
+    {
+     "t": "When the lights went out",
+     "hl": true
+    },
+    "I was reading"
+   ]
+  }
+ },
+ "m2u3": {
+  "alt": "Present perfect para experiência, resultado atual e situação que continua",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Experiência de vida"
+   },
+   {
+    "i": "key",
+    "t": "Resultado ligado ao presente"
+   },
+   {
+    "i": "clock",
+    "t": "Situação que continua",
+    "hl": true
+   },
+   {
+    "i": "calendar",
+    "t": "Data definida: past simple"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Palavra",
+     "Sentido"
+    ],
+    "r": [
+     [
+      "just",
+      "há pouco"
+     ],
+     [
+      "already",
+      "antes do esperado"
+     ],
+     [
+      "yet",
+      "até agora (neg. e perguntas)"
+     ],
+     [
+      "still",
+      "ainda não"
+     ],
+     [
+      "for / since",
+      "duração / início"
+     ]
+    ],
+    "hl": [
+     [
+      4,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u4": {
+  "alt": "Escolha da forma de futuro: will, be going to, present continuous e present simple",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "Decisão na hora: will"
+   },
+   {
+    "i": "flag",
+    "t": "Já decidi: going to",
+    "hl": true
+   },
+   {
+    "i": "calendar",
+    "t": "Combinado: continuous"
+   },
+   {
+    "i": "clock",
+    "t": "Horário: present simple"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Situação",
+     "Forma"
+    ],
+    "r": [
+     [
+      "Decisão na hora",
+      "will"
+     ],
+     [
+      "Intenção já decidida",
+      "be going to"
+     ],
+     [
+      "Combinação marcada",
+      "present continuous"
+     ],
+     [
+      "Horário fixo",
+      "present simple"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u1": {
+  "alt": "Modais: permissão, obrigação, ausência de obrigação, proibição e conselho",
+  "strip": [
+   {
+    "i": "check",
+    "t": "Permissão: can, may"
+   },
+   {
+    "i": "flag",
+    "t": "Obrigação: must"
+   },
+   {
+    "i": "cross",
+    "t": "Proibição: mustn't",
+    "hl": true
+   },
+   {
+    "i": "bulb",
+    "t": "Conselho: should"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Sentido",
+     "Forma"
+    ],
+    "r": [
+     [
+      "Obrigação de fora",
+      "have to"
+     ],
+     [
+      "Obrigação forte",
+      "must"
+     ],
+     [
+      "Não é necessário",
+      "don't have to"
+     ],
+     [
+      "Proibido por regra",
+      "can't"
+     ],
+     [
+      "Proibido por quem fala",
+      "mustn't"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u2": {
+  "alt": "Comparativos e superlativos: -er/-est para curtos, more/most para longos",
+  "strip": [
+   {
+    "i": "scale",
+    "t": "Comparar com than"
+   },
+   {
+    "i": "tag",
+    "t": "Curto: -er / -est",
+    "hl": true
+   },
+   {
+    "i": "book",
+    "t": "Longo: more / most",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "Superlativo: the"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Adjetivo",
+     "Comparativo",
+     "Superlativo"
+    ],
+    "r": [
+     [
+      "old",
+      "older",
+      "the oldest"
+     ],
+     [
+      "big",
+      "bigger",
+      "the biggest"
+     ],
+     [
+      "careful",
+      "more careful",
+      "the most careful"
+     ],
+     [
+      "good",
+      "better",
+      "the best"
+     ],
+     [
+      "bad",
+      "worse",
+      "the worst"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u3": {
+  "alt": "Contáveis usam many e few; incontáveis usam much e little",
+  "strip": [
+   {
+    "i": "cube",
+    "t": "Contável: many, a few",
+    "hl": true
+   },
+   {
+    "i": "money",
+    "t": "Incontável: much, a little",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "some em afirmativas"
+   },
+   {
+    "i": "cross",
+    "t": "any em negativas e perguntas"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Com",
+     "Pergunta",
+     "Negativa",
+     "Afirmativa"
+    ],
+    "r": [
+     [
+      "Contável",
+      "How many?",
+      "not many",
+      "a lot of"
+     ],
+     [
+      "Incontável",
+      "How much?",
+      "not much",
+      "a lot of"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u4": {
+  "alt": "Condicionais zero e first com if, when e unless",
+  "strip": [
+   {
+    "i": "check",
+    "t": "Zero: fato geral"
+   },
+   {
+    "i": "branch",
+    "t": "First: possibilidade real",
+    "hl": true
+   },
+   {
+    "i": "clock",
+    "t": "Futuro no presente simples"
+   },
+   {
+    "i": "cross",
+    "t": "unless = if ... not"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Estrutura"
+    ],
+    "r": [
+     [
+      "Zero",
+      "if + presente, presente"
+     ],
+     [
+      "First",
+      "if + presente, will + base"
+     ],
+     [
+      "Com unless",
+      "unless + presente, will + base"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u1": {
+  "alt": "Prefixos mudam o sentido; sufixos mudam a classe da palavra",
+  "strip": [
+   {
+    "i": "tag",
+    "t": "Prefixo: muda o sentido"
+   },
+   {
+    "i": "swap",
+    "t": "Sufixo: muda a classe",
+    "hl": true
+   },
+   {
+    "i": "book",
+    "t": "Família da palavra"
+   },
+   {
+    "i": "check",
+    "t": "Escolha a forma na frase"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "care",
+    "careful (adjetivo)",
+    "careless (sem cuidado)",
+    "carefully (advérbio)",
+    {
+     "t": "carelessness (substantivo)",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m4u2": {
+  "alt": "Do para tarefas e atividades; make para resultados e decisões",
+  "strip": [
+   {
+    "i": "check",
+    "t": "do: tarefa, rotina",
+    "hl": true
+   },
+   {
+    "i": "pencil",
+    "t": "make: resultado, decisão",
+    "hl": true
+   },
+   {
+    "i": "book",
+    "t": "have: refeição"
+   },
+   {
+    "i": "clock",
+    "t": "take: pausa e foto"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Do",
+     "Make"
+    ],
+    "r": [
+     [
+      "do homework",
+      "make an appointment"
+     ],
+     [
+      "do the laundry",
+      "make a decision"
+     ],
+     [
+      "do karate",
+      "make a mistake"
+     ],
+     [
+      "do your best",
+      "make friends"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u3": {
+  "alt": "Aprender vocabulário por tema: registrar, usar em frases e revisar",
+  "strip": [
+   {
+    "i": "folder",
+    "t": "Agrupar por tema"
+   },
+   {
+    "i": "pencil",
+    "t": "Frase com a sua vida",
+    "hl": true
+   },
+   {
+    "i": "speech",
+    "t": "Falar e gravar"
+   },
+   {
+    "i": "clock",
+    "t": "Revisar em dias espaçados"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "8 palavras por semana",
+    "Frase sua para cada",
+    {
+     "t": "Falar em voz alta",
+     "hl": true
+    },
+    "Revisar: 1 dia, 3 dias, 1 semana"
+   ]
+  }
+ },
+ "m4u4": {
+  "alt": "Phrasal verbs: separáveis, inseparáveis e com duas partículas",
+  "strip": [
+   {
+    "i": "swap",
+    "t": "Separável: it no meio",
+    "hl": true
+   },
+   {
+    "i": "lock",
+    "t": "Inseparável: objeto no fim"
+   },
+   {
+    "i": "tag",
+    "t": "Duas partículas"
+   },
+   {
+    "i": "book",
+    "t": "Sentido próprio"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "Separável",
+      "She called it off."
+     ],
+     [
+      "Inseparável",
+      "She looks after her."
+     ],
+     [
+      "Duas partículas",
+      "I look forward to it."
+     ],
+     [
+      "Sem objeto",
+      "get up"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u1": {
+  "alt": "Três leituras: skimming, scanning e leitura detalhada",
+  "strip": [
+   {
+    "i": "book",
+    "t": "Skimming: ideia geral",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "Scanning: dado específico",
+    "hl": true
+   },
+   {
+    "i": "doc",
+    "t": "Leitura detalhada"
+   },
+   {
+    "i": "bulb",
+    "t": "Contexto para palavras novas"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "1ª leitura: skimming",
+    "Scanning: nomes e números",
+    {
+     "t": "2ª leitura: detalhada",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m5u2": {
+  "alt": "Conectores básicos: soma, alternativa, contraste, razão e resultado",
+  "strip": [
+   {
+    "i": "swap",
+    "t": "and, or: somar e escolher"
+   },
+   {
+    "i": "cross",
+    "t": "but, although: contraste",
+    "hl": true
+   },
+   {
+    "i": "bulb",
+    "t": "because: razão"
+   },
+   {
+    "i": "check",
+    "t": "so: resultado",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Conector",
+     "Função"
+    ],
+    "r": [
+     [
+      "and",
+      "acrescentar"
+     ],
+     [
+      "or",
+      "alternativa"
+     ],
+     [
+      "but",
+      "contraste"
+     ],
+     [
+      "because",
+      "razão"
+     ],
+     [
+      "so",
+      "resultado"
+     ],
+     [
+      "although",
+      "contraste"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u3": {
+  "alt": "Estrutura de um e-mail: saudação, abertura, corpo e fechamento",
+  "strip": [
+   {
+    "i": "mail",
+    "t": "Saudação"
+   },
+   {
+    "i": "speech",
+    "t": "Abertura"
+   },
+   {
+    "i": "doc",
+    "t": "Um assunto por parágrafo",
+    "hl": true
+   },
+   {
+    "i": "pencil",
+    "t": "Fechamento e nome"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Hi Linda,",
+    "How's it going?",
+    "Corpo: um assunto por parágrafo",
+    "Let me know!",
+    {
+     "t": "Best wishes, Ana",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m6u1": {
+  "alt": "Estratégias de listening: prever, ideia geral, sinalizadores, detalhes e inferir",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "Prever o tema"
+   },
+   {
+    "i": "speech",
+    "t": "Ouvir a ideia geral",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "Notar sinalizadores"
+   },
+   {
+    "i": "check",
+    "t": "Detalhe e inferência"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Prever o tema",
+    "Ouvir a ideia geral",
+    "Notar sinalizadores",
+    {
+     "t": "Ouvir um detalhe",
+     "hl": true
+    },
+    "Inferir o sentido"
+   ]
+  }
+ },
+ "m6u2": {
+  "alt": "Pronúncia: -ed em três sons, acento de palavra e ritmo da frase",
+  "strip": [
+   {
+    "i": "speech",
+    "t": "Sons difíceis: th, i curto"
+   },
+   {
+    "i": "clock",
+    "t": "-ed: /t/, /d/, /id/",
+    "hl": true
+   },
+   {
+    "i": "flag",
+    "t": "Acento da palavra"
+   },
+   {
+    "i": "people",
+    "t": "Ritmo: palavras fortes"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "-ed",
+     "Quando",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "/t/",
+      "som surdo",
+      "looked"
+     ],
+     [
+      "/d/",
+      "som sonoro ou vogal",
+      "listened"
+     ],
+     [
+      "/id/",
+      "depois de t ou d",
+      "wanted"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m6u3": {
+  "alt": "Interação: pedir repetição, confirmar, reagir e encerrar a conversa",
+  "strip": [
+   {
+    "i": "speech",
+    "t": "Pedir para repetir",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Confirmar o que ouviu"
+   },
+   {
+    "i": "people",
+    "t": "Reagir e perguntar mais"
+   },
+   {
+    "i": "flag",
+    "t": "Encerrar com educação"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "How was your weekend?",
+    "That sounds fun!",
+    "What happened next?",
+    {
+     "t": "It was nice talking to you.",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m6u4": {
+  "alt": "Falsos cognatos e erros típicos de brasileiros em inglês",
+  "strip": [
+   {
+    "i": "swap",
+    "t": "Parece igual, mas não é",
+    "hl": true
+   },
+   {
+    "i": "book",
+    "t": "Dicionário de aprendizes"
+   },
+   {
+    "i": "cross",
+    "t": "Verbo ou sujeito omitido"
+   },
+   {
+    "i": "check",
+    "t": "Lista pessoal de erros"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Português",
+     "Em inglês",
+     "Não é"
+    ],
+    "r": [
+     [
+      "atual",
+      "current",
+      "actual"
+     ],
+     [
+      "pretender",
+      "to intend",
+      "pretend"
+     ],
+     [
+      "livraria",
+      "bookstore",
+      "library"
+     ],
+     [
+      "resumir",
+      "to summarize",
+      "resume"
+     ],
+     [
+      "taxa",
+      "rate, fee",
+      "tax"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ }
+}
