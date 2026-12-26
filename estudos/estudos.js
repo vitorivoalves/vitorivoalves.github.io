@@ -31,7 +31,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261225s';
+  var KEY = 'estudos:v1', VER = '20261226a';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -47,7 +47,7 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   var OK_TAGS = 'p h4 ul ol li b i em strong code pre br table thead tbody tr th td a div span svg g rect text line path circle ellipse defs marker polygon polyline tspan'.split(' ');
-  var OK_ATTR = 'class href cx cy d fill font-family font-size font-weight height id marker-end markerHeight markerWidth orient r refX refY rx ry stroke stroke-dasharray stroke-linecap stroke-linejoin stroke-width text-anchor transform viewBox width x y x1 y1 x2 y2 points markerUnits colspan rowspan lang'.split(' ');
+  var OK_ATTR = 'class href cx cy d fill font-family font-size font-weight height id marker-end markerHeight markerWidth orient r refX refY rx ry stroke stroke-dasharray stroke-linecap stroke-linejoin stroke-width text-anchor transform viewBox role aria-label width x y x1 y1 x2 y2 points markerUnits colspan rowspan lang'.split(' ');
   var DROP = 'script style iframe object embed img link meta form input button textarea select video audio'.split(' ');
   function clean(node) {
     Array.prototype.slice.call(node.childNodes).forEach(function (ch) {
@@ -63,6 +63,7 @@
           if (!/^https:\/\//i.test(a.value)) ch.removeAttribute(n); else { ch.setAttribute('rel', 'noopener noreferrer'); ch.setAttribute('target', '_blank'); }
         }
       });
+      if (tag === 'div' && ch.getAttribute('class') === 'fig') { ch.setAttribute('tabindex', '0'); ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Figura'); }
       clean(ch);
     });
   }

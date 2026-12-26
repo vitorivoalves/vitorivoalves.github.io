@@ -1,0 +1,1623 @@
+{
+ "m3u01": {
+  "alt": "Ordem de decisão do roteador: prefixo mais longo, menor AD, menor métrica",
+  "strip": [
+   {
+    "i": "tag",
+    "t": "Prefixo mais longo",
+    "hl": true
+   },
+   {
+    "i": "scale",
+    "t": "Menor AD"
+   },
+   {
+    "i": "chart",
+    "t": "Menor métrica"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Origem",
+     "AD"
+    ],
+    "r": [
+     [
+      "Conectada",
+      "0"
+     ],
+     [
+      "Estática",
+      "1"
+     ],
+     [
+      "OSPF",
+      "110"
+     ],
+     [
+      "RIP",
+      "120"
+     ],
+     [
+      "EIGRP externo",
+      "170"
+     ],
+     [
+      "iBGP",
+      "200"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u02": {
+  "alt": "Passos da decisão de encaminhamento, do IP de destino à interface de saída",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Lê o IP de destino"
+   },
+   {
+    "i": "table",
+    "t": "Rotas que contêm o destino"
+   },
+   {
+    "i": "tag",
+    "t": "Escolhe o prefixo mais longo",
+    "hl": true
+   },
+   {
+    "i": "network",
+    "t": "Resolve o próximo salto (ARP)"
+   },
+   {
+    "i": "router",
+    "t": "Sai pela interface"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Destino",
+     "Escolha"
+    ],
+    "r": [
+     [
+      "172.16.4.9",
+      "172.16.4.0/24"
+     ],
+     [
+      "172.16.9.9",
+      "172.16.0.0/16"
+     ],
+     [
+      "8.8.8.8",
+      "0.0.0.0/0"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u03": {
+  "alt": "Rota de rede, rota padrão e rota estática flutuante com AD 250",
+  "strip": [
+   {
+    "i": "router",
+    "t": "Rota estática: destino e máscara"
+   },
+   {
+    "i": "globe",
+    "t": "Padrão: 0.0.0.0 0.0.0.0"
+   },
+   {
+    "i": "swap",
+    "t": "Flutuante: AD maior",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Entra se a principal some"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "AD"
+    ],
+    "r": [
+     [
+      "Rota de rede",
+      "1"
+     ],
+     [
+      "Rota padrão",
+      "1"
+     ],
+     [
+      "Flutuante (backup)",
+      "250"
+     ],
+     [
+      "AD 255",
+      "Nunca instalada"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u04": {
+  "alt": "Rota estática IPv6: habilitar roteamento, configurar rota e verificar",
+  "strip": [
+   {
+    "i": "gear",
+    "t": "ipv6 unicast-routing"
+   },
+   {
+    "i": "code",
+    "t": "ipv6 route prefixo próximo-salto",
+    "hl": true
+   },
+   {
+    "i": "terminal",
+    "t": "show ipv6 route static"
+   },
+   {
+    "i": "check",
+    "t": "ping ao destino"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Prefixo",
+     "Tipo de rota"
+    ],
+    "r": [
+     [
+      "2001::/126",
+      "Rota de rede"
+     ],
+     [
+      "2020::1/128",
+      "Rota de host"
+     ],
+     [
+      "IPv4: /32",
+      "Rota de host"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u05": {
+  "alt": "Configuração do OSPFv2 em área única: network, passive-interface e verificação",
+  "strip": [
+   {
+    "i": "router",
+    "t": "router ospf 1"
+   },
+   {
+    "i": "network",
+    "t": "network e área 0",
+    "hl": true
+   },
+   {
+    "i": "lock",
+    "t": "passive-interface na LAN"
+   },
+   {
+    "i": "check",
+    "t": "show ip ospf neighbor"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "router ospf 1",
+    "network 10.0.12.0 0.0.0.255 area 0",
+    "network 192.168.10.0 0.0.0.255 area 0",
+    "passive-interface gigabitEthernet 0/1",
+    {
+     "t": "show ip ospf neighbor",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m3u06": {
+  "alt": "Router ID e tipos de rede: DR e BDR só em broadcast e NBMA",
+  "strip": [
+   {
+    "i": "key",
+    "t": "Router ID: manual ou maior IP"
+   },
+   {
+    "i": "network",
+    "t": "Tipo de rede define a eleição",
+    "hl": true
+   },
+   {
+    "i": "people",
+    "t": "DR e BDR: broadcast e NBMA"
+   },
+   {
+    "i": "swap",
+    "t": "Ponto a ponto: sem DR"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo de rede",
+     "DR e BDR?"
+    ],
+    "r": [
+     [
+      "Broadcast",
+      "Sim, eleitos"
+     ],
+     [
+      "NBMA",
+      "Sim, eleitos"
+     ],
+     [
+      "Ponto a ponto",
+      "Não"
+     ],
+     [
+      "Ponto a multiponto",
+      "Não"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m3u07": {
+  "alt": "Estados de vizinhança OSPF até Full e papel do DR e BDR em redes broadcast",
+  "strip": [
+   {
+    "i": "clock",
+    "t": "Down, Init, 2-Way"
+   },
+   {
+    "i": "people",
+    "t": "Eleição do DR e BDR no 2-Way",
+    "hl": true
+   },
+   {
+    "i": "swap",
+    "t": "Exstart, Exchange, Loading"
+   },
+   {
+    "i": "check",
+    "t": "Full com DR e BDR"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Down",
+    "Init",
+    "2-Way",
+    "Exstart",
+    "Exchange",
+    "Loading",
+    {
+     "t": "Full",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m3u08": {
+  "alt": "OSPFv3 é habilitado na interface, diferente do comando network do OSPFv2",
+  "strip": [
+   {
+    "i": "router",
+    "t": "ipv6 unicast-routing"
+   },
+   {
+    "i": "gear",
+    "t": "router ospfv3 1 e router-id"
+   },
+   {
+    "i": "network",
+    "t": "Na interface: ospfv3 1 area 0 ipv6",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Aspecto",
+     "OSPFv2",
+     "OSPFv3"
+    ],
+    "r": [
+     [
+      "Habilitação",
+      "Comando network",
+      "Na interface"
+     ],
+     [
+      "Prefixos",
+      "Por sub-rede",
+      "Por interface"
+     ],
+     [
+      "Instâncias por enlace",
+      "Uma",
+      "Várias"
+     ],
+     [
+      "Autenticação",
+      "No cabeçalho",
+      "IPsec AH ou ESP"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m3u09": {
+  "alt": "HSRP: IP virtual compartilhado entre roteador active e standby",
+  "strip": [
+   {
+    "i": "people",
+    "t": "Hosts usam o IP virtual"
+   },
+   {
+    "i": "router",
+    "t": "R1 active (105)",
+    "hl": true
+   },
+   {
+    "i": "router",
+    "t": "R2 standby (100)"
+   },
+   {
+    "i": "swap",
+    "t": "Falha: R2 assume"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "R1 active (105), R2 standby (100)",
+    "Uplink do R1 cai",
+    "track reduz a prioridade em 10 (95)",
+    {
+     "t": "R2 (100) assume como active",
+     "hl": true
+    },
+    "PCs mantêm 172.16.6.100"
+   ]
+  }
+ },
+ "m3u10": {
+  "alt": "VRRP: roteador master e backup compartilham o IP virtual dos hosts",
+  "strip": [
+   {
+    "i": "router",
+    "t": "Master encaminha"
+   },
+   {
+    "i": "shield",
+    "t": "Backup assume se falhar",
+    "hl": true
+   },
+   {
+    "i": "mail",
+    "t": "Anúncios em 224.0.0.18"
+   },
+   {
+    "i": "terminal",
+    "t": "show vrrp brief"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Item",
+     "HSRP",
+     "VRRP"
+    ],
+    "r": [
+     [
+      "Papéis",
+      "Active e standby",
+      "Master e backup"
+     ],
+     [
+      "Prioridade padrão",
+      "100",
+      "100 (dono: 255)"
+     ],
+     [
+      "Preempt",
+      "standby preempt",
+      "Habilitado por padrão"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m4u01": {
+  "alt": "Tipos de senha em dispositivos Cisco: texto puro, fracos e seguros",
+  "strip": [
+   {
+    "i": "cross",
+    "t": "0 e 7: tratar como texto puro"
+   },
+   {
+    "i": "scale",
+    "t": "5: MD5, fraco"
+   },
+   {
+    "i": "lock",
+    "t": "8 e 9: hash irreversível",
+    "hl": true
+   },
+   {
+    "i": "key",
+    "t": "secret no usuário local"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Avaliação da Cisco"
+    ],
+    "r": [
+     [
+      "0",
+      "Texto puro, inseguro"
+     ],
+     [
+      "5",
+      "MD5, fraco"
+     ],
+     [
+      "6",
+      "AES-128 reversível, seguro"
+     ],
+     [
+      "7",
+      "Vigenère, como texto puro"
+     ],
+     [
+      "8",
+      "PBKDF2-SHA-256, seguro"
+     ],
+     [
+      "9",
+      "scrypt, seguro"
+     ]
+    ],
+    "hl": [
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u02": {
+  "alt": "Passos para habilitar SSH em um roteador ou switch Cisco",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "hostname e domínio"
+   },
+   {
+    "i": "key",
+    "t": "Chave RSA 2048+",
+    "hl": true
+   },
+   {
+    "i": "user",
+    "t": "Usuário com secret"
+   },
+   {
+    "i": "terminal",
+    "t": "vty: login local e SSH"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "hostname R2",
+    "ip domain name rtp.cisco.com",
+    "ip ssh version 2",
+    "crypto key generate rsa ... modulus 4096",
+    "line vty 0 4: login local",
+    {
+     "t": "transport input ssh",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m4u03": {
+  "alt": "AAA, TACACS+ e os três papéis do 802.1X",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Suplicante: pede acesso"
+   },
+   {
+    "i": "switch",
+    "t": "Autenticador: controla a porta",
+    "hl": true
+   },
+   {
+    "i": "server",
+    "t": "Servidor RADIUS decide"
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "AAA",
+     "rows": [
+      "Autenticação",
+      "Autorização",
+      "Contabilização"
+     ],
+     "hl": [
+      0
+     ]
+    },
+    {
+     "t": "802.1X",
+     "rows": [
+      "Suplicante: estação",
+      "Autenticador: switch",
+      "Servidor: RADIUS"
+     ],
+     "hl": [
+      1
+     ]
+    },
+    {
+     "t": "TACACS+",
+     "rows": [
+      "TCP porta 49",
+      "Separa as funções",
+      "Autorização por comando"
+     ]
+    }
+   ]
+  }
+ },
+ "m4u04": {
+  "alt": "SCP e SFTP: cópia segura de arquivos sobre SSH em vez de TFTP",
+  "strip": [
+   {
+    "i": "lock",
+    "t": "SCP e SFTP usam SSH",
+    "hl": true
+   },
+   {
+    "i": "key",
+    "t": "SCP: AAA exec e chaves RSA"
+   },
+   {
+    "i": "cable",
+    "t": "ip scp server enable"
+   },
+   {
+    "i": "folder",
+    "t": "copy com URL sftp ou scp"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Protocolo",
+     "Base"
+    ],
+    "r": [
+     [
+      "TFTP",
+      "UDP 69, sem autenticação"
+     ],
+     [
+      "FTP",
+      "TCP, USER e PASS"
+     ],
+     [
+      "SCP",
+      "SSH, exige AAA exec"
+     ],
+     [
+      "SFTP",
+      "SSHv2, servidor não suportado no 9300"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u05": {
+  "alt": "TFTP sem autenticação sobre UDP comparado ao FTP com controle e dados",
+  "strip": [
+   {
+    "i": "disk",
+    "t": "TFTP: UDP porta 69",
+    "hl": true
+   },
+   {
+    "i": "cross",
+    "t": "Sem autenticação"
+   },
+   {
+    "i": "folder",
+    "t": "FTP: TCP, controle e dados"
+   },
+   {
+    "i": "key",
+    "t": "Login com USER e PASS"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Característica",
+     "TFTP",
+     "FTP"
+    ],
+    "r": [
+     [
+      "Transporte",
+      "UDP (porta 69)",
+      "TCP"
+     ],
+     [
+      "Autenticação",
+      "Nenhuma",
+      "USER e PASS"
+     ],
+     [
+      "Conexões",
+      "Uma, ACK por bloco",
+      "Controle e dados"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u06": {
+  "alt": "NAT estático, dinâmico e PAT: de endereço interno a endereço global",
+  "strip": [
+   {
+    "i": "laptop",
+    "t": "Inside local: host interno"
+   },
+   {
+    "i": "swap",
+    "t": "NAT ou PAT traduz",
+    "hl": true
+   },
+   {
+    "i": "globe",
+    "t": "Inside global: visto fora"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Funcionamento"
+    ],
+    "r": [
+     [
+      "NAT estático",
+      "1 para 1"
+     ],
+     [
+      "NAT dinâmico",
+      "Local para pool global"
+     ],
+     [
+      "PAT (overload)",
+      "Muitos para um, por portas"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u07": {
+  "alt": "DNS: árvore de nomes, servidores autoritativos, resolvers e tipos de registro",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Cliente pergunta ao resolver"
+   },
+   {
+    "i": "globe",
+    "t": "Resolver consulta a hierarquia",
+    "hl": true
+   },
+   {
+    "i": "server",
+    "t": "Servidor autoritativo responde"
+   },
+   {
+    "i": "clock",
+    "t": "Cache pelo TTL"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Registro",
+     "Conteúdo"
+    ],
+    "r": [
+     [
+      "A",
+      "Endereço IPv4"
+     ],
+     [
+      "NS",
+      "Servidor autoritativo da zona"
+     ],
+     [
+      "CNAME",
+      "Alias para nome canônico"
+     ],
+     [
+      "MX",
+      "Servidor de e-mail"
+     ],
+     [
+      "PTR",
+      "Consulta reversa"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m4u08": {
+  "alt": "Do sintoma ao registro DNS e ao teste com nslookup e cache do cliente",
+  "strip": [
+   {
+    "i": "cross",
+    "t": "Sintoma: nome não resolve"
+   },
+   {
+    "i": "terminal",
+    "t": "nslookup consulta o servidor",
+    "hl": true
+   },
+   {
+    "i": "clock",
+    "t": "displaydns mostra o cache"
+   },
+   {
+    "i": "check",
+    "t": "flushdns limpa o cache"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Registro",
+     "Sintoma quando errado"
+    ],
+    "r": [
+     [
+      "A",
+      "Host não abre pelo nome"
+     ],
+     [
+      "AAAA",
+      "Falha apenas por IPv6"
+     ],
+     [
+      "MX",
+      "E-mail não chega"
+     ],
+     [
+      "NS",
+      "Zona não é encontrada"
+     ],
+     [
+      "PTR",
+      "Logs sem nome"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u09": {
+  "alt": "VPN de acesso remoto e site a site, com IPsec AH, ESP e modos de operação",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Acesso remoto: usuário e LAN"
+   },
+   {
+    "i": "network",
+    "t": "Site a site: LAN e LAN"
+   },
+   {
+    "i": "lock",
+    "t": "IPsec: AH ou ESP",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Item",
+     "Característica"
+    ],
+    "r": [
+     [
+      "AH",
+      "Integridade e origem"
+     ],
+     [
+      "ESP",
+      "Também confidencialidade"
+     ],
+     [
+      "Modo transporte",
+      "Host a host"
+     ],
+     [
+      "Modo túnel",
+      "Entre gateways"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u10": {
+  "alt": "ACL: processamento de cima para baixo e deny implícito no final",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Lê as entradas de cima"
+   },
+   {
+    "i": "check",
+    "t": "Primeira correspondência vence",
+    "hl": true
+   },
+   {
+    "i": "cross",
+    "t": "deny ip any any implícito"
+   },
+   {
+    "i": "network",
+    "t": "Aplicada com ip access-group"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Critério"
+    ],
+    "r": [
+     [
+      "Padrão (1-99)",
+      "Só origem"
+     ],
+     [
+      "Estendida (100-199)",
+      "Origem, destino, protocolo e portas"
+     ],
+     [
+      "Nomeada",
+      "Padrão ou estendida"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u11": {
+  "alt": "Port security, DHCP snooping e DAI contra dispositivos, servidores DHCP e ARP falsos",
+  "strip": [
+   {
+    "i": "lock",
+    "t": "Port security: limita MACs"
+   },
+   {
+    "i": "shield",
+    "t": "DHCP snooping: porta confiável",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "DAI valida o ARP"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Recurso",
+     "Ataque mitigado"
+    ],
+    "r": [
+     [
+      "Port security",
+      "Dispositivo não autorizado"
+     ],
+     [
+      "DHCP snooping",
+      "Servidor DHCP falso"
+     ],
+     [
+      "DAI",
+      "ARP falsificado"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u12": {
+  "alt": "Storm control limita inundações de tráfego e RA guard bloqueia RAs falsos",
+  "strip": [
+   {
+    "i": "chart",
+    "t": "Storm control: limiar"
+   },
+   {
+    "i": "cross",
+    "t": "Bloqueia ao atingir o limite",
+    "hl": true
+   },
+   {
+    "i": "shield",
+    "t": "RA guard: host bloqueia RA"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Recurso",
+     "Protege contra"
+    ],
+    "r": [
+     [
+      "Storm control",
+      "Inundação de broadcast, multicast ou unicast"
+     ],
+     [
+      "RA guard",
+      "RA e redirect IPv6 falsos"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u01": {
+  "alt": "Ciclo da IA agêntica com supervisão humana, diferente de assistentes e scripts",
+  "strip": [
+   {
+    "i": "monitor",
+    "t": "Sense"
+   },
+   {
+    "i": "bulb",
+    "t": "Diagnose"
+   },
+   {
+    "i": "gear",
+    "t": "Remediate",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Validate"
+   },
+   {
+    "i": "cloud",
+    "t": "Deploy"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Abordagem",
+     "Característica"
+    ],
+    "r": [
+     [
+      "AIOps tradicional",
+      "Alertas e recomendações"
+     ],
+     [
+      "IA generativa",
+      "Explica e responde, turno único"
+     ],
+     [
+      "Automação tradicional",
+      "Regras se/então"
+     ],
+     [
+      "Agentes",
+      "Decidem e agem, com supervisão"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u02": {
+  "alt": "Elementos de um prompt para operações de rede, com dados sensíveis removidos",
+  "strip": [
+   {
+    "i": "lock",
+    "t": "Remover dados sensíveis"
+   },
+   {
+    "i": "pencil",
+    "t": "Contexto, instruções e formato",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Validar antes de aplicar"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Elemento",
+     "Como aplicar"
+    ],
+    "r": [
+     [
+      "Contexto",
+      "Topologia, escopo, histórico"
+     ],
+     [
+      "Instruções",
+      "Tarefa específica e passos"
+     ],
+     [
+      "Formato de saída",
+      "Lista ou trecho de playbook"
+     ],
+     [
+      "Classificação dos dados",
+      "Excluir informação sensível"
+     ],
+     [
+      "Persona",
+      "Definir o papel da IA"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u03": {
+  "alt": "Recursos de IA do Cisco Meraki e Catalyst Center: recomendam, não alteram a rede",
+  "strip": [
+   {
+    "i": "speech",
+    "t": "Assistentes respondem"
+   },
+   {
+    "i": "chart",
+    "t": "Resumo e detecção de anomalias"
+   },
+   {
+    "i": "wifi",
+    "t": "AI-RRM ajusta o Wi-Fi"
+   },
+   {
+    "i": "user",
+    "t": "Humano decide e aplica",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Tipo",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "Generativa (assistentes)",
+      "Perguntas sobre inventário e documentação"
+     ],
+     [
+      "Análise/ML",
+      "Detecção de comportamento incomum"
+     ],
+     [
+      "Otimização",
+      "AI-RRM ajustando canais e potência"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m5u04": {
+  "alt": "Automação substitui a configuração manual por modelos e políticas em escala",
+  "strip": [
+   {
+    "i": "terminal",
+    "t": "CLI dispositivo a dispositivo"
+   },
+   {
+    "i": "swap",
+    "t": "Automação",
+    "hl": true
+   },
+   {
+    "i": "cloud",
+    "t": "Modelo em escala"
+   },
+   {
+    "i": "check",
+    "t": "Conformidade verificada"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Aspecto",
+     "Manual",
+     "Com automação"
+    ],
+    "r": [
+     [
+      "Configuração",
+      "CLI, um a um",
+      "Modelos e políticas"
+     ],
+     [
+      "Consistência",
+      "Depende do operador",
+      "Mesmo resultado em todos"
+     ],
+     [
+      "Conformidade",
+      "Auditoria manual",
+      "Verificação automatizada"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m5u05": {
+  "alt": "SDN centraliza o plano de controle no controlador, com APIs northbound e southbound",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Aplicações e políticas"
+   },
+   {
+    "i": "gear",
+    "t": "Controlador central",
+    "hl": true
+   },
+   {
+    "i": "switch",
+    "t": "Switches, APs e roteadores"
+   }
+  ],
+  "extra": {
+   "layers": [
+    {
+     "t": "Aplicações",
+     "rows": [
+      "Políticas e aplicações"
+     ]
+    },
+    {
+     "t": "Controlador",
+     "rows": [
+      "Gerenciamento e controle",
+      "Automação e políticas"
+     ],
+     "hl": [
+      0
+     ]
+    },
+    {
+     "t": "Dispositivos",
+     "rows": [
+      "Switches e APs",
+      "Roteadores e firewalls"
+     ]
+    }
+   ]
+  }
+ },
+ "m5u06": {
+  "alt": "Gerenciamento em nuvem: plano de gerência fora da banda e tráfego direto ao destino",
+  "strip": [
+   {
+    "i": "cloud",
+    "t": "Painel na nuvem gerencia",
+    "hl": true
+   },
+   {
+    "i": "switch",
+    "t": "Dispositivo recebe a configuração"
+   },
+   {
+    "i": "globe",
+    "t": "Tráfego não passa pela nuvem"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Abordagem",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "Baseada em dispositivo",
+      "IOS XE"
+     ],
+     [
+      "Baseada em controlador",
+      "Catalyst Center"
+     ],
+     [
+      "Baseada em nuvem",
+      "Meraki"
+     ],
+     [
+      "Baseada em automação",
+      "Ansible"
+     ],
+     [
+      "Infraestrutura como código",
+      "Network as Code"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u07": {
+  "alt": "Network as Code: YAML no Git, pipeline CI e CD aplicam a mudança aprovada",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Estado desejado em YAML"
+   },
+   {
+    "i": "branch",
+    "t": "Revisão no Git",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "CI valida"
+   },
+   {
+    "i": "cloud",
+    "t": "CD aplica"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Altera o YAML em uma branch",
+    "Abre a revisão (merge request)",
+    "CI valida sintaxe e regras",
+    {
+     "t": "CD aplica após aprovação",
+     "hl": true
+    },
+    "Verifica a saúde pós-mudança"
+   ]
+  }
+ },
+ "m5u08": {
+  "alt": "SNMP: gerente consulta o agente, que mantém a MIB e envia traps e informs",
+  "strip": [
+   {
+    "i": "monitor",
+    "t": "Gerente envia GetRequest"
+   },
+   {
+    "i": "server",
+    "t": "Agente responde (MIB)",
+    "hl": true
+   },
+   {
+    "i": "mail",
+    "t": "Trap ou Inform"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Item",
+     "Característica"
+    ],
+    "r": [
+     [
+      "SNMPv2c",
+      "Só nome da comunidade"
+     ],
+     [
+      "SNMPv3 noAuthNoPriv",
+      "Sem autenticação"
+     ],
+     [
+      "SNMPv3 authPriv",
+      "Autenticação e privacidade"
+     ],
+     [
+      "Trap",
+      "Sem confirmação"
+     ],
+     [
+      "Inform",
+      "Confirmado por Response"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u09": {
+  "alt": "Ansible sem agente via SSH comparado ao Puppet com agente",
+  "strip": [
+   {
+    "i": "terminal",
+    "t": "Ansible: SSH, sem agente",
+    "hl": true
+   },
+   {
+    "i": "doc",
+    "t": "Playbook YAML idempotente"
+   },
+   {
+    "i": "server",
+    "t": "Puppet: servidor e agente"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Característica",
+     "Ansible",
+     "Puppet"
+    ],
+    "r": [
+     [
+      "Agente nos dispositivos",
+      "Não",
+      "Normalmente sim"
+     ],
+     [
+      "Linguagem",
+      "YAML (playbooks)",
+      "DSL própria"
+     ],
+     [
+      "Transporte",
+      "SSH",
+      "Agente e servidor primário"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u10": {
+  "alt": "Severidades do syslog de 0 a 7 e filtro logging trap que envia o nível e os mais graves",
+  "strip": [
+   {
+    "i": "gear",
+    "t": "Mensagem tem severidade 0 a 7"
+   },
+   {
+    "i": "scale",
+    "t": "logging trap define o limite",
+    "hl": true
+   },
+   {
+    "i": "server",
+    "t": "Servidor syslog recebe"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Nível",
+     "Palavra-chave"
+    ],
+    "r": [
+     [
+      "0",
+      "emergencies"
+     ],
+     [
+      "3",
+      "errors"
+     ],
+     [
+      "4",
+      "warnings"
+     ],
+     [
+      "5",
+      "notifications"
+     ],
+     [
+      "6",
+      "informational"
+     ],
+     [
+      "7",
+      "debugging"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ }
+}
