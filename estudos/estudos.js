@@ -265,7 +265,7 @@
       var list = all.filter(function (d) { return enrolled(d.id); });
       nav([]);
       var gr = window.Sync && window.Sync.greeting ? window.Sync.greeting() : '';
-      var html = '<h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Admin && window.Admin.isAdmin() ? '<p class="admin-short"><a class="btn pri" href="#/admin">Abrir painel de administração</a></p>' : '') + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Meus cursos</h2>' + (list.length ? '<div class="grid">' : '');
+      var html = '<img class="banner" src="img/capas/banner-plataforma.svg?v=' + VER + '" alt="" width="1600" height="360" onerror="this.remove()"><h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Admin && window.Admin.isAdmin() ? '<p class="admin-short"><a class="btn pri" href="#/admin">Abrir painel de administração</a></p>' : '') + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Meus cursos</h2>' + (list.length ? '<div class="grid">' : '');
       list.forEach(function (d) { html += cardMine(d); });
       html += list.length ? '</div>' : '<p class="empty">Você ainda não está inscrito em nenhum curso. Escolha um da lista abaixo para começar.</p>';
       html += catalogHtml(all, true);
