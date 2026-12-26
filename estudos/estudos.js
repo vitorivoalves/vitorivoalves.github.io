@@ -10,20 +10,20 @@
     { id: 'az900', file: 'data/az900.json', g: 'Certificações de TI', dh: true },
     { id: 'az104', file: 'data/az104.json', g: 'Certificações de TI', dh: true },
     { id: 'ingles', file: 'data/ingles.json', g: 'Idiomas', dh: true },
-    { id: 'seguranca-digital', nm: 'Segurança digital', file: 'data/seguranca-digital.json', g: 'Segurança e cidadania digital', cv: 'livre1' },
-    { id: 'lgpd-cidadao', nm: 'LGPD', file: 'data/lgpd-cidadao.json', g: 'Segurança e cidadania digital', cv: 'livre2' },
-    { id: 'educacao-financeira', nm: 'Educação financeira', file: 'data/educacao-financeira.json', g: 'Finanças e negócios', cv: 'livre3' },
-    { id: 'empreendedorismo-mei', nm: 'Empreendedorismo e MEI', file: 'data/empreendedorismo-mei.json', g: 'Finanças e negócios', cv: 'livre4' },
-    { id: 'python-intro', nm: 'Python', file: 'data/python-intro.json', g: 'Programação e dados', cv: 'livre2' }
+    { id: 'seguranca-digital', nm: 'Segurança digital', file: 'data/seguranca-digital.json', g: 'Segurança e cidadania digital', cv: 'livre5' },
+    { id: 'lgpd-cidadao', nm: 'LGPD', file: 'data/lgpd-cidadao.json', g: 'Segurança e cidadania digital', cv: 'livre6' },
+    { id: 'educacao-financeira', nm: 'Educação financeira', file: 'data/educacao-financeira.json', g: 'Finanças e negócios', cv: 'livre7' },
+    { id: 'empreendedorismo-mei', nm: 'Empreendedorismo e MEI', file: 'data/empreendedorismo-mei.json', g: 'Finanças e negócios', cv: 'livre9' },
+    { id: 'python-intro', nm: 'Python', file: 'data/python-intro.json', g: 'Programação e dados', cv: 'livre8' }
   ];
   function baseOf(id) { return BASE.filter(function (b) { return b.id === id; })[0]; }
   function catOf(id) { var c = CAT[id], b = baseOf(id); return (c && c.g) || (b && b.g) || 'Outros cursos'; }
   function isHidden(id) { var t = ALL.filter(function (x) { return x.id === id; })[0]; return !!(t && t.h); }
   function canSeeHidden() { return !!(window.Admin && window.Admin.can && window.Admin.can('courses')); }
-  function categories() { var seen = {}, out = []; ALL.forEach(function (t) { var g = catOf(t.id); if (!seen[g]) { seen[g] = 1; out.push(g); } }); return out; }
+  function categories(vis) { var seen = {}, out = []; (vis ? TRACKS : ALL).forEach(function (t) { var g = catOf(t.id); if (!seen[g]) { seen[g] = 1; out.push(g); } }); return out; }
   /* TRACKS = cursos listados; ALL = todos (inclui ocultos e rascunhos); CAT = ajustes do catálogo (Firestore) */
   var TRACKS = BASE.slice(), ALL = BASE.slice(), CAT = {};
-  var COVERS = ['trt23', 'ccna', 'az900', 'az104', 'ingles', 'livre1', 'livre2', 'livre3', 'livre4'];
+  var COVERS = ['trt23', 'ccna', 'az900', 'az104', 'ingles', 'livre1', 'livre2', 'livre3', 'livre4', 'livre5', 'livre6', 'livre7', 'livre8', 'livre9'];
   function over(d) { d.cat = catOf(d.id); var c = CAT[d.id]; if (!c) return d; if (!d.o0) d.o0 = { title: d.title, subtitle: d.subtitle, kind: d.kind, short: d.short }; d.title = c.t || d.o0.title; d.subtitle = c.s != null && c.s !== '' ? c.s : d.o0.subtitle; d.kind = c.k || d.o0.kind; d.short = c.a || d.o0.short; return d; }
   function applyCatalog(docs) {
     CAT = {}; (docs || []).forEach(function (c) { CAT[c.id] = c; });
@@ -42,7 +42,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261226c';
+  var KEY = 'estudos:v1', VER = '20261226e';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -176,7 +176,7 @@
     nav(h); curTrack = null; curH = h;
     if (!h.length) return viewHome();
     if (h[0] === 'relatorio') return viewGlobalReport();
-    if (h[0] === 'cursos') return viewCatalog();
+    if (h[0] === 'cursos') return viewCatalog(h[1] || '');
     if (h[0] === 'admin') { if (window.Admin && window.Admin.isAdmin()) return window.Admin.view(h, setApp); return viewHome(); }
     if (h[0] === 'conta') { if (window.Sync && window.Sync.user && window.Sync.viewAccount) return window.Sync.viewAccount(setApp); return viewHome(); }
     if (window.Extras && h[0] !== 't' && window.Extras.route(h)) return;
@@ -255,9 +255,43 @@
       return '<section class="cat-group" aria-label="' + esc(x.g) + '"><h3 class="cat-h">' + esc(x.g) + '</h3><div class="grid">' + x.l.map(cardOpen).join('') + '</div></section>';
     }).join('');
   }
-  function viewCatalog() {
+  function slug(g) { return String(g).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function cardCat(d) {
+    var s = trackSummary(d), mins = d.modules.reduce(function (a, mod) { return a + chapMinutes(mod); }, 0), on = enrolled(d.id);
+    return '<div class="card"><img class="cover" src="' + coverUrl(d.id) + '" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(kindName(d.kind)) + '</span>' + (isHidden(d.id) ? ' <span class="tag" title="Visível só para quem gerencia cursos">Oculto</span>' : '') + (on ? ' <span class="tag">Inscrito</span>' : '') + '<h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
+      '<p class="muted sm">' + esc(d.subtitle || '') + '</p><p class="sm muted" style="margin:.2rem 0 .7rem">' + d.modules.length + ' capítulos · ' + s.units + ' lições' + (mins ? ' · cerca de ' + fmtMin(mins) : '') + '</p>' +
+      '<div class="row">' + (on ? '<a class="btn pri" href="#/t/' + d.id + '">Abrir curso</a>' : '<button type="button" class="pri" data-enr="' + esc(d.id) + '">Inscrever-se</button><a class="btn" href="#/t/' + d.id + '">Ver detalhes</a>') + '</div></div>';
+  }
+  /* catálogo: categorias, busca e filtro por tipo; a home mostra só um atalho */
+  function viewCatalog(sel) {
     loadAll().then(function (list) {
-      nav(['cursos']); setApp('<h1>Catálogo de cursos</h1><p class="muted">Inscreva-se nos cursos que quiser estudar. Eles passam a aparecer em Meus cursos, com progresso, relatório e simulados. Você pode cancelar a inscrição quando quiser sem perder o progresso.</p>' + catalogHtml(list, false) + '<p><a href="#/">Voltar para Meus cursos</a></p>');
+      nav(['cursos']);
+      var cats = []; list.forEach(function (d) { var g = d.cat || catOf(d.id); if (cats.indexOf(g) < 0) cats.push(g); });
+      var cur = ''; cats.forEach(function (g) { if (slug(g) === sel) cur = g; });
+      var kinds = []; list.forEach(function (d) { if (kinds.indexOf(d.kind) < 0) kinds.push(d.kind); });
+      var html = '<div class="crumbs"><a href="#/">Estudos</a> / Catálogo' + (cur ? ' / ' + esc(cur) : '') + '</div><h1>' + (cur ? esc(cur) : 'Catálogo de cursos') + '</h1>' +
+        '<p class="muted">Escolha uma categoria, busque pelo nome ou filtre por tipo. Inscreva-se para o curso passar a aparecer em Meus cursos, com progresso, relatório e simulados. Você pode cancelar a inscrição sem perder o progresso.</p>' +
+        '<nav class="chips" aria-label="Categorias"><a class="chip' + (cur ? '' : ' on') + '" href="#/cursos"' + (cur ? '' : ' aria-current="page"') + '>Todas</a>' + cats.map(function (g) { var on = g === cur; return '<a class="chip' + (on ? ' on' : '') + '" href="#/cursos/' + slug(g) + '"' + (on ? ' aria-current="page"' : '') + '>' + esc(g) + '</a>'; }).join('') + '</nav>' +
+        '<div class="row cat-filters"><div class="field"><label for="cq">Buscar</label><input id="cq" type="search" autocomplete="off" placeholder="Nome ou assunto do curso"></div><div class="field"><label for="ck">Tipo</label><select id="ck"><option value="">Todos</option>' + kinds.map(function (k) { return '<option value="' + esc(k) + '">' + esc(kindName(k)) + '</option>'; }).join('') + '</select></div></div>' +
+        '<p id="cn" class="sm muted" role="status" aria-live="polite"></p><div id="cl"></div><p><a href="#/">Voltar para Meus cursos</a></p>';
+      setApp(html);
+      var q = document.getElementById('cq'), k = document.getElementById('ck'), box = document.getElementById('cl'), cnt = document.getElementById('cn');
+      function paint() {
+        var t = q.value.trim().toLowerCase(), kd = k.value;
+        var f = list.filter(function (d) {
+          if (cur && (d.cat || catOf(d.id)) !== cur) return false;
+          if (kd && d.kind !== kd) return false;
+          return !t || (d.title + ' ' + (d.subtitle || '') + ' ' + (d.cat || '')).toLowerCase().indexOf(t) >= 0;
+        });
+        cnt.textContent = f.length + (f.length === 1 ? ' curso encontrado.' : ' cursos encontrados.');
+        if (!f.length) { box.innerHTML = '<p class="empty">Nenhum curso encontrado com esses filtros.</p>'; return; }
+        if (cur || t || kd) { box.innerHTML = '<div class="grid">' + f.map(cardCat).join('') + '</div>'; return; }
+        box.innerHTML = cats.map(function (g) {
+          var l = f.filter(function (d) { return (d.cat || catOf(d.id)) === g; }); if (!l.length) return '';
+          return '<section class="cat-group" aria-label="' + esc(g) + '"><div class="row spread"><h2 class="cat-h">' + esc(g) + '</h2><a href="#/cursos/' + slug(g) + '">Ver todos (' + l.length + ')</a></div><div class="rail" tabindex="0" role="group" aria-label="Cursos de ' + esc(g) + '">' + l.map(cardCat).join('') + '</div></section>';
+        }).join('');
+      }
+      q.addEventListener('input', paint); k.addEventListener('change', paint); paint();
     });
   }
   function viewHome() {
@@ -265,10 +299,11 @@
       var list = all.filter(function (d) { return enrolled(d.id); });
       nav([]);
       var gr = window.Sync && window.Sync.greeting ? window.Sync.greeting() : '';
-      var html = '<h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Admin && window.Admin.isAdmin() ? '<p class="admin-short"><a class="btn pri" href="#/admin">Abrir painel de administração</a></p>' : '') + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Meus cursos</h2>' + (list.length ? '<div class="grid">' : '');
+      var html = '<img class="banner" src="img/capas/banner-plataforma.svg?v=' + VER + '" alt="" width="1600" height="360" onerror="this.remove()"><h1>' + (gr ? 'Olá, ' + esc(gr) : 'Estudos') + '</h1><p class="muted">Trilhas com lições curtas, verificação de conhecimento, simulados e um relatório que mostra o que está forte e o que precisa de reforço.</p>' + (window.Admin && window.Admin.isAdmin() ? '<p class="admin-short"><a class="btn pri" href="#/admin">Abrir painel de administração</a></p>' : '') + (window.Extras ? window.Extras.homeBlock() : '') + '<h2>Meus cursos</h2>' + (list.length ? '<div class="grid">' : '');
       list.forEach(function (d) { html += cardMine(d); });
-      html += list.length ? '</div>' : '<p class="empty">Você ainda não está inscrito em nenhum curso. Escolha um da lista abaixo para começar.</p>';
-      html += catalogHtml(all, true);
+      html += list.length ? '</div>' : '<p class="empty">Você ainda não está inscrito em nenhum curso. Abra o catálogo abaixo para começar.</p>';
+      var cats = categories(true), nOpen = all.filter(function (d) { return !enrolled(d.id); }).length;
+      html += '<h2 id="catalogo">Explorar cursos</h2><p class="muted">' + (nOpen ? nOpen + (nOpen === 1 ? ' curso disponível' : ' cursos disponíveis') + ' para se inscrever, em ' + cats.length + (cats.length === 1 ? ' categoria.' : ' categorias.') : 'Você já está inscrito em todos os cursos disponíveis.') + '</p><nav class="chips" aria-label="Categorias de cursos">' + cats.map(function (g) { return '<a class="chip" href="#/cursos/' + slug(g) + '">' + esc(g) + '</a>'; }).join('') + '</nav><p><a class="btn pri" href="#/cursos">Abrir o catálogo</a></p>';
       var weak = [];
       list.forEach(function (d) { modStats(d).forEach(function (s) { if (s.cls === 'bad' || s.cls === 'warn') weak.push({ d: d, s: s }); }); });
       weak.sort(function (a, b) { return a.s.acc - b.s.acc; });
@@ -326,7 +361,7 @@
     return h;
   }
   function nextUnit(d) { var t = ts(d.id); return meta[d.id].order.filter(function (u) { return !t.done[u]; })[0] || null; }
-  function chapMinutes(mod) { return mod.units.reduce(function (a, u) { return a + (u.minutes || 0); }, 0); }
+  function chapMinutes(mod) { return mod.units.reduce(function (a, u) { return a + (parseInt(u.minutes, 10) || 0); }, 0); }
   function fmtMin(n) { return n >= 60 ? Math.floor(n / 60) + ' h ' + (n % 60 ? (n % 60) + ' min' : '') : n + ' min'; }
 
   /* ---------- introdução ---------- */

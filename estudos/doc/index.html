@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="../estudos.css?v=20261226c">
+<link rel="stylesheet" href="../estudos.css?v=20261226e">
 <style>
 .doc{max-width:60rem;overflow-wrap:anywhere}
 .doc h2{margin-top:2.2rem}
@@ -123,6 +123,7 @@ Navegador (SPA estática, GitHub Pages)
 <ul>
 <li>O catálogo é a união dos cursos originais (<code>BASE</code>) com os documentos da coleção <code>catalog</code>, que podem renomear, reordenar, trocar a capa, ocultar ou acrescentar cursos.</li>
 <li><strong>Categorias:</strong> cada curso tem uma categoria (campo <code>g</code> em <code>catalog/&lt;id&gt;</code>; sem ele vale a categoria padrão do curso em <code>BASE</code>, ou "Outros cursos"). A home e o catálogo agrupam os cursos por categoria. No painel, os campos "Categoria" (catálogo, criação de curso e editor) aceitam escolher uma existente ou digitar um nome novo, que passa a existir junto com o curso.</li>
+<li><strong>Catálogo e home:</strong> a home mostra apenas Meus cursos e um atalho "Explorar cursos" com as categorias; o catálogo (<code>#/cursos</code>) tem chips de categoria (<code>#/cursos/&lt;categoria&gt;</code>), busca por nome, filtro por tipo e, na visão geral, uma fileira de cursos por categoria com o link "Ver todos". O desenho foi inspirado na organização do catálogo do Cisco Networking Academy (assuntos, filtros e fileiras por assunto).</li>
 <li><strong>Visibilidade:</strong> os cursos originais (TRT-23, CCNA, AZ-900, AZ-104 e Inglês) nascem restritos (<code>dh</code> em <code>BASE</code>): sem documento no catálogo ficam ocultos, e só quem tem permissão de cursos os vê (com a marca "Oculto"). Somente o super admin altera <code>h</code> (as regras recusam a alteração por outros papéis); cursos criados por editores nascem ocultos até o super admin liberar.</li>
 <li>Os cursos disponíveis aparecem numa lista; a pessoa se inscreve e o curso passa a Meus cursos. Contas com progresso anterior contam como inscritas por padrão.</li>
 <li>A inscrição é guardada em <code>enr</code> dentro do pseudo-curso <code>_g</code>, com data, e sincroniza como o resto do progresso. Cancelar a inscrição exige dois cliques e não apaga o progresso.</li>
@@ -206,7 +207,7 @@ Navegador (SPA estática, GitHub Pages)
 <h3>Publicar o site</h3>
 <ol>
 <li>As mudanças entram por pull request na branch <code>main</code>; o GitHub Pages publica sozinho, em cerca de um minuto.</li>
-<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261226c</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
+<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261226e</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
 <li>Depois do merge, a pessoa atualiza com Ctrl+F5.</li>
 </ol>
 <h3>Publicar as regras do Firestore</h3>
