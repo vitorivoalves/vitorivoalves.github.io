@@ -42,7 +42,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261226e';
+  var KEY = 'estudos:v1', VER = '20261226f';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -421,7 +421,7 @@
     if (!lid) {
       var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Laboratórios</h1><p class="lead">' + (labs.length && labs[0].exercises ? 'Pratique com exercícios interativos: monte frases, complete, corrija, ouça e escreva. As respostas são verificadas na hora e cada laboratório pede pelo menos 80% de acerto.' : 'Pratique configuração em um terminal Cisco IOS simulado, direto no navegador. Cada laboratório tem tarefas que são verificadas automaticamente.') + '</p>';
       if (!labs.length) return setApp(html + '<p class="empty">Esta trilha ainda não tem laboratórios.</p>');
-      html += '<div class="syl">' + labs.map(function (l, i) { var st = t.labs[l.id], mod = l.module && d.modules.filter(function (x) { return x.id === l.module; })[0]; return '<a class="syl-r" href="#/t/' + d.id + '/lab/' + l.id + '"><span class="nd' + (st && st.done ? ' ok' : '') + '">' + (st && st.done ? '✓' : (i + 1)) + '</span><span class="syl-t"><b>' + esc(l.title) + '</b><span class="muted sm">' + (mod ? esc(mod.title) + ' · ' : '') + (l.minutes ? l.minutes + ' min · ' : '') + l.tasks.length + ' tarefas</span></span><span class="muted sm">' + (st && st.done ? (st.helped ? 'concluído com ajuda' : 'concluído') : '') + '</span></a>'; }).join('') + '</div>' +
+      html += '<div class="syl">' + labs.map(function (l, i) { var st = t.labs[l.id], mod = l.module && d.modules.filter(function (x) { return x.id === l.module; })[0]; return '<a class="syl-r" href="#/t/' + d.id + '/lab/' + l.id + '"><span class="nd' + (st && st.done ? ' ok' : '') + '">' + (st && st.done ? '✓' : (i + 1)) + '</span><span class="syl-t"><b>' + esc(l.title) + '</b><span class="muted sm">' + (mod ? esc(mod.title) + ' · ' : '') + (l.minutes ? l.minutes + ' min · ' : '') + (l.exercises ? l.exercises.length + ' exercícios' : l.tasks.length + ' tarefas') + '</span></span><span class="muted sm">' + (st && st.done ? (st.helped ? 'concluído com ajuda' : 'concluído') : '') + '</span></a>'; }).join('') + '</div>' +
         (labs[0].exercises ? '<p class="sm muted" style="margin-top:1rem">Os exercícios são de estudo, com questões originais. A voz dos exercícios de áudio usa o sintetizador do seu navegador e pode soar diferente em cada aparelho.</p>' : '<p class="sm muted" style="margin-top:1rem">O simulador cobre um subconjunto de comandos IOS e confere a configuração, não o tráfego real. Não substitui o Packet Tracer nem equipamento físico. Verifique sempre a sintaxe na documentação da Cisco.</p>');
       return setApp(html);
     }
