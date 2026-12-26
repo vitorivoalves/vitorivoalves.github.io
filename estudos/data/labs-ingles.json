@@ -1,0 +1,2496 @@
+[
+ {
+  "id": "lab-m2",
+  "module": "m2",
+  "title": "Present perfect, passado simples e passado continuo",
+  "level": "A2-B1",
+  "minutes": 12,
+  "briefing": "<p>Treine a diferenca entre <b>present perfect</b> (have + particípio), <b>past simple</b> e <b>past continuous</b>. Ao final, voce conseguira falar de experiencias de vida, de situacoes que duram ate hoje e de acoes em andamento no passado.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "I",
+     "have",
+     "lived",
+     "here",
+     "since",
+     "2020"
+    ],
+    "a": "I have lived here since 2020",
+    "alt": [],
+    "tip": "Since + ponto no tempo pede present perfect."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de work",
+    "text": "She ___ here since 2019.",
+    "a": [
+     "has worked",
+     "'s worked"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "Escolha a forma correta: I ___ to Lisbon last year.",
+    "o": [
+     "went",
+     "have gone",
+     "have been",
+     "was going"
+    ],
+    "a": 0,
+    "tip": "Last year e tempo terminado: use o passado simples."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "I am living here since 2019.",
+    "a": [
+     "I have lived here since 2019.",
+     "I've lived here since 2019.",
+     "I have been living here since 2019.",
+     "I've been living here since 2019."
+    ],
+    "tip": "Since 2019 indica uma situacao que comecou no passado e continua: present perfect."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de eat",
+    "text": "Have you ever ___ sushi?",
+    "a": [
+     "eaten"
+    ],
+    "tip": "O particípio de eat e irregular."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "I",
+     "was",
+     "cooking",
+     "when",
+     "the",
+     "phone",
+     "rang"
+    ],
+    "a": "I was cooking when the phone rang",
+    "alt": [
+     "When the phone rang I was cooking"
+    ],
+    "tip": "Past continuous para a acao longa; past simple para a interrupcao."
+   },
+   {
+    "t": "listen",
+    "say": "I've been to Italy twice.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "I've been to Italy twice.",
+     "I went to Italy twice.",
+     "I've gone to Italy twice.",
+     "I've been in Italy twice."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "She hasn't called me yet.",
+    "q": "Digite o que voce ouviu",
+    "alt": [
+     "She has not called me yet."
+    ],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase (habito no passado)",
+    "text": "When I was a child, I ___ play in the street every day.",
+    "a": [
+     "used to",
+     "would"
+    ],
+    "tip": "Use used to ou would para habitos que ja nao existem."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "Did you saw the film last night?",
+    "a": [
+     "Did you see the film last night?"
+    ],
+    "tip": "Depois de did, o verbo fica no infinitivo."
+   },
+   {
+    "t": "choice",
+    "q": "Escolha: How long ___ you known her?",
+    "o": [
+     "have",
+     "did",
+     "are",
+     "were"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma negativa de see",
+    "text": "We ___ each other for ages.",
+    "a": [
+     "haven't seen",
+     "have not seen",
+     "'ve not seen"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Grammar",
+    "url": "https://learnenglish.britishcouncil.org/grammar"
+   },
+   {
+    "title": "Cambridge Dictionary - British Grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   }
+  ]
+ },
+ {
+  "id": "lab-m3",
+  "module": "m3",
+  "title": "Comparativos, modais e primeira condicional",
+  "level": "A2-B1",
+  "minutes": 12,
+  "briefing": "<p>Pratique comparativos e superlativos, <b>must / have to / should</b> e a <b>primeira condicional</b> (if + presente, will). Ao final, voce conseguira comparar coisas, dar conselhos, falar de obrigacoes e de possibilidades reais.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "This",
+     "phone",
+     "is",
+     "cheaper",
+     "than",
+     "that",
+     "one"
+    ],
+    "a": "This phone is cheaper than that one",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de tall",
+    "text": "She is the ___ girl in the class.",
+    "a": [
+     "tallest"
+    ],
+    "tip": "Adjetivo curto + -est no superlativo."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de rain",
+    "text": "If it ___ tomorrow, we will stay at home.",
+    "a": [
+     "rains"
+    ],
+    "tip": "Depois de if, use o presente simples."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "He is more tall than his brother.",
+    "a": [
+     "He is taller than his brother."
+    ],
+    "tip": "Adjetivo curto forma o comparativo com -er."
+   },
+   {
+    "t": "choice",
+    "q": "Escolha: You ___ wear a seat belt. It's the law.",
+    "o": [
+     "must",
+     "might",
+     "would",
+     "may"
+    ],
+    "a": 0,
+    "tip": "Obrigacao legal: must ou have to."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "There isn't ___ milk left.",
+    "a": [
+     "any",
+     "much"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "You",
+     "don't",
+     "have",
+     "to",
+     "pay",
+     "to",
+     "enter",
+     "the",
+     "museum"
+    ],
+    "a": "You don't have to pay to enter the museum",
+    "alt": [],
+    "tip": "Don't have to = nao e obrigatorio."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "If I will see him, I will tell him.",
+    "a": [
+     "If I see him, I will tell him.",
+     "If I see him, I'll tell him."
+    ],
+    "tip": "No bloco do if, nao use will."
+   },
+   {
+    "t": "listen",
+    "say": "You should see a doctor.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "You should see a doctor.",
+     "You shouldn't see a doctor.",
+     "You should call a doctor.",
+     "You could see a doctor."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "It's the best restaurant in town.",
+    "q": "Digite o que voce ouviu",
+    "alt": [
+     "It is the best restaurant in town."
+    ],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "choice",
+    "q": "Escolha: How ___ people came to the party?",
+    "o": [
+     "many",
+     "much",
+     "few",
+     "lots"
+    ],
+    "a": 0,
+    "tip": "People e contavel: how many."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de big",
+    "text": "My new flat is ___ than my old one.",
+    "a": [
+     "bigger"
+    ],
+    "tip": "Adjetivo curto terminado em consoante: dobre o g."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Grammar",
+    "url": "https://learnenglish.britishcouncil.org/grammar"
+   },
+   {
+    "title": "Cambridge Dictionary - British Grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   }
+  ]
+ },
+ {
+  "id": "lab-m4",
+  "module": "m4",
+  "title": "Vocabulario: viagens, comida e saude",
+  "level": "A2-B1",
+  "minutes": 12,
+  "briefing": "<p>Treine palavras e <b>collocations</b> de tres temas do dia a dia: viagens, restaurantes e saude. Ao final, voce conseguira reservar, pedir, descrever sintomas simples e escolher o verbo certo (make, do, take).</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "choice",
+    "q": "Antes de viajar para o exterior, voce deve conferir se seu ___ esta valido.",
+    "o": [
+     "passport",
+     "luggage",
+     "receipt",
+     "platform"
+    ],
+    "a": 0,
+    "tip": "Documento de viagem."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "I'd like to ___ a table for two at eight o'clock.",
+    "a": [
+     "book",
+     "reserve"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "She did a big mistake.",
+    "a": [
+     "She made a big mistake."
+    ],
+    "tip": "A collocation correta e make a mistake."
+   },
+   {
+    "t": "choice",
+    "q": "No cardapio, o que e um 'starter'?",
+    "o": [
+     "a primeira entrada, um prato pequeno",
+     "a sobremesa",
+     "a conta",
+     "a bebida da casa"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "Could",
+     "I",
+     "have",
+     "the",
+     "bill",
+     "please"
+    ],
+    "a": "Could I have the bill please",
+    "alt": [],
+    "tip": "Could I have... e um pedido educado."
+   },
+   {
+    "t": "listen",
+    "say": "I'd like a window seat, please.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "I'd like a window seat, please.",
+     "I'd like an aisle seat, please.",
+     "I'd like a double room, please.",
+     "I'd like a single ticket, please."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "The train leaves from platform four.",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "You should drink plenty of water and get some ___.",
+    "a": [
+     "rest",
+     "sleep"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "Em ingles, 'actually' significa:",
+    "o": [
+     "atualmente",
+     "na verdade",
+     "atualizado",
+     "ativamente"
+    ],
+    "a": 1,
+    "tip": "Falso cognato classico."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "I have a sore ___; it hurts when I swallow.",
+    "a": [
+     "throat"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "We rent a car and drove along the coast.",
+    "a": [
+     "We rented a car and drove along the coast."
+    ],
+    "tip": "A frase esta no passado: mantenha os dois verbos no passado."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de help",
+    "text": "She is a very ___ person.",
+    "a": [
+     "helpful"
+    ],
+    "tip": "Verbo + -ful forma adjetivo."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Vocabulary",
+    "url": "https://learnenglish.britishcouncil.org/vocabulary"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   },
+   {
+    "title": "Council of Europe - CEFR Companion Volume",
+    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages"
+   }
+  ]
+ },
+ {
+  "id": "lab-m5",
+  "module": "m5",
+  "title": "Leitura e escrita: e-mails e conectores",
+  "level": "A2-B1",
+  "minutes": 14,
+  "briefing": "<p>Treine <b>conectores</b> (but, because, so, however), aberturas e fechamentos de e-mail e leitura de textos curtos. Ao final, voce conseguira escrever um e-mail simples e organizado.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "choice",
+    "q": "Escolha o conector: I was tired, ___ I went to the party.",
+    "o": [
+     "but",
+     "because",
+     "so",
+     "or"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "We stayed at home ___ it was raining.",
+    "a": [
+     "because"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "I",
+     "wrote",
+     "to",
+     "you",
+     "because",
+     "I",
+     "need",
+     "some",
+     "information"
+    ],
+    "a": "I wrote to you because I need some information",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "choice",
+    "q": "Qual e uma forma educada de comecar um e-mail para alguem que voce nao conhece?",
+    "o": [
+     "Dear Mr Silva,",
+     "Hey you,",
+     "Yo Silva,",
+     "What's up,"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "I am writing for ask about the course.",
+    "a": [
+     "I am writing to ask about the course."
+    ],
+    "tip": "Finalidade: to + verbo."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de hear",
+    "text": "I look forward to ___ from you.",
+    "a": [
+     "hearing"
+    ],
+    "tip": "Depois de look forward to, use -ing."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "I look forward to see you.",
+    "a": [
+     "I look forward to seeing you."
+    ],
+    "tip": "To, aqui, e preposicao."
+   },
+   {
+    "t": "dictate",
+    "say": "Thank you for your quick reply.",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "choice",
+    "q": "Leia: 'Hi Ana, I can't come on Friday because I have a dentist appointment. Can we meet on Saturday instead? Tom.' Por que Tom nao pode ir na sexta?",
+    "o": [
+     "Tem consulta no dentista",
+     "Esta viajando",
+     "Esta doente",
+     "Tem uma festa"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "listen",
+    "say": "Can we meet on Saturday instead?",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "Can we meet on Saturday instead?",
+     "Can we meet on Sunday instead?",
+     "Can we meet on Saturday evening?",
+     "Can we meet on Thursday instead?"
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "Could",
+     "you",
+     "send",
+     "me",
+     "the",
+     "details",
+     "please"
+    ],
+    "a": "Could you send me the details please",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "write",
+    "q": "Escreva um e-mail curto para um amigo convidando-o para seu aniversario (data, lugar e horario).",
+    "min": 30,
+    "checklist": [
+     "Usei uma abertura e um fechamento adequados",
+     "Informei data, lugar e horario",
+     "Usei pelo menos um conector (and, but, because)",
+     "Reli e corrigi erros de ortografia"
+    ],
+    "model": "Hi Sam, I'm having a birthday party on Saturday, 14 June, at my flat. It starts at seven o'clock. I hope you can come because it will be fun, but please tell me if you can't. Bring a friend if you like. Best wishes, Ana"
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Skills",
+    "url": "https://learnenglish.britishcouncil.org/skills"
+   },
+   {
+    "title": "Purdue OWL - Writing Lab",
+    "url": "https://owl.purdue.edu/owl/purdue_owl.html"
+   },
+   {
+    "title": "Council of Europe - CEFR Companion Volume",
+    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages"
+   }
+  ]
+ },
+ {
+  "id": "lab-m6",
+  "module": "m6",
+  "title": "Escuta e conversacao: ritmo, pedidos e interacao",
+  "level": "A2-B1",
+  "minutes": 12,
+  "briefing": "<p>Treine a ouvir formas reduzidas (gonna, would you like), pedir repeticao, fazer pedidos educados e acertar a silaba forte. Ao final, voce conseguira manter uma conversa simples e pedir ajuda quando nao entender.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "listen",
+    "say": "Would you like some tea?",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "Would you like some tea?",
+     "Do you like some tea?",
+     "Would you like to tea?",
+     "Will you like some tea?"
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "What are you going to do tonight?",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "listen",
+    "say": "I'm going to call you later.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "I'm going to call you later.",
+     "I'm going to call you lately.",
+     "I was going to call you later.",
+     "I'm not going to call you later."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "choice",
+    "q": "O que significa 'gonna' na fala informal?",
+    "o": [
+     "going to",
+     "got to",
+     "want to",
+     "have to"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "choice",
+    "q": "Qual e o pedido mais educado?",
+    "o": [
+     "Give me water.",
+     "Could I have some water, please?",
+     "I want water.",
+     "Water, now."
+    ],
+    "a": 1,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "Sorry, could you ___ that, please?",
+    "a": [
+     "repeat"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "Can you to speak more slowly, please?",
+    "a": [
+     "Can you speak more slowly, please?",
+     "Could you speak more slowly, please?"
+    ],
+    "tip": "Depois de can, verbo sem to."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "I'm",
+     "sorry",
+     "I",
+     "didn't",
+     "catch",
+     "that"
+    ],
+    "a": "I'm sorry I didn't catch that",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "choice",
+    "q": "Em 'banana', qual silaba e a mais forte?",
+    "o": [
+     "a primeira",
+     "a segunda",
+     "a terceira",
+     "todas iguais"
+    ],
+    "a": 1,
+    "tip": "ba-NA-na."
+   },
+   {
+    "t": "gap",
+    "q": "Complete o dialogo",
+    "text": "A: How are you? B: Fine, thanks. ___ you?",
+    "a": [
+     "And",
+     "How about"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "dictate",
+    "say": "Could you say that again, please?",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "choice",
+    "q": "Em 'walked', como e pronunciado o -ed?",
+    "o": [
+     "walk-ed, com duas silabas",
+     "walkt, em uma silaba",
+     "walk-id",
+     "walk-d-e"
+    ],
+    "a": 1,
+    "tip": "Depois de som surdo, -ed soa como t."
+   },
+   {
+    "t": "listen",
+    "say": "Do you mind if I sit here?",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "Do you mind if I sit here?",
+     "Do you mind if I sing here?",
+     "Do you mind if I sit there?",
+     "Would you mind sitting here?"
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Skills",
+    "url": "https://learnenglish.britishcouncil.org/skills"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   },
+   {
+    "title": "Council of Europe - CEFR Companion Volume",
+    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages"
+   }
+  ]
+ },
+ {
+  "id": "lab-m7",
+  "module": "m7",
+  "title": "Tempos compostos, narrativa e futuro",
+  "level": "B1-B2",
+  "minutes": 14,
+  "briefing": "<p>Treine <b>present perfect continuous</b>, <b>past perfect</b>, tempos de narrativa e formas de futuro (going to, present continuous, will). Ao final, voce conseguira contar eventos em ordem e falar de planos e previsoes com precisao.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de wait",
+    "text": "I ___ here for an hour.",
+    "a": [
+     "have been waiting",
+     "'ve been waiting"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com already + start",
+    "text": "When we arrived, the film ___.",
+    "a": [
+     "had already started",
+     "'d already started"
+    ],
+    "tip": "Acao anterior a outra no passado: past perfect."
+   },
+   {
+    "t": "choice",
+    "q": "She was out of breath because she ___.",
+    "o": [
+     "had been running",
+     "has run",
+     "was run",
+     "runs"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "I am knowing her since 2015.",
+    "a": [
+     "I have known her since 2015.",
+     "I've known her since 2015."
+    ],
+    "tip": "Know e verbo de estado: nao usa continuous."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "By",
+     "the",
+     "time",
+     "we",
+     "got",
+     "there",
+     "the",
+     "shop",
+     "had",
+     "closed"
+    ],
+    "a": "By the time we got there the shop had closed",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "choice",
+    "q": "Look at those clouds! It ___ rain.",
+    "o": [
+     "is going to",
+     "will",
+     "is raining",
+     "shall"
+    ],
+    "a": 0,
+    "tip": "Evidencia no presente: going to."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de meet (arranjo marcado)",
+    "text": "I ___ my sister at the station at six.",
+    "a": [
+     "am meeting",
+     "'m meeting"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "listen",
+    "say": "I'd been working all day, so I was exhausted.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "I'd been working all day, so I was exhausted.",
+     "I've been working all day, so I'm exhausted.",
+     "I worked all day, so I was exhausted.",
+     "I'd been walking all day, so I was exhausted."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "They had already left when I arrived.",
+    "q": "Digite o que voce ouviu",
+    "alt": [
+     "They'd already left when I arrived."
+    ],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "While I walked home, I have seen an accident.",
+    "a": [
+     "While I was walking home, I saw an accident.",
+     "While I was walking home I saw an accident.",
+     "While I walked home, I saw an accident."
+    ],
+    "tip": "Acao longa em andamento + acao curta."
+   },
+   {
+    "t": "choice",
+    "q": "Qual frase indica que voce terminou o livro?",
+    "o": [
+     "I've been reading this book all week.",
+     "I've read this book.",
+     "I'm reading this book.",
+     "I was reading this book."
+    ],
+    "a": 1,
+    "tip": "Present perfect simple foca no resultado."
+   },
+   {
+    "t": "write",
+    "q": "Escreva um paragrafo curto sobre algo que voce tem feito ultimamente e algo que aconteceu antes disso.",
+    "min": 40,
+    "checklist": [
+     "Usei present perfect continuous",
+     "Usei past perfect pelo menos uma vez",
+     "Usei um conector de tempo (when, before, by the time)",
+     "Reli e corrigi os verbos"
+    ],
+    "model": "I've been learning to cook this month. Before I started, I had never made anything except toast. Last week I made a soup, and by the time my friends arrived, it had already cooled down, so I had to heat it again."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Grammar",
+    "url": "https://learnenglish.britishcouncil.org/grammar"
+   },
+   {
+    "title": "Cambridge Dictionary - British Grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   }
+  ]
+ },
+ {
+  "id": "lab-m8",
+  "module": "m8",
+  "title": "Condicionais, passiva, oracoes relativas e discurso indireto",
+  "level": "B1-B2",
+  "minutes": 14,
+  "briefing": "<p>Treine <b>segunda e terceira condicionais</b>, passiva, oracoes relativas e discurso indireto. Ao final, voce conseguira falar de situacoes hipoteticas, descrever fatos sem citar o agente e relatar o que alguem disse.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de have",
+    "text": "If I ___ more time, I would learn Spanish.",
+    "a": [
+     "had"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de pass",
+    "text": "If she had studied, she ___ the exam.",
+    "a": [
+     "would have passed",
+     "'d have passed"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "If I would have money, I would buy a house.",
+    "a": [
+     "If I had money, I would buy a house.",
+     "If I had money, I'd buy a house."
+    ],
+    "tip": "No bloco do if nao se usa would."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de build",
+    "text": "This bridge ___ in 1950.",
+    "a": [
+     "was built"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "The woman ___ lives next door is a nurse.",
+    "o": [
+     "who",
+     "which",
+     "whose",
+     "whom"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Discurso indireto: 'I am tired,' she said.",
+    "text": "She said she ___ tired.",
+    "a": [
+     "was"
+    ],
+    "tip": "Recue o tempo verbal: am vira was."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "The",
+     "report",
+     "must",
+     "be",
+     "finished",
+     "by",
+     "Friday"
+    ],
+    "a": "The report must be finished by Friday",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "He asked me where did I live.",
+    "a": [
+     "He asked me where I lived."
+    ],
+    "tip": "No discurso indireto, a ordem e de afirmacao."
+   },
+   {
+    "t": "listen",
+    "say": "If I were you, I would take the job.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "If I were you, I would take the job.",
+     "If I was you, I will take the job.",
+     "If I were you, I would have taken the job.",
+     "If I were you, I wouldn't take the job."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "The package was delivered this morning.",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "choice",
+    "q": "Qual frase usa corretamente uma oracao relativa nao restritiva?",
+    "o": [
+     "My brother, who lives in Canada, is a chef.",
+     "My brother who lives in Canada, is a chef.",
+     "My brother, that lives in Canada, is a chef.",
+     "My brother, who he lives in Canada, is a chef."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "write",
+    "q": "Escreva sobre o que voce faria se ganhasse muito dinheiro.",
+    "min": 40,
+    "checklist": [
+     "Usei a segunda condicional (if + passado, would)",
+     "Usei pelo menos tres frases diferentes",
+     "Nao usei would depois de if",
+     "Reli e corrigi erros"
+    ],
+    "model": "If I won a lot of money, I would buy a small house near the sea. I would also help my parents, and I would travel to places I have never seen. If I had more time, I would study music too."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Grammar",
+    "url": "https://learnenglish.britishcouncil.org/grammar"
+   },
+   {
+    "title": "Cambridge Dictionary - British Grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   }
+  ]
+ },
+ {
+  "id": "lab-m9",
+  "module": "m9",
+  "title": "Vocabulario: word-building e collocations (trabalho, dinheiro, noticias)",
+  "level": "B1-B2",
+  "minutes": 13,
+  "briefing": "<p>Treine <b>formacao de palavras</b> (sufixos), <b>collocations</b> com make/do/take e vocabulario de trabalho, dinheiro e noticias. Ao final, voce conseguira falar sobre carreira e financas com combinacoes naturais.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de employ",
+    "text": "She was ___ by a large company.",
+    "a": [
+     "employed"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "She ___ a lot of money from her business.",
+    "o": [
+     "makes",
+     "does",
+     "takes",
+     "has"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "choice",
+    "q": "He ___ a decision after a long discussion.",
+    "o": [
+     "made",
+     "did",
+     "took",
+     "gave"
+    ],
+    "a": 0,
+    "tip": "A collocation usual e make a decision."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de decide",
+    "text": "The ___ was not easy.",
+    "a": [
+     "decision"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "I'm doing a lot of progress in English.",
+    "a": [
+     "I'm making a lot of progress in English.",
+     "I'm making lots of progress in English."
+    ],
+    "tip": "Make progress."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de success",
+    "text": "It's a very ___ company.",
+    "a": [
+     "successful"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "I need to ___ money for the trip.",
+    "o": [
+     "save",
+     "win",
+     "carry",
+     "hold"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "We",
+     "need",
+     "to",
+     "cut",
+     "our",
+     "costs",
+     "this",
+     "year"
+    ],
+    "a": "We need to cut our costs this year",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "listen",
+    "say": "The company made a huge profit last year.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "The company made a huge profit last year.",
+     "The company made a huge profile last year.",
+     "The company made a huge problem last year.",
+     "The company made a huge prophet last year."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "The news was shocking.",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "The government has announced a new ___ to reduce unemployment.",
+    "a": [
+     "policy",
+     "plan",
+     "measure"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "She gave a good advice.",
+    "a": [
+     "She gave good advice.",
+     "She gave some good advice.",
+     "She gave a good piece of advice."
+    ],
+    "tip": "Advice e incontavel."
+   },
+   {
+    "t": "write",
+    "q": "Escreva sobre um emprego que voce gostaria de ter, usando pelo menos quatro destas palavras: salary, career, employ, experience, qualification, apply.",
+    "min": 40,
+    "checklist": [
+     "Usei pelo menos quatro das palavras da lista",
+     "Usei uma collocation com make ou do",
+     "Usei uma palavra derivada (sufixo)",
+     "Reli e corrigi erros"
+    ],
+    "model": "I would like a career in teaching. I have some experience with children, but I need a better qualification, so I plan to apply for a course next year. A good salary is important, but I mainly want to make a difference."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Vocabulary",
+    "url": "https://learnenglish.britishcouncil.org/vocabulary"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   },
+   {
+    "title": "Cambridge Dictionary - British Grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
+   }
+  ]
+ },
+ {
+  "id": "lab-m10",
+  "module": "m10",
+  "title": "Leitura e escrita: textos de opiniao e e-mails formais",
+  "level": "B1-B2",
+  "minutes": 15,
+  "briefing": "<p>Treine registro formal, conectores de contraste e a estrutura de um paragrafo de opiniao. Ao final, voce conseguira escrever um e-mail formal e um paragrafo argumentativo coerente.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "choice",
+    "q": "Qual abertura e adequada para alguem cujo nome voce nao sabe?",
+    "o": [
+     "Dear Sir or Madam,",
+     "Hi guys,",
+     "Hey there,",
+     "Yo,"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "I am writing to ___ about the price of the course.",
+    "a": [
+     "enquire",
+     "inquire",
+     "ask"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "I",
+     "would",
+     "be",
+     "grateful",
+     "if",
+     "you",
+     "could",
+     "reply",
+     "soon"
+    ],
+    "a": "I would be grateful if you could reply soon",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "choice",
+    "q": "Qual frase e mais formal?",
+    "o": [
+     "I would appreciate it if you could send me the details.",
+     "Send me the details.",
+     "I want details.",
+     "Give me details fast."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "Many people enjoy living in cities. ___, others prefer the countryside.",
+    "a": [
+     "However",
+     "On the other hand"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "___ the weather was bad, we enjoyed the trip.",
+    "a": [
+     "Although",
+     "Even though",
+     "Though"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "Despite of the rain, we went out.",
+    "a": [
+     "Despite the rain, we went out.",
+     "In spite of the rain, we went out."
+    ],
+    "tip": "Despite nao leva of."
+   },
+   {
+    "t": "choice",
+    "q": "Qual e a melhor frase de abertura para um paragrafo sobre exercicio fisico?",
+    "o": [
+     "Regular exercise brings several benefits to our health.",
+     "I like to run every morning.",
+     "Exercise.",
+     "So, yesterday I went to the gym."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "dictate",
+    "say": "In my opinion, public transport should be cheaper.",
+    "q": "Digite o que voce ouviu",
+    "alt": [
+     "In my opinion public transport should be cheaper."
+    ],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "listen",
+    "say": "To sum up, the plan has more advantages than disadvantages.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "To sum up, the plan has more advantages than disadvantages.",
+     "To sum up, the plan has fewer advantages than disadvantages.",
+     "To start with, the plan has more advantages than disadvantages.",
+     "To sum up, the plan has more advantages than problems."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "choice",
+    "q": "Leia: 'The town library will close at five on Fridays from March.' Quando a biblioteca fecha mais cedo?",
+    "o": [
+     "Nas sextas-feiras a partir de marco",
+     "Todos os dias",
+     "Nos fins de semana",
+     "Apenas em marco"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "write",
+    "q": "Escreva um paragrafo de opiniao: estudantes deveriam usar uniforme?",
+    "min": 60,
+    "checklist": [
+     "Comecei com uma frase de opiniao clara",
+     "Dei pelo menos duas razoes",
+     "Usei um conector de contraste (however, although)",
+     "Terminei com uma frase de conclusao"
+    ],
+    "model": "In my opinion, students should wear uniforms. Firstly, uniforms make everyone equal, so nobody feels worse because of their clothes. Secondly, they save time in the morning. However, some people say uniforms limit self-expression. Although this is true, students can express themselves in other ways. Therefore, I believe uniforms are a good idea."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Skills",
+    "url": "https://learnenglish.britishcouncil.org/skills"
+   },
+   {
+    "title": "Purdue OWL - Writing Lab",
+    "url": "https://owl.purdue.edu/owl/purdue_owl.html"
+   },
+   {
+    "title": "Council of Europe - CEFR Companion Volume",
+    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages"
+   }
+  ]
+ },
+ {
+  "id": "lab-m11",
+  "module": "m11",
+  "title": "Escuta e conversacao: fala conectada, hedging e discussao",
+  "level": "B1-B2",
+  "minutes": 13,
+  "briefing": "<p>Treine a ouvir fala conectada, suavizar opinioes (hedging), concordar em parte e interromper com educacao. Ao final, voce conseguira participar de uma discussao informal sem travar.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "listen",
+    "say": "I'd rather go by train.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "I'd rather go by train.",
+     "I'd better go by train.",
+     "I'd like to go by train.",
+     "I'd go by train."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "I'm not sure, but I think it's a good idea.",
+    "q": "Digite o que voce ouviu",
+    "alt": [
+     "I'm not sure but I think it's a good idea.",
+     "I am not sure, but I think it is a good idea.",
+     "I am not sure but I think it is a good idea."
+    ],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "choice",
+    "q": "Qual expressao suaviza uma opiniao?",
+    "o": [
+     "It seems to me that...",
+     "Obviously...",
+     "You must...",
+     "Everybody knows..."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "That's a good point, ___ I'm not sure I agree.",
+    "a": [
+     "but",
+     "although",
+     "though"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "Se voce nao entende uma palavra ao ouvir, o melhor e:",
+    "o": [
+     "parar e traduzir",
+     "continuar ouvindo e inferir pelo contexto",
+     "desistir",
+     "pedir para repetir tudo"
+    ],
+    "a": 1,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "listen",
+    "say": "I used to live there.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "I used to live there.",
+     "I'm used to living there.",
+     "I used to work there.",
+     "I'm going to live there."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "Sorry",
+     "to",
+     "interrupt",
+     "but",
+     "can",
+     "I",
+     "add",
+     "something"
+    ],
+    "a": "Sorry to interrupt but can I add something",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "Let me ___ my thoughts for a moment.",
+    "a": [
+     "collect",
+     "gather"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "I am agree with you.",
+    "a": [
+     "I agree with you.",
+     "I do agree with you."
+    ],
+    "tip": "Agree e verbo: nao use am."
+   },
+   {
+    "t": "dictate",
+    "say": "Could you give me an example?",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "choice",
+    "q": "Qual frase mostra concordancia parcial?",
+    "o": [
+     "I see what you mean, but...",
+     "Absolutely not.",
+     "That's rubbish.",
+     "Whatever."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "What I mean ___ that we need more time.",
+    "a": [
+     "is"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "write",
+    "q": "Responda educadamente discordando de: 'Cities are better than the countryside.'",
+    "min": 40,
+    "checklist": [
+     "Comecei reconhecendo o ponto do outro",
+     "Usei uma expressao de hedging",
+     "Dei uma razao",
+     "Usei but ou however"
+    ],
+    "model": "I see what you mean, and cities do offer more jobs. However, it seems to me that the countryside is healthier and calmer. I think many people would be happier with more space and less noise."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Skills",
+    "url": "https://learnenglish.britishcouncil.org/skills"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   },
+   {
+    "title": "Council of Europe - CEFR Companion Volume",
+    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages"
+   }
+  ]
+ },
+ {
+  "id": "lab-m12",
+  "module": "m12",
+  "title": "Condicionais mistas, wish e modais de deducao",
+  "level": "B2-C1",
+  "minutes": 15,
+  "briefing": "<p>Treine <b>condicionais mistas</b>, <b>wish / if only</b>, futuro perfeito e continuo e <b>modais de deducao no passado</b>. Ao final, voce conseguira expressar arrependimento, hipoteses e conclusoes com nuance.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de live (consequencia presente)",
+    "text": "If I had taken that job, I ___ in Paris now.",
+    "a": [
+     "would be living",
+     "would live",
+     "'d be living",
+     "'d live"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de know",
+    "text": "I wish I ___ the answer yesterday.",
+    "a": [
+     "had known"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de listen",
+    "text": "If only she ___ to me last week!",
+    "a": [
+     "had listened"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "By next June, I ___ here for ten years.",
+    "o": [
+     "will have worked",
+     "will work",
+     "am working",
+     "would have worked"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "choice",
+    "q": "The lights are off. They ___ gone to bed already.",
+    "o": [
+     "must have",
+     "must had",
+     "can have",
+     "should had"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "I wish I would have more free time.",
+    "a": [
+     "I wish I had more free time."
+    ],
+    "tip": "Wish + passado para situacao presente."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "If",
+     "I",
+     "hadn't",
+     "missed",
+     "the",
+     "train",
+     "I",
+     "would",
+     "be",
+     "at",
+     "work",
+     "now"
+    ],
+    "a": "If I hadn't missed the train I would be at work now",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "listen",
+    "say": "She can't have forgotten; I reminded her twice.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "She can't have forgotten; I reminded her twice.",
+     "She couldn't forget; I reminded her twice.",
+     "She can't forget; I reminded her twice.",
+     "She mustn't have forgotten; I reminded her twice."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "I wish I had never said that.",
+    "q": "Digite o que voce ouviu",
+    "alt": [
+     "I wish I'd never said that."
+    ],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de lie",
+    "text": "At this time tomorrow, I ___ on a beach.",
+    "a": [
+     "will be lying",
+     "'ll be lying"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "I'd rather you ___ smoke here.",
+    "o": [
+     "didn't",
+     "don't",
+     "won't",
+     "wouldn't"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "You should have told me, I could help you.",
+    "a": [
+     "You should have told me, I could have helped you.",
+     "You should have told me. I could have helped you.",
+     "You should have told me; I could have helped you.",
+     "You should have told me, I would have helped you."
+    ],
+    "tip": "Passado hipotetico: could have + particípio."
+   },
+   {
+    "t": "write",
+    "q": "Escreva sobre algo de que voce se arrepende e o que faria diferente.",
+    "min": 50,
+    "checklist": [
+     "Usei wish ou if only",
+     "Usei should have ou could have",
+     "Usei uma condicional mista",
+     "Reli e corrigi os tempos verbais"
+    ],
+    "model": "I wish I had studied music when I was younger. If I had started then, I would be playing in a band now. I should have listened to my teacher, who said I had talent. If only I had been more patient! Next year I will have saved enough to buy a guitar."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Grammar",
+    "url": "https://learnenglish.britishcouncil.org/grammar"
+   },
+   {
+    "title": "Cambridge Dictionary - British Grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   }
+  ]
+ },
+ {
+  "id": "lab-m13",
+  "module": "m13",
+  "title": "Inversao, estruturas enfaticas e oracoes participiais",
+  "level": "B2-C1",
+  "minutes": 15,
+  "briefing": "<p>Treine <b>inversao</b> depois de adverbios negativos, frases enfaticas (cleft sentences), oracoes com particípio e o subjuntivo. Ao final, voce conseguira dar enfase e escrever com mais variedade e formalidade.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "Never",
+     "have",
+     "I",
+     "seen",
+     "such",
+     "a",
+     "beautiful",
+     "view"
+    ],
+    "a": "Never have I seen such a beautiful view",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "Rarely I have seen such dedication.",
+    "a": [
+     "Rarely have I seen such dedication."
+    ],
+    "tip": "Adverbio negativo no inicio: inverta auxiliar e sujeito."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "Not only ___ she win the race, but she also broke the record.",
+    "a": [
+     "did"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "What",
+     "I",
+     "need",
+     "is",
+     "a",
+     "long",
+     "holiday"
+    ],
+    "a": "What I need is a long holiday",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "choice",
+    "q": "___ all his money, he couldn't afford a ticket.",
+    "o": [
+     "Having spent",
+     "Spending",
+     "Spent",
+     "To spend"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "It was my sister ___ called me last night.",
+    "a": [
+     "who",
+     "that"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de be",
+    "text": "It is essential that every student ___ on time.",
+    "a": [
+     "be"
+    ],
+    "tip": "Subjuntivo: forma base do verbo."
+   },
+   {
+    "t": "listen",
+    "say": "Hardly had we arrived when it started to rain.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "Hardly had we arrived when it started to rain.",
+     "Hardly did we arrive when it started to rain.",
+     "Hardly we had arrived when it started to rain.",
+     "Hard we had arrived when it started to rain."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "Only then did I understand the problem.",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "choice",
+    "q": "Qual frase esta correta?",
+    "o": [
+     "Under no circumstances should you open this door.",
+     "Under no circumstances you should open this door.",
+     "Under no circumstances open you this door.",
+     "Under no circumstances should open you this door."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "choice",
+    "q": "Qual frase evita o particípio solto?",
+    "o": [
+     "Walking down the street, I saw a dog.",
+     "Walking down the street, a dog barked at me.",
+     "Walking down the street, the sun was hot.",
+     "Walking down the street, it started raining."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "Little ___ he know that his life was about to change.",
+    "a": [
+     "did"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "write",
+    "q": "Escreva sobre algo que marcou voce, usando uma frase enfatica e uma inversao.",
+    "min": 50,
+    "checklist": [
+     "Usei uma inversao (never, rarely, only then, not only)",
+     "Usei uma cleft sentence (What... is / It was... that)",
+     "Usei uma oracao participial",
+     "Reli e corrigi a ordem das palavras"
+    ],
+    "model": "Never had I felt so nervous as on my first day abroad. What surprised me most was the kindness of strangers. Having lost my map, I asked a woman for directions, and not only did she explain the way, but she also walked with me."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Grammar",
+    "url": "https://learnenglish.britishcouncil.org/grammar"
+   },
+   {
+    "title": "Cambridge Dictionary - British Grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   }
+  ]
+ },
+ {
+  "id": "lab-m14",
+  "module": "m14",
+  "title": "Vocabulario: idiomas, phrasal verbs e nuance",
+  "level": "B2-C1",
+  "minutes": 14,
+  "briefing": "<p>Treine <b>expressoes idiomaticas</b>, <b>phrasal verbs</b>, registro e collocations mais fortes. Ao final, voce conseguira escolher a palavra certa para o tom da situacao e entender expressoes comuns.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "choice",
+    "q": "'It's raining cats and dogs' significa:",
+    "o": [
+     "esta chovendo muito",
+     "esta chovendo pouco",
+     "esta nublado",
+     "esta ventando"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "I can't ___ up with this noise any longer.",
+    "a": [
+     "put"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "The meeting was ___ off because of the strike.",
+    "o": [
+     "called",
+     "put",
+     "took",
+     "got"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "I came across with an old friend.",
+    "a": [
+     "I came across an old friend.",
+     "I ran into an old friend.",
+     "I bumped into an old friend."
+    ],
+    "tip": "Come across nao leva with."
+   },
+   {
+    "t": "choice",
+    "q": "Qual palavra e a mais formal para 'start'?",
+    "o": [
+     "commence",
+     "kick off",
+     "begin",
+     "get going"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete o idiom",
+    "text": "Let's not beat around the ___ - what's the problem?",
+    "a": [
+     "bush"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "gap",
+    "q": "Complete o idiom",
+    "text": "He's under the ___ today; he has a bad cold.",
+    "a": [
+     "weather"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "listen",
+    "say": "That exam was a piece of cake.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "That exam was a piece of cake.",
+     "That exam was a piece of work.",
+     "That exam was a piece of paper.",
+     "That test was a piece of cake."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "We need to look into the problem.",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "choice",
+    "q": "He is a ___ smoker.",
+    "o": [
+     "heavy",
+     "strong",
+     "big",
+     "hard"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete com a forma correta de reliable",
+    "text": "The company's ___ has been questioned.",
+    "a": [
+     "reliability"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "He gave up to smoke last year.",
+    "a": [
+     "He gave up smoking last year."
+    ],
+    "tip": "Give up + -ing."
+   },
+   {
+    "t": "write",
+    "q": "Escreva sobre uma situacao dificil que voce enfrentou, usando pelo menos tres phrasal verbs ou idioms.",
+    "min": 50,
+    "checklist": [
+     "Usei pelo menos tres phrasal verbs ou idioms",
+     "Usei uma collocation forte",
+     "Escolhi um registro coerente",
+     "Reli e corrigi erros"
+    ],
+    "model": "Last year I had to cope with a lot of stress at work. I nearly gave up, but my friends helped me to carry on. In the end, I came up with a plan to share the tasks, and things turned out better than I expected."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Vocabulary",
+    "url": "https://learnenglish.britishcouncil.org/vocabulary"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   },
+   {
+    "title": "Cambridge Dictionary - British Grammar",
+    "url": "https://dictionary.cambridge.org/grammar/british-grammar/"
+   }
+  ]
+ },
+ {
+  "id": "lab-m15",
+  "module": "m15",
+  "title": "Leitura e escrita: argumentacao, resumo e coesao",
+  "level": "B2-C1",
+  "minutes": 16,
+  "briefing": "<p>Treine <b>conectores formais</b>, parafrase, registro academico e coesao. Ao final, voce conseguira escrever um paragrafo argumentativo bem estruturado e resumir um texto com suas palavras.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "choice",
+    "q": "Qual e a melhor tese para um ensaio?",
+    "o": [
+     "Cities should reduce car traffic because it harms health and the economy.",
+     "Cars are everywhere.",
+     "I will talk about cars.",
+     "Cars, cars, cars."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "The study ___ that regular sleep improves memory.",
+    "a": [
+     "suggests",
+     "shows",
+     "indicates",
+     "finds"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "choice",
+    "q": "Qual frase e mais adequada a um texto academico?",
+    "o": [
+     "Many young people spend a considerable amount of time on their phones.",
+     "Kids are totally glued to their phones.",
+     "Loads of youngsters are always on their phones.",
+     "Phones are crazy."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "It",
+     "is",
+     "widely",
+     "believed",
+     "that",
+     "cities",
+     "offer",
+     "better",
+     "job",
+     "opportunities"
+    ],
+    "a": "It is widely believed that cities offer better job opportunities",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "___ the evidence, it seems reasonable to conclude that the policy has failed.",
+    "a": [
+     "Given",
+     "In view of",
+     "Considering",
+     "Based on",
+     "Judging by",
+     "On the basis of"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "Besides of that, the plan is expensive.",
+    "a": [
+     "Besides that, the plan is expensive.",
+     "Besides, the plan is expensive."
+    ],
+    "tip": "Besides nao leva of."
+   },
+   {
+    "t": "choice",
+    "q": "Qual e a melhor parafrase de 'Despite rising prices, demand for organic food has continued to grow'?",
+    "o": [
+     "Even though prices are going up, more people keep buying organic food.",
+     "Prices and demand have both fallen.",
+     "Organic food is cheap, so demand is growing.",
+     "Prices rose because demand grew."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "dictate",
+    "say": "On balance, the benefits outweigh the costs.",
+    "q": "Digite o que voce ouviu",
+    "alt": [
+     "On balance the benefits outweigh the costs."
+    ],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "listen",
+    "say": "This view is, however, open to criticism.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "This view is, however, open to criticism.",
+     "This view is, however, open to criticise.",
+     "This view is, however, opened to criticism.",
+     "This view is, moreover, open to criticism."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "choice",
+    "q": "The data were limited. ___, the conclusions were convincing.",
+    "o": [
+     "Nevertheless",
+     "Therefore",
+     "Moreover",
+     "For instance"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "A significant ___ of respondents said they were dissatisfied.",
+    "a": [
+     "proportion",
+     "number",
+     "percentage",
+     "majority"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "write",
+    "q": "Escreva um paragrafo argumentativo: as cidades deveriam proibir carros no centro?",
+    "min": 80,
+    "checklist": [
+     "Apresentei uma tese clara",
+     "Usei pelo menos tres conectores formais",
+     "Incluí um contra-argumento e respondi a ele",
+     "Terminei com uma conclusao e evitei linguagem informal"
+    ],
+    "model": "City centres should be closed to private cars. Firstly, traffic is a major source of pollution, which harms public health. Moreover, quieter streets encourage people to walk and support local shops. Admittedly, some residents depend on their cars. Nevertheless, good public transport and exceptions for people with disabilities can solve this problem. On balance, the benefits clearly outweigh the costs."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Skills",
+    "url": "https://learnenglish.britishcouncil.org/skills"
+   },
+   {
+    "title": "Purdue OWL - Writing Lab",
+    "url": "https://owl.purdue.edu/owl/purdue_owl.html"
+   },
+   {
+    "title": "Council of Europe - CEFR Companion Volume",
+    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages"
+   }
+  ]
+ },
+ {
+  "id": "lab-m16",
+  "module": "m16",
+  "title": "Escuta e conversacao: marcadores, entonacao e debate",
+  "level": "B2-C1",
+  "minutes": 14,
+  "briefing": "<p>Treine marcadores de discurso, enfase e entonacao, fillers que dao tempo para pensar e frases para conceder, contra-argumentar e negociar. Ao final, voce conseguira sustentar um debate e acompanhar falas rapidas.</p>",
+  "pass": 0.8,
+  "exercises": [
+   {
+    "t": "listen",
+    "say": "I'm not saying it's a bad idea; I'm saying it's risky.",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "I'm not saying it's a bad idea; I'm saying it's risky.",
+     "I'm not saying it's a good idea; I'm saying it's risky.",
+     "I'm not saying it's a bad idea; I'm saying it's easy.",
+     "I'm saying it's a bad idea; I'm not saying it's risky."
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "dictate",
+    "say": "To be honest, I hadn't thought about it that way.",
+    "q": "Digite o que voce ouviu",
+    "alt": [
+     "To be honest I hadn't thought about it that way.",
+     "To be honest, I had not thought about it that way.",
+     "To be honest I had not thought about it that way."
+    ],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "choice",
+    "q": "Qual expressao funciona como filler para ganhar tempo?",
+    "o": [
+     "Let me see...",
+     "Therefore,",
+     "In conclusion,",
+     "Above all,"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "choice",
+    "q": "Entonacao ascendente no fim de uma afirmacao costuma sinalizar:",
+    "o": [
+     "incerteza ou pergunta",
+     "ordem",
+     "raiva",
+     "fim definitivo"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "I take your point, but ___ the same, I think we should wait.",
+    "a": [
+     "all"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "gap",
+    "q": "Complete a frase",
+    "text": "Having said ___, I still think it's worth a try.",
+    "a": [
+     "that"
+    ],
+    "tip": "Pense no tempo verbal ou na palavra que a frase pede."
+   },
+   {
+    "t": "fix",
+    "q": "Corrija o erro",
+    "wrong": "I'm not agree with you.",
+    "a": [
+     "I don't agree with you.",
+     "I do not agree with you."
+    ],
+    "tip": "Agree e verbo."
+   },
+   {
+    "t": "order",
+    "q": "Monte a frase",
+    "words": [
+     "That's",
+     "easier",
+     "said",
+     "than",
+     "done"
+    ],
+    "a": "That's easier said than done",
+    "alt": [],
+    "tip": "Releia a regra da licao e pense na ordem das palavras."
+   },
+   {
+    "t": "listen",
+    "say": "Not that I mind, but could you keep it down?",
+    "q": "O que a pessoa disse?",
+    "o": [
+     "Not that I mind, but could you keep it down?",
+     "Now that I mind, but could you keep it down?",
+     "Not that I mind, but could you keep it up?",
+     "Not that I'm mine, but could you keep it down?"
+    ],
+    "a": 0,
+    "tip": "Ouca de novo, devagar, e preste atencao nas palavras pequenas."
+   },
+   {
+    "t": "choice",
+    "q": "Em 'I didn't say HE took it', a enfase em HE sugere que:",
+    "o": [
+     "outra pessoa pegou, nao ele",
+     "voce nao disse nada",
+     "ele nao estava la",
+     "ele pegou duas vezes"
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "choice",
+    "q": "Qual frase faz uma contraproposta?",
+    "o": [
+     "How about if we met in the middle?",
+     "I refuse.",
+     "That's all.",
+     "Maybe tomorrow."
+    ],
+    "a": 0,
+    "tip": "Elimine primeiro as opcoes que nao combinam com a estrutura."
+   },
+   {
+    "t": "dictate",
+    "say": "Let me play devil's advocate for a moment.",
+    "q": "Digite o que voce ouviu",
+    "alt": [],
+    "tip": "Ouca devagar e escreva palavra por palavra; atencao as contracoes."
+   },
+   {
+    "t": "write",
+    "q": "Escreva uma fala curta: conceda um ponto, contra-argumente e conclua. Tema: trabalhar de casa e melhor do que ir ao escritorio.",
+    "min": 50,
+    "checklist": [
+     "Concedi um ponto do outro lado",
+     "Usei marcadores (to be honest, having said that, all the same)",
+     "Contra-argumentei com uma razao",
+     "Concluí com uma frase firme"
+    ],
+    "model": "To be honest, working from home has real benefits, such as saving travel time. Having said that, I think people lose contact with their colleagues, and ideas are shared more easily face to face. All the same, a mix of both is probably best."
+   }
+  ],
+  "sources": [
+   {
+    "title": "British Council LearnEnglish - Skills",
+    "url": "https://learnenglish.britishcouncil.org/skills"
+   },
+   {
+    "title": "Oxford Learner's Dictionaries",
+    "url": "https://www.oxfordlearnersdictionaries.com/"
+   },
+   {
+    "title": "Council of Europe - CEFR Companion Volume",
+    "url": "https://www.coe.int/en/web/common-european-framework-reference-languages"
+   }
+  ]
+ }
+]

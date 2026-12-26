@@ -42,7 +42,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261226e';
+  var KEY = 'estudos:v1', VER = '20261226h';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -227,7 +227,9 @@
       return '<a href="#/t/' + t.id + '"' + (h[0] === 't' && h[1] === t.id ? ' class="on"' : '') + '>' + esc(navName(t.id, title)) + '</a>';
     }).join('') + '<a href="#/cursos"' + (h[0] === 'cursos' ? ' class="on"' : '') + '>Catálogo</a><a href="#/relatorio"' + (h[0] === 'relatorio' ? ' class="on"' : '') + '>Relatório geral</a>' + (window.Admin && window.Admin.isAdmin() ? '<a href="#/admin"' + (h[0] === 'admin' ? ' class="on"' : '') + '>Admin</a>' : '');
   }
-  function coverUrl(id) { var c = CAT[id], k = c && c.c; if (COVERS.indexOf(k) < 0) k = (baseOf(id) && baseOf(id).cv) || (COVERS.indexOf(id) >= 0 ? id : 'livre1'); return 'img/capas/' + k + '.svg?v=' + VER; }
+  /* banners gerados (WebP 16:9) têm prioridade sobre as capas em SVG quando existem */
+  var BANNERS = ['az900', 'az104', 'ccna', 'trt23', 'seguranca-digital', 'ingles', 'lgpd-cidadao', 'educacao-financeira', 'python-intro', 'empreendedorismo-mei'];
+  function coverUrl(id) { var c = CAT[id], k = c && c.c; if (BANNERS.indexOf(id) >= 0) return 'img/banners/' + id + '.webp?v=' + VER; if (COVERS.indexOf(k) < 0) k = (baseOf(id) && baseOf(id).cv) || (COVERS.indexOf(id) >= 0 ? id : 'livre1'); return 'img/capas/' + k + '.svg?v=' + VER; }
   function navName(id, title) { var c = CAT[id]; if (c && c.a) return c.a; return { trt23: 'TRT-23', ccna: 'CCNA', az900: 'AZ-900', az104: 'AZ-104', ingles: 'Inglês' }[id] || (baseOf(id) && baseOf(id).nm) || (cache[id] && (cache[id].short || cache[id].title)) || title || id; }
 
   /* ---------- telas ---------- */
@@ -375,7 +377,7 @@
       (!enrolled(d.id) ? '<div class="row noprint"><button type="button" class="pri big" data-enr="' + esc(d.id) + '">Inscrever-se neste curso</button><a class="btn big" href="#/t/' + d.id + '/fontes">Fontes e limites</a></div></div>' : '<div class="row noprint"><a class="btn pri big" href="' + (nu ? '#/t/' + d.id + '/u/' + nu : '#/t/' + d.id + '/sim') + '">' + ((s.done || t.last) ? (nu ? 'Continuar o curso' : 'Fazer o simulado final') : 'Começar o curso') + '</a><a class="btn big" href="#/t/' + d.id + '/links">Links úteis</a></div></div>');
     if (enrolled(d.id)) html += '<p class="noprint" style="margin:.2rem 0 0"><button type="button" class="ghost sm" data-unenr="' + esc(d.id) + '">Cancelar inscrição</button> <span class="sm muted">O progresso é mantido.</span></p>';
     html += '<div class="stat"><div><b>' + d.modules.length + '</b><span>capítulos</span></div><div><b>' + s.units + '</b><span>lições' + (mins ? ' · cerca de ' + fmtMin(mins) : '') + '</span></div><div><b>' + s.qs + '</b><span>questões no banco</span></div><div><b>' + pct(s.done, s.units) + '%</b><span>seu progresso</span></div></div>';
-    if (d.labs && d.labs.length) html += '<div class="card" style="margin:1rem 0"><b>' + d.labs.length + ' laboratórios práticos</b><p class="sm muted" style="margin:.2rem 0 .6rem">Terminal Cisco IOS simulado no navegador, com tarefas verificadas automaticamente.</p><a class="btn" href="#/t/' + d.id + '/lab">Abrir laboratórios</a></div>';
+    if (d.labs && d.labs.length) html += '<div class="card" style="margin:1rem 0"><b>' + d.labs.length + ' laboratórios práticos</b><p class="sm muted" style="margin:.2rem 0 .6rem">' + (d.labs[0].exercises ? 'Exercícios interativos no navegador (montar frases, completar, corrigir, ouvir e escrever), verificados automaticamente.' : 'Terminal Cisco IOS simulado no navegador, com tarefas verificadas automaticamente.') + '</p><a class="btn" href="#/t/' + d.id + '/lab">Abrir laboratórios</a></div>';
     var obj = intro.objectives && intro.objectives.length ? intro.objectives : d.modules.map(function (mod) { return mod.title; });
     html += '<h2>O que você vai aprender</h2><ul class="objs">' + obj.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>';
     html += '<h2>Estrutura do curso</h2><div class="syl">' + d.modules.map(function (mod, i) {
@@ -417,21 +419,22 @@
   function viewLab(d, lid) {
     var labs = d.labs || [], t = ts(d.id);
     if (!lid) {
-      var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Laboratórios</h1><p class="lead">Pratique configuração em um terminal Cisco IOS simulado, direto no navegador. Cada laboratório tem tarefas que são verificadas automaticamente.</p>';
+      var html = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a></div><h1>Laboratórios</h1><p class="lead">' + (labs.length && labs[0].exercises ? 'Pratique com exercícios interativos: monte frases, complete, corrija, ouça e escreva. As respostas são verificadas na hora e cada laboratório pede pelo menos 80% de acerto.' : 'Pratique configuração em um terminal Cisco IOS simulado, direto no navegador. Cada laboratório tem tarefas que são verificadas automaticamente.') + '</p>';
       if (!labs.length) return setApp(html + '<p class="empty">Esta trilha ainda não tem laboratórios.</p>');
-      html += '<div class="syl">' + labs.map(function (l, i) { var st = t.labs[l.id], mod = l.module && d.modules.filter(function (x) { return x.id === l.module; })[0]; return '<a class="syl-r" href="#/t/' + d.id + '/lab/' + l.id + '"><span class="nd' + (st && st.done ? ' ok' : '') + '">' + (st && st.done ? '✓' : (i + 1)) + '</span><span class="syl-t"><b>' + esc(l.title) + '</b><span class="muted sm">' + (mod ? esc(mod.title) + ' · ' : '') + (l.minutes ? l.minutes + ' min · ' : '') + l.tasks.length + ' tarefas</span></span><span class="muted sm">' + (st && st.done ? (st.helped ? 'concluído com ajuda' : 'concluído') : '') + '</span></a>'; }).join('') + '</div>' +
-        '<p class="sm muted" style="margin-top:1rem">O simulador cobre um subconjunto de comandos IOS e confere a configuração, não o tráfego real. Não substitui o Packet Tracer nem equipamento físico. Verifique sempre a sintaxe na documentação da Cisco.</p>';
+      html += '<div class="syl">' + labs.map(function (l, i) { var st = t.labs[l.id], mod = l.module && d.modules.filter(function (x) { return x.id === l.module; })[0]; return '<a class="syl-r" href="#/t/' + d.id + '/lab/' + l.id + '"><span class="nd' + (st && st.done ? ' ok' : '') + '">' + (st && st.done ? '✓' : (i + 1)) + '</span><span class="syl-t"><b>' + esc(l.title) + '</b><span class="muted sm">' + (mod ? esc(mod.title) + ' · ' : '') + (l.minutes ? l.minutes + ' min · ' : '') + (l.exercises ? l.exercises.length + ' exercícios' : l.tasks.length + ' tarefas') + '</span></span><span class="muted sm">' + (st && st.done ? (st.helped ? 'concluído com ajuda' : 'concluído') : '') + '</span></a>'; }).join('') + '</div>' +
+        (labs[0].exercises ? '<p class="sm muted" style="margin-top:1rem">Os exercícios são de estudo, com questões originais. A voz dos exercícios de áudio usa o sintetizador do seu navegador e pode soar diferente em cada aparelho.</p>' : '<p class="sm muted" style="margin-top:1rem">O simulador cobre um subconjunto de comandos IOS e confere a configuração, não o tráfego real. Não substitui o Packet Tracer nem equipamento físico. Verifique sempre a sintaxe na documentação da Cisco.</p>');
       return setApp(html);
     }
     var lab = labs.filter(function (l) { return l.id === lid; })[0]; if (!lab) return viewLab(d);
     var ix = labs.indexOf(lab), nx = labs[ix + 1], st = t.labs[lab.id] || (t.labs[lab.id] = {});
     var html2 = '<div class="crumbs"><a href="#/">Estudos</a> / <a href="#/t/' + d.id + '">' + esc(navName(d.id)) + '</a> / <a href="#/t/' + d.id + '/lab">Laboratórios</a></div><span class="tag">Laboratório ' + (ix + 1) + ' de ' + labs.length + '</span><h1>' + esc(lab.title) + '</h1>' +
       '<div class="lesson">' + safe(lab.briefing || '') + (lab.topology ? safe(lab.topology) : '') + '</div>' +
-      '<h2>Tarefas <span class="muted sm" id="lcount"></span></h2><ol class="tasks">' + lab.tasks.map(function (k, i) { return '<li id="lt' + i + '"><span class="bx" aria-hidden="true"></span><span>' + esc(k.text) + '</span></li>'; }).join('') + '</ol>' +
-      '<h2>Terminal</h2><div id="labhost"></div>';
+      (lab.exercises ? '<h2>Exercícios</h2><div id="labhost"></div>' : '<h2>Tarefas <span class="muted sm" id="lcount"></span></h2><ol class="tasks">' + lab.tasks.map(function (k, i) { return '<li id="lt' + i + '"><span class="bx" aria-hidden="true"></span><span>' + esc(k.text) + '</span></li>'; }).join('') + '</ol>' +
+      '<h2>Terminal</h2><div id="labhost"></div>');
     if (lab.sources && lab.sources.length) html2 += '<p class="sm muted"><b>Fontes:</b> ' + lab.sources.map(function (s) { return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.title || s.url) + '</a>'; }).join(' · ') + '</p>';
     html2 += '<div class="unitnav noprint"><a class="btn" href="#/t/' + d.id + '/lab">Todos os laboratórios</a>' + (nx ? '<a class="btn" href="#/t/' + d.id + '/lab/' + nx.id + '">Próximo laboratório</a>' : '') + '</div>';
     setApp(html2);
+    if (lab.exercises) { if (window.EnLab) window.EnLab.mount(document.getElementById('labhost'), lab, st, { onDone: function () { save(); } }); return; }
     if (!window.Labs) return;
     window.Labs.mount(document.getElementById('labhost'), lab, st, { onDone: function () { save(); } });
     window.__lab = null;

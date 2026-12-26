@@ -392,3 +392,12 @@ details.sec .danger-btn{min-height:44px}
 .cat-filters .field{margin:0;flex:1 1 220px}
 .rail{display:flex;gap:1rem;overflow-x:auto;padding:.2rem .1rem .8rem;scroll-snap-type:x proximity}
 .rail>.card{flex:0 0 min(280px,78vw);scroll-snap-align:start}
+.en-out{display:flex;flex-wrap:wrap;gap:.4rem;padding:.6rem;border:1px dashed var(--line);border-radius:10px;margin:.6rem 0}
+.en-bank{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.en-w{padding:.4rem .75rem;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.en-w.on{background:var(--btn-bg);color:var(--btn-ink);border-color:var(--btn-bg)}
+.en-opts{display:grid;gap:.5rem;margin:.6rem 0}
+.en-opt{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.en-wrong{margin:.4rem 0}
+.enq{font-size:1.05rem;font-weight:600}
+.enlab [hidden]{display:none!important}
