@@ -1,0 +1,2051 @@
+{
+ "id": "empreendedorismo-mei",
+ "title": "Empreendedorismo básico e MEI",
+ "subtitle": "Da ideia ao plano de negócio, custos, preço e fluxo de caixa, e as regras gerais do Microempreendedor Individual (MEI), com fontes oficiais.",
+ "kind": "livre",
+ "lang": "pt-BR",
+ "exam": {
+  "name": "Empreendedorismo básico e MEI",
+  "questions": null,
+  "minutes": null,
+  "passPercent": null,
+  "note": "Curso livre, sem exame oficial. Conteúdo conferido em 26/12/2026 nas fontes citadas em cada lição (gov.br, Ministério do Empreendedorismo, Planalto, Senado Federal, Comitê Gestor do Simples Nacional e Sebrae). Valores, prazos e regras do MEI (limite de faturamento, contribuição mensal, benefícios, empregados) mudam por lei e aparecem apenas em caixas \"Dado conferido em 26/12/2026\", com fonte; revisar a cada início de ano e a cada alteração legal. A Lei Complementar nº 238/2026, sancionada em 21/10/2026, altera o limite a partir de 2027 e 2028. Não verificado e deixado de fora: valores de multas e juros do DAS em atraso, lista completa de atividades permitidas, regras de benefícios por categoria e alcance exato da regra de empregados da LC 238/2026. Conteúdo educativo, sem aconselhamento contábil ou jurídico individual.",
+  "sourceUrl": "https://www.gov.br/memp/pt-br/teto-do-mei"
+ },
+ "modules": [
+  {
+   "id": "m1",
+   "title": "Introdução: o que é empreender e se é para você",
+   "summary": "Apresenta o que é empreender, o perfil e os riscos envolvidos, e como estudar este curso e por onde começar.",
+   "units": [
+    {
+     "id": "m1u1",
+     "title": "O que é empreender e para que serve",
+     "minutes": 6,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Do problema do cliente à ideia avaliada, antes de abrir a empresa\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Necessidade do cliente</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M24,6 A11,11 0 0 1 31,26 C29,28 29,30 29,33 H19 C19,30 19,28 17,26 A11,11 0 0 1 24,6 Z\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19,38 H29 M21,42 H27\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Ideia de produto ou</text><text x=\"262.5\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">serviço</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Viabilidade avaliada</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Formalização depois</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Necessidade de clientes</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Organizar recursos</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Oferecer produto ou serviço</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Receber pagamento</span></div></div><p><b>Objetivo:</b> entender o que significa empreender, que tipos de negócio existem no dia a dia e por que este curso começa pela ideia e não pelo registro da empresa.</p><h4>Empreender é resolver um problema de alguém</h4><p>Empreender é identificar uma necessidade de pessoas (os clientes), organizar o que é preciso para atendê-la (tempo, dinheiro, materiais, conhecimento) e oferecer um produto ou serviço em troca de pagamento. Quem vende marmitas para os colegas de um prédio comercial, quem conserta celulares ou quem faz doces por encomenda está empreendendo, mesmo sem ter uma empresa aberta.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Ana percebe que os colegas do trabalho não têm tempo de almoçar bem. Ela pensa em vender marmitas. Antes de comprar panelas, ela precisa responder: quantas pessoas comprariam, por quanto e quanto custa produzir cada marmita? Essas respostas dizem se a ideia vira negócio.</p></div><h4>Por que importa</h4><p>Um negócio bem pensado ajuda a gerar renda, mas o ponto de partida não é o papel nem o CNPJ. Os cursos gratuitos do Sebrae para iniciantes tratam, por exemplo, de identificar oportunidades, analisar mercado, público e concorrência, definir produtos e serviços, noções básicas de gestão e plano de negócios. Esses são os assuntos dos módulos 2 a 4 deste curso. A formalização como MEI entra depois, no módulo 5.</p><h4>Uma boa ideia não basta</h4><p>O Sebrae lembra que ter uma boa ideia não é suficiente: é preciso avaliar se o negócio é viável, ou seja, se existe demanda, se há clientes dispostos a pagar, como é a concorrência e quanto custa começar. Fazer essas perguntas antes de gastar dinheiro é a forma mais barata de evitar erros.</p><h4>O que você vai levar deste curso</h4><ul><li>Avaliar uma ideia com perguntas simples;</li><li>montar um plano de negócio enxuto;</li><li>entender custos, preço e caixa;</li><li>conhecer as regras gerais do MEI e onde conferir os valores oficiais;</li><li>saber onde buscar apoio.</li></ul><p><i>Este curso é educativo. Ele não substitui orientação contábil ou jurídica para o seu caso.</i></p>",
+     "basis": "Escopo e temas dos cursos gratuitos do Sebrae (Será que sou empreendedor? e Iniciando um pequeno grande negócio) e artigo do Sebrae sobre viabilidade; texto explicativo próprio.",
+     "sources": [
+      {
+       "title": "Agência Sebrae - Quatro cursos online e gratuitos para quem quer ser um empreendedor (01/10/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/quatro-cursos-online-e-gratuitos-para-quem-quer-ser-um-empreendedor/"
+      },
+      {
+       "title": "Comunidade Sebrae - Como avaliar se meu negócio é viável",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-avaliar-se-meu-negocio-e-viavel"
+      }
+     ]
+    },
+    {
+     "id": "m1u2",
+     "title": "Perfil, motivações e riscos de quem empreende",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Riscos de quem empreende e como reduzi-los testando em pequena escala\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"110.0\" y1=\"38\" x2=\"170.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"250.0\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"450.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"530.0\" y1=\"38\" x2=\"590.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(38.8,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"70.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Risco financeiro</text><g transform=\"translate(178.8,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"210.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Risco de demanda</text><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M6,13 H19 L23,18 H42 V38 H6 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Risco de organização</text><g transform=\"translate(458.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,13 V24 L32,29\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"490.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Risco de tempo</text><rect x=\"594.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(598.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"630.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Teste em pequena</text><text x=\"630.0\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">escala</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Risco</th><th>Exemplo</th></tr><tr><td>Financeiro</td><td>Dinheiro não voltar</td></tr><tr><td>Demanda</td><td class=\"hl\">Ninguém comprar</td></tr><tr><td>Organização</td><td>Misturar contas</td></tr><tr><td>Tempo</td><td>Mais horas que o previsto</td></tr></table></div><p><b>Objetivo:</b> refletir sobre o perfil e as motivações de quem empreende, reconhecer os riscos e decidir com os pés no chão se este é o momento.</p><h4>Não existe um perfil único</h4><p>Um dos cursos gratuitos do Sebrae, chamado \"Será que sou empreendedor?\", trata de perfil empreendedor, da diferença entre empreendedor e empresário e das motivações do comportamento empreendedor. A ideia central é que empreender envolve comportamentos que se aprendem, como tomar iniciativa, planejar, aprender com resultados e lidar com incerteza.</p><h4>Por que as pessoas empreendem</h4><p>Há quem queira complementar a renda, quem perdeu o emprego, quem quer trabalhar com algo de que gosta e quem enxergou uma lacuna no mercado. Conhecer a própria motivação ajuda a escolher o tamanho do negócio e o quanto de tempo e dinheiro você pode dedicar.</p><h4>Riscos que merecem atenção</h4><ul><li><b>Risco financeiro:</b> o dinheiro investido pode não voltar. Por isso, o Sebrae recomenda pesquisar o mercado antes de se comprometer.</li><li><b>Risco de demanda:</b> você acha que as pessoas querem, mas elas podem não comprar.</li><li><b>Risco de organização:</b> misturar dinheiro pessoal e do negócio, sem registrar entradas e saídas.</li><li><b>Risco de tempo:</b> o negócio pode exigir mais horas do que o previsto.</li></ul><div class=\"callout ex\"><p><b>Exemplo:</b> Carlos quer largar o emprego para vender café artesanal. Em vez disso, começa nos fins de semana, em uma feira, e anota quanto vende e quanto gasta. Em três meses ele tem dados reais para decidir se aumenta a dedicação. Ele reduziu o risco ao testar em pequena escala.</p></div><h4>Metas ajudam</h4><p>Outro curso do Sebrae aborda a definição de metas e o planejamento. Na prática, uma meta útil diz o que você quer alcançar, em quanto tempo e como saberá que alcançou, por exemplo: \"vender 40 marmitas por semana em dois meses\".</p>",
+     "basis": "Temas dos cursos gratuitos do Sebrae (perfil empreendedor, mentalidade e metas) e artigo do Sebrae sobre pesquisa de mercado antes de empreender; texto explicativo próprio.",
+     "sources": [
+      {
+       "title": "Agência Sebrae - Quatro cursos online e gratuitos para quem quer ser um empreendedor (01/10/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/quatro-cursos-online-e-gratuitos-para-quem-quer-ser-um-empreendedor/"
+      },
+      {
+       "title": "Comunidade Sebrae - Empreender por necessidade ou oportunidade",
+       "url": "https://sebraepr.com.br/comunidade/artigo/empreender-por-necessidade-ou-oportunidade-saiba-como-comecar-com-o-pe-direito"
+      }
+     ]
+    },
+    {
+     "id": "m1u3",
+     "title": "Como estudar este curso e por onde começar",
+     "minutes": 6,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Mapa do curso: da ideia ao MEI e aos primeiros passos\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"110.0\" y1=\"38\" x2=\"170.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"250.0\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"450.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"530.0\" y1=\"38\" x2=\"590.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(38.8,8) scale(1.3)\"><path d=\"M24,6 A11,11 0 0 1 31,26 C29,28 29,30 29,33 H19 C19,30 19,28 17,26 A11,11 0 0 1 24,6 Z\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19,38 H29 M21,42 H27\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"70.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Ideia e cliente</text><g transform=\"translate(178.8,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"210.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Plano de negócio</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Custos e preço</text><rect x=\"454.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(458.8,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"490.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">MEI</text><g transform=\"translate(598.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#cffafe\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,24 H40 M10,15 H38 M10,33 H38\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"630.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Apoio e primeiros</text><text x=\"630.0\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">passos</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">1. Introdução</span><span class=\"fa\">&#9654;</span><span class=\"fb\">2. Ideia e cliente</span><span class=\"fa\">&#9654;</span><span class=\"fb\">3. Plano</span><span class=\"fa\">&#9654;</span><span class=\"fb\">4. Custos e caixa</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">5. MEI</span><span class=\"fa\">&#9654;</span><span class=\"fb\">6. Primeiros passos</span></div></div><p><b>Objetivo:</b> saber como o curso está organizado, como estudar com proveito e por que as regras do MEI precisam ser conferidas nas fontes oficiais.</p><h4>Mapa do curso</h4><table><thead><tr><th>Módulo</th><th>Pergunta que responde</th></tr></thead><tbody><tr><td>1. Introdução</td><td>O que é empreender e se é para mim?</td></tr><tr><td>2. Ideia, mercado e cliente</td><td>Minha ideia é uma oportunidade real?</td></tr><tr><td>3. Plano de negócio</td><td>Como organizo a ideia no papel?</td></tr><tr><td>4. Custos, preço e caixa</td><td>Quanto cobrar e como o dinheiro circula?</td></tr><tr><td>5. MEI</td><td>Como formalizar e quais são as obrigações?</td></tr><tr><td>6. Primeiros passos</td><td>Onde buscar apoio e por onde começar?</td></tr></tbody></table><h4>Sugestão de estudo</h4><ol><li>Leia uma lição por vez e responda as questões logo em seguida.</li><li>Use uma ideia de negócio sua, ou fictícia, em todas as lições. Anote as respostas em um caderno ou planilha.</li><li>Ao final de cada módulo, revise os erros das questões.</li></ol><h4>Atenção: regras e valores mudam</h4><p>Neste curso, o conceito é ensinado de forma estável, mas valores e prazos do MEI (limite de faturamento, contribuição mensal, regras de benefícios) são definidos em lei e atualizados. Por isso eles aparecem somente em caixas de cor destacada, com a data da conferência e a fonte. Para decidir algo na vida real, abra sempre a fonte oficial citada e confira a data.</p><div class=\"callout warn\"><p><b>Dado conferido em 26/12/2026:</b> em 26/12/2026 o limite de faturamento anual do MEI ainda é o valor tradicional, mas a Lei Complementar nº 238, de 21/10/2026, já sancionada, prevê limite maior com efeitos a partir de 01/01/2027 e novamente a partir de 01/01/2028. Os detalhes estão no módulo 5. Fontes: Planalto (LC 238/2026) e Ministério do Empreendedorismo (página Teto do MEI). Esses dados podem mudar.</p></div><p><i>Este curso tem finalidade educativa e não oferece aconselhamento contábil, jurídico ou financeiro individual. Para o seu caso, procure um contador ou o atendimento do Sebrae.</i></p>",
+     "basis": "Escopo dos cursos do Sebrae, página do Ministério do Empreendedorismo sobre o teto do MEI e Lei Complementar 238/2026; texto explicativo próprio.",
+     "sources": [
+      {
+       "title": "Agência Sebrae - Quatro cursos online e gratuitos para quem quer ser um empreendedor (01/10/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/quatro-cursos-online-e-gratuitos-para-quem-quer-ser-um-empreendedor/"
+      },
+      {
+       "title": "Ministério do Empreendedorismo (MEMP) - Teto do MEI",
+       "url": "https://www.gov.br/memp/pt-br/teto-do-mei"
+      },
+      {
+       "title": "Planalto - Lei Complementar nº 238, de 21 de outubro de 2026",
+       "url": "https://www.planalto.gov.br/ccivil_03/Leis/LCP/Lcp238.htm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Ideia, mercado e cliente",
+   "summary": "Transforma uma ideia em oportunidade: conhecer o cliente, olhar a concorrência e testar antes de gastar.",
+   "units": [
+    {
+     "id": "m2u1",
+     "title": "Da ideia à oportunidade",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Roteiro para avaliar se uma ideia é uma oportunidade\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M24,6 A11,11 0 0 1 31,26 C29,28 29,30 29,33 H19 C19,30 19,28 17,26 A11,11 0 0 1 24,6 Z\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19,38 H29 M21,42 H27\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Ideia</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Clientes dispostos a pagar</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"5\" y=\"7\" width=\"38\" height=\"28\" rx=\"2\" fill=\"white\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"22\" width=\"6\" height=\"9\" fill=\"#0f766e\"/><rect x=\"21\" y=\"15\" width=\"6\" height=\"16\" fill=\"#0f766e\"/><rect x=\"31\" y=\"11\" width=\"6\" height=\"20\" fill=\"#c99a1a\"/><path d=\"M16,41 H32\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pesquisa de mercado</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Oportunidade</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Análise estratégica</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Produto e demanda</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Clientes</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Concorrência</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Investimento</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Plano de negócio</span></div></div><p><b>Objetivo:</b> diferenciar uma ideia de uma oportunidade e aprender perguntas simples para avaliar se vale a pena seguir.</p><h4>Ideia não é oportunidade</h4><p>Ideia é o que você imagina. Oportunidade é uma ideia que atende a uma necessidade real, para a qual há clientes dispostos a pagar um preço que cobre os custos. A diferença é descoberta pesquisando, não imaginando.</p><h4>Roteiro de avaliação</h4><p>O Sebrae sugere avaliar, nesta ordem de ideias:</p><ol><li><b>Análise estratégica:</b> pesquisar o mercado para ver se o negócio é viável;</li><li><b>Produto:</b> estudar a demanda pretendida e o nicho de consumidores; o produto precisa atender às necessidades do público;</li><li><b>Clientes:</b> definir o público-alvo;</li><li><b>Concorrência:</b> ver como os concorrentes trabalham e atendem, para achar um diferencial;</li><li><b>Investimento:</b> estimar o capital inicial, o ponto de equilíbrio, a margem de lucro e prever despesas extras;</li><li><b>Plano de negócio:</b> escrever os objetivos e os passos.</li></ol><h4>Onde pesquisar sem gastar</h4><p>O Sebrae indica pesquisar o tamanho do mercado antes de escolher um segmento, usar relatórios e análises existentes, observar o que clientes em potencial dizem em blogs, vídeos, fóruns e redes sociais, e usar ferramentas gratuitas como o Google Trends para perceber demanda ainda não atendida.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Bia gosta de lavar tênis e pensa em abrir um serviço de limpeza de calçados. Ela pesquisa em redes e fóruns se as pessoas reclamam de ter tênis sujos e sem tempo de limpar, vê quantos serviços parecidos existem no bairro e estima quanto cobraria. Só depois decide se segue.</p></div><p>Ao final, escreva em duas frases: quem é o cliente e qual problema dele sua ideia resolve. Se não conseguir, a ideia ainda precisa de trabalho.</p>",
+     "basis": "Artigos da Comunidade Sebrae sobre viabilidade e sobre empreender por oportunidade, e artigo Start 4 do Sebrae sobre estudo de mercado.",
+     "sources": [
+      {
+       "title": "Comunidade Sebrae - Como avaliar se meu negócio é viável",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-avaliar-se-meu-negocio-e-viavel"
+      },
+      {
+       "title": "Comunidade Sebrae - Empreender por necessidade ou oportunidade",
+       "url": "https://sebraepr.com.br/comunidade/artigo/empreender-por-necessidade-ou-oportunidade-saiba-como-comecar-com-o-pe-direito"
+      },
+      {
+       "title": "Comunidade Sebrae - Start 4: como fazer um estudo de mercado e analisar a concorrência",
+       "url": "https://sebraepr.com.br/comunidade/artigo/start-4-como-fazer-um-estudo-de-mercado-e-analisar-a-concorrencia"
+      }
+     ]
+    },
+    {
+     "id": "m2u2",
+     "title": "Conhecendo o cliente",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Como conhecer o cliente: público-alvo, objetivo e perguntas\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Objetivo da pesquisa</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Público-alvo</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M7,10 H41 V32 H22 L13,40 V32 H7 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,18 H34 M14,25 H28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Perguntas ao cliente</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Respostas reais</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Pergunta</th><th>O que revela</th></tr><tr><td>Como resolve hoje?</td><td>Concorrentes e hábitos</td></tr><tr><td>Quanto gasta hoje?</td><td>Faixa de preço</td></tr><tr><td>Compraria?</td><td class=\"hl\">Interesse real</td></tr></table></div><p><b>Objetivo:</b> definir o público-alvo e aprender formas simples de conversar com clientes em potencial.</p><h4>Quem é o cliente?</h4><p>Público-alvo é o grupo de pessoas que mais provavelmente comprará seu produto ou serviço. Para descrevê-lo, o Sebrae sugere perguntas como gênero, faixa etária e preferências. Quanto mais clara a descrição, mais fácil escolher o preço, o local e a forma de divulgar.</p><h4>Como pesquisar</h4><ul><li>Defina primeiro o objetivo da pesquisa (o que você quer descobrir). Isso determina com quem falar e como coletar os dados.</li><li>Coleta de dados pode usar questionário, entrevista ou pesquisa de campo.</li><li>O Sebrae cita pesquisas, entrevistas e conversas informais como formas de conhecer clientes.</li><li>Sempre que possível, ouça pessoas desconhecidas: segundo o artigo sobre validação, perguntar só ao seu círculo pessoal ou às suas redes pode dar respostas enviesadas, porque amigos tendem a agradar.</li></ul><h4>Boas perguntas</h4><p>Pergunte sobre o problema e o comportamento, não apenas sobre a sua ideia. Exemplos: \"Como você resolve isso hoje?\", \"O que mais incomoda?\", \"Quanto costuma gastar com isso?\", \"Você compraria? Por quê?\".</p><div class=\"callout ex\"><p><b>Exemplo:</b> Jorge quer vender marmitas fit. Ele conversa com 10 pessoas de uma academia que não conhece. Descobre que a maioria quer variedade e prefere pagar por semana, não por dia. Isso muda seu cardápio e sua forma de cobrar antes de comprar qualquer ingrediente.</p></div><table><thead><tr><th>Pergunta de pesquisa</th><th>O que revela</th></tr></thead><tbody><tr><td>Como resolve hoje?</td><td>Concorrentes e hábitos</td></tr><tr><td>Quanto gasta hoje?</td><td>Faixa de preço aceitável</td></tr><tr><td>Compraria?</td><td>Interesse real</td></tr></tbody></table>",
+     "basis": "Artigos do Sebrae sobre estudo de mercado, validação de ideia e cinco passos do plano de negócio.",
+     "sources": [
+      {
+       "title": "Comunidade Sebrae - Start 4: como fazer um estudo de mercado e analisar a concorrência",
+       "url": "https://sebraepr.com.br/comunidade/artigo/start-4-como-fazer-um-estudo-de-mercado-e-analisar-a-concorrencia"
+      },
+      {
+       "title": "Comunidade Sebrae - Como validar uma ideia de negócio",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-validar-uma-ideia-de-negocio"
+      },
+      {
+       "title": "Agência Sebrae - Cinco passos para montar um plano de negócio de sucesso (13/01/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/cinco-passos-para-montar-um-plano-de-negocio-de-sucesso"
+      },
+      {
+       "title": "Comunidade Sebrae - Como avaliar se meu negócio é viável",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-avaliar-se-meu-negocio-e-viavel"
+      }
+     ]
+    },
+    {
+     "id": "m2u3",
+     "title": "Concorrência e fornecedores",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Concorrentes diretos e indiretos e como achar um diferencial\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Concorrente direto</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Concorrente indireto</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pontos fortes e fracos</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,6 A11,11 0 0 1 31,26 C29,28 29,30 29,33 H19 C19,30 19,28 17,26 A11,11 0 0 1 24,6 Z\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19,38 H29 M21,42 H27\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Diferencial</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Item</th><th>Concorrente A</th><th>Concorrente B</th><th>Eu</th></tr><tr><td>Preço</td><td></td><td></td><td></td></tr><tr><td class=\"hl\">Ponto forte</td><td></td><td></td><td></td></tr><tr><td>Ponto fraco</td><td></td><td></td><td></td></tr></table></div><p><b>Objetivo:</b> analisar concorrentes e fornecedores para encontrar um diferencial e reduzir surpresas.</p><h4>Concorrentes diretos e indiretos</h4><p>Concorrente direto vende algo muito parecido com o seu. Concorrente indireto resolve o mesmo problema de outro jeito. Quem vende lanche pronto compete com a lanchonete (direto) e também com o cliente que leva marmita de casa (indireto). O Sebrae recomenda identificar os dois tipos e como eles se posicionam.</p><h4>O que observar</h4><ul><li>Produtos e serviços oferecidos;</li><li>vantagens competitivas e estratégia;</li><li>pontos fortes e fracos;</li><li>atendimento aos clientes e forma de trabalhar.</li></ul><p>O objetivo não é copiar, e sim achar brechas: uma proposta de valor diferente, uma comunicação mais clara ou uma forma mais inovadora de atender o cliente.</p><h4>E os fornecedores?</h4><p>No plano de negócio, o Sebrae inclui o estudo de fornecedores na análise de mercado. Fornecedor é quem vende o que você precisa para produzir ou prestar o serviço. Compare preço, prazo de pagamento, prazo de entrega e confiabilidade. Depender de um único fornecedor é um risco.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Léa quer vender bolos. Ela lista três confeitarias do bairro, anota preço, sabores e tempo de entrega, e percebe que nenhuma entrega bolos sem lactose. Isso pode ser seu diferencial. Ela também cota farinha e ovos com dois fornecedores.</p></div><table><thead><tr><th>Item</th><th>Concorrente A</th><th>Concorrente B</th><th>Eu</th></tr></thead><tbody><tr><td>Preço</td><td>R$ __</td><td>R$ __</td><td>R$ __</td></tr><tr><td>Ponto forte</td><td></td><td></td><td></td></tr><tr><td>Ponto fraco</td><td></td><td></td><td></td></tr></tbody></table><p>Copie essa tabela no seu caderno e preencha com concorrentes reais.</p>",
+     "basis": "Artigo Start 4 do Sebrae (estudo de mercado e concorrência) e artigo do Sebrae sobre cinco passos do plano de negócio.",
+     "sources": [
+      {
+       "title": "Comunidade Sebrae - Start 4: como fazer um estudo de mercado e analisar a concorrência",
+       "url": "https://sebraepr.com.br/comunidade/artigo/start-4-como-fazer-um-estudo-de-mercado-e-analisar-a-concorrencia"
+      },
+      {
+       "title": "Agência Sebrae - Cinco passos para montar um plano de negócio de sucesso (13/01/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/cinco-passos-para-montar-um-plano-de-negocio-de-sucesso"
+      },
+      {
+       "title": "Comunidade Sebrae - Como avaliar se meu negócio é viável",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-avaliar-se-meu-negocio-e-viavel"
+      }
+     ]
+    },
+    {
+     "id": "m2u4",
+     "title": "Testar a ideia antes de gastar",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Validar a ideia com testes baratos e decidir seguir, ajustar ou desistir\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Testar com pessoas</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Testar o preço</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,5 L42,14 V33 L24,43 L6,33 V14 Z\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6,14 L24,23 L42,14 M24,23 V43\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Versão mínima (MVP)</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Seguir, ajustar ou</text><text x=\"612.5\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">desistir</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Perguntar a desconhecidos</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Testar o preço</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Testar nome e logotipo</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Definir o mínimo (MVP)</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Decidir com os dados</span></div></div><p><b>Objetivo:</b> aprender a validar a ideia com testes baratos e a decidir seguir, ajustar ou desistir.</p><h4>Validar é testar com gente real</h4><p>Segundo o Sebrae, validar a ideia antes de executá-la é a forma mais rápida e econômica de saber se o negócio pode funcionar ou se vale desistir. Validar não é perguntar \"você gostou?\", e sim ver se as pessoas realmente comprariam.</p><h4>Testes simples</h4><ul><li><b>Útil e compraria?</b> Pergunte a pessoas desconhecidas se a ideia é útil e se comprariam.</li><li><b>Preço:</b> o artigo sugere começar perguntando se pagariam um valor mais alto e ir reduzindo, para descobrir o valor que consideram justo. Se esse preço não cobrir os custos de produção, o negócio é inviável.</li><li><b>Nome e logotipo:</b> teste com o público antes do lançamento, para evitar nomes difíceis de pronunciar, trocadilhos ruins ou semelhança com concorrentes.</li><li><b>Versão mínima (MVP):</b> antes, confirme a viabilidade, inclusive os custos operacionais; depois, defina o mínimo necessário para resolver o problema identificado.</li></ul><h4>Decidir com dados</h4><p>Depois do teste, há três saídas: seguir, ajustar a proposta ou desistir. Desistir cedo é uma decisão boa quando poupa tempo e dinheiro. O Sebrae também lembra que o mercado muda, então a pesquisa deve ser repetida de tempos em tempos.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Rita imagina uma oficina de reparos de bicicleta. Antes de alugar um ponto, ela atende 5 vizinhos por uma semana, anotando o que consertou, o tempo gasto e quanto cada um aceitou pagar. Com isso, ela calcula se o preço cobre o custo e o seu tempo.</p></div><div class=\"callout tip\"><p>Dica: guarde as anotações dos testes. Elas alimentam o plano de negócio do módulo 3.</p></div>",
+     "basis": "Artigo da Comunidade Sebrae sobre como validar uma ideia de negócio e artigo Start 4 sobre estudo de mercado.",
+     "sources": [
+      {
+       "title": "Comunidade Sebrae - Como validar uma ideia de negócio",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-validar-uma-ideia-de-negocio"
+      },
+      {
+       "title": "Comunidade Sebrae - Start 4: como fazer um estudo de mercado e analisar a concorrência",
+       "url": "https://sebraepr.com.br/comunidade/artigo/start-4-como-fazer-um-estudo-de-mercado-e-analisar-a-concorrencia"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Plano de negócio simples",
+   "summary": "Organiza a ideia em um plano: etapas, modelo Canvas, marketing (4Ps) e operação.",
+   "units": [
+    {
+     "id": "m3u1",
+     "title": "O que é um plano de negócio e para que serve",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Os cinco passos do plano de negócio segundo o Sebrae\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"110.0\" y1=\"38\" x2=\"170.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"250.0\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"450.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"530.0\" y1=\"38\" x2=\"590.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(38.8,8) scale(1.3)\"><path d=\"M6,13 H19 L23,18 H42 V38 H6 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"70.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Organização</text><g transform=\"translate(178.8,8) scale(1.3)\"><rect x=\"5\" y=\"7\" width=\"38\" height=\"28\" rx=\"2\" fill=\"white\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"22\" width=\"6\" height=\"9\" fill=\"#0f766e\"/><rect x=\"21\" y=\"15\" width=\"6\" height=\"16\" fill=\"#0f766e\"/><rect x=\"31\" y=\"11\" width=\"6\" height=\"20\" fill=\"#c99a1a\"/><path d=\"M16,41 H32\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"210.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Análise de mercado</text><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M7,10 H41 V32 H22 L13,40 V32 H7 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,18 H34 M14,25 H28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Marketing</text><g transform=\"translate(458.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"none\" stroke=\"#374151\" stroke-width=\"7\" stroke-dasharray=\"4.7 4.7\"/><circle cx=\"24\" cy=\"24\" r=\"13\" fill=\"#e5e7eb\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"490.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Operacional</text><rect x=\"594.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(598.8,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"630.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Financeiro</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Organização</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Análise de mercado</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Plano de marketing</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Plano operacional</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Plano financeiro</span></div></div><p><b>Objetivo:</b> conhecer as etapas de um plano de negócio simples e escrever a primeira versão do seu.</p><h4>Para que serve</h4><p>Plano de negócio é um documento em que você organiza objetivos e passos do negócio. O Sebrae aponta que ele ajuda a identificar erros antecipadamente e a reduzir riscos. Também é útil para conversar com sócios, bancos e familiares.</p><h4>Cinco passos do Sebrae</h4><table><thead><tr><th>Passo</th><th>O que contém</th></tr></thead><tbody><tr><td>1. Organização</td><td>Sumário, descrição dos empreendedores, missão, visão e valores, setor de atuação e capital social (o que os sócios aplicam)</td></tr><tr><td>2. Análise de mercado</td><td>Clientes, concorrência e fornecedores</td></tr><tr><td>3. Plano de marketing</td><td>Produto, preço, praça e promoção (os 4Ps)</td></tr><tr><td>4. Plano operacional</td><td>Espaço físico, capacidade instalada, processos e só então a equipe</td></tr><tr><td>5. Plano financeiro</td><td>Investimentos, faturamento mensal, capital de giro, custos fixos e variáveis, mão de obra e indicadores de viabilidade</td></tr></tbody></table><h4>Plano enxuto</h4><p>Para um negócio pequeno, o plano pode caber em poucas páginas. O importante é responder com clareza: quem é o cliente, o que vou oferecer, como vou produzir e entregar, quanto vou cobrar e quanto preciso vender para pagar as contas.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Para a ideia das marmitas, o plano de Ana tem meia página por passo: quem compra (colegas do prédio), cardápio e preço, onde cozinha e como entrega, e quanto precisa vender por semana para cobrir custos.</p></div><p>Neste módulo e no próximo você montará cada parte. Não precisa ser perfeito: o plano é revisto conforme você aprende.</p>",
+     "basis": "Artigo da Agência Sebrae com cinco passos para montar um plano de negócio e artigo da Comunidade Sebrae sobre viabilidade.",
+     "sources": [
+      {
+       "title": "Agência Sebrae - Cinco passos para montar um plano de negócio de sucesso (13/01/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/cinco-passos-para-montar-um-plano-de-negocio-de-sucesso"
+      },
+      {
+       "title": "Comunidade Sebrae - Como avaliar se meu negócio é viável",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-avaliar-se-meu-negocio-e-viavel"
+      }
+     ]
+    },
+    {
+     "id": "m3u2",
+     "title": "Modelo Canvas: o negócio em uma página",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Canvas: nove blocos que descrevem o negócio em uma página\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"110.0\" y1=\"38\" x2=\"170.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"250.0\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"450.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"530.0\" y1=\"38\" x2=\"590.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"34.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(38.8,8) scale(1.3)\"><path d=\"M24,6 A11,11 0 0 1 31,26 C29,28 29,30 29,33 H19 C19,30 19,28 17,26 A11,11 0 0 1 24,6 Z\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19,38 H29 M21,42 H27\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"70.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Proposta de valor</text><g transform=\"translate(178.8,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"210.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Segmento de mercado</text><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Canais</text><g transform=\"translate(458.8,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"490.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Fontes de renda</text><g transform=\"translate(598.8,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"630.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Estrutura de custos</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Bloco</th><th>Pergunta</th></tr><tr><td class=\"hl\">Proposta de valor</td><td>O que oferece de único?</td></tr><tr><td>Segmento de mercado</td><td>Quem são os clientes?</td></tr><tr><td>Canais</td><td>Como alcanço o cliente?</td></tr><tr><td>Fontes de renda</td><td>Como gera receita?</td></tr><tr><td>Estrutura de custos</td><td>Quais custos tem?</td></tr></table></div><p><b>Objetivo:</b> usar o Canvas para descrever o negócio em uma página.</p><h4>O que é o Canvas</h4><p>O Canvas é um quadro com nove blocos que ajuda a ver o negócio inteiro de uma vez. O Sebrae sugere começar pela Proposta de valor e depois preencher os demais blocos. Também recomenda ser específico, compartilhar o quadro para receber opiniões e revisá-lo de tempos em tempos.</p><h4>Os nove blocos</h4><table><thead><tr><th>Bloco</th><th>Pergunta</th></tr></thead><tbody><tr><td>Proposta de valor</td><td>O que o negócio oferece de único e que problema resolve?</td></tr><tr><td>Segmento de mercado</td><td>Quem são os clientes?</td></tr><tr><td>Canais</td><td>Como alcanço e me conecto com os clientes?</td></tr><tr><td>Relacionamento com o cliente</td><td>Como construo e mantenho o vínculo?</td></tr><tr><td>Atividades-chave</td><td>Quais atividades são essenciais para funcionar?</td></tr><tr><td>Recursos-chave</td><td>O que preciso para realizar essas atividades?</td></tr><tr><td>Parceiros-chave</td><td>Com quem preciso me associar?</td></tr><tr><td>Fontes de renda</td><td>Como o negócio gera receita?</td></tr><tr><td>Estrutura de custos</td><td>Quais custos a operação tem?</td></tr></tbody></table><div class=\"callout ex\"><p><b>Exemplo:</b> Canvas resumido do serviço de lavar tênis: proposta de valor: tênis limpo sem o cliente perder tempo; segmento: pessoas que trabalham o dia todo; canal: pedidos por aplicativo de mensagens; renda: cobrança por par; custos: produtos de limpeza, transporte e tempo.</p></div><p>Use post-its ou uma folha dividida em nove partes. Ao preencher, perceba onde há lacunas: um bloco em branco é uma pergunta que ainda precisa de resposta.</p>",
+     "basis": "Artigo do Sebrae PR sobre o Sebrae Canvas, com os nove blocos do modelo.",
+     "sources": [
+      {
+       "title": "Sebrae PR - Sebrae Canvas, a ferramenta essencial para empreendedores",
+       "url": "https://sebraepr.com.br/sebrae-canvas-a-ferramenta-essencial-para-empreendedores/"
+      }
+     ]
+    },
+    {
+     "id": "m3u3",
+     "title": "Marketing (4Ps) e plano operacional",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Os 4Ps do marketing e a ordem do plano operacional\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Produto</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Preço</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#cffafe\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,24 H40 M10,15 H38 M10,33 H38\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Praça</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M7,10 H41 V32 H22 L13,40 V32 H7 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,18 H34 M14,25 H28\" fill=\"none\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Promoção</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Espaço físico</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Capacidade instalada</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Processos</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Equipe por último</span></div></div><p><b>Objetivo:</b> definir como o negócio será apresentado ao cliente (4Ps) e como funcionará no dia a dia (plano operacional).</p><h4>Os 4Ps do marketing</h4><p>O Sebrae organiza o plano de marketing em quatro pontos, que servem para transmitir ao público-alvo o posicionamento da empresa:</p><table><thead><tr><th>P</th><th>Pergunta</th></tr></thead><tbody><tr><td>Produto</td><td>O que ofereço e que benefício traz?</td></tr><tr><td>Preço</td><td>Quanto custa o que ofereço?</td></tr><tr><td>Praça</td><td>Onde e como o cliente compra?</td></tr><tr><td>Promoção</td><td>Como o cliente fica sabendo?</td></tr></tbody></table><div class=\"callout ex\"><p><b>Exemplo:</b> Para o bolo sem lactose: produto é o bolo com ingredientes definidos; preço é calculado com os custos (módulo 4); praça é a entrega por encomenda no bairro; promoção é divulgação em grupos de vizinhos e boca a boca.</p></div><h4>Plano operacional</h4><p>É a parte que descreve como o negócio funciona. Segundo o Sebrae, define-se o espaço físico, a capacidade instalada (quanto dá para produzir ou atender) e os processos operacionais. Só depois se dimensiona a equipe.</p><ul><li><b>Espaço:</b> onde vou produzir ou atender (em casa, ponto alugado, na casa do cliente)?</li><li><b>Capacidade:</b> quantas unidades ou atendimentos consigo fazer por dia?</li><li><b>Processos:</b> qual é a sequência de etapas, do pedido à entrega?</li><li><b>Equipe:</b> quem faz o quê? É preciso ajuda?</li></ul><h4>Capacidade limita o faturamento</h4><p>Se você faz 10 bolos por dia no máximo, não adianta planejar vendas de 30. Conhecer a capacidade evita prometer o que não consegue entregar e ajuda a estimar o faturamento possível.</p>",
+     "basis": "Artigo da Agência Sebrae com cinco passos para montar um plano de negócio.",
+     "sources": [
+      {
+       "title": "Agência Sebrae - Cinco passos para montar um plano de negócio de sucesso (13/01/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/cinco-passos-para-montar-um-plano-de-negocio-de-sucesso"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Custos, preço e fluxo de caixa",
+   "summary": "Custos, preço de venda, lucro, ponto de equilíbrio, fluxo de caixa, capital de giro e retiradas.",
+   "units": [
+    {
+     "id": "m4u1",
+     "title": "Custos e despesas: para onde vai o dinheiro",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Custos fixos e variáveis somados no custo por unidade\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Custo fixo: todo mês</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M24,5 L42,14 V33 L24,43 L6,33 V14 Z\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6,14 L24,23 L42,14 M24,23 V43\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Custo variável</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Impostos e despesas</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Custo por unidade</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Item do bolo</th><th>Tipo</th><th>Valor</th></tr><tr><td>Ingredientes</td><td>Variável</td><td>R$ 18,00</td></tr><tr><td>Embalagem</td><td>Variável</td><td>R$ 3,00</td></tr><tr><td>Entrega</td><td>Variável</td><td>R$ 4,00</td></tr><tr><td>Gás e energia do mês</td><td class=\"hl\">Fixo</td><td>R$ 200,00</td></tr></table></div><p><b>Objetivo:</b> distinguir custos fixos, custos variáveis e despesas, e calcular o custo de uma unidade.</p><h4>Custos fixos</h4><p>São as contas pagas todo mês, como energia, internet e água (exemplos do Sebrae). Eles existem mesmo que você venda pouco.</p><h4>Custos variáveis</h4><p>Mudam conforme o que você produz ou vende. Em um negócio de bolos, ingredientes e embalagens crescem com cada bolo produzido.</p><h4>Despesas e impostos</h4><p>Segundo o Sebrae, as despesas incluem contas fixas, equipe e marketing, e os impostos sobre compra e venda também devem entrar no cálculo. O importante é não esquecer nada na hora de calcular o preço.</p><h4>Custo por unidade</h4><p>O Sebrae orienta somar matéria-prima, tempo de produção, transporte e demais fatores, do início da produção até a entrega. Em serviços, calcula-se o tempo de execução e acrescenta-se a porcentagem de lucro.</p><table><thead><tr><th>Item de um bolo (exemplo fictício)</th><th>Tipo</th><th>Valor</th></tr></thead><tbody><tr><td>Ingredientes</td><td>Variável</td><td>R$ 18,00</td></tr><tr><td>Embalagem</td><td>Variável</td><td>R$ 3,00</td></tr><tr><td>Entrega (combustível)</td><td>Variável</td><td>R$ 4,00</td></tr><tr><td>Gás e energia do mês</td><td>Fixo</td><td>R$ 200,00</td></tr></tbody></table><div class=\"callout ex\"><p><b>Exemplo:</b> Custo variável por bolo: 18 + 3 + 4 = R$ 25,00. Os R$ 200,00 do mês são fixos e precisam ser cobertos pelo conjunto das vendas, não por um bolo só.</p></div><h4>Investimento inicial e capital de giro</h4><p>No plano financeiro, o Sebrae pede para estimar os investimentos (o que se compra para começar, como equipamentos), o faturamento mensal e o capital de giro, que é o dinheiro necessário para manter a operação funcionando até as vendas virarem caixa (veja a lição de fluxo de caixa).</p>",
+     "basis": "Artigo da Comunidade Sebrae sobre precificação, margem de lucro e ponto de equilíbrio e artigo da Agência Sebrae sobre plano de negócio.",
+     "sources": [
+      {
+       "title": "Comunidade Sebrae - Precificação, margem de lucro e ponto de equilíbrio",
+       "url": "https://sebraepr.com.br/comunidade/artigo/precificacao%2C-margem-de-lucro-e-ponto-de-equilibrio-voce-domina-esses-conceitos"
+      },
+      {
+       "title": "Agência Sebrae - Cinco passos para montar um plano de negócio de sucesso (13/01/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/cinco-passos-para-montar-um-plano-de-negocio-de-sucesso"
+      }
+     ]
+    },
+    {
+     "id": "m4u2",
+     "title": "Como formar o preço de venda",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Do custo ao preço de venda pelo markup, comparado com o mercado\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Levantar custos</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Custo por unidade</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Markup ou margem</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Preço de venda</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Levantar despesas e impostos</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Calcular custo por unidade</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Pesquisar a concorrência</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Escolher o modelo</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Preço = custo x markup</span></div></div><p><b>Objetivo:</b> calcular um preço de venda usando markup e comparar com o mercado.</p><h4>Passos do Sebrae</h4><ol><li>Levantar todas as despesas fixas, variáveis e impostos, em planilha ou caderno;</li><li>calcular o custo por unidade ou por hora trabalhada;</li><li>pesquisar a concorrência e o mercado, atualizando os cálculos com frequência, porque a precificação não é estática;</li><li>escolher um modelo: markup ou margem de contribuição.</li></ol><h4>Markup</h4><p>Markup é um número pelo qual se multiplica o custo para chegar ao preço. A fórmula do Sebrae é:</p><pre>Markup = 100 / [100 - (despesas variáveis + despesas fixas + margem de lucro)]\nPreço = custo x markup</pre><p>As despesas e a margem entram em porcentagem do preço.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Custo de R$ 40 por unidade. Despesas variáveis e fixas somam 25% e a margem de lucro desejada é 15%. Markup = 100 / (100 - 40) = 1,67 (aproximado). Preço = 40 x 1,67, cerca de R$ 66,67. Números fictícios.</p></div><h4>Margem de contribuição</h4><p>É o que sobra de cada venda depois dos custos e despesas variáveis. Fórmula: valor da venda menos (custos variáveis + despesas variáveis). Esse valor serve para cobrir os custos fixos e gerar lucro.</p><h4>O preço precisa passar por dois testes</h4><ul><li><b>Teste do custo:</b> cobre todos os custos e deixa lucro?</li><li><b>Teste do mercado:</b> o cliente aceita pagar esse valor? Compare com concorrentes e use o que aprendeu nas pesquisas da lição de validação.</li></ul><p>Se o preço calculado for maior do que o cliente aceita, revise custos, a proposta de valor ou o público, e não apenas reduza o preço e o lucro.</p>",
+     "basis": "Artigo da Comunidade Sebrae sobre precificação, margem de lucro e ponto de equilíbrio e artigo sobre validação de ideias; cálculos com números fictícios criados para o curso.",
+     "sources": [
+      {
+       "title": "Comunidade Sebrae - Precificação, margem de lucro e ponto de equilíbrio",
+       "url": "https://sebraepr.com.br/comunidade/artigo/precificacao%2C-margem-de-lucro-e-ponto-de-equilibrio-voce-domina-esses-conceitos"
+      },
+      {
+       "title": "Comunidade Sebrae - Como validar uma ideia de negócio",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-validar-uma-ideia-de-negocio"
+      }
+     ]
+    },
+    {
+     "id": "m4u3",
+     "title": "Lucro, ponto de equilíbrio e viabilidade",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Ponto de equilíbrio: prejuízo, empate e lucro conforme as vendas\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Faturamento</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Prejuízo</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Ponto de equilíbrio</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Lucro</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Vendas no mês</th><th>Margem total</th><th>Resultado</th></tr><tr><td>30 unidades</td><td>R$ 1.050</td><td>Prejuízo de R$ 350</td></tr><tr><td>40 unidades</td><td>R$ 1.400</td><td class=\"hl\">Empate</td></tr><tr><td>60 unidades</td><td>R$ 2.100</td><td>Lucro de R$ 700</td></tr></table></div><p><b>Objetivo:</b> entender margem de lucro e ponto de equilíbrio e usá-los para saber quanto é preciso vender.</p><h4>Faturamento não é lucro</h4><p>Faturamento (ou receita) é tudo o que entra com vendas. Lucro é o que sobra depois de pagar custos, despesas e impostos. Vender R$ 10.000 e gastar R$ 7.000 deixa R$ 3.000 de lucro.</p><h4>Margens, segundo o Sebrae</h4><ul><li><b>Margem bruta:</b> (receita total - custo dos produtos vendidos) / receita total x 100. Venda de R$ 100 com custo de R$ 60 dá 40%.</li><li><b>Margem líquida:</b> lucro líquido / receita total x 100. É o lucro real, depois de custos, despesas e impostos.</li></ul><h4>Ponto de equilíbrio</h4><p>É o momento em que a receita iguala os custos totais: sem lucro e sem prejuízo. Quanto menor o ponto de equilíbrio, menos arriscado é o negócio, conforme o Sebrae. Uma forma prática de calcular a quantidade de equilíbrio é dividir os custos fixos do mês pela margem de contribuição de uma unidade.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Custos fixos de R$ 1.400 por mês. Cada unidade vendida deixa R$ 35 de margem de contribuição. Ponto de equilíbrio: 1.400 / 35 = 40 unidades por mês. Vendendo 40, o negócio empata. A partir da 41ª, começa o lucro. Números fictícios.</p></div><table><thead><tr><th>Vendas no mês</th><th>Margem de contribuição total (35 por unidade)</th><th>Custos fixos</th><th>Resultado</th></tr></thead><tbody><tr><td>30 unidades</td><td>R$ 1.050</td><td>R$ 1.400</td><td>Prejuízo de R$ 350</td></tr><tr><td>40 unidades</td><td>R$ 1.400</td><td>R$ 1.400</td><td>Empate</td></tr><tr><td>60 unidades</td><td>R$ 2.100</td><td>R$ 1.400</td><td>Lucro de R$ 700</td></tr></tbody></table><p>Se o ponto de equilíbrio parecer alto demais para a sua capacidade de produção, rever preço, custos ou tamanho do negócio faz parte da avaliação de viabilidade.</p>",
+     "basis": "Artigo da Comunidade Sebrae sobre precificação, margem de lucro e ponto de equilíbrio; cálculos com números fictícios criados para o curso.",
+     "sources": [
+      {
+       "title": "Comunidade Sebrae - Precificação, margem de lucro e ponto de equilíbrio",
+       "url": "https://sebraepr.com.br/comunidade/artigo/precificacao%2C-margem-de-lucro-e-ponto-de-equilibrio-voce-domina-esses-conceitos"
+      },
+      {
+       "title": "Comunidade Sebrae - Como avaliar se meu negócio é viável",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-avaliar-se-meu-negocio-e-viavel"
+      }
+     ]
+    },
+    {
+     "id": "m4u4",
+     "title": "Fluxo de caixa, capital de giro e retiradas",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Fluxo de caixa, capital de giro e retirada segura do lucro\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Entradas e saídas</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,13 V24 L32,29\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Capital de giro</text><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Lucro menos giro</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Retirada fixa</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Semana</th><th>Entradas</th><th>Saídas</th><th>Saldo</th></tr><tr><td>1</td><td>R$ 600</td><td>R$ 900</td><td class=\"hl\">- R$ 300</td></tr><tr><td>2</td><td>R$ 800</td><td>R$ 300</td><td>R$ 500</td></tr></table></div><p><b>Objetivo:</b> acompanhar entradas e saídas, entender capital de giro e decidir quanto retirar do negócio.</p><h4>Fluxo de caixa</h4><p>É o registro de todas as entradas e saídas de dinheiro ao longo do tempo. Ele mostra se o negócio consegue pagar compromissos imediatos, como fornecedores, salários e outras despesas.</p><table><thead><tr><th>Semana</th><th>Entradas</th><th>Saídas</th><th>Saldo da semana</th></tr></thead><tbody><tr><td>1</td><td>R$ 600</td><td>R$ 900</td><td>- R$ 300</td></tr><tr><td>2</td><td>R$ 800</td><td>R$ 300</td><td>R$ 500</td></tr></tbody></table><p>Valores fictícios. O lucro do mês pode ser positivo e, mesmo assim, haver semanas apertadas, porque o dinheiro entra e sai em datas diferentes.</p><h4>Cinco passos para construir (Sebrae)</h4><ol><li>Reunir os dados financeiros: vendas, custos fixos e variáveis, pagamentos a fornecedores e recebimentos;</li><li>identificar padrões e tendências, como sazonalidade;</li><li>planejar: projetar vendas, recebimentos e pagamentos futuros;</li><li>projetar cenários (por exemplo, otimista, realista e pessimista);</li><li>analisar e ajustar as projeções.</li></ol><h4>Capital de giro</h4><p>É o dinheiro necessário para manter a operação funcionando, como repor estoque e pagar obrigações, até as vendas virarem caixa de novo. Pode haver boas vendas e falta de capital de giro se os prazos de pagamento e recebimento não estiverem alinhados. O Sebrae sugere negociar prazos maiores com fornecedores, reduzir o prazo de recebimento, manter o estoque equilibrado e acompanhar os indicadores com regularidade. Olhar só o saldo do dia pode dar falsa sensação de segurança.</p><h4>Quanto retirar?</h4><p>Segundo o Sebrae, o lucro não é automaticamente dinheiro livre. O valor seguro para retirar é o lucro menos o capital de giro necessário. Exemplo do artigo: lucro de R$ 3.000 e R$ 2.000 para obrigações próximas permitem retirar R$ 1.000. O artigo sugere definir uma retirada mensal fixa, revisá-la conforme o caixa cresce.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Dona Lúcia mistura o dinheiro da barraca com o da casa. Ela passa a anotar tudo em um caderno e a retirar um valor fixo por mês. Em dois meses sabe quanto a barraca realmente rende.</p></div><div class=\"callout tip\"><p>Misturar as contas pessoais e as do negócio dificulta enxergar o lucro real. Manter registros separados facilita o fluxo de caixa.</p></div>",
+     "basis": "Artigos do Sebrae sobre capital de giro e fluxo de caixa, cinco passos para construir um fluxo de caixa e planejamento das retiradas.",
+     "sources": [
+      {
+       "title": "Comunidade Sebrae - Capital de giro e fluxo de caixa",
+       "url": "https://sebraepr.com.br/comunidade/artigo/capital-de-giro-e-fluxo-de-caixa"
+      },
+      {
+       "title": "Agência Sebrae - Aprenda cinco passos para construir um fluxo de caixa (13/05/2024)",
+       "url": "https://agenciasebrae.com.br/economia-e-politica/aprenda-cinco-passos-para-construir-um-fluxo-de-caixa/"
+      },
+      {
+       "title": "Comunidade Sebrae - Gestão do zero: entendendo o lucro e planejando as retiradas",
+       "url": "https://sebraepr.com.br/comunidade/artigo/gestao-do-zero-entendendo-o-lucro-e-planejando-as-retiradas"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "MEI: requisitos, obrigações e como registrar",
+   "summary": "O que é o Microempreendedor Individual, quem pode ser, contribuição mensal, direitos, obrigações, registro e baixa.",
+   "units": [
+    {
+     "id": "m5u1",
+     "title": "O que é o MEI e quem pode ser",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"O que é o MEI: empresa individual com CNPJ e condições para ser MEI\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Empresa individual</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">CNPJ e nota fiscal</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Atividade permitida</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Sem sócios</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Pode</th><th>Não pode</th></tr><tr><td>Ter CNPJ</td><td class=\"hl\">Ter sócios</td></tr><tr><td>Emitir nota fiscal</td><td>Ter filial</td></tr><tr><td>Atividade da lista</td><td>Atividade fora da lista</td></tr><tr><td>Trabalhar por conta própria</td><td>Ser servidor público federal ativo</td></tr></table></div><p><b>Objetivo:</b> entender o que é o MEI, a que serve e quais são as condições gerais para ser MEI.</p><h4>O que é</h4><p>MEI é o Microempreendedor Individual: uma forma simplificada de formalizar o pequeno negócio de uma pessoa que trabalha por conta própria. Ao se formalizar, o empreendedor passa a ter CNPJ. Segundo a página do gov.br, isso permite, entre outros benefícios, emitir nota fiscal, e a Agência Brasil cita ainda conta empresarial, acesso a crédito e contribuição para a aposentadoria e demais benefícios da Previdência.</p><p>O MEI paga um valor mensal fixo simplificado em vez dos tributos de uma empresa maior (veja a lição sobre o DAS). Ele é uma empresa individual: não tem sócios.</p><h4>Condições gerais</h4><ul><li>Exercer uma atividade permitida para o MEI;</li><li>ficar dentro do limite de faturamento anual;</li><li>não ser sócio, administrador ou titular de outra empresa;</li><li>respeitar o limite de empregados.</li></ul><h4>O que o MEI não pode, conforme as perguntas frequentes</h4><ul><li>Ter sócios ou contrato social;</li><li>ter filial;</li><li>ser servidor público federal ativo;</li><li>exercer atividade fora da lista permitida;</li><li>ultrapassar o limite de faturamento.</li></ul><p>O trabalhador com carteira assinada pode ser MEI, mas as regras de benefícios (como seguro-desemprego) dependem de legislação específica. Procure orientação oficial para o seu caso.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Paula é costureira autônoma e atende clientes em casa. Ela pode avaliar se a atividade está na lista do MEI e se o faturamento cabe no limite. Se uma amiga quiser ser sócia, o MEI não serve: seria outro tipo de empresa.</p></div><div class=\"callout warn\"><p><b>Dado conferido em 26/12/2026:</b> para ser MEI é preciso, segundo a página de registro do gov.br: exercer ao menos uma atividade das Tabelas A ou B do Anexo XI da Resolução CGSN nº 140/2018; faturar até R$ 81.000,00 por ano nas atividades da Tabela A (R$ 251.600,00 por ano na Tabela B); não ser sócio, administrador ou titular de outra empresa; e ter no máximo um empregado. A Lei Complementar nº 238/2026 mexe nos limites a partir de 2027 e 2028 e trata do número de empregados (veja as lições seguintes). Fontes: gov.br (registro como MEI) e gov.br/mei (perguntas frequentes). Regras podem mudar; confira sempre a fonte oficial.</p></div>",
+     "basis": "Página gov.br de registro como MEI, perguntas frequentes do gov.br/mei, Agência Brasil e perguntas e respostas do Comitê Gestor do Simples Nacional.",
+     "sources": [
+      {
+       "title": "gov.br - Realizar registro como Microempreendedor Individual (MEI)",
+       "url": "https://www.gov.br/pt-br/servicos/realizar-registro-como-microempreendedor-individual-mei"
+      },
+      {
+       "title": "gov.br/mei - Perguntas frequentes",
+       "url": "https://www.gov.br/mei/pt-br/perguntas-frequentes"
+      },
+      {
+       "title": "Comitê Gestor do Simples Nacional - Perguntas e Respostas: MEI e Simei (atualizado em 29/04/2025)",
+       "url": "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoMEI.pdf"
+      },
+      {
+       "title": "Agência Brasil - Recolhimento do MEI sobe para R$ 81,05 em 2026",
+       "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-01/recolhimento-do-mei-sobe-para-r-8105-em-2026"
+      }
+     ]
+    },
+    {
+     "id": "m5u2",
+     "title": "Atividades permitidas, CNAE e alvará",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Atividade do MEI: lista oficial, CNAE e dispensa de alvará\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Lista do Anexo XI</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Código CNAE</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Atividade principal e</text><text x=\"437.5\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">secundárias</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Alvará dispensado</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Pergunta</th><th>Onde conferir</th></tr><tr><td>Ocupação permitida?</td><td class=\"hl\">Anexo XI / Portal</td></tr><tr><td>Preciso de alvará?</td><td>Regras do município</td></tr><tr><td>Posso mudar a atividade?</td><td>Portal do Empreendedor</td></tr></table></div><p><b>Objetivo:</b> entender como se define a atividade do MEI e o que muda em relação a alvarás e licenças.</p><h4>Nem toda atividade pode ser MEI</h4><p>A lista de atividades permitidas está no Anexo XI da Resolução CGSN nº 140/2018, também disponível no Portal do Empreendedor. Antes de se registrar, procure a sua ocupação na lista. Se ela não estiver lá, não pode ser exercida como MEI.</p><h4>CNAE: o código da atividade</h4><p>CNAE é o código que identifica a atividade econômica da empresa. O MEI escolhe uma atividade principal e pode escolher secundárias. Pode alterar as atividades depois, sem custo, pelo Portal do Empreendedor.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Rafael faz entregas de bolo e também vende doces. Ele procura as duas ocupações na lista do Portal e vê se podem ser registradas juntas, na principal e na secundária.</p></div><h4>Alvará e licenças</h4><p>Segundo as perguntas frequentes, o MEI é dispensado de alvará e licença de funcionamento por meio do Termo de Dispensa, mas deve cumprir as regras do município. Fechar o CNPJ também não cancela automaticamente registros ou alvarás estaduais e municipais.</p><table><thead><tr><th>Pergunta</th><th>Onde conferir</th></tr></thead><tbody><tr><td>Minha ocupação é permitida?</td><td>Anexo XI da Resolução CGSN 140/2018 / Portal do Empreendedor</td></tr><tr><td>Preciso de alvará?</td><td>Regras do município (prefeitura)</td></tr><tr><td>Posso mudar a atividade?</td><td>Atualização cadastral no Portal do Empreendedor</td></tr></tbody></table><div class=\"callout warn\"><p><b>Dado conferido em 26/12/2026:</b> as perguntas frequentes do gov.br/mei informam que o MEI registra uma atividade principal e até 15 secundárias (códigos CNAE) e que pode alterá-las a qualquer momento, sem custo. A lista de ocupações permitidas é atualizada pelo Comitê Gestor e pode mudar. Fonte: gov.br/mei, Perguntas frequentes. Confira sempre a lista vigente.</p></div>",
+     "basis": "Perguntas frequentes do gov.br/mei e página gov.br de registro como MEI.",
+     "sources": [
+      {
+       "title": "gov.br/mei - Perguntas frequentes",
+       "url": "https://www.gov.br/mei/pt-br/perguntas-frequentes"
+      },
+      {
+       "title": "gov.br - Realizar registro como Microempreendedor Individual (MEI)",
+       "url": "https://www.gov.br/pt-br/servicos/realizar-registro-como-microempreendedor-individual-mei"
+      }
+     ]
+    },
+    {
+     "id": "m5u3",
+     "title": "Limite de faturamento e desenquadramento",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Limite de faturamento do MEI e o que muda com a LC 238/2026\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Receita bruta anual</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Teto em lei</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Desenquadramento</text><rect x=\"576.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">LC 238/2026: 2027 e 2028</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Ano</th><th>Limite anual</th></tr><tr><td>Até 2026</td><td>R$ 81.000</td></tr><tr><td>2027</td><td class=\"hl\">R$ 110.000</td></tr><tr><td>A partir de 2028</td><td>R$ 140.000</td></tr></table></div><p><b>Objetivo:</b> entender o que é o limite de faturamento, o que acontece quando ele é ultrapassado e por que a lei mudou em 2026.</p><h4>Faturamento anual tem limite</h4><p>O MEI só pode faturar, por ano, até um valor definido em lei. Esse valor é o chamado teto. No ano de abertura, o limite é proporcional aos meses de atividade, e o mês incompleto conta como mês inteiro. Faturamento é a receita bruta, isto é, o que entra com vendas, e não o lucro.</p><h4>Desenquadramento</h4><p>Quando o MEI deixa de cumprir as condições (por exemplo, passa do limite), ele é desenquadrado e passa a outro regime, sem perder necessariamente o direito ao Simples Nacional. As perguntas frequentes citam motivos como exceder o limite, exercer atividade não autorizada, ter mais empregados do que o permitido e deixar de cumprir obrigações. Uma comunicação obrigatória deve ser feita até o último dia útil do mês seguinte ao do fato, e os efeitos podem retroagir, dependendo do caso.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Se um MEI vê no meio do ano que as vendas estão perto do limite, é hora de acompanhar o faturamento mês a mês e procurar orientação antes de ultrapassar.</p></div><div class=\"callout warn\"><p><b>Dado conferido em 26/12/2026:</b> (1) Até 31/12/2026 o limite do MEI continua a ser R$ 81.000 por ano; no ano de abertura é proporcional, R$ 6.750 por mês de atividade (fração conta como mês inteiro). Excesso de até 20% (até R$ 97.200): o MEI paga o DAS complementar sobre o excedente e passa a ME (microempresa) no ano seguinte; excesso acima de 20%: desenquadramento retroativo ao início do ano ou da abertura, com tributos de ME retroativos. Fonte: Ministério do Empreendedorismo (página Teto do MEI). (2) A Lei Complementar nº 238, de 21/10/2026, já sancionada e publicada, estabelece limite de R$ 110.000 por ano para 2027 (proporcional de R$ 9.166,67 por mês no início de atividade) e de R$ 140.000 por ano a partir de 2028 (proporcional de R$ 11.666,67 por mês), com produção de efeitos em 01/01/2027 e 01/01/2028, respectivamente. A lei prevê que a ampliação considere a renúncia de receita nas leis orçamentárias de 2027 a 2029. Fontes: Planalto (LC 238/2026) e Senado Federal (PLP 186/2026). Atenção: algumas páginas oficiais ainda podem descrever o tema como proposta em tramitação; o texto sancionado é o que vale. Esses valores e regras podem mudar; confira sempre a fonte.</p></div>",
+     "basis": "Página do Ministério do Empreendedorismo sobre o teto do MEI, Lei Complementar 238/2026, tramitação no Senado, e perguntas frequentes do gov.br/mei.",
+     "sources": [
+      {
+       "title": "Ministério do Empreendedorismo (MEMP) - Teto do MEI",
+       "url": "https://www.gov.br/memp/pt-br/teto-do-mei"
+      },
+      {
+       "title": "Planalto - Lei Complementar nº 238, de 21 de outubro de 2026",
+       "url": "https://www.planalto.gov.br/ccivil_03/Leis/LCP/Lcp238.htm"
+      },
+      {
+       "title": "Senado Federal - PLP 186/2026 (tramitação)",
+       "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/175969"
+      },
+      {
+       "title": "Agência Senado - Senado aprova aumento do teto para MEI e perdão de dívidas (15/10/2026)",
+       "url": "https://www12.senado.leg.br/noticias/materias/2026/10/15/senado-aprova-aumento-do-teto-para-mei-e-perdao-de-dividas"
+      },
+      {
+       "title": "gov.br/mei - Perguntas frequentes",
+       "url": "https://www.gov.br/mei/pt-br/perguntas-frequentes"
+      },
+      {
+       "title": "Comitê Gestor do Simples Nacional - Perguntas e Respostas: MEI e Simei (atualizado em 29/04/2025)",
+       "url": "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoMEI.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m5u4",
+     "title": "Contribuição mensal (DAS) e direitos previdenciários",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"DAS: valor fixo mensal que dá acesso a benefícios da Previdência\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">DAS fixo todo mês</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">INSS mais ICMS ou ISS</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pagar em dia</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Benefícios previdenciários</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Atividade</th><th>DAS em 2026</th></tr><tr><td>Comércio e indústria</td><td>R$ 82,05</td></tr><tr><td>Serviços</td><td class=\"hl\">R$ 86,05</td></tr><tr><td>Comércio e serviços</td><td>R$ 87,05</td></tr></table></div><p><b>Objetivo:</b> entender como funciona a contribuição mensal do MEI e quais direitos ela se relaciona.</p><h4>O que é o DAS</h4><p>DAS é o Documento de Arrecadação do Simples Nacional, a guia que o MEI paga todo mês. O valor é fixo e não depende de quanto o MEI faturou naquele mês. Ele é composto por uma parte da contribuição previdenciária (INSS), calculada como porcentagem do salário mínimo, mais, quando for o caso, um valor fixo de ICMS (comércio e indústria) e/ou de ISS (serviços). Por isso o DAS muda quando o salário mínimo é reajustado.</p><h4>Pagar em dia importa</h4><p>Pagamento em atraso gera multa e juros. Dívida não paga pode ser inscrita em Dívida Ativa. O pagamento pode ser feito por boleto, Pix, débito automático ou aplicativo, conforme as fontes. Para os benefícios, meses em atraso não contam como contribuição.</p><h4>Direitos relacionados</h4><p>A contribuição dá ao MEI acesso a benefícios previdenciários, como aposentadoria por idade, auxílio por incapacidade temporária (antigo auxílio-doença), salário-maternidade e pensão por morte para dependentes. Para cada benefício há regras e carências específicas, e a condição de segurado vale por um período depois da última contribuição.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Marcos perdeu três DAS em um ano. Quando precisou de afastamento por doença, descobriu que os meses em atraso não contaram para o prazo exigido. Pagar em dia protege o direito.</p></div><div class=\"callout warn\"><p><b>Dado conferido em 26/12/2026:</b> (1) DAS de 2026: o INSS equivale a 5% do salário mínimo de R$ 1.621,00, ou seja, R$ 81,05; com R$ 1 de ICMS (comércio e indústria) o total é R$ 82,05; com R$ 5 de ISS (serviços) é R$ 86,05; com ambos, R$ 87,05. Vencimento no dia 20 de cada mês. Fontes: Agência Brasil (02/01/2026) e gov.br/mei (perguntas frequentes). (2) Benefícios, segundo as perguntas frequentes do gov.br/mei: aposentadoria por idade, mulheres aos 62 anos com 15 anos de contribuição e homens aos 65 com 20 anos (regras de transição podem se aplicar); auxílio por incapacidade temporária geralmente com 12 contribuições, dispensada em acidentes ou doenças listadas; salário-maternidade de 120 dias; auxílio-reclusão com 24 contribuições mensais; pensão por morte sem carência, mas exigindo qualidade de segurado; condição de segurado por até 12 meses após a última contribuição. Valores, percentuais e carências mudam com o salário mínimo e a legislação; confira sempre a fonte oficial e a data.</p></div>",
+     "basis": "Perguntas frequentes do gov.br/mei, Agência Brasil sobre o DAS-MEI de 2026 e perguntas e respostas do Comitê Gestor do Simples Nacional.",
+     "sources": [
+      {
+       "title": "gov.br/mei - Perguntas frequentes",
+       "url": "https://www.gov.br/mei/pt-br/perguntas-frequentes"
+      },
+      {
+       "title": "Agência Brasil - Recolhimento do MEI sobe para R$ 81,05 em 2026",
+       "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-01/recolhimento-do-mei-sobe-para-r-8105-em-2026"
+      },
+      {
+       "title": "Comitê Gestor do Simples Nacional - Perguntas e Respostas: MEI e Simei (atualizado em 29/04/2025)",
+       "url": "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoMEI.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m5u5",
+     "title": "Obrigações do MEI: nota fiscal, controle e declaração anual",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Obrigações do MEI: nota fiscal, controle de receitas e declaração anual\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Nota fiscal para empresas</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Controle de receitas</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Declaração anual</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Empregado: FGTS, eSocial</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Cliente</th><th>Nota fiscal</th></tr><tr><td>Pessoa física</td><td>Dispensada</td></tr><tr><td>Pessoa jurídica</td><td class=\"hl\">Em regra, emitir</td></tr></table></div><p><b>Objetivo:</b> conhecer as obrigações básicas do MEI além de pagar o DAS.</p><h4>Nota fiscal</h4><p>O MEI é dispensado de emitir nota fiscal ao vender ou prestar serviço a pessoa física (consumidor final). Quando o cliente é uma empresa (pessoa jurídica), em geral precisa emitir. Compras do negócio devem ser feitas com documento fiscal, e as notas de compra e venda devem ser guardadas.</p><h4>Controle de receitas</h4><p>Registre todo mês a receita bruta, com as notas de compras e vendas em anexo, em um relatório mensal. Ele não precisa ser entregue a ninguém, mas deve ser mantido e apresentado se o fisco pedir.</p><h4>Declaração anual (DASN-SIMEI)</h4><p>É a declaração em que o MEI informa a receita bruta do ano anterior e se contratou empregado. Ela deve ser enviada todo ano. O envio é gratuito pelo Portal do Simples Nacional. Atrasos podem gerar multa.</p><h4>Empregado</h4><p>Contratar empregado cria obrigações próprias, como depósito de FGTS e contribuição previdenciária do empregador, e exige o eSocial. Quem não tem empregado não precisa do eSocial.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Dona Sônia vende doces para pessoas e para um restaurante. Para o restaurante, ela emite nota fiscal; para o consumidor final, está dispensada. No fim de cada mês, ela anota o total de vendas, guarda as notas e, no ano seguinte, entrega a declaração anual.</p></div><div class=\"callout warn\"><p><b>Dado conferido em 26/12/2026:</b> (1) Guarda de notas: cinco anos a partir da emissão. Fonte: gov.br/mei, Perguntas frequentes. (2) Prazo da DASN-SIMEI: último dia de maio de cada ano, referente ao ano-calendário anterior; serviço gratuito. Fonte: gov.br, serviço Declarar receita bruta anual para o MEI. A multa por atraso é de 2% ao mês, limitada a 20%, com mínimo de R$ 50, segundo o documento de perguntas e respostas do Comitê Gestor do Simples Nacional (atualizado em 29/04/2025). (3) Empregado: as perguntas frequentes indicam custos do empregador de 3% de INSS mais 8% de FGTS, totalizando 11% do salário, e limite de um empregado, com salário mínimo ou piso da categoria. A LC 238/2026 trata de até dois empregados em seu art. 18-C, e o alcance exato dessa regra deve ser conferido no texto da lei e no Portal do Empreendedor. Esses dados podem mudar.</p></div>",
+     "basis": "Perguntas frequentes do gov.br/mei, página gov.br da declaração anual do MEI (DASN-SIMEI) e perguntas e respostas do Comitê Gestor do Simples Nacional.",
+     "sources": [
+      {
+       "title": "gov.br/mei - Perguntas frequentes",
+       "url": "https://www.gov.br/mei/pt-br/perguntas-frequentes"
+      },
+      {
+       "title": "gov.br - Declarar receita bruta anual para o MEI (DASN-SIMEI)",
+       "url": "https://www.gov.br/pt-br/servicos/declarar-receita-bruta-anual-para-o-mei"
+      },
+      {
+       "title": "Comitê Gestor do Simples Nacional - Perguntas e Respostas: MEI e Simei (atualizado em 29/04/2025)",
+       "url": "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoMEI.pdf"
+      },
+      {
+       "title": "Planalto - Lei Complementar nº 238, de 21 de outubro de 2026",
+       "url": "https://www.planalto.gov.br/ccivil_03/Leis/LCP/Lcp238.htm"
+      }
+     ]
+    },
+    {
+     "id": "m5u6",
+     "title": "Como registrar, alterar e encerrar o MEI",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Registro do MEI no portal, CCMEI, atualização e baixa\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#cffafe\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,24 H40 M10,15 H38 M10,33 H38\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Portal do Empreendedor</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Login gov.br</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">CCMEI</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Baixa quando encerrar</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Quero ser MEI</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Login gov.br</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Preencher o formulário</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Finalizar</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Receber o CCMEI</span></div></div><p><b>Objetivo:</b> conhecer o caminho para registrar o MEI, atualizar dados e dar baixa quando necessário.</p><h4>Registro passo a passo</h4><ol><li>Entre no Portal do Empreendedor e escolha \"Quero ser MEI\";</li><li>acesse o serviço de formalização;</li><li>faça login com sua conta gov.br (nível exigido na página);</li><li>preencha o formulário com seus dados, endereço e informações da atividade;</li><li>marque as declarações exigidas e finalize.</li></ol><p>O serviço é gratuito para o cidadão, segundo a página do gov.br. Não pague ninguém para fazer algo que o próprio portal oferece de graça.</p><h4>Depois do registro</h4><p>O comprovante oficial é o Certificado da Condição de Microempreendedor Individual (CCMEI), emitido pelo portal. Atualize os dados sempre que algo mudar, como endereço ou atividade. Passe a pagar o DAS, controlar receitas e enviar a declaração anual.</p><h4>Baixa do MEI</h4><p>Quem encerra o negócio deve pedir a baixa no portal. Segundo as fontes: os DAS dos meses em que a empresa esteve aberta continuam devidos, a baixa do CNPJ não cancela automaticamente registros estaduais e municipais, um CNPJ baixado não pode ser reaberto (é necessário novo CNPJ) e há declaração de extinção, com prazo próprio, no sistema da declaração anual.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Tiago fechou sua barbearia em março e não deu baixa por achar que \"parar de vender\" bastava. Seguiram os DAS vencendo. Dar baixa evita acumular dívidas.</p></div><div class=\"callout warn\"><p><b>Dado conferido em 26/12/2026:</b> (1) Documentos e requisitos de acesso (níveis da conta gov.br, dados exigidos) estão na página de registro do gov.br, atualizada em 15/12/2025. (2) Prazo da declaração de extinção: as duas fontes consultadas diferem em detalhes (fim do mês da baixa nas perguntas frequentes; último dia do mês seguinte ou, se a baixa for nos três primeiros meses do ano, último dia de junho, na página do serviço). Confira o prazo vigente no Portal antes de agir. Fontes: gov.br (registro e declaração anual) e gov.br/mei. Podem mudar.</p></div>",
+     "basis": "Página gov.br de registro como MEI, perguntas frequentes do gov.br/mei, página do Portal do Empreendedor e perguntas e respostas do Comitê Gestor do Simples Nacional.",
+     "sources": [
+      {
+       "title": "gov.br - Realizar registro como Microempreendedor Individual (MEI)",
+       "url": "https://www.gov.br/pt-br/servicos/realizar-registro-como-microempreendedor-individual-mei"
+      },
+      {
+       "title": "gov.br/mei - Perguntas frequentes",
+       "url": "https://www.gov.br/mei/pt-br/perguntas-frequentes"
+      },
+      {
+       "title": "gov.br - Portal do Empreendedor",
+       "url": "https://www.gov.br/empreendedor"
+      },
+      {
+       "title": "Comitê Gestor do Simples Nacional - Perguntas e Respostas: MEI e Simei (atualizado em 29/04/2025)",
+       "url": "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/PerguntaoMEI.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "Primeiros passos e onde buscar apoio",
+   "summary": "Cuidados com golpes, fontes oficiais de apoio e um roteiro para dar os primeiros passos.",
+   "units": [
+    {
+     "id": "m6u1",
+     "title": "Cuidados com golpes e onde buscar apoio",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Como evitar cobranças indevidas e onde buscar apoio oficial\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"11\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,13 L24,27 L41,13\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Boleto não solicitado</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Confirmar em canal oficial</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#cffafe\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7\" ry=\"16\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,24 H40 M10,15 H38 M10,33 H38\" fill=\"none\" stroke=\"#0e7490\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Portal do Empreendedor</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,12 Q14,8 6,11 V37 Q14,34 24,38 Q34,34 42,37 V11 Q34,8 24,12 Z\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,12 V38\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Cursos grátis do Sebrae</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Apoio</th><th>O que oferece</th></tr><tr><td>Portal do Empreendedor</td><td>Serviços do MEI</td></tr><tr><td>Sebrae</td><td class=\"hl\">Cursos online gratuitos</td></tr><tr><td>Rede MEI</td><td>Orientações e oficinas</td></tr></table></div><p><b>Objetivo:</b> reconhecer cobranças indevidas e saber onde buscar orientação oficial e gratuita.</p><h4>Cuidado com cobranças indevidas</h4><p>Há empresas e associações que enviam boletos e propostas a quem acabou de abrir o MEI, dando a impressão de que são obrigatórios. As perguntas frequentes do gov.br/mei informam que o MEI não é obrigado a se filiar a sindicato ou associação nem a pagar boletos não solicitados. Antes de pagar qualquer guia, confirme se o emissor é oficial, se o valor bate com o DAS e se o canal é do governo.</p><ul><li>Use o Portal do Empreendedor no domínio gov.br e os canais oficiais indicados nele, como \"Fale Conosco\" e \"Ajuda\". O próprio portal mantém um link \"MEI, cuidado!\" com orientações sobre fraudes.</li><li>Desconfie de quem cobra para fazer registro ou declaração que o portal oferece gratuitamente.</li><li>Pagamentos do DAS são feitos pelos meios oficiais.</li></ul><h4>Onde buscar apoio</h4><table><thead><tr><th>Apoio</th><th>O que oferece</th></tr></thead><tbody><tr><td>Portal do Empreendedor (gov.br)</td><td>Formalização, declarações, consulta de CNPJ e serviços do MEI</td></tr><tr><td>Sebrae</td><td>Cursos online gratuitos para iniciantes e conteúdos de gestão</td></tr><tr><td>Rede MEI (Ministério do Empreendedorismo)</td><td>Iniciativa que integra órgãos e entidades de apoio, com orientações, oficinas e atendimentos em eventos</td></tr></tbody></table><p>O Sebrae oferece quatro cursos online gratuitos para quem quer empreender, entre eles \"Como se tornar um Microempreendedor Individual (MEI)\". Segundo a matéria de 01/10/2025 da Agência Sebrae, os cursos não exigem pré-requisitos e emitem certificado a quem completa 100% dos módulos.</p><div class=\"callout ex\"><p><b>Exemplo:</b> Ao abrir o MEI, Marta recebeu um boleto de \"contribuição associativa\". Em vez de pagar, ela consultou as perguntas frequentes e viu que a filiação não é obrigatória. Perguntar antes de pagar a poupou de um gasto.</p></div><div class=\"callout tip\"><p>Regra de ouro: na dúvida, não pague e confirme em um canal oficial.</p></div>",
+     "basis": "Perguntas frequentes do gov.br/mei, página do Portal do Empreendedor, cartilha Rede MEI e artigo da Agência Sebrae sobre cursos gratuitos.",
+     "sources": [
+      {
+       "title": "gov.br/mei - Perguntas frequentes",
+       "url": "https://www.gov.br/mei/pt-br/perguntas-frequentes"
+      },
+      {
+       "title": "gov.br - Portal do Empreendedor",
+       "url": "https://www.gov.br/empreendedor"
+      },
+      {
+       "title": "MEMP - Cartilha Rede MEI",
+       "url": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/rede-mei/conheca-rede-mei/cartilha-rede-mei/cartilha-rede-mei-1.pdf"
+      },
+      {
+       "title": "Agência Sebrae - Quatro cursos online e gratuitos para quem quer ser um empreendedor (01/10/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/quatro-cursos-online-e-gratuitos-para-quem-quer-ser-um-empreendedor/"
+      }
+     ]
+    },
+    {
+     "id": "m6u2",
+     "title": "Seu roteiro de primeiros passos",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Roteiro de seis etapas da ideia ao registro e à rotina do MEI\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"110.0\" y1=\"38\" x2=\"170.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"250.0\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"450.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"530.0\" y1=\"38\" x2=\"590.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(38.8,8) scale(1.3)\"><path d=\"M24,6 A11,11 0 0 1 31,26 C29,28 29,30 29,33 H19 C19,30 19,28 17,26 A11,11 0 0 1 24,6 Z\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M19,38 H29 M21,42 H27\" fill=\"none\" stroke=\"#ca8a04\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"70.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Descrever a ideia</text><g transform=\"translate(178.8,8) scale(1.3)\"><rect x=\"5\" y=\"7\" width=\"38\" height=\"28\" rx=\"2\" fill=\"white\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"22\" width=\"6\" height=\"9\" fill=\"#0f766e\"/><rect x=\"21\" y=\"15\" width=\"6\" height=\"16\" fill=\"#0f766e\"/><rect x=\"31\" y=\"11\" width=\"6\" height=\"20\" fill=\"#c99a1a\"/><path d=\"M16,41 H32\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"210.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Validar e planejar</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Custos e preço</text><rect x=\"454.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(458.8,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"490.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Conferir o MEI</text><g transform=\"translate(598.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"630.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Registrar e organizar</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Descrever a ideia</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Validar</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Plano enxuto e Canvas</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Custos, preço e equilíbrio</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Conferir se o MEI se encaixa</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Registrar e organizar a rotina</span></div></div><p><b>Objetivo:</b> montar um roteiro prático, em ordem, para sair da ideia e dar os primeiros passos com segurança.</p><h4>Roteiro em seis etapas</h4><ol><li><b>Descreva a ideia em duas frases:</b> quem é o cliente e que problema resolve.</li><li><b>Valide:</b> converse com pessoas desconhecidas, pesquise concorrentes e teste o preço (módulo 2).</li><li><b>Monte o plano enxuto e o Canvas:</b> uma página por tema, revisando depois (módulo 3).</li><li><b>Calcule custos, preço e ponto de equilíbrio:</b> use uma planilha simples e monte o fluxo de caixa das primeiras semanas (módulo 4).</li><li><b>Confira se o MEI se encaixa:</b> atividade permitida, faturamento esperado dentro do limite, ausência de sócios e condições de empregados. Abra as fontes oficiais e confira a data de cada valor (módulo 5).</li><li><b>Registre-se e organize a rotina:</b> faça o registro no portal oficial, pague o DAS em dia, guarde notas, registre as receitas e programe a declaração anual.</li></ol><h4>Perguntas de checagem</h4><table><thead><tr><th>Pergunta</th><th>Se a resposta for \"não sei\"</th></tr></thead><tbody><tr><td>Quem compra e por quê?</td><td>Volte à pesquisa de clientes</td></tr><tr><td>Quanto custa cada unidade?</td><td>Refaça a lista de custos</td></tr><tr><td>Quanto preciso vender para empatar?</td><td>Calcule o ponto de equilíbrio</td></tr><tr><td>Minha atividade pode ser MEI hoje?</td><td>Consulte a lista oficial</td></tr><tr><td>Os limites mudaram?</td><td>Confira a página do Ministério e a lei vigente</td></tr></tbody></table><div class=\"callout ex\"><p><b>Exemplo:</b> Em um mês, Bia valida a ideia com dez entrevistas, monta o Canvas em uma folha, calcula que precisa vender 40 pares por mês para empatar e só então abre o MEI. Se a atividade não estivesse na lista, ela teria avaliado outro formato antes de gastar.</p></div><div class=\"callout warn\"><p><b>Dado conferido em 26/12/2026:</b> os valores e prazos do MEI mudam. Em 26/12/2026, a Lei Complementar nº 238/2026 (Planalto) já prevê limites maiores a partir de 2027 e 2028. Ao ler este curso depois dessa data, confira sempre o Portal do Empreendedor, a página Teto do MEI do Ministério do Empreendedorismo e a legislação vigente. Podem mudar.</p></div><p><i>Lembre: este curso é educativo. Para decisões do seu caso, busque um contador ou o atendimento oficial.</i></p>",
+     "basis": "Síntese dos módulos 1 a 5, com base nas fontes citadas ao longo do curso.",
+     "sources": [
+      {
+       "title": "Agência Sebrae - Cinco passos para montar um plano de negócio de sucesso (13/01/2025)",
+       "url": "https://agenciasebrae.com.br/cultura-empreendedora/cinco-passos-para-montar-um-plano-de-negocio-de-sucesso"
+      },
+      {
+       "title": "Comunidade Sebrae - Como validar uma ideia de negócio",
+       "url": "https://sebraepr.com.br/comunidade/artigo/como-validar-uma-ideia-de-negocio"
+      },
+      {
+       "title": "Sebrae PR - Sebrae Canvas, a ferramenta essencial para empreendedores",
+       "url": "https://sebraepr.com.br/sebrae-canvas-a-ferramenta-essencial-para-empreendedores/"
+      },
+      {
+       "title": "Comunidade Sebrae - Precificação, margem de lucro e ponto de equilíbrio",
+       "url": "https://sebraepr.com.br/comunidade/artigo/precificacao%2C-margem-de-lucro-e-ponto-de-equilibrio-voce-domina-esses-conceitos"
+      },
+      {
+       "title": "Agência Sebrae - Aprenda cinco passos para construir um fluxo de caixa (13/05/2024)",
+       "url": "https://agenciasebrae.com.br/economia-e-politica/aprenda-cinco-passos-para-construir-um-fluxo-de-caixa/"
+      },
+      {
+       "title": "gov.br - Realizar registro como Microempreendedor Individual (MEI)",
+       "url": "https://www.gov.br/pt-br/servicos/realizar-registro-como-microempreendedor-individual-mei"
+      },
+      {
+       "title": "Ministério do Empreendedorismo (MEMP) - Teto do MEI",
+       "url": "https://www.gov.br/memp/pt-br/teto-do-mei"
+      },
+      {
+       "title": "Planalto - Lei Complementar nº 238, de 21 de outubro de 2026",
+       "url": "https://www.planalto.gov.br/ccivil_03/Leis/LCP/Lcp238.htm"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "empreendedorismo-mei-001",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo a abordagem deste curso, empreender começa por qual passo?",
+   "options": [
+    "Abrir o CNPJ imediatamente",
+    "Comprar equipamentos",
+    "Identificar uma necessidade de clientes e pensar em como atendê-la",
+    "Contratar funcionários"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O ponto de partida é uma necessidade real de pessoas. A formalização vem depois de avaliar a ideia."
+  },
+  {
+   "id": "empreendedorismo-mei-002",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "tf",
+   "level": 1,
+   "q": "Ter uma boa ideia é suficiente para garantir que o negócio é viável.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O Sebrae lembra que uma boa ideia não basta: é preciso avaliar demanda, concorrência, custos e investimento."
+  },
+  {
+   "id": "empreendedorismo-mei-003",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Por que é útil avaliar a viabilidade antes de gastar dinheiro com a ideia?",
+   "options": [
+    "Porque permite descobrir erros e riscos quando ainda custam pouco",
+    "Porque só assim é possível obter um CNPJ",
+    "Porque a lei exige um plano de negócio para qualquer venda",
+    "Porque garante lucro desde o primeiro mês"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Avaliar antes reduz o risco de gastar com algo que ninguém compraria. Nada garante lucro, e a lei não exige plano de negócio para vender."
+  },
+  {
+   "id": "empreendedorismo-mei-004",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destes é um exemplo de risco de demanda?",
+   "options": [
+    "O equipamento quebrar",
+    "O aluguel aumentar",
+    "Faltar tempo para estudar",
+    "As pessoas não comprarem o produto como você imaginou"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Risco de demanda é quando a procura real é menor do que a esperada."
+  },
+  {
+   "id": "empreendedorismo-mei-005",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Qual atitude reduz o risco financeiro de quem está começando?",
+   "options": [
+    "Investir todas as economias antes de pesquisar",
+    "Testar o negócio em pequena escala e registrar vendas e gastos",
+    "Ignorar a concorrência",
+    "Esperar ter certeza absoluta para dar o primeiro passo"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Testar em escala pequena gera dados reais e limita o prejuízo caso a ideia não funcione."
+  },
+  {
+   "id": "empreendedorismo-mei-006",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "tf",
+   "level": 1,
+   "q": "O perfil de quem empreende é único e não pode ser desenvolvido.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Comportamentos como iniciativa, planejamento e aprendizado com resultados podem ser desenvolvidos."
+  },
+  {
+   "id": "empreendedorismo-mei-007",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Qual meta é mais útil para acompanhar um negócio?",
+   "options": [
+    "Ganhar muito dinheiro",
+    "Ser o melhor do mundo",
+    "Vender 40 marmitas por semana em dois meses",
+    "Ter sucesso"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Uma meta útil tem número e prazo, o que permite saber se foi alcançada."
+  },
+  {
+   "id": "empreendedorismo-mei-008",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Por que valores do MEI aparecem apenas em caixas com data e fonte neste curso?",
+   "options": [
+    "Porque são definidos em lei e podem mudar",
+    "Porque são irrelevantes",
+    "Porque só valem para empresas grandes",
+    "Porque nunca são publicados oficialmente"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Limites e contribuições são definidos em lei e atualizados, então é preciso conferir a data e a fonte."
+  },
+  {
+   "id": "empreendedorismo-mei-009",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a melhor forma de usar uma ideia de negócio ao longo do curso?",
+   "options": [
+    "Ler sem anotar nada",
+    "Decorar os valores do MEI",
+    "Pular direto para o módulo 5",
+    "Aplicar cada lição à mesma ideia e anotar as respostas"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Aplicar a mesma ideia a cada lição transforma o conteúdo em um plano concreto."
+  },
+  {
+   "id": "empreendedorismo-mei-010",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "tf",
+   "level": 1,
+   "q": "Este curso substitui a orientação de um contador sobre o seu caso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O curso é educativo e não dá aconselhamento contábil ou jurídico individual."
+  },
+  {
+   "id": "empreendedorismo-mei-011",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Em qual módulo o curso trata da formalização como MEI?",
+   "options": [
+    "Módulo 2",
+    "Módulo 5",
+    "Módulo 3",
+    "Módulo 1"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O módulo 5 trata de requisitos, obrigações e registro como MEI."
+  },
+  {
+   "id": "empreendedorismo-mei-012",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "O que diferencia uma oportunidade de uma simples ideia?",
+   "options": [
+    "A ideia é sempre mais barata",
+    "A oportunidade não precisa de pesquisa",
+    "A oportunidade atende a uma necessidade real de clientes dispostos a pagar",
+    "A ideia exige CNPJ"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Oportunidade é uma ideia com demanda real e preço que cobre os custos."
+  },
+  {
+   "id": "empreendedorismo-mei-013",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é um exemplo de pesquisa gratuita indicada pelo Sebrae para perceber demanda?",
+   "options": [
+    "Usar o Google Trends",
+    "Contratar uma auditoria",
+    "Abrir a empresa e ver o que acontece",
+    "Comprar estoque grande"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O Sebrae cita ferramentas gratuitas como o Google Trends e a observação de comentários de clientes em potencial."
+  },
+  {
+   "id": "empreendedorismo-mei-014",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Entre os itens do roteiro de avaliação, qual trata de ponto de equilíbrio e margem de lucro?",
+   "options": [
+    "Clientes",
+    "Concorrência",
+    "Produto",
+    "Investimento"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O item investimento envolve estimar capital inicial, ponto de equilíbrio e margem de lucro."
+  },
+  {
+   "id": "empreendedorismo-mei-015",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "tf",
+   "level": 1,
+   "q": "Para avaliar uma ideia, basta a opinião de quem a teve.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "É preciso pesquisar mercado, clientes e concorrência, não apenas confiar na própria opinião."
+  },
+  {
+   "id": "empreendedorismo-mei-016",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "O que é público-alvo?",
+   "options": [
+    "Todas as pessoas do mundo",
+    "O grupo de pessoas com maior chance de comprar seu produto ou serviço",
+    "Apenas seus amigos",
+    "Seus fornecedores"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Público-alvo é o grupo que mais provavelmente comprará, descrito por características como idade e preferências."
+  },
+  {
+   "id": "empreendedorismo-mei-017",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Por que é recomendável ouvir pessoas desconhecidas na pesquisa?",
+   "options": [
+    "Porque desconhecidos sempre compram",
+    "Porque a lei exige",
+    "Porque amigos e conhecidos podem dar respostas que agradam em vez das verdadeiras",
+    "Porque é mais barato produzir"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Segundo o Sebrae, validar apenas com o círculo pessoal pode enviesar o resultado."
+  },
+  {
+   "id": "empreendedorismo-mei-018",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "O que deve ser feito antes de escolher o método de pesquisa?",
+   "options": [
+    "Definir o objetivo da pesquisa",
+    "Comprar um software",
+    "Abrir o CNPJ",
+    "Fixar o preço final"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O objetivo define o público a ouvir e a forma de coleta (questionário, entrevista ou campo)."
+  },
+  {
+   "id": "empreendedorismo-mei-019",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "tf",
+   "level": 1,
+   "q": "Perguntar como o cliente resolve o problema hoje ajuda a conhecer concorrentes e hábitos.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Essa pergunta revela alternativas que o cliente já usa e seus hábitos."
+  },
+  {
+   "id": "empreendedorismo-mei-020",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Quem é concorrente indireto de uma lanchonete de marmitas?",
+   "options": [
+    "Apenas outra lanchonete igual",
+    "O fornecedor de arroz",
+    "O fiscal da prefeitura",
+    "Quem resolve a mesma necessidade de outro jeito, como levar comida de casa"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Concorrente indireto atende à mesma necessidade por meio diferente."
+  },
+  {
+   "id": "empreendedorismo-mei-021",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é o principal objetivo de analisar a concorrência?",
+   "options": [
+    "Copiar tudo o que ela faz",
+    "Encontrar brechas e um diferencial",
+    "Descobrir segredos da empresa dela",
+    "Evitar pesquisar clientes"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A análise mostra pontos fortes e fracos e ajuda a encontrar um diferencial."
+  },
+  {
+   "id": "empreendedorismo-mei-022",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual item é útil comparar ao escolher fornecedores?",
+   "options": [
+    "Apenas a cor da logomarca",
+    "O nome do dono",
+    "Preço, prazo de pagamento e confiabilidade",
+    "O número de seguidores"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Preço, prazos de pagamento e entrega e confiabilidade afetam custo e caixa."
+  },
+  {
+   "id": "empreendedorismo-mei-023",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "tf",
+   "level": 1,
+   "q": "O Sebrae inclui o estudo de fornecedores na análise de mercado do plano de negócio.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Na análise de mercado, o Sebrae cita conhecer clientes, concorrência e fornecedores."
+  },
+  {
+   "id": "empreendedorismo-mei-024",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo o Sebrae, qual é a vantagem de validar a ideia antes de executá-la?",
+   "options": [
+    "É a forma mais rápida e econômica de saber se o negócio pode funcionar",
+    "Garante lucro",
+    "Elimina a concorrência",
+    "Dispensa clientes"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Validar antes mostra se vale seguir ou desistir gastando pouco."
+  },
+  {
+   "id": "empreendedorismo-mei-025",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Se o preço que os clientes consideram justo não cobre os custos de produção, o que isso indica?",
+   "options": [
+    "Que o cliente está errado",
+    "Que se deve baixar a qualidade e manter o custo",
+    "Que se deve ignorar o teste",
+    "Que o negócio, como está, é inviável"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Preço abaixo do custo significa prejuízo, então a proposta precisa ser revista."
+  },
+  {
+   "id": "empreendedorismo-mei-026",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é a ideia de um MVP?",
+   "options": [
+    "A versão final com todos os recursos",
+    "A versão com o mínimo necessário para resolver o problema identificado",
+    "Um tipo de empréstimo",
+    "Um tipo de imposto"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O MVP é a menor versão que já resolve o problema e permite aprender com clientes."
+  },
+  {
+   "id": "empreendedorismo-mei-027",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "tf",
+   "level": 1,
+   "q": "Desistir de uma ideia após um teste barato pode ser uma boa decisão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Desistir cedo evita gastar tempo e dinheiro em algo sem demanda."
+  },
+  {
+   "id": "empreendedorismo-mei-028",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destes é um passo do plano de negócio segundo o Sebrae?",
+   "options": [
+    "Pedido de falência",
+    "Contratação de contador",
+    "Plano de marketing",
+    "Venda do estoque"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Os cinco passos são organização, análise de mercado, marketing, operacional e financeiro."
+  },
+  {
+   "id": "empreendedorismo-mei-029",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "O que o Sebrae diz que o plano de negócio ajuda a fazer?",
+   "options": [
+    "Identificar erros antecipadamente e reduzir riscos",
+    "Eliminar impostos",
+    "Dispensar pesquisa de mercado",
+    "Garantir empréstimo"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O plano permite ver falhas antes de gastar e assim reduz riscos."
+  },
+  {
+   "id": "empreendedorismo-mei-030",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é a ordem sugerida para o plano operacional?",
+   "options": [
+    "Contratar a equipe antes de definir processos",
+    "Comprar estoque antes de tudo",
+    "Definir preço sem custos",
+    "Definir espaço, capacidade e processos e só então dimensionar a equipe"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O Sebrae indica definir espaço, capacidade instalada e processos e só então dimensionar a equipe."
+  },
+  {
+   "id": "empreendedorismo-mei-031",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "tf",
+   "level": 1,
+   "q": "Os 4Ps fazem parte do plano de marketing.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Produto, preço, praça e promoção são os 4Ps do plano de marketing."
+  },
+  {
+   "id": "empreendedorismo-mei-032",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Quantos blocos tem o Canvas descrito pelo Sebrae?",
+   "options": [
+    "Seis",
+    "Nove",
+    "Sete",
+    "Doze"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O modelo tem nove blocos, da proposta de valor à estrutura de custos."
+  },
+  {
+   "id": "empreendedorismo-mei-033",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Por qual bloco o Sebrae sugere começar?",
+   "options": [
+    "Estrutura de custos",
+    "Parceiros-chave",
+    "Proposta de valor",
+    "Canais"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A sugestão é começar pela proposta de valor e depois preencher os demais blocos."
+  },
+  {
+   "id": "empreendedorismo-mei-034",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual bloco responde \"como o negócio gera receita\"?",
+   "options": [
+    "Fontes de renda",
+    "Recursos-chave",
+    "Canais",
+    "Segmento de mercado"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Fontes de renda descrevem de onde vem o dinheiro do negócio."
+  },
+  {
+   "id": "empreendedorismo-mei-035",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "tf",
+   "level": 2,
+   "q": "Um bloco do Canvas deixado em branco indica uma pergunta ainda sem resposta.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Lacunas no quadro mostram o que ainda precisa ser pesquisado ou decidido."
+  },
+  {
+   "id": "empreendedorismo-mei-036",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "O que significa o P de \"Praça\" nos 4Ps?",
+   "options": [
+    "O preço final",
+    "A promoção na televisão",
+    "O produto em si",
+    "Onde e como o cliente compra o produto"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Praça trata do local e do canal em que o cliente encontra e compra o produto."
+  },
+  {
+   "id": "empreendedorismo-mei-037",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "O que é capacidade instalada, de forma simples?",
+   "options": [
+    "O valor do aluguel",
+    "Quanto o negócio consegue produzir ou atender",
+    "O número de clientes cadastrados",
+    "O capital dos sócios"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Capacidade instalada é o volume que a estrutura consegue produzir ou atender."
+  },
+  {
+   "id": "empreendedorismo-mei-038",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Por que conhecer a capacidade de produção ajuda a planejar as vendas?",
+   "options": [
+    "Porque elimina a necessidade de preço",
+    "Porque dispensa pesquisa de clientes",
+    "Porque indica quanto o negócio consegue entregar, o que limita o faturamento possível",
+    "Porque aumenta o lucro automaticamente"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Sem saber quanto consegue produzir, o empreendedor pode prometer ou planejar mais do que entrega."
+  },
+  {
+   "id": "empreendedorismo-mei-039",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "tf",
+   "level": 1,
+   "q": "Divulgar o produto por boca a boca e redes sociais faz parte do P de Promoção.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Promoção é a forma como o cliente fica sabendo do produto."
+  },
+  {
+   "id": "empreendedorismo-mei-040",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destes é um exemplo de custo fixo?",
+   "options": [
+    "Conta de energia paga todo mês",
+    "Ingredientes de cada bolo",
+    "Embalagem de cada pedido",
+    "Combustível de cada entrega"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Custos fixos, como energia, internet e água, são pagos todo mês independentemente do volume."
+  },
+  {
+   "id": "empreendedorismo-mei-041",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Para calcular o custo de uma unidade, o Sebrae orienta somar:",
+   "options": [
+    "Só a matéria-prima",
+    "Apenas o aluguel",
+    "Somente o preço do concorrente",
+    "Matéria-prima, tempo de produção, transporte e demais fatores até a entrega"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O custo por unidade considera todos os fatores do início da produção até a entrega."
+  },
+  {
+   "id": "empreendedorismo-mei-042",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Um bolo tem R$ 18 de ingredientes, R$ 3 de embalagem e R$ 4 de entrega. Qual o custo variável por bolo?",
+   "options": [
+    "R$ 18,00",
+    "R$ 25,00",
+    "R$ 21,00",
+    "R$ 7,00"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "18 + 3 + 4 = 25. Todos esses itens variam com a quantidade de bolos."
+  },
+  {
+   "id": "empreendedorismo-mei-043",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "tf",
+   "level": 1,
+   "q": "Impostos sobre compra e venda também devem entrar no cálculo do preço.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Segundo o Sebrae, os impostos sobre compra e venda devem ser considerados."
+  },
+  {
+   "id": "empreendedorismo-mei-044",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é a fórmula do preço de venda pelo markup?",
+   "options": [
+    "Preço = custo - markup",
+    "Preço = markup / 2",
+    "Preço = custo x markup",
+    "Preço = lucro + imposto"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O preço é o custo multiplicado pelo markup."
+  },
+  {
+   "id": "empreendedorismo-mei-045",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Custo de R$ 50, despesas de 30% e margem de lucro de 20% do preço. Qual é o markup pela fórmula (100 / [100 - 50])?",
+   "options": [
+    "2",
+    "1,5",
+    "2,5",
+    "0,5"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "100 / (100 - 50) = 2, e o preço é 50 x 2 = R$ 100."
+  },
+  {
+   "id": "empreendedorismo-mei-046",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "O que é a margem de contribuição?",
+   "options": [
+    "O salário do dono",
+    "O imposto do mês",
+    "A soma de todas as despesas fixas",
+    "O que sobra da venda após custos e despesas variáveis"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Ela é a diferença entre a venda e os custos e despesas variáveis, e serve para cobrir custos fixos e dar lucro."
+  },
+  {
+   "id": "empreendedorismo-mei-047",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "tf",
+   "level": 1,
+   "q": "Depois de calcular o preço, é recomendável compará-lo com o mercado e com a concorrência.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O Sebrae recomenda pesquisar a concorrência e atualizar os cálculos com frequência."
+  },
+  {
+   "id": "empreendedorismo-mei-048",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "O que é o ponto de equilíbrio?",
+   "options": [
+    "Quando o lucro é máximo",
+    "Quando a receita iguala os custos totais, sem lucro nem prejuízo",
+    "Quando o estoque acaba",
+    "Quando o imposto é pago"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "No ponto de equilíbrio o negócio nem ganha nem perde."
+  },
+  {
+   "id": "empreendedorismo-mei-049",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Custos fixos de R$ 1.400 e margem de contribuição de R$ 35 por unidade. Qual é a quantidade de equilíbrio?",
+   "options": [
+    "35",
+    "50",
+    "40",
+    "1.435"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "1.400 dividido por 35 é igual a 40 unidades."
+  },
+  {
+   "id": "empreendedorismo-mei-050",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Uma venda de R$ 100 com custo de R$ 60 tem margem bruta de:",
+   "options": [
+    "40%",
+    "60%",
+    "100%",
+    "160%"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "(100 - 60) / 100 x 100 = 40%."
+  },
+  {
+   "id": "empreendedorismo-mei-051",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "tf",
+   "level": 1,
+   "q": "Faturamento e lucro significam a mesma coisa.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Faturamento é o que entra; lucro é o que sobra depois de custos, despesas e impostos."
+  },
+  {
+   "id": "empreendedorismo-mei-052",
+   "unit": "m4u4",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "O que registra o fluxo de caixa?",
+   "options": [
+    "Apenas o lucro do ano",
+    "Só as dívidas",
+    "O valor do estoque",
+    "Entradas e saídas de dinheiro ao longo do tempo"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O fluxo de caixa acompanha tudo o que entra e sai do caixa."
+  },
+  {
+   "id": "empreendedorismo-mei-053",
+   "unit": "m4u4",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Por que um negócio com boas vendas pode ficar sem dinheiro?",
+   "options": [
+    "Porque vender nunca gera caixa",
+    "Porque os prazos de pagamento e recebimento podem estar desalinhados",
+    "Porque o lucro é sempre negativo",
+    "Porque o capital de giro é proibido"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Se paga fornecedores antes de receber dos clientes, pode faltar capital de giro."
+  },
+  {
+   "id": "empreendedorismo-mei-054",
+   "unit": "m4u4",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Lucro de R$ 3.000 e R$ 2.000 necessários para obrigações próximas. Quanto é seguro retirar, segundo o exemplo do Sebrae?",
+   "options": [
+    "R$ 3.000",
+    "R$ 2.000",
+    "R$ 1.000",
+    "R$ 5.000"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Retirada segura é lucro menos capital de giro: 3.000 - 2.000 = 1.000."
+  },
+  {
+   "id": "empreendedorismo-mei-055",
+   "unit": "m4u4",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Qual destas ações ajuda a melhorar o capital de giro, segundo o Sebrae?",
+   "options": [
+    "Negociar prazos maiores com fornecedores",
+    "Aumentar o estoque sem critério",
+    "Reduzir o controle financeiro",
+    "Atrasar o recebimento das vendas"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Negociar prazos com fornecedores e reduzir o prazo de recebimento ajudam o caixa."
+  },
+  {
+   "id": "empreendedorismo-mei-056",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Qual característica define o MEI?",
+   "options": [
+    "Empresa com até cinco sócios",
+    "Cooperativa",
+    "Associação sem CNPJ",
+    "Empresa individual, sem sócios, com regime simplificado"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O MEI é uma empresa individual, sem sócios."
+  },
+  {
+   "id": "empreendedorismo-mei-057",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destas condições impede alguém de ser MEI?",
+   "options": [
+    "Trabalhar por conta própria",
+    "Ser sócio ou titular de outra empresa",
+    "Morar em casa alugada",
+    "Vender pela internet"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Quem é sócio, administrador ou titular de outra empresa não pode ser MEI."
+  },
+  {
+   "id": "empreendedorismo-mei-058",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O que a formalização como MEI traz ao empreendedor, segundo as fontes oficiais citadas na lição?",
+   "options": [
+    "Isenção de qualquer obrigação",
+    "Garantia de lucro",
+    "CNPJ e possibilidade de emitir nota fiscal",
+    "Empregados ilimitados"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O CNPJ e a emissão de nota fiscal estão entre os benefícios citados."
+  },
+  {
+   "id": "empreendedorismo-mei-059",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "tf",
+   "level": 2,
+   "q": "O MEI pode ter sócios, desde que um deles seja da família.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O MEI não pode ter sócios nem contrato social, de acordo com as perguntas frequentes do gov.br/mei."
+  },
+  {
+   "id": "empreendedorismo-mei-060",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Onde se encontra a lista de atividades permitidas ao MEI?",
+   "options": [
+    "No Anexo XI da Resolução CGSN nº 140/2018 e no Portal do Empreendedor",
+    "Na conta de energia",
+    "Em qualquer rede social",
+    "No contrato de aluguel"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A lista está no Anexo XI da resolução e no Portal do Empreendedor."
+  },
+  {
+   "id": "empreendedorismo-mei-061",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O que é o CNAE?",
+   "options": [
+    "O número da carteira de trabalho",
+    "O valor do imposto",
+    "O nome fantasia da empresa",
+    "O código que identifica a atividade econômica"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "CNAE é o código da atividade econômica registrada."
+  },
+  {
+   "id": "empreendedorismo-mei-062",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Segundo as perguntas frequentes, como o MEI fica em relação ao alvará de funcionamento?",
+   "options": [
+    "Nunca precisa cumprir regras locais",
+    "É dispensado por meio do Termo de Dispensa, mas deve cumprir regras do município",
+    "Sempre precisa pagar taxa anual de alvará",
+    "Precisa de alvará federal"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A dispensa existe, mas as regras municipais continuam valendo."
+  },
+  {
+   "id": "empreendedorismo-mei-063",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "tf",
+   "level": 1,
+   "q": "Uma atividade que não consta na lista do Anexo XI pode ser exercida como MEI.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Atividades fora da lista não podem ser exercidas como MEI."
+  },
+  {
+   "id": "empreendedorismo-mei-064",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "O que é o \"teto\" do MEI?",
+   "options": [
+    "O valor máximo do aluguel",
+    "O salário máximo do empregado",
+    "O limite de faturamento anual em lei",
+    "O limite de clientes"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Teto é o limite anual de receita bruta permitido ao MEI."
+  },
+  {
+   "id": "empreendedorismo-mei-065",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "No ano de abertura, como é calculado o limite?",
+   "options": [
+    "Proporcional aos meses de atividade, contando mês incompleto como inteiro",
+    "É sempre o limite anual completo",
+    "É zero",
+    "Depende do número de clientes"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "No ano de abertura o limite é proporcional, e o mês incompleto conta como mês inteiro."
+  },
+  {
+   "id": "empreendedorismo-mei-066",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é a situação da lei sobre o aumento do teto, em 26/12/2026?",
+   "options": [
+    "É apenas uma ideia sem projeto",
+    "Foi rejeitada pelo Senado",
+    "Já vale integralmente desde janeiro de 2026",
+    "É lei sancionada (LC 238/2026) com efeitos a partir de 2027 e 2028"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A LC 238/2026 foi sancionada em 21/10/2026, com efeitos em 01/01/2027 e, para o limite maior, em 01/01/2028."
+  },
+  {
+   "id": "empreendedorismo-mei-067",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "tf",
+   "level": 1,
+   "q": "Faturamento e lucro são a mesma coisa para efeito do limite.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O limite se refere à receita bruta (o que entra com vendas), não ao lucro."
+  },
+  {
+   "id": "empreendedorismo-mei-068",
+   "unit": "m5u4",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "O valor do DAS do MEI depende de quanto ele faturou no mês?",
+   "options": [
+    "Sim, é uma porcentagem do faturamento",
+    "Não, é um valor fixo mensal",
+    "Depende do número de clientes",
+    "Depende do dia da semana"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O DAS do MEI é um valor fixo mensal, definido a partir do salário mínimo mais ICMS/ISS quando houver."
+  },
+  {
+   "id": "empreendedorismo-mei-069",
+   "unit": "m5u4",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Por que o valor do DAS muda quando o salário mínimo é reajustado?",
+   "options": [
+    "Porque o ISS passa a ser variável",
+    "Porque o faturamento sobe",
+    "Porque a parte do INSS é calculada como porcentagem do salário mínimo",
+    "Porque o CNPJ muda"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O INSS do MEI é uma porcentagem do salário mínimo."
+  },
+  {
+   "id": "empreendedorismo-mei-070",
+   "unit": "m5u4",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O que acontece com os meses de DAS em atraso, para fins de benefícios?",
+   "options": [
+    "Não contam como contribuição",
+    "Contam normalmente",
+    "Contam em dobro",
+    "Cancelam o CNPJ imediatamente"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "As perguntas frequentes informam que meses em atraso não contam para os benefícios."
+  },
+  {
+   "id": "empreendedorismo-mei-071",
+   "unit": "m5u4",
+   "module": "m5",
+   "type": "tf",
+   "level": 1,
+   "q": "O pagamento do DAS é feito somente por boleto impresso.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Podem ser usados boleto, Pix, débito automático ou aplicativo, conforme as fontes."
+  },
+  {
+   "id": "empreendedorismo-mei-072",
+   "unit": "m5u5",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Em geral, o MEI emite nota fiscal quando vende para:",
+   "options": [
+    "Consumidor final pessoa física, sempre",
+    "Ninguém",
+    "Apenas o governo",
+    "Pessoa jurídica (empresa)"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Para pessoa física a emissão é dispensada; para empresas, em regra, deve emitir."
+  },
+  {
+   "id": "empreendedorismo-mei-073",
+   "unit": "m5u5",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O que é a DASN-SIMEI?",
+   "options": [
+    "Um tipo de alvará",
+    "A declaração anual de receita bruta do MEI",
+    "A guia mensal de pagamento",
+    "Um empréstimo"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "É a declaração anual em que o MEI informa a receita bruta do ano anterior."
+  },
+  {
+   "id": "empreendedorismo-mei-074",
+   "unit": "m5u5",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O relatório mensal de receitas brutas do MEI deve ser:",
+   "options": [
+    "Enviado todo mês a um cartório",
+    "Dispensado e destruído",
+    "Mantido, com as notas anexas, e apresentado se o fisco solicitar",
+    "Publicado em jornal"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O documento do Comitê Gestor orienta manter o relatório e apresentá-lo só quando solicitado."
+  },
+  {
+   "id": "empreendedorismo-mei-075",
+   "unit": "m5u5",
+   "module": "m5",
+   "type": "tf",
+   "level": 1,
+   "q": "O envio da declaração anual do MEI pelo serviço do gov.br é gratuito para o cidadão.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A página do serviço informa que ele é gratuito para o cidadão."
+  },
+  {
+   "id": "empreendedorismo-mei-076",
+   "unit": "m5u6",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Onde se faz o registro do MEI?",
+   "options": [
+    "No Portal do Empreendedor, com conta gov.br",
+    "Em qualquer banco",
+    "Somente em cartório",
+    "Na Receita por carta"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O registro é feito online no Portal do Empreendedor, com login gov.br."
+  },
+  {
+   "id": "empreendedorismo-mei-077",
+   "unit": "m5u6",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Qual documento é o comprovante oficial da condição de MEI?",
+   "options": [
+    "Alvará de funcionamento obrigatório",
+    "Carteira de trabalho",
+    "Boleto do DAS",
+    "CCMEI"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O CCMEI é o certificado emitido pelo portal."
+  },
+  {
+   "id": "empreendedorismo-mei-078",
+   "unit": "m5u6",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O que acontece com os DAS dos meses em que o MEI esteve aberto, se ele dá baixa depois?",
+   "options": [
+    "São automaticamente perdoados",
+    "Continuam devidos",
+    "Viram crédito",
+    "São pagos pelo governo"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Segundo as perguntas frequentes, o DAS dos meses de atividade continua devido."
+  },
+  {
+   "id": "empreendedorismo-mei-079",
+   "unit": "m5u6",
+   "module": "m5",
+   "type": "tf",
+   "level": 2,
+   "q": "Um CNPJ de MEI baixado pode ser reaberto com o mesmo número.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Um CNPJ baixado não pode ser reaberto; é necessário um novo CNPJ."
+  },
+  {
+   "id": "empreendedorismo-mei-080",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo as perguntas frequentes do gov.br/mei, o MEI é obrigado a pagar boletos de associações que ele não solicitou?",
+   "options": [
+    "Sim, todos os meses",
+    "Apenas no primeiro ano",
+    "Não",
+    "Apenas se for comerciante"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "As perguntas frequentes informam que o MEI não é obrigado a pagar boletos não solicitados."
+  },
+  {
+   "id": "empreendedorismo-mei-081",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destas é uma boa prática ao receber uma cobrança que parece oficial?",
+   "options": [
+    "Confirmar em canal oficial antes de pagar",
+    "Pagar logo para evitar problema",
+    "Enviar seus dados por mensagem",
+    "Compartilhar o boleto nas redes"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Confirmar a origem em um canal oficial evita pagar cobrança indevida."
+  },
+  {
+   "id": "empreendedorismo-mei-082",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Qual apoio gratuito o Sebrae oferece a iniciantes, segundo a matéria citada?",
+   "options": [
+    "Empréstimos sem análise",
+    "Isenção do DAS",
+    "Registro de marca automático",
+    "Cursos online gratuitos, incluindo um sobre como se tornar MEI"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A matéria lista quatro cursos online gratuitos, entre eles o curso sobre MEI."
+  },
+  {
+   "id": "empreendedorismo-mei-083",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "tf",
+   "level": 2,
+   "q": "A Rede MEI é uma iniciativa do Ministério do Empreendedorismo para integrar órgãos e entidades de apoio ao MEI.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A cartilha descreve a Rede MEI como iniciativa coordenada pelo MEMP."
+  },
+  {
+   "id": "empreendedorismo-mei-084",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o primeiro passo do roteiro?",
+   "options": [
+    "Contratar funcionários",
+    "Descrever a ideia: quem é o cliente e que problema resolve",
+    "Comprar estoque",
+    "Pagar o DAS"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Antes de qualquer gasto, é preciso clareza sobre cliente e problema."
+  },
+  {
+   "id": "empreendedorismo-mei-085",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Em que momento do roteiro se confere se o MEI se encaixa na sua atividade?",
+   "options": [
+    "Antes de ter qualquer ideia",
+    "Somente depois de falir",
+    "Depois de validar, planejar e calcular custos",
+    "Nunca é necessário"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A checagem do MEI vem depois de validar a ideia e calcular custos e preço."
+  },
+  {
+   "id": "empreendedorismo-mei-086",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Se você não sabe quanto precisa vender para empatar, o que deve fazer?",
+   "options": [
+    "Calcular o ponto de equilíbrio",
+    "Abrir o negócio assim mesmo",
+    "Reduzir o preço sem calcular",
+    "Ignorar os custos"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O ponto de equilíbrio mostra a quantidade em que o negócio não perde nem ganha."
+  },
+  {
+   "id": "empreendedorismo-mei-087",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "tf",
+   "level": 1,
+   "q": "Ao ler este curso no futuro, valores e prazos do MEI devem ser conferidos nas fontes oficiais.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Limites, contribuições e regras são alterados por lei e precisam ser conferidos na data da leitura."
+  }
+ ]
+}

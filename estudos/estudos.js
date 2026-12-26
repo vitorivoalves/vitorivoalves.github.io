@@ -4,24 +4,35 @@
   'use strict';
 
   var BASE = [
-    { id: 'trt23', file: 'data/trt23.json' },
-    { id: 'ccna', file: 'data/ccna.json' },
-    { id: 'az900', file: 'data/az900.json' },
-    { id: 'az104', file: 'data/az104.json' },
-    { id: 'ingles', file: 'data/ingles.json' }
+    /* g = categoria padrão; dh = restrito por padrão (só quem gerencia cursos vê, até o super admin liberar); cv = capa padrão */
+    { id: 'trt23', file: 'data/trt23.json', g: 'Concursos públicos', dh: true },
+    { id: 'ccna', file: 'data/ccna.json', g: 'Certificações de TI', dh: true },
+    { id: 'az900', file: 'data/az900.json', g: 'Certificações de TI', dh: true },
+    { id: 'az104', file: 'data/az104.json', g: 'Certificações de TI', dh: true },
+    { id: 'ingles', file: 'data/ingles.json', g: 'Idiomas', dh: true },
+    { id: 'seguranca-digital', nm: 'Segurança digital', file: 'data/seguranca-digital.json', g: 'Segurança e cidadania digital', cv: 'livre1' },
+    { id: 'lgpd-cidadao', nm: 'LGPD', file: 'data/lgpd-cidadao.json', g: 'Segurança e cidadania digital', cv: 'livre2' },
+    { id: 'educacao-financeira', nm: 'Educação financeira', file: 'data/educacao-financeira.json', g: 'Finanças e negócios', cv: 'livre3' },
+    { id: 'empreendedorismo-mei', nm: 'Empreendedorismo e MEI', file: 'data/empreendedorismo-mei.json', g: 'Finanças e negócios', cv: 'livre4' },
+    { id: 'python-intro', nm: 'Python', file: 'data/python-intro.json', g: 'Programação e dados', cv: 'livre2' }
   ];
+  function baseOf(id) { return BASE.filter(function (b) { return b.id === id; })[0]; }
+  function catOf(id) { var c = CAT[id], b = baseOf(id); return (c && c.g) || (b && b.g) || 'Outros cursos'; }
+  function isHidden(id) { var t = ALL.filter(function (x) { return x.id === id; })[0]; return !!(t && t.h); }
+  function canSeeHidden() { return !!(window.Admin && window.Admin.can && window.Admin.can('courses')); }
+  function categories() { var seen = {}, out = []; ALL.forEach(function (t) { var g = catOf(t.id); if (!seen[g]) { seen[g] = 1; out.push(g); } }); return out; }
   /* TRACKS = cursos listados; ALL = todos (inclui ocultos e rascunhos); CAT = ajustes do catálogo (Firestore) */
   var TRACKS = BASE.slice(), ALL = BASE.slice(), CAT = {};
   var COVERS = ['trt23', 'ccna', 'az900', 'az104', 'ingles', 'livre1', 'livre2', 'livre3', 'livre4'];
-  function over(d) { var c = CAT[d.id]; if (!c) return d; if (!d.o0) d.o0 = { title: d.title, subtitle: d.subtitle, kind: d.kind, short: d.short }; d.title = c.t || d.o0.title; d.subtitle = c.s != null && c.s !== '' ? c.s : d.o0.subtitle; d.kind = c.k || d.o0.kind; d.short = c.a || d.o0.short; return d; }
+  function over(d) { d.cat = catOf(d.id); var c = CAT[d.id]; if (!c) return d; if (!d.o0) d.o0 = { title: d.title, subtitle: d.subtitle, kind: d.kind, short: d.short }; d.title = c.t || d.o0.title; d.subtitle = c.s != null && c.s !== '' ? c.s : d.o0.subtitle; d.kind = c.k || d.o0.kind; d.short = c.a || d.o0.short; return d; }
   function applyCatalog(docs) {
     CAT = {}; (docs || []).forEach(function (c) { CAT[c.id] = c; });
     var all = BASE.map(function (t, i) { return { id: t.id, file: t.file, i: i }; });
     (docs || []).forEach(function (c) { if (c.n && /^[a-z0-9-]{3,30}$/.test(c.id) && !all.some(function (x) { return x.id === c.id; })) all.push({ id: c.id, remote: true, i: all.length }); });
-    all.forEach(function (t) { var c = CAT[t.id]; t.o = c && typeof c.o === 'number' ? c.o : t.i * 10; t.h = !!(c && c.h); });
+    all.forEach(function (t) { var c = CAT[t.id]; t.o = c && typeof c.o === 'number' ? c.o : t.i * 10; t.h = c && typeof c.h === 'boolean' ? c.h : !!(baseOf(t.id) && baseOf(t.id).dh); });
     all.sort(function (a, b) { return a.o - b.o; });
     ALL.length = 0; Array.prototype.push.apply(ALL, all);
-    TRACKS.length = 0; all.forEach(function (t) { if (!t.h) TRACKS.push(t); });
+    TRACKS.length = 0; var mgr = canSeeHidden(); all.forEach(function (t) { if (!t.h || mgr) TRACKS.push(t); });
     Object.keys(cache).forEach(function (k) { if (cache[k]) over(cache[k]); });
   }
   /* inscrições: ficam na conta (pseudo-trilha _g); quem já tem progresso num curso conta como inscrito */
@@ -31,7 +42,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261226a';
+  var KEY = 'estudos:v1', VER = '20261226b';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
@@ -63,6 +74,7 @@
           if (!/^https:\/\//i.test(a.value)) ch.removeAttribute(n); else { ch.setAttribute('rel', 'noopener noreferrer'); ch.setAttribute('target', '_blank'); }
         }
       });
+      if ((tag === 'pre' || (tag === 'table' && !(ch.closest && ch.closest('.fig')))) && !ch.hasAttribute('tabindex')) { ch.setAttribute('tabindex', '0'); }
       if (tag === 'div' && ch.getAttribute('class') === 'fig') { ch.setAttribute('tabindex', '0'); ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Figura'); }
       clean(ch);
     });
@@ -215,13 +227,13 @@
       return '<a href="#/t/' + t.id + '"' + (h[0] === 't' && h[1] === t.id ? ' class="on"' : '') + '>' + esc(navName(t.id, title)) + '</a>';
     }).join('') + '<a href="#/cursos"' + (h[0] === 'cursos' ? ' class="on"' : '') + '>Catálogo</a><a href="#/relatorio"' + (h[0] === 'relatorio' ? ' class="on"' : '') + '>Relatório geral</a>' + (window.Admin && window.Admin.isAdmin() ? '<a href="#/admin"' + (h[0] === 'admin' ? ' class="on"' : '') + '>Admin</a>' : '');
   }
-  function coverUrl(id) { var c = CAT[id], k = c && c.c; if (COVERS.indexOf(k) < 0) k = COVERS.indexOf(id) >= 0 ? id : 'livre1'; return 'img/capas/' + k + '.svg?v=' + VER; }
-  function navName(id, title) { var c = CAT[id]; if (c && c.a) return c.a; return { trt23: 'TRT-23', ccna: 'CCNA', az900: 'AZ-900', az104: 'AZ-104', ingles: 'Inglês' }[id] || title; }
+  function coverUrl(id) { var c = CAT[id], k = c && c.c; if (COVERS.indexOf(k) < 0) k = (baseOf(id) && baseOf(id).cv) || (COVERS.indexOf(id) >= 0 ? id : 'livre1'); return 'img/capas/' + k + '.svg?v=' + VER; }
+  function navName(id, title) { var c = CAT[id]; if (c && c.a) return c.a; return { trt23: 'TRT-23', ccna: 'CCNA', az900: 'AZ-900', az104: 'AZ-104', ingles: 'Inglês' }[id] || (baseOf(id) && baseOf(id).nm) || (cache[id] && (cache[id].short || cache[id].title)) || title || id; }
 
   /* ---------- telas ---------- */
   function cardMine(d) {
     var s = trackSummary(d);
-    return '<a class="card" href="#/t/' + d.id + '"><img class="cover" src="' + coverUrl(d.id) + '" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(kindName(d.kind)) + '</span><h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
+    return '<a class="card" href="#/t/' + d.id + '"><img class="cover" src="' + coverUrl(d.id) + '" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(kindName(d.kind)) + '</span>' + (isHidden(d.id) ? ' <span class="tag" title="Visível só para quem gerencia cursos">Oculto</span>' : '') + '<h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
       '<p class="muted sm">' + esc(d.subtitle || '') + '</p>' +
       '<div class="bar" aria-hidden="true"><i style="width:' + pct(s.done, s.units) + '%"></i></div>' +
       '<p class="sm muted" style="margin:.4rem 0 0">' + s.done + ' de ' + s.units + ' unidades concluídas<br>' + s.qs + ' questões no banco' +
@@ -229,7 +241,7 @@
   }
   function cardOpen(d) {
     var s = trackSummary(d), mins = d.modules.reduce(function (a, mod) { return a + chapMinutes(mod); }, 0);
-    return '<div class="card"><img class="cover" src="' + coverUrl(d.id) + '" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(kindName(d.kind)) + '</span><h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
+    return '<div class="card"><img class="cover" src="' + coverUrl(d.id) + '" alt="" width="640" height="360" loading="lazy" onerror="this.remove()"><span class="tag">' + esc(kindName(d.kind)) + '</span>' + (isHidden(d.id) ? ' <span class="tag" title="Visível só para quem gerencia cursos">Oculto</span>' : '') + '<h3 style="margin-top:.6rem">' + esc(d.title) + '</h3>' +
       '<p class="muted sm">' + esc(d.subtitle || '') + '</p><p class="sm muted" style="margin:.2rem 0 .7rem">' + d.modules.length + ' capítulos · ' + s.units + ' lições' + (mins ? ' · cerca de ' + fmtMin(mins) : '') + '</p>' +
       '<div class="row"><button type="button" class="pri" data-enr="' + esc(d.id) + '">Inscrever-se</button><a class="btn" href="#/t/' + d.id + '">Ver detalhes</a></div></div>';
   }
@@ -237,7 +249,11 @@
     var open = list.filter(function (d) { return !enrolled(d.id); });
     var h = (withHead ? '<h2 id="catalogo">Cursos disponíveis</h2>' : '');
     if (!open.length) return h + '<p class="empty">' + (list.length ? 'Você já está inscrito em todos os cursos disponíveis.' : 'Nenhum curso disponível no momento.') + '</p>';
-    return h + '<div class="grid">' + open.map(cardOpen).join('') + '</div>';
+    var groups = [], idx = {};
+    open.forEach(function (d) { var g = d.cat || catOf(d.id); if (idx[g] == null) { idx[g] = groups.length; groups.push({ g: g, l: [] }); } groups[idx[g]].l.push(d); });
+    return h + groups.map(function (x) {
+      return '<section class="cat-group" aria-label="' + esc(x.g) + '"><h3 class="cat-h">' + esc(x.g) + '</h3><div class="grid">' + x.l.map(cardOpen).join('') + '</div></section>';
+    }).join('');
   }
   function viewCatalog() {
     loadAll().then(function (list) {
@@ -752,6 +768,6 @@
     var b = e.target.closest && e.target.closest('[data-enr]'); if (!b) return;
     var id = b.getAttribute('data-enr'); enroll(id, true); nav(curH || []); route();
   });
-  window.EstudosCore = { mine: mine, enrolled: enrolled, enroll: enroll, renderNav: function () { nav(curH || []); }, applyCatalog: applyCatalog, COVERS: COVERS, ALL: ALL, CAT: function () { return CAT; }, fetchTrack: fetchTrack, safe: safe, ts: ts, save: save, meta: meta, cache: cache, TRACKS: TRACKS, esc: esc, pct: pct, setApp: setApp, navName: navName, fmtMin: fmtMin, fmtDate: fmtDate, safe: safe, sessionView: sessionView, download: download, modStats: modStats, trackSummary: trackSummary, rerender: route };
+  window.EstudosCore = { isHidden: isHidden, categories: categories, catOf: catOf, mine: mine, enrolled: enrolled, enroll: enroll, renderNav: function () { nav(curH || []); }, applyCatalog: applyCatalog, COVERS: COVERS, ALL: ALL, CAT: function () { return CAT; }, fetchTrack: fetchTrack, safe: safe, ts: ts, save: save, meta: meta, cache: cache, TRACKS: TRACKS, esc: esc, pct: pct, setApp: setApp, navName: navName, fmtMin: fmtMin, fmtDate: fmtDate, safe: safe, sessionView: sessionView, download: download, modStats: modStats, trackSummary: trackSummary, rerender: route };
   allTracks().then(function () { route(); setTimeout(function () { vigReady = true; }, 400); });
 })();

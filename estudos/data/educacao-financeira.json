@@ -1,0 +1,2121 @@
+{
+ "id": "educacao-financeira",
+ "title": "Educação financeira pessoal",
+ "subtitle": "Orçamento, juros, crédito, reserva, investimentos, seguros e previdência: conceitos e fórmulas para decidir melhor sobre o dinheiro.",
+ "kind": "livre",
+ "lang": "pt-BR",
+ "exam": {
+  "name": "Educação financeira pessoal",
+  "questions": null,
+  "minutes": null,
+  "passPercent": null,
+  "note": "Curso livre, sem prova oficial. Conteúdo conferido em 26/12/2026 nas fontes citadas em cada lição (Banco Central do Brasil, Portal do Investidor/CVM, Susep, Ministério da Previdência Social, FGC, IBGE e Senacon). Parte das páginas foi lida em cópia armazenada, e o texto completo do Caderno de Cidadania Financeira do Banco Central não pôde ser aberto (a página antiga só indica o novo endereço). Ficaram de fora, por não terem sido verificados: definição de franquia de seguro, regras e tetos atuais do cartão de crédito (pagamento mínimo, rotativo), taxas e alíquotas de imposto de renda de investimentos e previdência. O curso é educativo: não recomenda produtos nem substitui orientação profissional.",
+  "sourceUrl": "https://www.gov.br/pt-br/servicos/aprender-a-administrar-suas-financas-pessoais"
+ },
+ "modules": [
+  {
+   "id": "m1",
+   "title": "Introdução à educação financeira",
+   "summary": "O que é educação financeira, para que serve, por onde começar e como estudar este curso, com um diagnóstico da sua situação.",
+   "weight": "14%",
+   "units": [
+    {
+     "id": "m1u1",
+     "title": "O que é educação financeira e por que ela importa",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Inclusão, proteção e educação financeiras levam ao bem-estar financeiro\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"15\" cy=\"24\" r=\"9\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"15\" cy=\"24\" r=\"2.5\" fill=\"#b91c1c\"/><path d=\"M24,24 H44 M38,24 V31 M32,24 V29\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Inclusão: acesso</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Proteção: direitos</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,12 Q14,8 6,11 V37 Q14,34 24,38 Q34,34 42,37 V11 Q34,8 24,12 Z\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,12 V38\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Educação: saber usar</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Bem-estar financeiro</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Pilar</th><th>Pergunta que responde</th></tr><tr><td>Inclusão</td><td>Tenho acesso ao serviço?</td></tr><tr><td>Proteção</td><td>Quais são meus direitos?</td></tr><tr><td>Educação</td><td class=\"hl\">Sei escolher e usar bem?</td></tr></table></div><p><b>Objetivo:</b> entender o que é educação financeira, para que ela serve e por que decisões simples sobre dinheiro mudam a vida no dia a dia.</p>\n<h4>O que é</h4>\n<p>Educação financeira é o conjunto de conhecimentos e hábitos que ajudam você a <b>planejar</b> o uso do dinheiro, <b>usar bem</b> os produtos e serviços financeiros (conta, cartão, crédito, seguro, investimento), <b>evitar prejuízos e fraudes</b> e <b>conhecer seus direitos e deveres</b>. Ela não exige ganhar muito: exige saber o que entra, o que sai e para onde você quer ir.</p>\n<p>Pense em duas pessoas com a mesma renda. Uma anota os gastos, paga as contas em dia e guarda um pouco todo mês. A outra gasta sem acompanhar, usa o cartão no limite e só descobre o saldo quando falta dinheiro. A diferença entre elas quase nunca está na renda; está nas escolhas e nos hábitos.</p>\n<h4>Razão e emoção</h4>\n<p>Decidimos sobre dinheiro com a razão, mas também com a emoção: vontade de diversão, pressa em ter algo agora, influência da propaganda. Educação financeira não manda você deixar de se divertir; ensina a perceber quando a emoção está decidindo sozinha.</p>\n<h4>Três ideias que se complementam</h4>\n<p>O Banco Central trata a <b>cidadania financeira</b> como a união de três coisas: <b>inclusão financeira</b> (ter acesso a serviços adequados), <b>proteção</b> (direitos de quem consome serviços financeiros) e <b>educação financeira</b> (saber usar tudo isso). O destino dessa jornada é o <b>bem-estar financeiro</b>.</p>\n<table><thead><tr><th>Pilar</th><th>Pergunta que responde</th><th>Exemplo do dia a dia</th></tr></thead><tbody>\n<tr><td>Inclusão</td><td>Tenho acesso ao serviço de que preciso?</td><td>Conta para receber salário e pagar contas</td></tr>\n<tr><td>Proteção</td><td>Quais são meus direitos se algo der errado?</td><td>Reclamar de uma cobrança indevida</td></tr>\n<tr><td>Educação</td><td>Sei escolher e usar bem?</td><td>Comparar duas ofertas de crédito</td></tr></tbody></table>\n<div class=\"callout ex\"><b>Exemplo prático.</b> Marta recebe uma oferta de parcelar uma compra em várias vezes. Sem educação financeira, olha só o valor da parcela. Com ela, pergunta: quanto pago no total, cabe no meu orçamento, e se eu esperasse e juntasse o dinheiro?</div>\n<h4>O que você leva deste curso</h4>\n<ul><li>Montar um orçamento e acompanhá-lo.</li><li>Entender juros, crédito e dívidas.</li><li>Formar reserva e entender a lógica dos investimentos.</li><li>Conhecer seguros, previdência e como se proteger de golpes.</li></ul>\n<div class=\"callout warn\"><b>Aviso.</b> Este curso é educativo. Ele ensina conceitos e fórmulas, não recomenda produtos nem substitui a orientação de um profissional para o seu caso.</div>",
+     "basis": "Apoia-se na página da Susep sobre educação financeira (objetivos), na Jornada da Cidadania Financeira do Banco Central (inclusão, proteção, educação e bem-estar financeiro) e na apresentação do Banco Central sobre razão e emoção nas escolhas.",
+     "sources": [
+      {
+       "title": "Susep - Educação financeira (Meu Futuro Seguro)",
+       "url": "https://www.gov.br/susep/pt-br/assuntos/meu-futuro-seguro/educacao-financeira"
+      },
+      {
+       "title": "Banco Central do Brasil - Jornada da Cidadania Financeira no Brasil (2018)",
+       "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Informacoes_gerais/jornada_educacao_financeira.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Educação Financeira Pessoal (apresentação publicada pelo TRF3, 2023)",
+       "url": "https://trf3.jus.br/documentos/emag/Cursos/2023400068_-_Gestao_de_financas_pessoais/Palestra_EFP_20231003.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m1u2",
+     "title": "Diagnóstico: o que você tem, deve, ganha e gasta",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Patrimônio líquido é ativos menos passivos; saldo é receitas menos despesas\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Ativos: o que tenho</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Passivos: o que devo</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Patrimônio líquido</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Saldo do mês</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Situação</th><th>Relação</th></tr><tr><td>Superavitária</td><td>despesas menores que receitas</td></tr><tr><td>Equilibrada</td><td>despesas iguais às receitas</td></tr><tr><td class=\"hl\">Deficitária</td><td>despesas maiores que receitas</td></tr></table></div><p><b>Objetivo:</b> fazer a fotografia da sua situação financeira atual, calculando patrimônio líquido e fluxo de caixa simples.</p>\n<h4>Antes de planejar, olhe onde você está</h4>\n<p>O primeiro passo de qualquer planejamento é saber de onde se parte. Há duas fotografias úteis: o <b>patrimônio</b> (o que você tem e o que deve em um dia) e o <b>fluxo de caixa</b> (o que entra e o que sai ao longo do mês).</p>\n<h4>Patrimônio: ativos, passivos e patrimônio líquido</h4>\n<ul><li><b>Ativos</b>: bens e direitos que você possui (dinheiro na conta, aplicações, veículo, imóvel), anotados pelo valor que teriam se fossem vendidos hoje.</li>\n<li><b>Passivos</b>: dívidas, anotadas pelo valor necessário para quitá-las hoje.</li>\n<li><b>Patrimônio líquido</b> = ativos - passivos. Ele pode ser negativo.</li></ul>\n<div class=\"callout ex\"><b>Exemplo (números fictícios).</b> Carlos tem R$ 8.000 guardados e uma moto que valeria R$ 12.000 se vendida hoje: ativos de R$ 20.000. Deve R$ 6.000 em um financiamento. Patrimônio líquido = 20.000 - 6.000 = <b>R$ 14.000</b>.</div>\n<h4>Fluxo de caixa: receitas e despesas</h4>\n<p>Registre o que entra (salário, renda extra) e o que sai (contas, compras, parcelas). O ideal é fazer mês a mês e incluir também o que não é mensal, como o 13º salário, as férias e despesas anuais. O resultado é o <b>saldo</b>:</p>\n<pre>saldo = receitas - despesas</pre>\n<table><thead><tr><th>Situação</th><th>Relação</th><th>O que significa</th></tr></thead><tbody>\n<tr><td>Superavitária</td><td>despesas menores que receitas</td><td>sobra dinheiro</td></tr>\n<tr><td>Equilibrada</td><td>despesas iguais às receitas</td><td>nada sobra, nada falta</td></tr>\n<tr><td>Deficitária</td><td>despesas maiores que receitas</td><td>falta dinheiro e a diferença vira dívida ou uso de reserva</td></tr></tbody></table>\n<h4>Como registrar</h4>\n<p>Pode ser em caderno, planilha ou aplicativo. O melhor instrumento é aquele que você realmente usa todos os dias.</p>\n<div class=\"callout tip\"><b>Tarefa.</b> Escreva, hoje, três linhas: o que você tem (ativos), o que deve (passivos) e o saldo do último mês. Não precisa estar perfeito; precisa estar honesto.</div>",
+     "basis": "Apoia-se no Guia CVM de Planejamento Financeiro (balanço patrimonial pessoal, fluxo de caixa, superávit e déficit), na Matriz de Competências do Banco Central (saldo superavitário, neutro ou deficitário; ferramentas de controle) e na apresentação do Banco Central sobre orçamento.",
+     "sources": [
+      {
+       "title": "CVM - Guia CVM de Planejamento Financeiro (2014)",
+       "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/guia-de-planejamento-financeiro/guia-planejamento-financeiro.pdf/@@download/file"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Educação Financeira Pessoal (apresentação publicada pelo TRF3, 2023)",
+       "url": "https://trf3.jus.br/documentos/emag/Cursos/2023400068_-_Gestao_de_financas_pessoais/Palestra_EFP_20231003.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m1u3",
+     "title": "Por onde começar e como estudar este curso",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Tripé planejar, poupar e usar o crédito com responsabilidade\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"80.7\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Planejar</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Poupar</text><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Crédito responsável</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Diagnóstico</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Registrar gastos por um mês</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Definir objetivo com prazo</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Revisar a cada módulo</span></div></div><p><b>Objetivo:</b> conhecer o tripé planejar, poupar e usar bem o crédito, montar um primeiro plano de ação e entender como aproveitar o curso.</p>\n<h4>O tripé do bom uso do dinheiro</h4>\n<p>O curso de educação financeira do Banco Central organiza a base em três ações: <b>planejar</b> o uso do dinheiro, <b>poupar</b> com regularidade e usar o <b>crédito</b> de forma responsável. Os módulos deste curso seguem essa lógica, do mais simples ao mais complexo.</p>\n<table><thead><tr><th>Módulo</th><th>Pergunta central</th></tr></thead><tbody>\n<tr><td>2. Orçamento</td><td>Para onde vai meu dinheiro?</td></tr>\n<tr><td>3. Crédito e dívidas</td><td>Quanto custa usar dinheiro dos outros?</td></tr>\n<tr><td>4. Poupança e reserva</td><td>Como me preparo para imprevistos?</td></tr>\n<tr><td>5. Investimentos</td><td>Como o dinheiro guardado pode render, e a que risco?</td></tr>\n<tr><td>6. Seguros, previdência e objetivos</td><td>Como me protejo e planejo o longo prazo?</td></tr></tbody></table>\n<h4>Um primeiro plano de ação</h4>\n<ol><li>Faça o diagnóstico da lição anterior.</li><li>Escolha um instrumento de registro (caderno, planilha ou aplicativo).</li><li>Anote todos os gastos por um mês, sem julgar.</li><li>Defina um objetivo pequeno e com prazo, por exemplo juntar o valor de uma conta anual.</li><li>Volte a este curso a cada módulo e ajuste o plano.</li></ol>\n<h4>Como estudar</h4>\n<ul><li>Leia uma lição por vez e responda às questões em seguida; errar mostra o que reler.</li><li>Refaça os exemplos com os seus números, em vez de apenas ler.</li><li>Use a Calculadora do Cidadão, do Banco Central, para conferir contas de juros e prestações.</li><li>Para quem quiser ir além, o Banco Central oferece curso gratuito na Escola Virtual de Governo.</li></ul>\n<div class=\"callout tip\"><b>Dado conferido em 26/12/2026:</b> o curso gratuito de gestão de finanças pessoais do Banco Central tem sete módulos e, segundo a página do serviço, leva em média 20 horas, com prazo de 30 dias para concluir. <i>Fonte: Banco Central do Brasil, página do serviço no gov.br.</i> Confirme condições atuais na fonte.</div>\n<div class=\"callout warn\"><b>Importante.</b> Aqui não há indicação de produto, banco ou investimento. O objetivo é você aprender a avaliar por conta própria.</div>",
+     "basis": "Apoia-se na página do serviço do Banco Central sobre o curso Aprender Educação Financeira Pessoal (tripé planejar, poupar e crédito), na página do curso Gestão de Finanças Pessoais (sete módulos) e na página da Calculadora do Cidadão.",
+     "sources": [
+      {
+       "title": "Banco Central do Brasil - Aprender Educação Financeira Pessoal no Aprender Valor (gov.br)",
+       "url": "https://www.gov.br/pt-br/servicos/aprender-educacao-financeira-pessoal-no-aprender-valor"
+      },
+      {
+       "title": "Banco Central do Brasil - Aprender a administrar suas finanças pessoais (gov.br)",
+       "url": "https://www.gov.br/pt-br/servicos/aprender-a-administrar-suas-financas-pessoais"
+      },
+      {
+       "title": "Banco Central do Brasil - Calculadora do Cidadão (gov.br)",
+       "url": "https://www.gov.br/pt-br/servicos/obter-auxilio-para-executar-calculos-financeiros"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Orçamento e controle de gastos",
+   "summary": "Receitas, despesas e saldo; necessidades e desejos; como montar e acompanhar um orçamento e controlar contas e parcelas.",
+   "weight": "18%",
+   "units": [
+    {
+     "id": "m2u1",
+     "title": "Orçamento: receitas, despesas e saldo",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Receitas menos despesas dão o saldo do orçamento\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Receitas líquidas</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Despesas fixas e variáveis</text><rect x=\"547.3\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Saldo do mês</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Tipo de despesa</th><th>Característica</th></tr><tr><td class=\"hl\">Fixas</td><td>valor igual todo mês</td></tr><tr><td>Variáveis</td><td>mudam com o consumo</td></tr><tr><td>Previstas</td><td>você sabe que virão</td></tr><tr><td>Imprevistas</td><td>surgem sem aviso</td></tr></table></div><p><b>Objetivo:</b> classificar receitas e despesas, calcular o saldo e entender para que serve um orçamento.</p>\n<h4>Para que serve o orçamento</h4>\n<p>Orçamento é o plano de receitas e despesas de uma pessoa ou família. Ele serve para conhecer seus hábitos de consumo, definir prioridades, preparar-se para imprevistos e consumir com consciência. Não é apenas anotar o que passou: é <b>decidir antes</b> para onde o dinheiro vai.</p>\n<h4>Classificando receitas</h4>\n<p>Receitas são tudo o que entra: salário, aposentadoria, renda de trabalho autônomo, aluguel recebido, ajuda eventual. Vale separar as <b>frequentes</b> (todo mês) das <b>esporádicas</b> (13º, bônus, trabalhos ocasionais).</p>\n<h4>Classificando despesas</h4>\n<table><thead><tr><th>Tipo</th><th>Característica</th><th>Exemplos</th></tr></thead><tbody>\n<tr><td>Fixas</td><td>valor igual ou parecido todo mês</td><td>aluguel, mensalidade escolar, parcela do financiamento</td></tr>\n<tr><td>Variáveis</td><td>valor muda conforme o consumo</td><td>mercado, energia, transporte, lazer</td></tr>\n<tr><td>Previstas</td><td>você sabe que vão acontecer</td><td>matrícula, seguro anual</td></tr>\n<tr><td>Imprevistas</td><td>surgem sem aviso</td><td>conserto, consulta, remédio</td></tr></tbody></table>\n<h4>O saldo</h4>\n<pre>saldo = receitas - despesas</pre>\n<div class=\"callout ex\"><b>Exemplo (números fictícios).</b> Renda líquida de R$ 3.000. Despesas fixas: R$ 1.500. Variáveis: R$ 900. Saldo = 3.000 - 2.400 = <b>R$ 600</b>, orçamento superavitário. Se as variáveis fossem R$ 1.700, o saldo seria -R$ 200: orçamento deficitário.</div>\n<p>Orçamento <b>deficitário</b> não se resolve com otimismo: ou as despesas diminuem, ou as receitas aumentam, ou a diferença vira dívida. O orçamento mostra o problema antes que ele cresça.</p>\n<h4>Receita líquida, não bruta</h4>\n<p>Planeje com o que realmente chega à sua conta, depois de descontos. O valor bruto engana.</p>",
+     "basis": "Apoia-se na apresentação do Banco Central sobre orçamento (funções, déficit, equilíbrio e superávit), na Matriz de Competências do Banco Central (receitas, despesas fixas e variáveis, previstas e imprevistas) e no Guia CVM de Planejamento Financeiro (fluxo de caixa, 13º e férias).",
+     "sources": [
+      {
+       "title": "Banco Central do Brasil - Educação Financeira Pessoal (apresentação publicada pelo TRF3, 2023)",
+       "url": "https://trf3.jus.br/documentos/emag/Cursos/2023400068_-_Gestao_de_financas_pessoais/Palestra_EFP_20231003.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      },
+      {
+       "title": "CVM - Guia CVM de Planejamento Financeiro (2014)",
+       "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/guia-de-planejamento-financeiro/guia-planejamento-financeiro.pdf/@@download/file"
+      }
+     ]
+    },
+    {
+     "id": "m2u2",
+     "title": "Necessidades, desejos e consumo consciente",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Distinguir necessidade de desejo e planejar a compra antes de decidir\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Necessidade</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Desejo</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,13 V24 L32,29\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Esperar e pesquisar</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Cabe no orçamento?</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Definir a necessidade</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Pesquisar preços e negociar</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Esperar antes de decidir</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Somar custos adicionais</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Conferir se cabe no orçamento</span></div></div><p><b>Objetivo:</b> distinguir necessidade de desejo, reconhecer o que leva a compras por impulso e planejar compras de forma consciente.</p>\n<h4>Necessidade ou desejo?</h4>\n<p><b>Necessidades</b> são o que sustenta a vida e o trabalho: alimentação, moradia, transporte, comunicação, saúde. <b>Desejos</b> são o que melhora a vida, mas poderia esperar ou ser substituído. A mesma coisa pode estar nos dois grupos: o celular para trabalhar é necessidade; trocar de modelo todo ano é desejo.</p>\n<p>Uma boa pergunta antes de comprar: <i>se eu não comprar isso, o que acontece?</i> Se a resposta é “nada grave”, você está diante de um desejo, e desejo cabe no orçamento quando sobra, não antes das necessidades.</p>\n<h4>Escolhas com recursos limitados</h4>\n<p>Como o dinheiro é limitado, escolher uma coisa é abrir mão de outra. Esse “custo de oportunidade” é o que você deixa de fazer ao escolher. Comprar um item caro hoje pode significar não ter o valor para uma consulta daqui a dois meses.</p>\n<h4>O que empurra para a compra por impulso</h4>\n<ul><li>Propaganda, redes sociais e ofertas com prazo curto.</li><li>Promoções de “brinde” ou “grátis” que escondem o preço total.</li><li>Comprar para se sentir melhor, por pressa ou por comparação com os outros.</li></ul>\n<h4>Compra planejada</h4>\n<ol><li>Defina a necessidade e escreva.</li><li>Pesquise preços em mais de um lugar e negocie.</li><li>Espere um tempo (um dia, uma semana) antes de decidir.</li><li>Some os custos adicionais: manutenção, seguro, impostos, acessórios.</li><li>Confira se cabe no orçamento sem usar crédito caro.</li></ol>\n<div class=\"callout ex\"><b>Exemplo.</b> Rafael quer uma moto de entrada. Ele soma ao preço o seguro, os impostos anuais, o combustível e a manutenção. O custo real de ter a moto é bem maior que o valor da parcela, e só com essa conta ele decide.</div>\n<div class=\"callout tip\"><b>Dica.</b> Evitar o consumismo e as compras por impulso é uma orientação recorrente nos materiais do Banco Central sobre uso do cartão.</div>",
+     "basis": "Apoia-se na Matriz de Competências do Banco Central (consumo consciente, compra planejada e por impulso, custos de posse, influências da publicidade, custo de oportunidade), na apresentação do Banco Central (necessidades e desejos) e no folheto do Banco Central sobre cartão de crédito (evitar consumismo e compras por impulso).",
+     "sources": [
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Educação Financeira Pessoal (apresentação publicada pelo TRF3, 2023)",
+       "url": "https://trf3.jus.br/documentos/emag/Cursos/2023400068_-_Gestao_de_financas_pessoais/Palestra_EFP_20231003.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Folheto Série II: Cartão de crédito, utilize de forma consciente",
+       "url": "https://www.bcb.gov.br/pre/pef/port/folder_serie_II_cartao_credito_utilize%20forma_consciente.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m2u3",
+     "title": "Montando e acompanhando o orçamento",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Montar o orçamento, acompanhar o realizado e revisar todo mês\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Listar receitas e despesas</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Separar o que poupar</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Previsto x realizado</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Revisão mensal</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Receitas líquidas</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Despesas fixas</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Variáveis estimadas</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Poupar primeiro</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Saldo previsto</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Acompanhar e ajustar</span></div></div><p><b>Objetivo:</b> montar um orçamento mensal passo a passo e mantê-lo funcionando com revisões periódicas.</p>\n<h4>Passo a passo</h4>\n<ol><li><b>Liste as receitas</b> líquidas esperadas no mês.</li><li><b>Liste as despesas fixas</b> e suas datas de vencimento.</li><li><b>Estime as variáveis</b> com base nos últimos meses.</li><li><b>Reserve um valor para poupar</b> logo no início, como se fosse uma conta a pagar.</li><li><b>Calcule o saldo</b> previsto. Se for negativo, reduza despesas ou aumente receitas antes de o mês começar.</li><li><b>Acompanhe</b> durante o mês e compare previsto e realizado.</li></ol>\n<h4>Exemplo de planilha simples (números fictícios)</h4>\n<table><thead><tr><th>Item</th><th>Previsto</th><th>Realizado</th><th>Diferença</th></tr></thead><tbody>\n<tr><td>Moradia</td><td>1.000</td><td>1.000</td><td>0</td></tr>\n<tr><td>Alimentação</td><td>700</td><td>820</td><td>-120</td></tr>\n<tr><td>Transporte</td><td>300</td><td>280</td><td>+20</td></tr>\n<tr><td>Poupança do mês</td><td>300</td><td>300</td><td>0</td></tr>\n<tr><td>Lazer</td><td>200</td><td>250</td><td>-50</td></tr></tbody></table>\n<p>A coluna da diferença é a mais importante: mostra onde o plano falhou. Nessa tabela, alimentação e lazer passaram do previsto; no mês seguinte, o plano pode ser ajustado ou o gasto contido. (A diferença aqui é previsto menos realizado.)</p>\n<h4>Inverta a lógica</h4>\n<p>Muita gente poupa \"o que sobra\" e descobre que nunca sobra. A ideia é inverter: separar o valor a poupar assim que o dinheiro entra, e viver com o restante. Programar uma transferência automática ajuda.</p>\n<h4>Custos invisíveis</h4>\n<p>Assinaturas esquecidas, pequenas compras diárias e serviços pouco usados somam bastante no fim do mês. Revise a lista de vez em quando.</p>\n<h4>Revisão periódica</h4>\n<p>Orçamento não é fixo: muda com renda, preços e objetivos. Reserve um momento mensal para revisar e ajustar.</p>",
+     "basis": "Apoia-se no Guia CVM de Planejamento Financeiro (orçamento doméstico, acompanhamento periódico e ajustes), no guia gov.br para guardar dinheiro (separar a reserva ao receber, aplicação automática, custos invisíveis), na apresentação do Banco Central (poupar antes de gastar) e na Matriz de Competências (ferramentas de controle).",
+     "sources": [
+      {
+       "title": "CVM - Guia CVM de Planejamento Financeiro (2014)",
+       "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/guia-de-planejamento-financeiro/guia-planejamento-financeiro.pdf/@@download/file"
+      },
+      {
+       "title": "gov.br/fazenda - Um guia prático para aprender a guardar dinheiro",
+       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/desenrola-brasil/educacao-financeira/guia-guardar-dinheiro_atualizacao-ago2023.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Educação Financeira Pessoal (apresentação publicada pelo TRF3, 2023)",
+       "url": "https://trf3.jus.br/documentos/emag/Cursos/2023400068_-_Gestao_de_financas_pessoais/Palestra_EFP_20231003.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m2u4",
+     "title": "Pagar contas em dia e controlar parcelas",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Pagar em dia, controlar parcelas e comparar total parcelado com valor à vista\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Vencimento organizado</text><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pagar em dia</text><rect x=\"547.3\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Parcelado x à vista</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Opção</th><th>Total pago</th></tr><tr><td>À vista</td><td>R$ 900</td></tr><tr><td>3 x R$ 330</td><td>R$ 990</td></tr><tr><td>Diferença</td><td class=\"hl\">R$ 90, ou 10%</td></tr></table></div><p><b>Objetivo:</b> organizar o pagamento das contas, evitar multas e juros por atraso e manter o controle das compras parceladas.</p>\n<h4>Por que pagar em dia importa</h4>\n<p>Conta atrasada costuma gerar multa e juros, que aumentam o valor a pagar sem trazer nada em troca. Evitar atrasos exige organizar datas, guardar documentos e planejar os pagamentos.</p>\n<h4>Ferramentas que ajudam</h4>\n<ul><li><b>Débito automático:</b> evita esquecer o vencimento. O cuidado é manter saldo suficiente na conta na data do débito.</li>\n<li><b>Escolha da data de vencimento:</b> faturas de cartão e de serviços como água, luz e telefone costumam permitir escolher o dia. Concentrar os vencimentos perto do recebimento do salário facilita o controle.</li>\n<li><b>Calendário ou lista de vencimentos:</b> mostra de uma vez o que vence na semana.</li></ul>\n<h4>Compras parceladas</h4>\n<p>Parcelar parece leve porque cada parcela é pequena, mas as parcelas somadas <b>reduzem a renda disponível</b> nos meses seguintes. Mantenha uma lista de todas as parcelas em andamento, no cartão, no carnê ou em outra forma, com o mês em que acabam.</p>\n<div class=\"callout ex\"><b>Exemplo (números fictícios).</b> Lúcia ganha R$ 2.800 líquidos. Tem três parcelas de R$ 150, R$ 200 e R$ 120 em andamento: R$ 470 por mês já comprometidos. Antes de assumir uma nova parcela de R$ 180, ela confere o que sobra depois das despesas fixas e se a nova parcela cabe sem apertar o resto do mês.</div>\n<h4>Parcelado com ou sem juros?</h4>\n<p>Compare o valor <b>à vista</b> com o <b>total parcelado</b>. Se o total for maior, a diferença é o custo de pagar depois. Exemplo: à vista R$ 900; em três parcelas de R$ 330, o total é R$ 990, ou R$ 90 a mais (10% sobre o valor à vista).</p>\n<pre>diferença = total parcelado - valor à vista\ncusto percentual = diferença / valor à vista</pre>\n<p>Parcelar sem acréscimo, quando disponível, pode ser razoável se a parcela cabe no orçamento; o problema surge quando o parcelamento esconde um custo ou ocupa a renda de meses futuros.</p>",
+     "basis": "Apoia-se no folheto Pagar Contas do Banco Central (pagar em dia, débito automático, data de vencimento, controle de parcelas), no folheto do Banco Central sobre uso do crédito (compra parcelada compromete renda por muito tempo) e na apresentação do Banco Central (comparação entre compra à vista e a prazo). A conta de custo percentual é aritmética básica.",
+     "sources": [
+      {
+       "title": "Banco Central do Brasil - Folheto Série II: Pagar contas",
+       "url": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Folhetos_Serie_II_Financas_Pessoais/folder_serie_II_pagar_contas.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Folheto Série II: uso do crédito",
+       "url": "https://www.bcb.gov.br/pre/pef/port/folder_serie_II_uso_credito.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Educação Financeira Pessoal (apresentação publicada pelo TRF3, 2023)",
+       "url": "https://trf3.jus.br/documentos/emag/Cursos/2023400068_-_Gestao_de_financas_pessoais/Palestra_EFP_20231003.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Crédito, juros e endividamento",
+   "summary": "Juros simples e compostos, tipos de crédito, Custo Efetivo Total, cartão de crédito e como lidar com dívidas.",
+   "weight": "23%",
+   "units": [
+    {
+     "id": "m3u1",
+     "title": "Juros simples e juros compostos",
+     "minutes": 10,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Juros simples incidem sobre o capital; juros compostos incidem sobre juros também\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Capital inicial</text><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,13 V24 L32,29\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Tempo (períodos)</text><rect x=\"547.3\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(552.1,8) scale(1.3)\"><rect x=\"5\" y=\"7\" width=\"38\" height=\"28\" rx=\"2\" fill=\"white\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"22\" width=\"6\" height=\"9\" fill=\"#0f766e\"/><rect x=\"21\" y=\"15\" width=\"6\" height=\"16\" fill=\"#0f766e\"/><rect x=\"31\" y=\"11\" width=\"6\" height=\"20\" fill=\"#c99a1a\"/><path d=\"M16,41 H32\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Juros compostos crescem mais</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Prazo (2% ao mês)</th><th>Simples</th><th>Composto</th></tr><tr><td>6 meses</td><td>R$ 1.120,00</td><td>R$ 1.126,16</td></tr><tr><td>12 meses</td><td>R$ 1.240,00</td><td class=\"hl\">R$ 1.268,24</td></tr></table></div><p><b>Objetivo:</b> entender o que são juros, calcular juros simples e compostos e perceber por que o tempo muda tudo, a favor de quem poupa e contra quem deve.</p>\n<h4>O que são juros</h4>\n<p>Juros são o preço do dinheiro no tempo. Quem empresta cobra juros; quem pega emprestado paga. Em um crédito, os juros são o custo de antecipar um consumo com o dinheiro de outra pessoa. Em uma aplicação, são o ganho de quem deixa o dinheiro com outra pessoa por um período.</p>\n<p>A <b>taxa de juros</b> é expressa em porcentagem por período: por exemplo, 2% ao mês ou 24% ao ano. Sempre confira o período da taxa.</p>\n<h4>Vocabulário</h4>\n<ul><li><b>C</b>: capital, o valor inicial emprestado ou aplicado.</li><li><b>i</b>: taxa de juros por período, em forma decimal (2% = 0,02).</li><li><b>n</b>: número de períodos.</li><li><b>J</b>: juros; <b>M</b>: montante (capital + juros).</li></ul>\n<h4>Juros simples</h4>\n<p>Os juros são sempre calculados sobre o capital inicial.</p>\n<pre>J = C x i x n\nM = C x (1 + i x n)</pre>\n<div class=\"callout ex\"><b>Exemplo (taxa fictícia).</b> C = R$ 1.000, i = 2% ao mês, n = 6 meses. J = 1.000 x 0,02 x 6 = <b>R$ 120</b>. M = <b>R$ 1.120</b>.</div>\n<h4>Juros compostos</h4>\n<p>Os juros de cada período são somados ao capital e passam a render juros no período seguinte: “juros sobre juros”.</p>\n<pre>M = C x (1 + i)^n\nJ = M - C</pre>\n<div class=\"callout ex\"><b>Mesmo exemplo, agora composto.</b> M = 1.000 x (1,02)^6 = <b>R$ 1.126,16</b>. Os juros são R$ 126,16, um pouco mais que os R$ 120 do simples.</div>\n<table><thead><tr><th>Prazo (taxa fictícia de 2% ao mês)</th><th>Montante simples</th><th>Montante composto</th></tr></thead><tbody>\n<tr><td>6 meses</td><td>R$ 1.120,00</td><td>R$ 1.126,16</td></tr>\n<tr><td>12 meses</td><td>R$ 1.240,00</td><td>R$ 1.268,24</td></tr></tbody></table>\n<p>A distância entre os dois cresce com o prazo. Por isso, juros compostos ajudam quem poupa por muito tempo e pesam muito para quem fica com uma dívida em aberto.</p>\n<h4>Convertendo taxas</h4>\n<p>No regime composto, 1% ao mês <b>não</b> vira 12% ao ano. A taxa anual equivalente é (1 + 0,01)^12 - 1, cerca de 12,68%. Taxas de períodos diferentes não se comparam diretamente: converta para o mesmo período.</p>\n<div class=\"callout tip\"><b>Ferramenta.</b> A Calculadora do Cidadão, do Banco Central, faz cálculos de valor futuro, prestações fixas e aplicações com depósitos regulares. Os resultados são referência e não incluem seguros, impostos ou taxas operacionais.</div>",
+     "basis": "Os conceitos e fórmulas de juros simples e compostos são matemática financeira elementar, escritos pelo autor com números fictícios. Apoia-se ainda no folheto do Banco Central sobre uso do crédito (juros como custo de antecipar consumo), no guia gov.br sobre guardar dinheiro (efeito dos juros compostos ao longo do tempo) e na página da Calculadora do Cidadão.",
+     "sources": [
+      {
+       "title": "Banco Central do Brasil - Folheto Série II: uso do crédito",
+       "url": "https://www.bcb.gov.br/pre/pef/port/folder_serie_II_uso_credito.pdf"
+      },
+      {
+       "title": "gov.br/fazenda - Um guia prático para aprender a guardar dinheiro",
+       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/desenrola-brasil/educacao-financeira/guia-guardar-dinheiro_atualizacao-ago2023.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Calculadora do Cidadão (gov.br)",
+       "url": "https://www.gov.br/pt-br/servicos/obter-auxilio-para-executar-calculos-financeiros"
+      }
+     ]
+    },
+    {
+     "id": "m3u2",
+     "title": "Crédito: tipos, quando usar e capacidade de pagamento",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Antes de contratar crédito, confira a folga: renda menos despesas essenciais e parcelas\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Renda líquida</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Despesas e parcelas</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Folga para nova parcela</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Contratar ou não</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Tipo de crédito</th><th>Ideia geral</th></tr><tr><td>Cheque especial</td><td>limite da conta corrente</td></tr><tr><td>Cartão de crédito</td><td>compra agora, paga na fatura</td></tr><tr><td>Empréstimo pessoal</td><td>parcelas fixas</td></tr><tr><td>Consignado</td><td>desconto direto na folha</td></tr><tr><td>Financiamento</td><td>ligado à compra de um bem</td></tr></table></div><p><b>Objetivo:</b> conhecer os principais tipos de crédito, entender quando ele pode fazer sentido e avaliar a capacidade de pagamento antes de contratar.</p>\n<h4>O que é crédito</h4>\n<p>Crédito é receber dinheiro (ou comprar) agora e pagar depois, com juros. Ele antecipa um consumo que só seria possível no futuro. O preço dessa antecipação são os juros: o custo da impaciência, quando se quer algo antes de ter o dinheiro, e da imprudência, quando não se prepara para imprevistos.</p>\n<h4>Tipos comuns</h4>\n<table><thead><tr><th>Tipo</th><th>Ideia geral</th></tr></thead><tbody>\n<tr><td>Cheque especial</td><td>limite na conta corrente que pode ser usado quando o saldo acaba</td></tr>\n<tr><td>Cartão de crédito</td><td>compra agora, paga na fatura; se não paga tudo, financia o saldo</td></tr>\n<tr><td>Empréstimo pessoal</td><td>valor liberado na conta e pago em parcelas</td></tr>\n<tr><td>Consignado</td><td>parcelas descontadas diretamente da folha ou do benefício</td></tr>\n<tr><td>Financiamento</td><td>crédito ligado à compra de um bem, como imóvel ou veículo</td></tr></tbody></table>\n<h4>Quando o crédito pode fazer sentido</h4>\n<ul><li>Para antecipar um consumo que ficaria muito distante.</li><li>Em emergências, como problemas de saúde ou acidentes, quando não há reserva.</li></ul>\n<p>Em qualquer caso, ele precisa ser compatível com a necessidade e com a sua <b>capacidade de pagamento</b>.</p>\n<h4>Desvantagens</h4>\n<ul><li>Reduz o consumo futuro, porque as parcelas ocupam a renda.</li><li>Pode levar ao superendividamento e afetar a qualidade de vida.</li><li>O peso das parcelas aumenta quando se soma às contas básicas (moradia, alimentação, transporte, energia) e a outros créditos.</li></ul>\n<h4>Capacidade de pagamento</h4>\n<p>É quanto da renda você pode comprometer sem prejudicar o orçamento. Calcule:</p>\n<pre>folga = renda líquida - despesas essenciais - parcelas já existentes</pre>\n<p>A nova parcela precisa caber nessa folga, com margem para imprevistos.</p>\n<div class=\"callout ex\"><b>Exemplo (fictício).</b> Renda líquida R$ 3.000; despesas essenciais R$ 2.000; parcelas existentes R$ 300. Folga = 3.000 - 2.000 - 300 = R$ 700. Uma parcela nova de R$ 650 ocuparia quase toda a folga e não deixaria margem para imprevistos.</div>\n<div class=\"callout warn\"><b>Atenção a avais.</b> Emprestar o nome para outra pessoa contrair dívida é arriscado: se ela não pagar, a responsabilidade pode recair sobre você.</div>",
+     "basis": "Apoia-se no folheto do Banco Central sobre uso do crédito (tipos de crédito, quando usar, juros como custo da impaciência e da imprudência, desvantagens, capacidade de pagamento, aval) e na Matriz de Competências do Banco Central (tipos de crédito, capacidade de pagamento antes de contratar). Descrições curtas dos tipos de crédito e a conta da folga são do autor.",
+     "sources": [
+      {
+       "title": "Banco Central do Brasil - Folheto Série II: uso do crédito",
+       "url": "https://www.bcb.gov.br/pre/pef/port/folder_serie_II_uso_credito.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m3u3",
+     "title": "Custo Efetivo Total: como comparar ofertas de crédito",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"O CET reúne todos os encargos e permite comparar ofertas de mesmo valor e prazo\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Juros</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Tarifas, IOF, seguros</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">CET: custo real</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Menor CET, mesmo prazo</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Critério</th><th>Taxa de juros</th><th>CET</th></tr><tr><td>Inclui tarifas e tributos?</td><td>não</td><td>sim</td></tr><tr><td>Serve para comparar?</td><td>só em parte</td><td class=\"hl\">sim</td></tr></table></div><p><b>Objetivo:</b> entender o que é o Custo Efetivo Total (CET), por que ele é melhor que a taxa de juros isolada para comparar ofertas e como usá-lo antes de contratar.</p>\n<h4>O problema de olhar só a taxa ou só a parcela</h4>\n<p>Duas ofertas podem ter a mesma taxa de juros e custos totais bem diferentes, porque o crédito costuma vir com outros encargos: tarifas, tributos, seguros e outras despesas. Olhar apenas a parcela também engana: parcelas menores em prazos muito longos podem custar mais no total.</p>\n<h4>O que é o CET</h4>\n<p>O Custo Efetivo Total é uma taxa, expressa em termos anuais, que reúne <b>todos os encargos e despesas</b> de uma operação de crédito: os juros, as tarifas, os tributos (como o IOF), os seguros e outras despesas cobradas. Ele mostra o custo real do crédito, não só o juro contratado.</p>\n<h4>Como usar</h4>\n<ol><li>Peça o CET a pelo menos duas ou três instituições.</li><li>Compare para o <b>mesmo valor e prazo</b>. Comparar créditos diferentes não faz sentido.</li><li>Prefira o menor CET, desde que o crédito seja realmente necessário.</li><li>Leia o contrato inteiro antes de assinar.</li></ol>\n<table><thead><tr><th>Critério</th><th>Taxa de juros</th><th>CET</th></tr></thead><tbody>\n<tr><td>Inclui tarifas e tributos?</td><td>não</td><td>sim</td></tr>\n<tr><td>Serve para comparar ofertas?</td><td>só em parte</td><td>sim, para mesmo valor e prazo</td></tr></tbody></table>\n<div class=\"callout ex\"><b>Exemplo (números fictícios).</b> A oferta A tem juros menores, mas cobra tarifa e seguro embutidos. A oferta B tem juros um pouco maiores e quase nenhum outro custo. Se o CET de A for maior que o de B, B é mais barata, mesmo com a taxa de juros maior.</div>\n<h4>Obrigações das instituições</h4>\n<p>As instituições devem informar o CET e entregar a planilha de cálculo antes da contratação, destacar o CET no contrato e mostrá-lo em anúncios de ofertas específicas. Se houver problema, procure primeiro o banco, depois a ouvidoria; sem solução, os órgãos de defesa do consumidor, o Banco Central ou a plataforma consumidor.gov.br.</p>\n<h4>Outros cuidados</h4>\n<ul><li>Simule em vários bancos e financeiras.</li><li>Desconfie de ofertas feitas por telefone ou correspondência.</li><li>Quitar parcelas antes do prazo pode dar desconto proporcional dos juros.</li></ul>",
+     "basis": "Apoia-se no Boletim Consumo e Finanças nº 8 (Banco Central e Ministério da Justiça) sobre o CET (definição, itens incluídos, uso na comparação, obrigações das instituições, canais de reclamação) e no folheto do Banco Central sobre uso do crédito (simular, comparar o CET, ler o contrato, antecipar parcelas). O exemplo é fictício.",
+     "sources": [
+      {
+       "title": "Banco Central e Ministério da Justiça - Boletim Consumo e Finanças nº 8: Custo Efetivo Total",
+       "url": "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/Anexos/boletimconsumofinancas08-cet-2013-custo-efetivo-total.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Folheto Série II: uso do crédito",
+       "url": "https://www.bcb.gov.br/pre/pef/port/folder_serie_II_uso_credito.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m3u4",
+     "title": "Cartão de crédito: fatura, pagamento mínimo e rotativo",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Pagar a fatura inteira evita juros; pagar parte financia o saldo\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Fatura do mês</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Total em dia: sem juros</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pagamento parcial</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"5\" y=\"7\" width=\"38\" height=\"28\" rx=\"2\" fill=\"white\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"22\" width=\"6\" height=\"9\" fill=\"#0f766e\"/><rect x=\"21\" y=\"15\" width=\"6\" height=\"16\" fill=\"#0f766e\"/><rect x=\"31\" y=\"11\" width=\"6\" height=\"20\" fill=\"#c99a1a\"/><path d=\"M16,41 H32\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Saldo financiado com juros</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Compra no cartão</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Fatura mensal</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Pagar o total até o vencimento</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Sem juros nas compras</span></div></div><p><b>Objetivo:</b> entender como funciona o cartão de crédito, o que acontece quando só parte da fatura é paga e como usá-lo de forma consciente.</p>\n<h4>Como o cartão funciona</h4>\n<p>No cartão de crédito, você compra agora e paga depois. Tudo o que você gasta é <b>dinheiro emprestado</b> pela operadora. Todo mês chega a <b>fatura</b>, com os gastos do período. Se você paga o <b>valor total até o vencimento</b>, não há juros sobre as compras. A diferença para o cartão de débito é que, no débito, o dinheiro sai da conta na hora.</p>\n<p>Cada compra reduz o limite disponível; ao pagar a fatura, o limite é restabelecido.</p>\n<h4>Quando você não paga tudo</h4>\n<p>A operadora permite pagar um valor parcial, acima de um mínimo e abaixo do total. O saldo que ficou em aberto é financiado e passa a gerar juros (o chamado crédito rotativo), com custo geralmente alto. Pagar menos que o total equivale a assumir um empréstimo.</p>\n<p>Em geral, a dívida cresce mês a mês até ser quitada, e as parcelas dela reduzem o poder de consumo, porque incluem juros.</p>\n<div class=\"callout ex\"><b>Exemplo (taxa fictícia, só para a conta).</b> Fatura de R$ 1.000; você paga R$ 300 e deixa R$ 700 em aberto. Com uma taxa fictícia de 10% ao mês, o saldo vai a 700 x 1,10 = R$ 770 no mês seguinte, antes de novas compras. Se você novamente pagar só uma parte, a bola de neve continua.</div>\n<h4>Parcelamento</h4>\n<p>Compras parceladas aparecem nas faturas dos meses seguintes. Parcele apenas até o número de vezes sem juros, e lembre que compras antigas continuam ocupando a fatura futura. Parcelas feitas com acréscimo trazem juros e, conforme o caso, IOF.</p>\n<h4>Boas práticas</h4>\n<ul><li>Pague sempre o <b>total</b> da fatura, em dia.</li><li>Anote os gastos no cartão: como o dinheiro não sai na hora, é fácil gastar além do que pode pagar.</li><li>Concentre os gastos em um único cartão, se possível.</li><li>Verifique tarifas como a anuidade e escolha a opção mais adequada.</li><li>Use o pagamento mínimo e o rotativo só em emergência e procure o banco logo que perceber dificuldade para pagar.</li><li>Guarde o cartão e a senha e conteste imediatamente compras que não reconhece.</li></ul>\n<div class=\"callout warn\"><b>A fatura deve informar</b> limites, gastos, encargos, valores do pagamento mínimo e o CET. Leia esses campos antes de decidir quanto pagar.</div>",
+     "basis": "Apoia-se no folheto do Banco Central Cartão de crédito: utilize de forma consciente (fatura, pagamento parcial, juros, parcelamento, dicas) e no Guia do cartão de crédito do Meu Bolso em Dia e Febraban (limite, rotativo, itens da fatura, boas práticas). Regras e números específicos (pagamento mínimo, tetos, tarifas) mudam e foram deixados de fora; consulte a norma vigente.",
+     "sources": [
+      {
+       "title": "Banco Central do Brasil - Folheto Série II: Cartão de crédito, utilize de forma consciente",
+       "url": "https://www.bcb.gov.br/pre/pef/port/folder_serie_II_cartao_credito_utilize%20forma_consciente.pdf"
+      },
+      {
+       "title": "Meu Bolso em Dia e Febraban (gov.br/fazenda) - Guia do cartão de crédito",
+       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/desenrola-brasil/educacao-financeira/guia-cartao-credito_atualizacao-ago2023-1.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m3u5",
+     "title": "Endividamento, superendividamento e renegociação",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Ao perceber a dívida, parar, listar, rever o orçamento e procurar o credor\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Parar novas dívidas</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Listar o que deve</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Procurar o credor</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Comparar total e CET</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Parar novas dívidas</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Listar credores e valores</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Rever o orçamento</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Procurar o credor cedo</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Comparar valor total e CET</span></div></div><p><b>Objetivo:</b> reconhecer sinais de endividamento excessivo, saber como reagir e conhecer o que a lei do superendividamento prevê, sem prometer soluções mágicas.</p>\n<h4>Endividamento, inadimplência e superendividamento</h4>\n<ul><li><b>Endividamento:</b> ter dívidas. Não é necessariamente ruim se elas cabem na renda.</li><li><b>Inadimplência:</b> deixar de pagar uma dívida no prazo.</li><li><b>Superendividamento:</b> situação em que a pessoa de boa-fé não consegue pagar suas dívidas de consumo sem comprometer o <b>mínimo existencial</b>, isto é, o necessário para viver com dignidade.</li></ul>\n<h4>Sinais de alerta</h4>\n<ul><li>Pagar uma dívida com outra.</li><li>Usar o rotativo do cartão ou o cheque especial todo mês.</li><li>Esconder contas, perder a data de vencimento com frequência.</li><li>Parcelas que consomem a maior parte da renda.</li></ul>\n<h4>O que fazer ao perceber o problema</h4>\n<ol><li><b>Pare de contrair novas dívidas.</b></li><li><b>Liste tudo o que deve</b>: credor, valor, parcelas, taxa ou CET, atraso.</li><li><b>Reveja o orçamento</b> e corte o que for possível.</li><li><b>Procure o credor cedo</b>: quanto antes, melhores as chances de negociar.</li><li>Ao negociar, compare o <b>valor total</b> e o CET, não só a parcela.</li><li>Desconfie de promessas de “limpar o nome” mediante pagamento antecipado a terceiros.</li></ol>\n<h4>A lei do superendividamento</h4>\n<p>A Lei 14.181/2021 protege a pessoa natural de boa-fé que não consegue pagar suas dívidas de consumo sem comprometer o mínimo existencial. Ela <b>não perdoa dívidas</b>: prevê revisão e repactuação. Estabelece regras de crédito responsável, impede práticas abusivas de fornecedores e prevê <b>conciliação</b> com plano de pagamento e, se esta falhar, um plano judicial. A repactuação pode envolver ampliar prazo, reduzir encargos, suspender ações e retirar o nome de cadastros de inadimplência. A lei não se aplica a dívidas contraídas com fraude ou má-fé nem a produtos de luxo de alto valor.</p>\n<div class=\"callout tip\"><b>Dado conferido em 26/12/2026:</b> segundo a nota técnica nº 24/2022 da Secretaria Nacional do Consumidor, a Lei 14.181/2021 foi sancionada em 1º de julho de 2021. A nota informa também que o conceito de mínimo existencial dependia de regulamentação federal. <i>Fonte: Senacon/Ministério da Justiça, Nota Técnica nº 24/2022.</i> Regulamentos podem ter mudado desde então; consulte o Procon, a Defensoria Pública ou o site do Ministério da Justiça.</div>\n<div class=\"callout warn\"><b>Importante.</b> Este texto é educativo e não substitui orientação jurídica para o seu caso.</div>",
+     "basis": "Apoia-se na Nota Técnica nº 24/2022 da Senacon (Lei 14.181/2021, mínimo existencial, conciliação, repactuação), no folheto do Banco Central sobre uso do crédito (superendividamento, procurar o credor, comparar o CET) e na Matriz de Competências do Banco Central (endividamento, inadimplência, renegociação). Os passos práticos são sugestões educativas do autor.",
+     "sources": [
+      {
+       "title": "Senacon/Ministério da Justiça - Nota Técnica nº 24/2022 (superendividamento, Lei 14.181/2021)",
+       "url": "https://www.gov.br/mj/pt-br/assuntos/seus-direitos/consumidor/notas-tecnicas/SEI_MJ17504853NotaTcnica.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Folheto Série II: uso do crédito",
+       "url": "https://www.bcb.gov.br/pre/pef/port/folder_serie_II_uso_credito.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Poupança e reserva de emergência",
+   "summary": "Como poupar, formar a reserva de emergência e entender inflação, poder de compra e rendimento real.",
+   "weight": "14%",
+   "units": [
+    {
+     "id": "m4u1",
+     "title": "Poupar: por quê, quanto e como começar",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Poupar é separar parte da renda por objetivo e prazo\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"80.7\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(85.5,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Separar ao receber</text><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Objetivo com prazo</text><g transform=\"translate(552.1,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Valor mensal</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Prazo</th><th>Exemplo</th></tr><tr><td class=\"hl\">Curto</td><td>imprevistos e contas anuais</td></tr><tr><td>Médio</td><td>viagem, reforma, entrada</td></tr><tr><td>Longo</td><td>aposentadoria</td></tr></table></div><p><b>Objetivo:</b> entender por que poupar é um hábito de comportamento mais que de renda e aprender a começar com objetivos e prazos.</p>\n<h4>Poupar é guardar parte da renda, todo mês</h4>\n<p>Poupar é acumular no presente para usar no futuro. Os motivos mais comuns:</p>\n<ul><li><b>Segurança:</b> enfrentar imprevistos, evitar dívidas, preparar a aposentadoria.</li><li><b>Oportunidades:</b> aproveitar ofertas, negociar melhor (pagar à vista com desconto) e realizar sonhos.</li><li><b>Liberdade:</b> ter folga para mudar de carreira, abrir um negócio ou se mudar.</li></ul>\n<h4>Poupar é mais hábito do que renda</h4>\n<p>Pesquisas citadas em guias oficiais indicam que poupar depende mais de comportamento, como paciência e autocontrole, do que de renda ou escolaridade. Quem espera sobrar dinheiro costuma não poupar; quem separa um valor assim que recebe, sim.</p>\n<h4>Objetivos e prazos</h4>\n<p>Dê um nome e um prazo a cada objetivo. Isso transforma “guardar um pouco” em um plano.</p>\n<table><thead><tr><th>Prazo</th><th>Exemplo</th><th>Característica desejável do dinheiro</th></tr></thead><tbody>\n<tr><td>Curto</td><td>imprevistos e contas anuais</td><td>fácil de resgatar</td></tr>\n<tr><td>Médio</td><td>viagem, reforma, entrada de um bem</td><td>equilíbrio entre rendimento e facilidade de resgate</td></tr>\n<tr><td>Longo</td><td>aposentadoria</td><td>pode aceitar mais oscilação, pensando no prazo</td></tr></tbody></table>\n<div class=\"callout ex\"><b>Exemplo (números fictícios).</b> Júlia quer juntar R$ 2.400 em 12 meses para um curso. Divide: 2.400 / 12 = <b>R$ 200 por mês</b>. Programa uma transferência automática de R$ 200 no dia do pagamento.</div>\n<pre>valor mensal = valor do objetivo / número de meses  (sem considerar rendimento)</pre>\n<h4>Três caixinhas</h4>\n<p>Uma forma simples de organizar é separar o dinheiro em três “caixinhas”: <b>emergências</b> (curto prazo), <b>projetos</b> (médio prazo) e <b>aposentadoria</b> (longo prazo). Cada uma tem um propósito e uma regra de uso.</p>",
+     "basis": "Apoia-se no guia gov.br para guardar dinheiro (motivos para poupar, comportamento, caixinhas por prazo), na apresentação do Banco Central (motivos para poupar e inversão da lógica) e na Matriz de Competências (prazos de curto, médio e longo prazo). A conta de valor mensal é aritmética básica.",
+     "sources": [
+      {
+       "title": "gov.br/fazenda - Um guia prático para aprender a guardar dinheiro",
+       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/desenrola-brasil/educacao-financeira/guia-guardar-dinheiro_atualizacao-ago2023.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Educação Financeira Pessoal (apresentação publicada pelo TRF3, 2023)",
+       "url": "https://trf3.jus.br/documentos/emag/Cursos/2023400068_-_Gestao_de_financas_pessoais/Palestra_EFP_20231003.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m4u2",
+     "title": "Reserva de emergência",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Reserva de emergência: custo de vida mais parcelas, vezes o número de meses\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Custo de vida e parcelas</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Número de meses</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Reserva de emergência</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Baixo risco, fácil resgate</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Meses</th><th>Reserva (base R$ 3.000)</th></tr><tr><td>6</td><td class=\"hl\">R$ 18.000</td></tr><tr><td>12</td><td>R$ 36.000</td></tr></table></div><p><b>Objetivo:</b> entender o que é a reserva de emergência, para que serve, como calcular um tamanho de referência e onde ela deve ficar, em termos de risco e liquidez.</p>\n<h4>O que é</h4>\n<p>A reserva de emergência é um “colchão” financeiro para imprevistos: perda de renda, doença, conserto urgente. Sem ela, qualquer imprevisto vira dívida, em geral cara.</p>\n<h4>Quanto guardar</h4>\n<p>O tamanho depende do seu <b>custo de vida mensal</b>. Um guia da CVM sugere olhar a reserva como um múltiplo de meses desse custo, somando as parcelas de dívidas já contratadas. Outro guia oficial cita um mínimo de três meses de salário para prevenir imprevistos. Quem tem renda instável ou sustenta dependentes pode precisar de uma reserva maior.</p>\n<pre>reserva-alvo = (custo de vida mensal + parcelas de dívidas) x número de meses</pre>\n<div class=\"callout ex\"><b>Exemplo (números fictícios).</b> Custo de vida R$ 2.500; parcelas R$ 500. Base mensal = R$ 3.000. Para 6 meses: 3.000 x 6 = <b>R$ 18.000</b>. Para 12 meses: <b>R$ 36.000</b>.</div>\n<div class=\"callout tip\"><b>Dado conferido em 26/12/2026:</b> o Guia CVM de Planejamento Financeiro (primeira edição, dezembro de 2014) sugere reserva equivalente a 6 a 12 meses do custo de vida (12 meses como prudente), somando as parcelas de dívidas; e o guia do gov.br sobre guardar dinheiro cita reserva de pelo menos três meses de salário. <i>Fontes: Guia CVM de Planejamento Financeiro; guia gov.br para guardar dinheiro.</i> São referências educativas, não regra.</div>\n<h4>Onde fica a reserva</h4>\n<p>A reserva deve ser de <b>baixo risco</b> e de <b>fácil resgate</b>: o objetivo é ter o dinheiro quando precisar, não rendimento máximo. Aplicar a reserva em algo que oscila muito ou que demora a ser resgatado contraria a função dela. Nos próximos módulos você verá o que é risco e liquidez.</p>\n<h4>Como construir</h4>\n<ol><li>Calcule o alvo da reserva.</li><li>Defina um valor mensal e automatize a transferência.</li><li>Comece pequeno: primeiro uma reserva de um mês, depois dois.</li><li>Use a reserva apenas para emergências reais e reponha o valor depois.</li></ol>\n<h4>Reserva não substitui seguro</h4>\n<p>A reserva ajuda a enfrentar imprevistos pequenos e médios. Riscos grandes, como acidentes ou perda de patrimônio, são tratados por seguros. Um não substitui o outro.</p>",
+     "basis": "Apoia-se no Guia CVM de Planejamento Financeiro (reserva de emergência: múltiplo do custo de vida somado às parcelas, baixo risco e fácil resgate, relação com seguros), no guia gov.br sobre guardar dinheiro (reserva mínima de três meses), na Matriz de Competências do Banco Central (reserva de emergência e resiliência) e na apresentação do Banco Central.",
+     "sources": [
+      {
+       "title": "CVM - Guia CVM de Planejamento Financeiro (2014)",
+       "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/guia-de-planejamento-financeiro/guia-planejamento-financeiro.pdf/@@download/file"
+      },
+      {
+       "title": "gov.br/fazenda - Um guia prático para aprender a guardar dinheiro",
+       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/desenrola-brasil/educacao-financeira/guia-guardar-dinheiro_atualizacao-ago2023.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m4u3",
+     "title": "Inflação, poder de compra e rendimento real",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Inflação reduz o poder de compra; o rendimento real desconta a inflação\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><rect x=\"5\" y=\"7\" width=\"38\" height=\"28\" rx=\"2\" fill=\"white\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"22\" width=\"6\" height=\"9\" fill=\"#0f766e\"/><rect x=\"21\" y=\"15\" width=\"6\" height=\"16\" fill=\"#0f766e\"/><rect x=\"31\" y=\"11\" width=\"6\" height=\"20\" fill=\"#c99a1a\"/><path d=\"M16,41 H32\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Inflação sobe os preços</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Rendimento nominal</text><rect x=\"547.3\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Rendimento real</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Rendimento nominal</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Descontar a inflação</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Rendimento real</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Descontar taxas e impostos</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Retorno líquido</span></div></div><p><b>Objetivo:</b> entender o que é inflação, como ela afeta o poder de compra e a diferença entre rendimento nominal e real.</p>\n<h4>O que é inflação</h4>\n<p>Inflação é o aumento generalizado dos preços de produtos e serviços. No Brasil, o índice oficial usado para medi-la é o <b>IPCA</b>, calculado pelo IBGE a partir de uma cesta de produtos e serviços, ponderada pelo peso de cada item no orçamento das famílias, comparando os preços com os do mês anterior.</p>\n<h4>Poder de compra</h4>\n<p>Poder de compra é o quanto você consegue comprar com certa quantia. Se o salário sobe menos que a inflação, você perde poder de compra; se sobe igual, mantém; se sobe mais, ganha.</p>\n<div class=\"callout ex\"><b>Exemplo (números fictícios).</b> Seu salário sobe 3% no ano e a inflação do ano é 5%. Seu poder de compra caiu. Em conta: 1,03 / 1,05 - 1, cerca de -1,9%.</div>\n<h4>Inflação e dinheiro guardado</h4>\n<p>Dinheiro parado perde poder de compra com o tempo, porque os preços sobem. Por isso, ao avaliar um rendimento, compare com a inflação.</p>\n<h4>Rendimento nominal e real</h4>\n<ul><li><b>Nominal:</b> o rendimento anunciado, sem descontar a inflação.</li><li><b>Real:</b> o ganho de poder de compra, depois de descontar a inflação.</li></ul>\n<pre>(1 + taxa real) = (1 + taxa nominal) / (1 + inflação)</pre>\n<div class=\"callout ex\"><b>Exemplo (fictício).</b> Uma aplicação rende 10% no ano e a inflação é 4%. Taxa real = 1,10 / 1,04 - 1 = 0,0577, cerca de <b>5,77%</b> de ganho real. Se a inflação fosse 10%, o ganho real seria zero.</div>\n<h4>Do bruto ao líquido</h4>\n<p>O retorno que importa é o <b>líquido</b>: o que sobra depois de descontar taxas, tarifas e impostos, e depois também da inflação.</p>\n<div class=\"callout ex\"><b>Exemplo (fictício).</b> Uma aplicação de R$ 1.000 rende R$ 80 brutos; taxas e imposto tiram R$ 20. O rendimento líquido é R$ 60, ou 6%.</div>\n<div class=\"callout warn\"><b>Não use esta lição como previsão.</b> Os números são ilustrativos. Para valores atuais de inflação, consulte o IBGE.</div>",
+     "basis": "Apoia-se na página IBGE Explica sobre inflação (definição, IPCA, cesta de produtos, poder de compra) e na Matriz de Competências do Banco Central (inflação e planejamento, retorno líquido). A fórmula do rendimento real e os exemplos numéricos são do autor, com números fictícios; nenhum índice atual foi citado.",
+     "sources": [
+      {
+       "title": "IBGE Explica - Inflação",
+       "url": "https://ibge.gov.br/explica/inflacao.php"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "Investimentos: risco, liquidez e rentabilidade",
+   "summary": "Critérios para avaliar investimentos, categorias e suas características, diversificação, perfil e sinais de alerta.",
+   "weight": "14%",
+   "units": [
+    {
+     "id": "m5u1",
+     "title": "Risco, liquidez e rentabilidade: o triângulo dos investimentos",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Risco, liquidez e rentabilidade: maior retorno esperado tende a vir com mais risco e menos liquidez\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><rect x=\"5\" y=\"7\" width=\"38\" height=\"28\" rx=\"2\" fill=\"white\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"22\" width=\"6\" height=\"9\" fill=\"#0f766e\"/><rect x=\"21\" y=\"15\" width=\"6\" height=\"16\" fill=\"#0f766e\"/><rect x=\"31\" y=\"11\" width=\"6\" height=\"20\" fill=\"#c99a1a\"/><path d=\"M16,41 H32\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Rentabilidade</text><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,13 V24 L32,29\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Liquidez</text><rect x=\"547.3\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Risco</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Risco</th><th>O que é</th></tr><tr><td>De mercado</td><td>perda por variação de preços</td></tr><tr><td class=\"hl\">De crédito</td><td>o emissor não pagar</td></tr><tr><td>De liquidez</td><td>vender por preço distante do justo</td></tr></table></div><p><b>Objetivo:</b> compreender os três critérios básicos para avaliar qualquer investimento (risco, liquidez e rentabilidade) e a relação entre eles.</p>\n<h4>Investir é aplicar o que se poupou</h4>\n<p>Investir é aplicar recursos poupados com a expectativa de ganho futuro. Antes de olhar produtos, aprenda a olhar critérios. Três são universais.</p>\n<h4>Rentabilidade</h4>\n<p>É o ganho obtido ao deixar o dinheiro aplicado, medido pela variação do valor da aplicação. Pode ser <b>bruta</b> (antes de impostos e taxas) ou <b>líquida</b> (depois deles). O que importa para você é a líquida. Pode também ser comparada a um parâmetro de referência (relativa) ou olhada isoladamente (absoluta).</p>\n<h4>Liquidez</h4>\n<p>É a facilidade e a rapidez de transformar a aplicação em dinheiro, a um preço adequado, sem perda relevante. Poupança de resgate imediato tem liquidez alta; um título com prazo e sem resgate antecipado tem liquidez baixa.</p>\n<h4>Risco</h4>\n<p>Em sentido estrito, é a chance de perda. Em sentido amplo, é a possibilidade de obter um retorno diferente do esperado. Três riscos principais:</p>\n<table><thead><tr><th>Risco</th><th>O que é</th><th>Exemplo simples</th></tr></thead><tbody>\n<tr><td>De mercado</td><td>perda por variação de preços</td><td>o preço de uma ação cai</td></tr>\n<tr><td>De crédito</td><td>o emissor não pagar</td><td>a empresa que devia pagar entra em dificuldade</td></tr>\n<tr><td>De liquidez</td><td>só conseguir vender por preço distante do justo, ou demorar</td><td>precisar do dinheiro e não ter comprador</td></tr></tbody></table>\n<h4>A relação entre os três</h4>\n<p>Em geral, <b>retorno esperado maior tende a vir com risco maior e liquidez menor</b>. Raramente um produto reúne alta segurança, alta rentabilidade e alta liquidez ao mesmo tempo. Se alguém promete os três, desconfie.</p>\n<div class=\"callout ex\"><b>Exemplo.</b> Ana guarda a reserva de emergência em algo de resgate imediato e baixo risco: abre mão de rendimento para ter liquidez e segurança. Já o dinheiro da aposentadoria, que só será usado em muitos anos, pode aceitar mais oscilação em troca de potencial maior.</div>\n<h4>Perguntas antes de investir</h4>\n<ul><li>Posso sacar amanhã, se precisar? Com que perda?</li><li>Qual é o pior cenário e quanto posso perder?</li><li>Há alguma garantia ou proteção? O risco é todo meu?</li><li>Quanto pago em taxas e impostos?</li></ul>",
+     "basis": "Apoia-se no capítulo de princípios de investimento do material CPA-10 da ANBIMA (definições de rentabilidade, liquidez e risco e a relação entre eles), no Caderno CVM nº 10 (definição de risco e principais riscos), no guia Investidor 60+ do Portal do Investidor (perguntas antes de investir) e no guia gov.br para guardar dinheiro (segurança, rentabilidade e liquidez raramente coexistem).",
+     "sources": [
+      {
+       "title": "ANBIMA - CPA-10, capítulo 4: Princípios de investimento",
+       "url": "https://www.anbima.com.br/data/files/33/07/2A/29/66A568103B6B3568B82BA2A8/CPA-10-Cap4.pdf"
+      },
+      {
+       "title": "CVM - Cadernos CVM nº 10: Fundos de Investimento para RPPS",
+       "url": "https://www.gov.br/previdencia/pt-br/outros/imagens/2016/08/CVM-Caderno-10semISBNparaimpressao.pdf"
+      },
+      {
+       "title": "Portal do Investidor - Investidor 60+: sua tranquilidade merece proteção extra (2026)",
+       "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/investidor-60.pdf/@@display-file/file"
+      },
+      {
+       "title": "gov.br/fazenda - Um guia prático para aprender a guardar dinheiro",
+       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/desenrola-brasil/educacao-financeira/guia-guardar-dinheiro_atualizacao-ago2023.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m5u2",
+     "title": "Tipos de investimentos em termos de risco e liquidez",
+     "minutes": 10,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Categorias de investimentos descritas por risco, liquidez e garantia do FGC\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M9,12 V36 C9,42 39,42 39,36 V12\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"12\" rx=\"15\" ry=\"6\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9,24 C9,30 39,30 39,24\" fill=\"none\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Renda fixa</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"5\" y=\"7\" width=\"38\" height=\"28\" rx=\"2\" fill=\"white\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"22\" width=\"6\" height=\"9\" fill=\"#0f766e\"/><rect x=\"21\" y=\"15\" width=\"6\" height=\"16\" fill=\"#0f766e\"/><rect x=\"31\" y=\"11\" width=\"6\" height=\"20\" fill=\"#c99a1a\"/><path d=\"M16,41 H32\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Renda variável</text><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">FGC: garantia limitada</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Categoria</th><th>Risco</th><th>Liquidez</th></tr><tr><td>Poupança</td><td>garantia do FGC, nos limites</td><td>imediata, regra de aniversário</td></tr><tr><td>Renda fixa privada</td><td>depende do emissor</td><td>varia por produto</td></tr><tr><td>Ações</td><td class=\"hl\">alto, preço oscila</td><td>alta, preço variável</td></tr></table></div><p><b>Objetivo:</b> conhecer as grandes categorias de investimentos e como cada uma se posiciona em risco, liquidez e rentabilidade. A lição descreve características, <b>não recomenda produtos</b>.</p>\n<h4>Dois grandes grupos</h4>\n<ul><li><b>Renda fixa:</b> em geral, regras de remuneração combinadas na contratação (prefixadas, com taxa definida, ou pós-fixadas, que acompanham um indicador). Em muitos casos, você empresta dinheiro a alguém, que devolve o valor com juros em data combinada.</li>\n<li><b>Renda variável:</b> o retorno não é combinado e o preço oscila. O exemplo mais conhecido são as ações, com possibilidade de ganho, mas também de oscilações fortes.</li></ul>\n<div class=\"callout warn\"><b>Renda fixa não é sem risco.</b> O risco de crédito (o emissor não pagar) e a liquidez limitada existem em muitas aplicações de renda fixa. Entenda o que você está comprando.</div>\n<h4>Títulos bancários</h4>\n<p>Ao comprar um título bancário, você empresta dinheiro ao banco, que devolve o valor com juros em data combinada. Há vários tipos, e as regras variam muito.</p>\n<table><thead><tr><th>Característica</th><th>Como varia entre os produtos</th></tr></thead><tbody>\n<tr><td>Liquidez</td><td>de resgate imediato a resgate só no vencimento ou com carência</td></tr>\n<tr><td>Garantia do FGC</td><td>alguns produtos têm; outros não</td></tr>\n<tr><td>Imposto de renda</td><td>alguns são isentos; outros seguem tabela com alíquotas que diminuem com o prazo</td></tr></tbody></table>\n<h4>O que é o FGC</h4>\n<p>O Fundo Garantidor de Créditos é uma associação privada, sem fins lucrativos, que paga garantias a depositantes e investidores quando o Banco Central decreta intervenção ou liquidação de uma instituição associada. A garantia vale para alguns produtos e <b>não vale para outros</b>, e há um limite por pessoa e instituição.</p>\n<div class=\"callout tip\"><b>Dado conferido em 26/12/2026:</b> segundo o material de apoio do FGC (versão de dezembro de 2025), a garantia ordinária é de R$ 250 mil por CPF ou CNPJ, por instituição ou conglomerado financeiro, com teto de R$ 1 milhão por pessoa em um período de 4 anos. A lista de produtos garantidos inclui contas correntes, poupança, CDB e RDB, entre outros; cotas de fundos de investimento, incluindo PGBL e VGBL, não são garantidas. <i>Fonte: FGC, material de apoio, versão de dezembro de 2025.</i> Valores e regras podem mudar; confirme no site do FGC.</div>\n<h4>Fundos de investimento</h4>\n<p>Um fundo reúne recursos de vários investidores, com gestão profissional. Os fundos de renda fixa podem ter rendimento diferente da poupança, mas não têm garantia do FGC e cobram taxa de administração. Os de renda variável e multimercado são mais arriscados.</p>\n<h4>Resumo comparativo</h4>\n<table><thead><tr><th>Categoria</th><th>Risco</th><th>Liquidez</th><th>Observação</th></tr></thead><tbody>\n<tr><td>Poupança</td><td>garantia do FGC, nos limites</td><td>imediata, com regra de aniversário</td><td>rendimento definido em lei</td></tr>\n<tr><td>Renda fixa privada</td><td>depende do emissor (crédito)</td><td>varia por produto</td><td>ver garantia e carência</td></tr>\n<tr><td>Ações</td><td>alto, preço oscila</td><td>alta, mas com preço variável</td><td>exige estabilidade emocional</td></tr></tbody></table>",
+     "basis": "Apoia-se na página Títulos bancários do Portal do Investidor (CVM), no material de apoio do FGC (dezembro de 2025), no guia gov.br para guardar dinheiro (descrição geral de poupança, fundos e ações, sem recomendação), no capítulo de princípios de investimento da ANBIMA (prefixada e pós-fixada; risco de crédito) e no Caderno CVM nº 10 (fundos). O texto descreve categorias; não indica produtos.",
+     "sources": [
+      {
+       "title": "Portal do Investidor (CVM) - Títulos bancários",
+       "url": "https://www.gov.br/investidor/pt-br/investir/tipos-de-investimentos/titulos-bancarios/caderneta-de-poupanca"
+      },
+      {
+       "title": "FGC - Material de apoio, versão de dezembro de 2025",
+       "url": "https://fgc.org.br/documents/d/guest/material-para-corretoras_versao-dezembro2025"
+      },
+      {
+       "title": "gov.br/fazenda - Um guia prático para aprender a guardar dinheiro",
+       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/desenrola-brasil/educacao-financeira/guia-guardar-dinheiro_atualizacao-ago2023.pdf"
+      },
+      {
+       "title": "ANBIMA - CPA-10, capítulo 4: Princípios de investimento",
+       "url": "https://www.anbima.com.br/data/files/33/07/2A/29/66A568103B6B3568B82BA2A8/CPA-10-Cap4.pdf"
+      },
+      {
+       "title": "CVM - Cadernos CVM nº 10: Fundos de Investimento para RPPS",
+       "url": "https://www.gov.br/previdencia/pt-br/outros/imagens/2016/08/CVM-Caderno-10semISBNparaimpressao.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m5u3",
+     "title": "Diversificação, perfil de investidor e sinais de alerta",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Diversificar, conhecer o perfil e desconfiar de pressa e produtos complexos\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Diversificar</text><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Conhecer o perfil</text><rect x=\"547.3\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Sinais de alerta</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Definir objetivo e prazo</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Quitar dívidas caras</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Conhecer opções e custos</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Conhecer o próprio perfil</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Diversificar</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Avaliar ganhos periodicamente</span></div></div><p><b>Objetivo:</b> entender diversificação, o papel do perfil de investidor e reconhecer sinais de oferta suspeita ou inadequada.</p>\n<h4>Diversificação</h4>\n<p>Diversificar é distribuir o dinheiro entre ativos ou categorias diferentes, em vez de concentrar tudo em um só. Reduz o impacto de um problema específico sobre o conjunto, mas não elimina o risco. A diversificação pode acontecer dentro de uma mesma classe ou entre classes diferentes. Quanto mais diversificado, maior costuma ser a complexidade e o custo de acompanhar.</p>\n<div class=\"callout ex\"><b>Exemplo.</b> Se uma pessoa guarda tudo em um único produto e ele tem problema, perde muito. Se divide entre reserva, projetos de médio prazo e longo prazo, em categorias diferentes, um problema atinge só parte do total.</div>\n<h4>Perfil de investidor</h4>\n<p>O perfil depende de dois lados: a <b>capacidade</b> de tolerar perdas, que é objetiva (patrimônio, prazo, necessidade de usar o dinheiro), e a <b>disposição</b>, que é subjetiva (como você se sente diante da oscilação). O prazo e a fase da vida contam: quem tem menos tempo para recuperar perdas deve ter cuidado maior com o risco.</p>\n<p>A análise de perfil feita por instituições serve de proteção: ela existe para evitar que você seja levado a produtos incompatíveis com sua tolerância. Responda com honestidade e não aceite que alguém influencie suas respostas para liberar produtos mais arriscados.</p>\n<h4>Antes de investir</h4>\n<ol><li>Defina o objetivo e o prazo.</li><li>Quite dívidas caras antes de investir (o juro da dívida costuma ser maior que o ganho esperado).</li><li>Conheça suas opções e custos.</li><li>Conheça o próprio perfil.</li><li>Diversifique.</li><li>Avalie os ganhos periodicamente.</li></ol>\n<h4>Sinais de alerta</h4>\n<ul><li><b>Rentabilidade fácil</b> ou muito acima do mercado.</li><li><b>Pressão de tempo</b>: ofertas com urgência, como “só até hoje”. Decisões financeiras exigem tempo.</li><li><b>Produtos complexos</b>: se você não consegue explicar o produto, o retorno e os riscos a outra pessoa, ele provavelmente não é adequado.</li><li><b>Marketing agressivo</b> ou empresas desconhecidas.</li></ul>\n<div class=\"callout warn\"><b>Apostas não são investimentos.</b> A matriz de competências do Banco Central diferencia investimento de apostas e trata criptoativos como de alto risco.</div>\n<div class=\"callout tip\"><b>Dica.</b> Em caso de dúvida sobre uma oferta, procure fontes oficiais, como o Portal do Investidor da CVM.</div>",
+     "basis": "Apoia-se no Caderno CVM nº 10 (diversificação, perfil), no capítulo de princípios de investimento da ANBIMA (capacidade e disposição de risco, diversificação), no guia Investidor 60+ (análise de perfil, pressão de tempo, produtos complexos, perguntas antes de investir), na apresentação do Banco Central (recomendações antes de investir e cuidados) e na Matriz de Competências (apostas, criptoativos).",
+     "sources": [
+      {
+       "title": "CVM - Cadernos CVM nº 10: Fundos de Investimento para RPPS",
+       "url": "https://www.gov.br/previdencia/pt-br/outros/imagens/2016/08/CVM-Caderno-10semISBNparaimpressao.pdf"
+      },
+      {
+       "title": "ANBIMA - CPA-10, capítulo 4: Princípios de investimento",
+       "url": "https://www.anbima.com.br/data/files/33/07/2A/29/66A568103B6B3568B82BA2A8/CPA-10-Cap4.pdf"
+      },
+      {
+       "title": "Portal do Investidor - Investidor 60+: sua tranquilidade merece proteção extra (2026)",
+       "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/investidor-60.pdf/@@display-file/file"
+      },
+      {
+       "title": "Banco Central do Brasil - Educação Financeira Pessoal (apresentação publicada pelo TRF3, 2023)",
+       "url": "https://trf3.jus.br/documentos/emag/Cursos/2023400068_-_Gestao_de_financas_pessoais/Palestra_EFP_20231003.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "Seguros, previdência e planejamento de objetivos",
+   "summary": "Seguros, previdência pública e complementar, proteção contra golpes e um plano de objetivos com revisão periódica.",
+   "weight": "18%",
+   "units": [
+    {
+     "id": "m6u1",
+     "title": "Seguros: conceitos e como escolher com consciência",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Seguro: prêmio pago, apólice com riscos cobertos e indenização no sinistro\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Prêmio pago</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Apólice: riscos cobertos</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Sinistro</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Indenização</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Termo</th><th>Em palavras simples</th></tr><tr><td>Prêmio</td><td>valor pago pela proteção</td></tr><tr><td>Apólice</td><td>documento com os riscos cobertos</td></tr><tr><td class=\"hl\">Sinistro</td><td>ocorrência do risco coberto</td></tr><tr><td>Carência</td><td>período sem indenização</td></tr></table></div><p><b>Objetivo:</b> entender como o seguro funciona, conhecer os termos básicos e saber o que observar antes de contratar.</p>\n<h4>Risco e seguro</h4>\n<p><b>Risco</b> é um evento futuro e incerto, repentino e independente da vontade de quem se protege, cuja ocorrência pode causar prejuízo econômico. <b>Seguro</b> é um contrato em que a seguradora se compromete a indenizar o segurado por prejuízos decorrentes de riscos futuros previstos no contrato, em troca do pagamento de um <b>prêmio</b>.</p>\n<h4>Termos básicos</h4>\n<table><thead><tr><th>Termo</th><th>Em palavras simples</th></tr></thead><tbody>\n<tr><td>Segurado</td><td>a pessoa que contrata o seguro (ou que adere a um seguro em grupo)</td></tr>\n<tr><td>Seguradora</td><td>a empresa autorizada que assume o risco</td></tr>\n<tr><td>Prêmio</td><td>o valor pago à seguradora pela proteção</td></tr>\n<tr><td>Apólice</td><td>o documento do contrato, que lista os riscos cobertos</td></tr>\n<tr><td>Cobertura</td><td>o conjunto de riscos cobertos listados na apólice</td></tr>\n<tr><td>Risco excluído</td><td>evento que o contrato diz não estar coberto; nesse caso, não há indenização</td></tr>\n<tr><td>Sinistro</td><td>a ocorrência do risco coberto durante a vigência do seguro</td></tr>\n<tr><td>Carência</td><td>período em que, em caso de sinistro, a seguradora não indeniza</td></tr></tbody></table>\n<div class=\"callout warn\"><b>O que não está listado é, em geral, excluído.</b> Um evento não relacionado entre os riscos cobertos pode estar implicitamente fora da cobertura. Ler a apólice é obrigação de quem contrata.</div>\n<h4>Como avaliar a necessidade</h4>\n<ol><li>Liste riscos que, se ocorressem, quebrariam seu orçamento (acidente, perda do bem principal, doença grave de quem sustenta a casa).</li><li>Veja se o risco é grande demais para a reserva de emergência cobrir.</li><li>Compare coberturas, exclusões, carências e custos entre as ofertas; não compare só o prêmio.</li><li>Confira se a seguradora é autorizada a operar; a Susep é o órgão que fiscaliza o setor de seguros.</li></ol>\n<div class=\"callout ex\"><b>Exemplo.</b> Pedro, que depende de um carro para trabalhar, avalia um seguro. Ele compara quais eventos estão cobertos, o que é excluído, se há carência e quanto custa. Escolher só o menor prêmio pode deixar de fora exatamente o evento que mais o preocupa.</div>\n<h4>Seguro e reserva</h4>\n<p>Seguros tratam riscos patrimoniais e pessoais de maior porte; a reserva de emergência atende imprevistos menores. Um não substitui o outro.</p>\n<div class=\"callout tip\"><b>Dica.</b> A Susep publica um glossário de termos de seguros; consulte-o antes de contratar.</div>",
+     "basis": "Apoia-se no glossário da Susep (definições de risco, seguro, segurado, sinistro, cobertura, carência, risco coberto e risco excluído), na página de educação financeira da Susep e no Guia CVM de Planejamento Financeiro (seguros e reserva de emergência). O termo franquia aparece na Matriz do Banco Central, mas sua definição não foi verificada e ficou de fora.",
+     "sources": [
+      {
+       "title": "Susep - Glossário, letras Q e R",
+       "url": "https://www.gov.br/susep/pt-br/conteudo-do-glossario/q-r"
+      },
+      {
+       "title": "Susep - Glossário, letras S e T",
+       "url": "https://www.gov.br/susep/pt-br/central-de-conteudos/glossario/s-t"
+      },
+      {
+       "title": "Susep - Glossário, letras C e D",
+       "url": "https://www.gov.br/susep/pt-br/conteudo-do-glossario/c-d"
+      },
+      {
+       "title": "Susep - Educação financeira (Meu Futuro Seguro)",
+       "url": "https://www.gov.br/susep/pt-br/assuntos/meu-futuro-seguro/educacao-financeira"
+      },
+      {
+       "title": "CVM - Guia CVM de Planejamento Financeiro (2014)",
+       "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/guia-de-planejamento-financeiro/guia-planejamento-financeiro.pdf/@@download/file"
+      }
+     ]
+    },
+    {
+     "id": "m6u2",
+     "title": "Previdência: pública e complementar",
+     "minutes": 10,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Previdência pública e complementar; aberta fiscalizada pela Susep e fechada pela Previc\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><circle cx=\"17\" cy=\"17\" r=\"6\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5,38 C5,29 11,26 17,26 C23,26 29,29 29,38 Z\" fill=\"#ede9fe\" stroke=\"#6d28d9\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"33\" cy=\"19\" r=\"5\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M31,27 C38,26 43,30 43,38 H33\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Previdência pública</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Previdência complementar</text><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,4 L40,10 V24 C40,34 32,40 24,44 C16,40 8,34 8,24 V10 Z\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,24 L22,30 L33,17\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Fiscalizada: Previc ou Susep</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Característica</th><th>Fechada</th><th>Aberta</th></tr><tr><td>Quem oferece</td><td>sem fins lucrativos</td><td>com fins lucrativos</td></tr><tr><td>Fiscalização</td><td>Previc</td><td class=\"hl\">Susep</td></tr></table></div><p><b>Objetivo:</b> entender a estrutura da previdência no Brasil (pública e complementar), a diferença entre previdência aberta e fechada e conhecer os termos básicos de planos privados.</p>\n<h4>Dois pilares</h4>\n<ul><li><b>Previdência social pública:</b> o Regime Geral de Previdência Social (RGPS), cujos benefícios são concedidos pelo INSS, e os regimes próprios (RPPS), dos servidores públicos.</li>\n<li><b>Previdência complementar:</b> uma proteção adicional na aposentadoria, de adesão facultativa e independente do regime público. O benefício é pago com base nas reservas acumuladas individualmente, em regime de capitalização.</li></ul>\n<h4>Aberta e fechada</h4>\n<table><thead><tr><th>Característica</th><th>Fechada (fundos de pensão)</th><th>Aberta</th></tr></thead><tbody>\n<tr><td>Quem oferece</td><td>entidades sem fins lucrativos</td><td>sociedades com fins lucrativos, como seguradoras</td></tr>\n<tr><td>Quem pode participar</td><td>empregados de empresas ou associados de entidades de classe, sindicatos e órgãos públicos</td><td>qualquer pessoa, individualmente ou por grupos</td></tr>\n<tr><td>Fiscalização</td><td>Previc</td><td>Susep</td></tr></tbody></table>\n<h4>Termos de planos privados</h4>\n<ul><li><b>Carregamento:</b> valor destinado a despesas administrativas e de comercialização.</li><li><b>Taxa de administração:</b> reduz os recursos acumulados, assim como o carregamento.</li><li><b>Período de diferimento:</b> intervalo entre o início da cobertura e o início previsto do pagamento do benefício.</li><li><b>Carência:</b> período em que não são aceitos resgates nem portabilidade.</li><li><b>Portabilidade:</b> direito de transferir os recursos acumulados para outro plano durante o diferimento.</li><li><b>Resgate:</b> retirada de recursos durante o diferimento.</li></ul>\n<h4>Imposto de renda, em conceito</h4>\n<p>Nos planos de previdência privada, o imposto de renda incide sobre a retirada, por resgate ou por recebimento de renda. Em alguns planos, as contribuições podem ser deduzidas da base de cálculo do imposto, dentro de um limite. Os dois planos mais comuns em previdência aberta são o <b>PGBL</b> e o <b>VGBL</b>; o PGBL é associado à dedução, e o VGBL é indicado a quem não pode usá-la.</p>\n<div class=\"callout tip\"><b>Dado conferido em 26/12/2026:</b> segundo a Susep e o Ministério da Previdência Social, a contribuição a planos de previdência aberta pode ser deduzida da base de cálculo do imposto de renda no modelo completo, até o limite de 12% da renda bruta anual; o benefício não vale para planos de pecúlio. <i>Fontes: Susep, previdência complementar aberta; Ministério da Previdência Social, o que é previdência complementar.</i> Regras tributárias mudam; confirme com a Receita Federal e as fontes oficiais.</div>\n<div class=\"callout ex\"><b>Como pensar.</b> Pergunte: quanto o plano cobra (taxas e carregamento)? posso retirar antes? posso levar para outro plano? como será tributado? Essas perguntas valem para qualquer plano, sem indicar um produto.</div>\n<div class=\"callout warn\"><b>Atenção.</b> Cotas de fundos de investimento, incluindo PGBL e VGBL, não têm garantia do FGC.</div>",
+     "basis": "Apoia-se na página do Ministério da Previdência Social sobre previdência complementar (RPC, segmentos fechado e aberto, fiscalização, PGBL e VGBL), na página da Susep sobre previdência complementar aberta (carregamento, carência, diferimento, portabilidade, tributação conceitual, limite de dedução), na página da Previdência Social (RGPS e RPPS) e no material do FGC (PGBL e VGBL fora da garantia). Alíquotas e tabelas de imposto ficaram de fora.",
+     "sources": [
+      {
+       "title": "Ministério da Previdência Social - O que é previdência complementar",
+       "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-complementar/o-que-e-previdencia-complementar-1"
+      },
+      {
+       "title": "Susep - Previdência complementar aberta (Meu Futuro Seguro)",
+       "url": "https://www.gov.br/susep/pt-br/assuntos/meu-futuro-seguro/seguros-previdencia-e-capitalizacao/providencia-complementar-aberta/previdencia-complementar-aberta"
+      },
+      {
+       "title": "Ministério da Previdência Social - Previdência Social (RGPS e RPPS)",
+       "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social"
+      },
+      {
+       "title": "FGC - Material de apoio, versão de dezembro de 2025",
+       "url": "https://fgc.org.br/documents/d/guest/material-para-corretoras_versao-dezembro2025"
+      }
+     ]
+    },
+    {
+     "id": "m6u3",
+     "title": "Fraudes e golpes: como se proteger",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Golpe com Pix: contestar no banco, acionar o MED, fazer boletim e reclamar ao Banco Central\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"51.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"14\" y=\"5\" width=\"20\" height=\"38\" rx=\"4\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M21,37 H27\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Contestar no app do banco</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">MED bloqueia o valor</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Boletim de ocorrência</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Reclamar ao Banco Central</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Contestar no aplicativo</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Banco aciona o MED</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Boletim de ocorrência</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Reclamação ao Banco Central</span></div></div><p><b>Objetivo:</b> reconhecer golpes financeiros comuns, adotar hábitos de proteção e saber o que fazer se cair em um.</p>\n<h4>Por que golpes funcionam</h4>\n<p>Golpistas apostam em pressa, medo e promessa fácil. Eles usam anúncios e perfis falsos, mensagens, ligações e sites que imitam empresas, e contas de terceiros para receber o dinheiro. Os golpes ocorrem em ambiente físico e digital, incluindo Pix, cartões e internet banking.</p>\n<h4>Hábitos de proteção</h4>\n<ul><li>Proteja seus dados pessoais e a senha do cartão.</li><li>Desconfie de ofertas e cobranças feitas por telefone, mensagem ou correspondência.</li><li>Em compras on-line, tenha cuidado com sites falsos.</li><li>Confira os dados do favorecido antes de confirmar um Pix.</li><li>Desconfie de urgência, de promessa de ganho fácil e de pedido de pagamento antecipado.</li><li>Confira as transações do cartão e conteste imediatamente as que você não reconhece.</li><li>Procure o canal oficial da empresa, por conta própria, em vez de usar o contato enviado na mensagem.</li></ul>\n<div class=\"callout ex\"><b>Exemplo.</b> Você recebe uma mensagem dizendo que sua conta será bloqueada hoje, com um link para “regularizar”. A mensagem cria pressa e pede clique em um link. O caminho seguro é entrar no aplicativo do banco pelo meio oficial, sem usar o link.</div>\n<h4>Se cair em um golpe com Pix</h4>\n<ol><li><b>Contestar</b> a transação no aplicativo do banco. Se não resolver, ligar para o SAC ou a ouvidoria e guardar o protocolo.</li><li>O banco aciona o <b>Mecanismo Especial de Devolução (MED)</b>, que bloqueia preventivamente o dinheiro na conta do recebedor.</li><li>Fazer <b>boletim de ocorrência</b>, importante como prova.</li><li>Se o caso não for resolvido, registrar reclamação no Banco Central.</li></ol>\n<p>A rapidez é decisiva. A recuperação depende da análise do caso e de haver saldo na conta do recebedor ou de outros envolvidos. O MED não se aplica a desacordos comerciais nem a Pix feito por engano.</p>\n<div class=\"callout tip\"><b>Dado conferido em 26/12/2026:</b> segundo o Senado Verifica, os dois bancos têm até 7 dias para analisar a contestação pelo MED; durante a análise, o recebedor não pode sacar; se a fraude for confirmada, o valor é devolvido integralmente. A reclamação ao Banco Central pode ser registrada pelo telefone 145 (dias úteis, 8h às 18h) ou pelo Fale Conosco. O BC não resolve casos individuais, mas registra a reclamação para fiscalizar o banco. <i>Fonte: Senado Verifica, matéria sobre golpes com Pix.</i> Prazos e canais podem mudar; confira no Banco Central.</div>\n<div class=\"callout warn\"><b>Golpe de investimento.</b> Promessa de retorno muito acima do mercado, pressão para decidir logo e produto que ninguém sabe explicar são sinais de alerta. Veja a lição de sinais de alerta no módulo 5.</div>",
+     "basis": "Apoia-se na matéria do Senado Verifica sobre golpes com Pix (MED, contestação, boletim de ocorrência, reclamação ao Banco Central), na Matriz de Competências do Banco Central (fraudes e golpes, proteção de dados), no folheto do Banco Central sobre uso do crédito (desconfiar de ofertas por telefone ou correspondência), no Guia do cartão de crédito (sites falsos, contestar compras não reconhecidas) e no guia Investidor 60+ (pressão de tempo, produtos complexos).",
+     "sources": [
+      {
+       "title": "Senado Verifica - Pix: fui vítima de golpe, como recuperar meu dinheiro (2026)",
+       "url": "https://www12.senado.leg.br/verifica/materias-especiais/2026/pix-fui-vitima-de-golpe-como-recuperar-meu-dinheiro"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Folheto Série II: uso do crédito",
+       "url": "https://www.bcb.gov.br/pre/pef/port/folder_serie_II_uso_credito.pdf"
+      },
+      {
+       "title": "Meu Bolso em Dia e Febraban (gov.br/fazenda) - Guia do cartão de crédito",
+       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/desenrola-brasil/educacao-financeira/guia-cartao-credito_atualizacao-ago2023-1.pdf"
+      },
+      {
+       "title": "Portal do Investidor - Investidor 60+: sua tranquilidade merece proteção extra (2026)",
+       "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/investidor-60.pdf/@@display-file/file"
+      }
+     ]
+    },
+    {
+     "id": "m6u4",
+     "title": "Planejando objetivos e revisando o plano",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Plano financeiro em passos, do diagnóstico à revisão periódica\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Diagnóstico</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"5\" y=\"12\" width=\"38\" height=\"24\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M10,18 V18 M38,30 V30\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Orçamento e reserva</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Objetivos com prazo</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Revisão periódica</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Diagnóstico</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Orçamento</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Dívidas</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Reserva</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Objetivos e sonhos</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Investimentos e proteção</span></div></div><p><b>Objetivo:</b> juntar o que foi aprendido em um plano financeiro simples, com objetivos, prazos, valores mensais e revisão.</p>\n<h4>Passos do planejamento</h4>\n<ol><li><b>Diagnóstico:</b> patrimônio e fluxo de caixa (módulo 1).</li><li><b>Orçamento:</b> receitas, despesas e saldo (módulo 2).</li><li><b>Dívidas:</b> entender o custo e organizar o pagamento (módulo 3).</li><li><b>Reserva de emergência:</b> proteção contra imprevistos (módulo 4).</li><li><b>Objetivos e sonhos:</b> lista com custo, prazo e valor mensal.</li><li><b>Investimentos e proteção:</b> escolher conforme objetivo, prazo e perfil, e considerar seguro e previdência (módulos 5 e 6).</li></ol>\n<h4>Objetivos com custo e prazo</h4>\n<p>Liste objetivos de curto, médio e longo prazo, com custo estimado e prazo. Use valores atuais e considere a inflação, porque o custo futuro tende a ser maior.</p>\n<table><thead><tr><th>Objetivo</th><th>Prazo</th><th>Custo (fictício)</th><th>Meses</th><th>Valor mensal (sem rendimento)</th></tr></thead><tbody>\n<tr><td>Reserva de emergência</td><td>curto</td><td>R$ 9.000</td><td>18</td><td>R$ 500</td></tr>\n<tr><td>Viagem</td><td>médio</td><td>R$ 6.000</td><td>24</td><td>R$ 250</td></tr>\n<tr><td>Entrada de um bem</td><td>longo</td><td>R$ 24.000</td><td>48</td><td>R$ 500</td></tr></tbody></table>\n<p>Somando os valores mensais (R$ 1.250), compare com o saldo do orçamento. Se não couber, ajuste prazos, valores ou despesas. A tabela ignora rendimento; é um ponto de partida, não uma previsão.</p>\n<h4>Priorize</h4>\n<p>Uma ordem comum: primeiro organizar o orçamento e conter dívidas caras; depois formar a reserva; depois, os demais objetivos. Cada pessoa tem uma situação própria; use a ordem como ponto de partida.</p>\n<h4>Revisão periódica</h4>\n<p>Acompanhe o plano e revise a cada período. Mudanças de renda, família, preços e objetivos pedem ajustes. Desconfie de promessas de rentabilidade muito acima do mercado e reveja o plano com calma.</p>\n<h4>Para continuar</h4>\n<ul><li>O curso gratuito do Banco Central na Escola Virtual de Governo aprofunda os temas.</li><li>O Portal de Cidadania Financeira do Banco Central e o Portal do Investidor da CVM trazem materiais oficiais.</li><li>Para decisões de grande valor, procure orientação profissional qualificada.</li></ul>\n<div class=\"callout warn\"><b>Aviso final.</b> Este curso é educativo. Ele não faz consultoria nem recomenda produtos; use as ideias para formular perguntas melhores.</div>",
+     "basis": "Apoia-se no Guia CVM de Planejamento Financeiro (passos do planejamento, objetivos de curto, médio e longo prazo, acompanhamento periódico, ordem lógica), no guia gov.br para guardar dinheiro (caixinhas por prazo), na Matriz de Competências do Banco Central (prazos, inflação) e na página do curso do Banco Central. Os valores da tabela são fictícios.",
+     "sources": [
+      {
+       "title": "CVM - Guia CVM de Planejamento Financeiro (2014)",
+       "url": "https://www.gov.br/investidor/pt-br/educacional/publicacoes-educacionais/guias/guia-de-planejamento-financeiro/guia-planejamento-financeiro.pdf/@@download/file"
+      },
+      {
+       "title": "gov.br/fazenda - Um guia prático para aprender a guardar dinheiro",
+       "url": "https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/desenrola-brasil/educacao-financeira/guia-guardar-dinheiro_atualizacao-ago2023.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Matriz de Competências de Letramento Financeiro",
+       "url": "https://www.bcb.gov.br/content/config/aprendervalor/docs_aprender_valor/Matriz%20de%20Compet%C3%AAncias%20Completa.pdf"
+      },
+      {
+       "title": "Banco Central do Brasil - Aprender a administrar suas finanças pessoais (gov.br)",
+       "url": "https://www.gov.br/pt-br/servicos/aprender-a-administrar-suas-financas-pessoais"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "educacao-financeira-001",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destas opções descreve melhor a educação financeira?",
+   "options": [
+    "Saber escolher ações que sempre valorizam",
+    "Ter uma renda alta o suficiente para nunca precisar de crédito",
+    "Conhecimentos e hábitos para planejar o uso do dinheiro, usar bem os serviços financeiros e evitar prejuízos",
+    "Decorar nomes de produtos bancários"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Educação financeira envolve planejar, usar bem os produtos, evitar prejuízos e fraudes e conhecer direitos e deveres; não depende de renda alta nem de adivinhar investimentos."
+  },
+  {
+   "id": "educacao-financeira-002",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Os três pilares da cidadania financeira, segundo o Banco Central, são:",
+   "options": [
+    "Inclusão, proteção e educação financeiras",
+    "Poupança, crédito e seguro",
+    "Renda, imposto e consumo",
+    "Banco, cooperativa e financeira"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A cidadania financeira integra inclusão, proteção e educação financeiras, com o bem-estar financeiro como destino."
+  },
+  {
+   "id": "educacao-financeira-003",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Duas pessoas têm a mesma renda, mas uma vive sem dinheiro no fim do mês. Pelo que a lição afirma, o mais provável é que a diferença esteja:",
+   "options": [
+    "Apenas na sorte",
+    "Só no banco que cada uma usa",
+    "No valor do aluguel, sempre",
+    "Nas escolhas e nos hábitos de cada uma"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A lição destaca que, com a mesma renda, a diferença costuma estar em acompanhar gastos, pagar em dia e guardar um pouco: escolhas e hábitos."
+  },
+  {
+   "id": "educacao-financeira-004",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "tf",
+   "level": 2,
+   "q": "Educação financeira ajuda a perceber quando a emoção está decidindo sozinha sobre o dinheiro.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Ela não proíbe o lazer; ensina a notar quando a pressa, a propaganda ou a vontade imediata decidem no lugar do planejamento."
+  },
+  {
+   "id": "educacao-financeira-005",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Como se calcula o patrimônio líquido?",
+   "options": [
+    "Receitas - despesas",
+    "Ativos - passivos",
+    "Ativos + passivos",
+    "Salário x 12"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Patrimônio líquido é o que você tem (ativos) menos o que deve (passivos)."
+  },
+  {
+   "id": "educacao-financeira-006",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Ana tem R$ 15.000 em ativos e R$ 18.000 em dívidas. Seu patrimônio líquido é:",
+   "options": [
+    "Negativo em R$ 3.000",
+    "R$ 3.000 positivo",
+    "R$ 33.000",
+    "Zero"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "15.000 - 18.000 = -3.000. O patrimônio líquido pode ser negativo quando as dívidas superam o que se tem."
+  },
+  {
+   "id": "educacao-financeira-007",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Uma família que gasta mais do que ganha no mês está em situação:",
+   "options": [
+    "Superavitária",
+    "Equilibrada",
+    "Isenta",
+    "Deficitária"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Despesas maiores que receitas caracterizam situação deficitária."
+  },
+  {
+   "id": "educacao-financeira-008",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Para montar um fluxo de caixa realista, convém incluir também:",
+   "options": [
+    "Apenas as despesas do dia a dia",
+    "Receitas e despesas que não são mensais, como 13º salário, férias e contas anuais",
+    "Somente as dívidas",
+    "Apenas o que sobrou no fim do mês"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Itens que aparecem uma vez por ano distorcem o planejamento se ficarem de fora."
+  },
+  {
+   "id": "educacao-financeira-009",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "O tripé de ações apresentado no início do curso é:",
+   "options": [
+    "Gastar, parcelar e investir",
+    "Ganhar, emprestar e cobrar",
+    "Planejar, poupar e usar o crédito de forma responsável",
+    "Comprar, vender e trocar"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O tripé trata de planejar o uso do dinheiro, poupar com regularidade e usar o crédito com responsabilidade."
+  },
+  {
+   "id": "educacao-financeira-010",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a melhor ferramenta para registrar gastos?",
+   "options": [
+    "Somente um aplicativo pago",
+    "Apenas a memória",
+    "A que você realmente usa todos os dias, seja caderno, planilha ou aplicativo",
+    "Somente o extrato do banco"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O que importa é o hábito de registrar; caderno, planilha e aplicativo servem."
+  },
+  {
+   "id": "educacao-financeira-011",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "No plano de ação inicial, o passo que vem logo depois de escolher o instrumento de registro é:",
+   "options": [
+    "Anotar todos os gastos por um mês, sem julgar",
+    "Investir em ações",
+    "Pedir um empréstimo",
+    "Cancelar todas as despesas"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Registrar os gastos por um mês dá os dados reais para o planejamento."
+  },
+  {
+   "id": "educacao-financeira-012",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "multi",
+   "level": 1,
+   "q": "Quais DUAS destas despesas são tipicamente fixas? (escolha 2)",
+   "options": [
+    "Aluguel",
+    "Compras de mercado",
+    "Mensalidade escolar",
+    "Lanche fora de casa"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "explain": "Aluguel e mensalidade escolar costumam ter valor igual ou parecido todo mês; mercado e lanches variam com o consumo."
+  },
+  {
+   "id": "educacao-financeira-013",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Uma renda líquida de R$ 2.500 e despesas totais de R$ 2.700 resultam em saldo de:",
+   "options": [
+    "+R$ 200",
+    "R$ 0",
+    "-R$ 5.200",
+    "-R$ 200"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "2.500 - 2.700 = -200: orçamento deficitário."
+  },
+  {
+   "id": "educacao-financeira-014",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Por que planejar com a renda líquida e não com a bruta?",
+   "options": [
+    "Porque a líquida é sempre maior",
+    "Porque a líquida é o que chega de fato à sua conta, depois dos descontos",
+    "Porque a bruta não existe",
+    "Porque o banco exige"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O dinheiro disponível para gastar é o que sobra depois dos descontos."
+  },
+  {
+   "id": "educacao-financeira-015",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é uma função do orçamento segundo a lição?",
+   "options": [
+    "Definir prioridades e preparar-se para imprevistos",
+    "Garantir lucro nos investimentos",
+    "Eliminar toda despesa variável",
+    "Substituir o seguro"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O orçamento ajuda a conhecer hábitos, definir prioridades e administrar imprevistos."
+  },
+  {
+   "id": "educacao-financeira-016",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual item é mais provavelmente uma necessidade?",
+   "options": [
+    "Trocar de celular todo ano",
+    "Assinatura extra de streaming",
+    "Roupa de grife",
+    "Alimentação"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Alimentação sustenta a vida; os demais exemplos são desejos que podem esperar."
+  },
+  {
+   "id": "educacao-financeira-017",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "O \"custo de oportunidade\" de uma compra é:",
+   "options": [
+    "O imposto sobre ela",
+    "O que você deixa de fazer ou ter ao escolher aquela compra",
+    "O desconto à vista",
+    "A taxa do cartão"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Com dinheiro limitado, escolher uma coisa é renunciar a outra; isso é o custo de oportunidade."
+  },
+  {
+   "id": "educacao-financeira-018",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual hábito ajuda a evitar compra por impulso?",
+   "options": [
+    "Decidir no momento da oferta",
+    "Comprar apenas por anúncios de rede social",
+    "Esperar um tempo e pesquisar preços antes de comprar",
+    "Parcelar tudo"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Esperar e pesquisar reduz a influência da pressa e da propaganda."
+  },
+  {
+   "id": "educacao-financeira-019",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 3,
+   "q": "Ao planejar a compra de um bem, por que somar custos como seguro, impostos e manutenção?",
+   "options": [
+    "Para pagar mais impostos",
+    "Porque a loja exige",
+    "Porque o custo real de ter o bem é maior que o preço de etiqueta",
+    "Porque reduz o valor do bem"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Os custos de posse fazem parte do gasto total e devem caber no orçamento."
+  },
+  {
+   "id": "educacao-financeira-020",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a lógica de \"inverter\" o orçamento?",
+   "options": [
+    "Separar o valor a poupar logo que o dinheiro entra e viver com o restante",
+    "Gastar primeiro e poupar depois, se sobrar",
+    "Pagar apenas o mínimo das contas",
+    "Guardar apenas no fim do ano"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Poupar antes de gastar evita que a poupança dependa de \"sobra\", que quase nunca aparece."
+  },
+  {
+   "id": "educacao-financeira-021",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Na planilha de exemplo, a alimentação previu 700 e realizou 820. A diferença (previsto menos realizado) é:",
+   "options": [
+    "+120",
+    "+820",
+    "0",
+    "-120"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "700 - 820 = -120: o gasto passou do previsto."
+  },
+  {
+   "id": "educacao-financeira-022",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Para que serve comparar previsto e realizado?",
+   "options": [
+    "Para enfeitar a planilha",
+    "Para ver onde o plano falhou e ajustar o mês seguinte",
+    "Para pagar menos imposto",
+    "Para aumentar o limite do cartão"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A diferença mostra desvios e permite corrigir o rumo."
+  },
+  {
+   "id": "educacao-financeira-023",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Assinaturas esquecidas e pequenos gastos diários que passam despercebidos são chamados na lição de:",
+   "options": [
+    "Custos invisíveis",
+    "Despesas fixas",
+    "Receitas extras",
+    "Reserva"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "São custos que somam bastante e merecem revisão."
+  },
+  {
+   "id": "educacao-financeira-024",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual cuidado é essencial ao usar débito automático?",
+   "options": [
+    "Nunca conferir a conta",
+    "Usar apenas cartão",
+    "Pagar antes do vencimento sempre",
+    "Manter saldo suficiente na data do débito"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Sem saldo na data, o débito não ocorre e pode gerar atraso."
+  },
+  {
+   "id": "educacao-financeira-025",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "À vista R$ 1.000; parcelado em 4 x R$ 270. Quanto custa a mais pagar parcelado?",
+   "options": [
+    "R$ 270",
+    "R$ 80",
+    "R$ 1.080 a mais",
+    "Nada"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Total = 4 x 270 = 1.080; diferença = 1.080 - 1.000 = R$ 80."
+  },
+  {
+   "id": "educacao-financeira-026",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Por que muitas parcelas pequenas podem ser um problema?",
+   "options": [
+    "Porque sempre têm juros de 0%",
+    "Porque aumentam o salário",
+    "Porque reduzem a renda disponível nos meses seguintes",
+    "Porque anulam o orçamento"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Somadas, as parcelas comprometem parte da renda dos meses futuros."
+  },
+  {
+   "id": "educacao-financeira-027",
+   "unit": "m2u4",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Escolher vencimentos perto do dia do recebimento do salário serve para:",
+   "options": [
+    "Pagar mais juros",
+    "Reduzir o salário",
+    "Facilitar o controle do caixa",
+    "Evitar o orçamento"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Com os pagamentos logo após a entrada do dinheiro, o controle fica mais simples."
+  },
+  {
+   "id": "educacao-financeira-028",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "No regime de juros simples, os juros de cada período são calculados sobre:",
+   "options": [
+    "O capital inicial",
+    "O montante acumulado",
+    "O saldo do último mês",
+    "A inflação"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Em juros simples, a base de cálculo é sempre o capital inicial."
+  },
+  {
+   "id": "educacao-financeira-029",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a fórmula do montante em juros compostos?",
+   "options": [
+    "M = C x i x n",
+    "M = C + i",
+    "M = C / n",
+    "M = C x (1 + i)^n"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Em juros compostos, o capital é multiplicado por (1 + i) elevado ao número de períodos."
+  },
+  {
+   "id": "educacao-financeira-030",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Aplicando R$ 1.000 a 2% ao mês por 6 meses em juros simples, o montante é:",
+   "options": [
+    "R$ 1.012",
+    "R$ 1.120",
+    "R$ 1.126,16",
+    "R$ 1.200"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "J = 1.000 x 0,02 x 6 = 120; M = 1.120."
+  },
+  {
+   "id": "educacao-financeira-031",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Uma taxa de 1% ao mês, no regime composto, equivale a uma taxa anual:",
+   "options": [
+    "Um pouco maior que 12%",
+    "Exatamente 12%",
+    "Menor que 12%",
+    "Igual a 1%"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "(1,01)^12 - 1 é cerca de 12,68%, porque os juros se acumulam sobre juros."
+  },
+  {
+   "id": "educacao-financeira-032",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Juros em um crédito são:",
+   "options": [
+    "Um presente do banco",
+    "Um imposto sempre fixo",
+    "A anuidade do cartão",
+    "O preço de antecipar o consumo com dinheiro de terceiros"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Juros remuneram quem empresta pelo tempo em que fica sem o dinheiro."
+  },
+  {
+   "id": "educacao-financeira-033",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Renda líquida R$ 2.500; despesas essenciais R$ 1.800; parcelas existentes R$ 400. A folga é:",
+   "options": [
+    "R$ 700",
+    "R$ 300",
+    "R$ 4.700",
+    "R$ 100"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "2.500 - 1.800 - 400 = 300."
+  },
+  {
+   "id": "educacao-financeira-034",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual situação ilustra o uso mais compatível de crédito segundo a lição?",
+   "options": [
+    "Comprar por impulso porque a parcela cabe",
+    "Pegar crédito porque o limite está disponível",
+    "Atender uma emergência de saúde sem reserva, dentro da capacidade de pagamento",
+    "Parcelar tudo para ficar com dinheiro sobrando"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O crédito deve ter motivo claro e caber na capacidade de pagamento."
+  },
+  {
+   "id": "educacao-financeira-035",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Por que ser avalista de uma dívida de um amigo é arriscado?",
+   "options": [
+    "Porque o amigo recebe o dinheiro duas vezes",
+    "Porque aumenta sua renda",
+    "Porque, se ele não pagar, a responsabilidade pode recair sobre você",
+    "Porque cancela o crédito dele"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O aval transfere ao avalista a responsabilidade pelo pagamento em caso de inadimplência do devedor."
+  },
+  {
+   "id": "educacao-financeira-036",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "multi",
+   "level": 1,
+   "q": "Quais DUAS coisas o CET inclui, além dos juros? (escolha 2)",
+   "options": [
+    "Cor do cartão",
+    "Tarifas cobradas na operação",
+    "Nome da agência",
+    "Tributos como o IOF"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "explain": "O CET reúne juros, tarifas, tributos (como o IOF), seguros e outras despesas, mostrando o custo real do crédito."
+  },
+  {
+   "id": "educacao-financeira-037",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Para comparar corretamente dois CETs, as ofertas devem ter:",
+   "options": [
+    "O mesmo valor e prazo",
+    "Bancos diferentes",
+    "Parcelas diferentes",
+    "Taxas de juros iguais"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Só ofertas de mesmo valor e prazo são comparáveis."
+  },
+  {
+   "id": "educacao-financeira-038",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "A oferta A tem juros menores, mas CET maior que a B. Qual é mais barata?",
+   "options": [
+    "A, pois a taxa de juros é menor",
+    "Nenhuma pode ser comparada",
+    "Depende só da parcela",
+    "B, pois o CET menor indica o custo total menor"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O CET inclui todos os encargos; o menor CET indica a oferta mais barata para mesmo valor e prazo."
+  },
+  {
+   "id": "educacao-financeira-039",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Se houver problema com uma cobrança, o caminho indicado começa por:",
+   "options": [
+    "O Banco Central diretamente",
+    "O banco e, depois, a ouvidoria",
+    "O Judiciário, sempre",
+    "Nenhum canal existe"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Procure primeiro o banco, depois a ouvidoria; em seguida, órgãos de defesa do consumidor, Banco Central ou consumidor.gov.br."
+  },
+  {
+   "id": "educacao-financeira-040",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Para não pagar juros sobre as compras do cartão, você deve:",
+   "options": [
+    "Pagar o total da fatura até o vencimento",
+    "Pagar o valor mínimo",
+    "Parcelar a fatura inteira",
+    "Trocar de cartão todo mês"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Pagando o total até o vencimento, não há juros sobre as compras."
+  },
+  {
+   "id": "educacao-financeira-041",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "O que acontece com o saldo não pago da fatura?",
+   "options": [
+    "É perdoado",
+    "Some do sistema",
+    "Vira desconto na fatura seguinte",
+    "É financiado e gera juros"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O saldo em aberto passa a ser financiado, com juros."
+  },
+  {
+   "id": "educacao-financeira-042",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Pagar apenas o mínimo da fatura equivale a:",
+   "options": [
+    "Quitar a dívida",
+    "Assumir um empréstimo sobre o saldo restante",
+    "Ganhar desconto",
+    "Cancelar o cartão"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O saldo que ficou em aberto é como um empréstimo, com juros."
+  },
+  {
+   "id": "educacao-financeira-043",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual prática é recomendada para o uso consciente do cartão?",
+   "options": [
+    "Usar vários cartões sem controle",
+    "Ignorar a fatura",
+    "Anotar e acompanhar os gastos no cartão",
+    "Usar o rotativo todo mês"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Como o dinheiro não sai da conta na hora, é preciso acompanhar os gastos."
+  },
+  {
+   "id": "educacao-financeira-044",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Superendividamento é:",
+   "options": [
+    "Qualquer dívida de cartão",
+    "Ter apenas um empréstimo",
+    "Situação em que a pessoa de boa-fé não consegue pagar dívidas de consumo sem comprometer o mínimo existencial",
+    "Atrasar uma conta uma única vez"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O conceito liga a incapacidade de pagar ao comprometimento do mínimo existencial."
+  },
+  {
+   "id": "educacao-financeira-045",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "A lei do superendividamento:",
+   "options": [
+    "Prevê revisão, repactuação e conciliação, sem perdão automático",
+    "Perdoa todas as dívidas",
+    "Proíbe qualquer crédito",
+    "Só vale para empresas"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A lei não perdoa dívidas; prevê conciliação com plano de pagamento e, se falhar, plano judicial."
+  },
+  {
+   "id": "educacao-financeira-046",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é um sinal de alerta de endividamento excessivo?",
+   "options": [
+    "Pagar tudo em dia",
+    "Ter reserva",
+    "Registrar os gastos",
+    "Pagar uma dívida com outra"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Usar nova dívida para pagar a antiga indica que o orçamento não está fechando."
+  },
+  {
+   "id": "educacao-financeira-047",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Ao renegociar uma dívida, é mais seguro comparar:",
+   "options": [
+    "Somente a parcela",
+    "O valor total e o CET",
+    "Apenas o nome do banco",
+    "Apenas o prazo"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Parcela menor em prazo longo pode custar mais no total."
+  },
+  {
+   "id": "educacao-financeira-048",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo a lição, poupar depende principalmente de:",
+   "options": [
+    "Comportamento e hábito",
+    "Renda alta",
+    "Sorte",
+    "Escolaridade"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Pesquisas citadas indicam que paciência e autocontrole pesam mais que renda ou escolaridade."
+  },
+  {
+   "id": "educacao-financeira-049",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Para juntar R$ 3.600 em 18 meses, sem considerar rendimento, o valor mensal é:",
+   "options": [
+    "R$ 100",
+    "R$ 300",
+    "R$ 600",
+    "R$ 200"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "3.600 / 18 = 200."
+  },
+  {
+   "id": "educacao-financeira-050",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "As \"três caixinhas\" do exemplo são organizadas por:",
+   "options": [
+    "Banco",
+    "Prazo e propósito (emergências, projetos, aposentadoria)",
+    "Cor do cartão",
+    "Valor da renda"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Cada caixinha tem um prazo e um propósito."
+  },
+  {
+   "id": "educacao-financeira-051",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Qual exemplo corresponde a um objetivo de curto prazo?",
+   "options": [
+    "Aposentadoria",
+    "Reforma da casa daqui a quatro anos",
+    "Formar reserva para imprevistos",
+    "Mudar de país em dez anos"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Imprevistos e contas próximas exigem dinheiro de fácil resgate no curto prazo."
+  },
+  {
+   "id": "educacao-financeira-052",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "A reserva de emergência serve principalmente para:",
+   "options": [
+    "Buscar o maior rendimento possível",
+    "Comprar bens de luxo",
+    "Enfrentar imprevistos sem recorrer a dívidas caras",
+    "Pagar impostos"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Seu objetivo é ter dinheiro disponível em imprevistos."
+  },
+  {
+   "id": "educacao-financeira-053",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Custo de vida R$ 2.000 e parcelas R$ 400. Uma reserva-alvo de 6 meses (pela fórmula) é:",
+   "options": [
+    "R$ 14.400",
+    "R$ 12.000",
+    "R$ 2.400",
+    "R$ 4.800"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "(2.000 + 400) x 6 = 14.400."
+  },
+  {
+   "id": "educacao-financeira-054",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Que característica a reserva de emergência deve ter?",
+   "options": [
+    "Alto risco e resgate demorado",
+    "Apenas renda variável",
+    "Só imóveis",
+    "Baixo risco e fácil resgate"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A reserva precisa estar disponível quando necessário, sem risco de perder valor."
+  },
+  {
+   "id": "educacao-financeira-055",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "tf",
+   "level": 3,
+   "q": "A reserva de emergência deve ficar em uma aplicação de baixo risco e de fácil resgate.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A função da reserva é estar disponível quando houver imprevisto, por isso baixo risco e fácil resgate importam mais que o rendimento."
+  },
+  {
+   "id": "educacao-financeira-056",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Inflação é:",
+   "options": [
+    "A queda generalizada dos preços",
+    "O aumento generalizado dos preços",
+    "A taxa de juros do cartão",
+    "O imposto sobre salários"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Inflação é o aumento generalizado de preços medido por índices."
+  },
+  {
+   "id": "educacao-financeira-057",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "O salário sobe 4% e a inflação do ano é 6%. O poder de compra:",
+   "options": [
+    "Diminuiu",
+    "Aumentou",
+    "Ficou igual",
+    "Não pode ser avaliado"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Se o salário sobe menos que a inflação, perde-se poder de compra."
+  },
+  {
+   "id": "educacao-financeira-058",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Rendimento nominal de 8% e inflação de 8% no período indicam, aproximadamente, rendimento real:",
+   "options": [
+    "De 16%",
+    "De 8%",
+    "Negativo em 8%",
+    "De 0%"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Quando o rendimento nominal iguala a inflação, o ganho de poder de compra é zero."
+  },
+  {
+   "id": "educacao-financeira-059",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 3,
+   "q": "Aplicação rende R$ 100 brutos em um ano sobre R$ 1.000. Taxas e imposto retiram R$ 25. O rendimento líquido percentual é:",
+   "options": [
+    "10%",
+    "7,5%",
+    "12,5%",
+    "2,5%"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Líquido = 100 - 25 = 75; 75 / 1.000 = 7,5%."
+  },
+  {
+   "id": "educacao-financeira-060",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Liquidez é:",
+   "options": [
+    "O quanto o investimento rende",
+    "O risco de o emissor não pagar",
+    "A facilidade e a rapidez de transformá-lo em dinheiro sem perda relevante",
+    "O imposto cobrado"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Liquidez mede a facilidade de resgatar ou vender a um preço adequado."
+  },
+  {
+   "id": "educacao-financeira-061",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Em geral, maior retorno esperado tende a vir com:",
+   "options": [
+    "Menor risco e maior liquidez",
+    "O mesmo risco",
+    "Maior risco e menor liquidez",
+    "Nenhuma relação"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A relação típica é: mais retorno esperado, mais risco e menos liquidez."
+  },
+  {
+   "id": "educacao-financeira-062",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Risco de crédito é:",
+   "options": [
+    "A possibilidade de o emissor não pagar",
+    "A queda do preço do dólar",
+    "A perda de poder de compra",
+    "A cobrança de tarifas"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Risco de crédito é a possibilidade de o emissor do título não honrar o pagamento."
+  },
+  {
+   "id": "educacao-financeira-063",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é o rendimento que importa para o investidor, ao comparar aplicações?",
+   "options": [
+    "O bruto, antes de custos",
+    "O anunciado em propaganda",
+    "O de maior número",
+    "O líquido, depois de taxas e impostos"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O retorno líquido mostra o ganho que fica com você."
+  },
+  {
+   "id": "educacao-financeira-064",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Renda variável é caracterizada por:",
+   "options": [
+    "Retorno sempre combinado",
+    "Preço que oscila e retorno não combinado",
+    "Ausência total de risco",
+    "Resgate sempre imediato"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Na renda variável, o preço oscila e o retorno não é combinado."
+  },
+  {
+   "id": "educacao-financeira-065",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "tf",
+   "level": 2,
+   "q": "A afirmação \"renda fixa não tem risco\" é:",
+   "options": [
+    "Verdadeira",
+    "Falsa, pois há risco de crédito e liquidez limitada em muitos casos"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O emissor pode não pagar e o resgate pode ter carência ou perda."
+  },
+  {
+   "id": "educacao-financeira-066",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O FGC garante:",
+   "options": [
+    "Alguns produtos específicos, até um limite",
+    "Qualquer investimento",
+    "Apenas ações",
+    "Só PGBL e VGBL"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A garantia vale só para a lista de produtos e dentro dos limites."
+  },
+  {
+   "id": "educacao-financeira-067",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 3,
+   "q": "Um colega diz que um produto reúne alta rentabilidade, segurança total e resgate imediato. A atitude mais prudente é:",
+   "options": [
+    "Aplicar tudo imediatamente",
+    "Pedir mais um produto igual",
+    "Ignorar documentos",
+    "Desconfiar e conferir risco, liquidez e custos"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "É raro combinar os três; promessas assim exigem cautela."
+  },
+  {
+   "id": "educacao-financeira-068",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Diversificar significa:",
+   "options": [
+    "Colocar todo o dinheiro em um único ativo",
+    "Distribuir o dinheiro entre ativos ou categorias diferentes",
+    "Eliminar o risco por completo",
+    "Investir só em renda variável"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Diversificar reduz o impacto de um problema específico, sem eliminar o risco."
+  },
+  {
+   "id": "educacao-financeira-069",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Qual dos itens é um sinal de alerta de oferta suspeita?",
+   "options": [
+    "Documentos claros",
+    "Tempo para decidir",
+    "Ofertas com urgência, como \"só até hoje\"",
+    "Perfil respondido com honestidade"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A pressão de tempo é um sinal clássico de oferta que merece desconfiança."
+  },
+  {
+   "id": "educacao-financeira-070",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O perfil de investidor envolve:",
+   "options": [
+    "Só a idade",
+    "Só a renda",
+    "Capacidade objetiva e disposição subjetiva de tolerar perdas",
+    "Só a escolha do banco"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O perfil combina o que você pode suportar e o que você está disposto a suportar."
+  },
+  {
+   "id": "educacao-financeira-071",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 3,
+   "q": "Por que se recomenda quitar dívidas caras antes de investir?",
+   "options": [
+    "Porque o custo da dívida costuma superar o ganho esperado do investimento",
+    "Porque investir é proibido para quem deve",
+    "Porque a dívida rende juros para você",
+    "Porque isso aumenta o limite do cartão"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O juro pago na dívida tende a ser maior que o ganho esperado."
+  },
+  {
+   "id": "educacao-financeira-072",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "No seguro, a seguradora indeniza o segurado por prejuízos de riscos previstos no contrato, em troca de:",
+   "options": [
+    "Um empréstimo",
+    "Uma multa",
+    "Um imposto",
+    "Um prêmio"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O prêmio é o valor pago pela proteção contratada."
+  },
+  {
+   "id": "educacao-financeira-073",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Sinistro é:",
+   "options": [
+    "O valor pago à seguradora",
+    "A ocorrência do risco coberto durante a vigência do seguro",
+    "O documento do contrato",
+    "O fim do contrato"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Sinistro é a materialização do risco coberto."
+  },
+  {
+   "id": "educacao-financeira-074",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Ao comparar seguros, é mais correto:",
+   "options": [
+    "Comparar coberturas, exclusões, carências e custos",
+    "Escolher apenas o menor prêmio",
+    "Ignorar a apólice",
+    "Contratar pelo anúncio"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O menor prêmio pode deixar descobertos eventos importantes."
+  },
+  {
+   "id": "educacao-financeira-075",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "tf",
+   "level": 1,
+   "q": "A reserva de emergência substitui os seguros de maior porte.",
+   "options": [
+    "Verdadeiro",
+    "Falso"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Seguros tratam riscos de maior porte; a reserva atende imprevistos menores."
+  },
+  {
+   "id": "educacao-financeira-076",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "A previdência complementar é:",
+   "options": [
+    "Obrigatória para todos",
+    "Paga pelo INSS",
+    "Garantida pelo FGC",
+    "De adesão facultativa e independente do regime público"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A adesão é facultativa; o benefício vem das reservas acumuladas."
+  },
+  {
+   "id": "educacao-financeira-077",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Qual órgão fiscaliza a previdência complementar aberta?",
+   "options": [
+    "Previc",
+    "Susep",
+    "CVM",
+    "INSS"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A Susep fiscaliza as entidades abertas; a Previc fiscaliza as fechadas."
+  },
+  {
+   "id": "educacao-financeira-078",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Carregamento é:",
+   "options": [
+    "Imposto sobre o resgate",
+    "O benefício mensal",
+    "Valor destinado a despesas administrativas e de comercialização do plano",
+    "A multa por atraso"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O carregamento reduz os recursos acumulados, como a taxa de administração."
+  },
+  {
+   "id": "educacao-financeira-079",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 3,
+   "q": "A portabilidade em um plano de previdência permite:",
+   "options": [
+    "Sacar sem regras",
+    "Anular o imposto",
+    "Transferir os recursos acumulados para outro plano",
+    "Dobrar o benefício"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Portabilidade é o direito de transferir os recursos para outro plano durante o diferimento."
+  },
+  {
+   "id": "educacao-financeira-080",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual atitude é mais segura ao receber um link de \"regularização\" por mensagem?",
+   "options": [
+    "Acessar o canal oficial por conta própria, sem usar o link",
+    "Clicar rápido",
+    "Enviar seus dados",
+    "Repassar o link"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Golpistas criam pressa e link falso; o canal oficial acessado por você é mais seguro."
+  },
+  {
+   "id": "educacao-financeira-081",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "O MED (Mecanismo Especial de Devolução) serve para:",
+   "options": [
+    "Cancelar qualquer compra sem análise",
+    "Pagar dívidas",
+    "Aumentar limites",
+    "Bloquear preventivamente o valor na conta do recebedor em casos de golpe"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O banco aciona o MED para bloquear o dinheiro preventivamente."
+  },
+  {
+   "id": "educacao-financeira-082",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Depois de um golpe com Pix, quais são os primeiros passos?",
+   "options": [
+    "Esperar semanas",
+    "Contestar no aplicativo do banco e guardar o protocolo, depois fazer boletim de ocorrência",
+    "Apenas apagar a conversa",
+    "Pagar de novo"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A rapidez é decisiva: contestação imediata e registro formal."
+  },
+  {
+   "id": "educacao-financeira-083",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destes é um sinal típico de golpe?",
+   "options": [
+    "Urgência e promessa de ganho fácil",
+    "Tempo para decidir",
+    "Contrato claro",
+    "Canal oficial"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Pressão de tempo e ganho fácil são sinais clássicos."
+  },
+  {
+   "id": "educacao-financeira-084",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a ordem de partida sugerida para o planejamento?",
+   "options": [
+    "Investir primeiro, organizar depois",
+    "Comprar bens e depois pensar no orçamento",
+    "Esperar sobrar dinheiro",
+    "Organizar o orçamento e conter dívidas caras, formar a reserva e depois os demais objetivos"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A base (orçamento, dívidas e reserva) vem antes dos objetivos mais longos."
+  },
+  {
+   "id": "educacao-financeira-085",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Para juntar R$ 12.000 em 24 meses sem considerar rendimento, o valor mensal é:",
+   "options": [
+    "R$ 250",
+    "R$ 500",
+    "R$ 1.000",
+    "R$ 5.000"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "12.000 / 24 = 500."
+  },
+  {
+   "id": "educacao-financeira-086",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Por que considerar a inflação ao planejar objetivos de longo prazo?",
+   "options": [
+    "Porque ela reduz os preços",
+    "Porque elimina o risco",
+    "Porque o custo futuro tende a ser maior que o atual",
+    "Porque substitui o orçamento"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Preços sobem com o tempo, e o objetivo pode custar mais no futuro."
+  },
+  {
+   "id": "educacao-financeira-087",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Com que frequência o plano deve ser revisado?",
+   "options": [
+    "Nunca",
+    "Apenas quando houver dívida",
+    "Periodicamente, a cada mudança de renda, família, preços ou objetivos",
+    "Uma única vez"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O plano precisa de acompanhamento e ajustes."
+  }
+ ]
+}

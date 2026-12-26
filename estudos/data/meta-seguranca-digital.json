@@ -1,0 +1,113 @@
+{
+ "intro": {
+  "about": "Curso introdutório e gratuito para qualquer adulto que usa celular, banco e redes sociais. Ensina a reconhecer golpes, proteger contas e aparelhos e agir depois de um golpe, com base na Cartilha de Segurança para Internet, do CERT.br/NIC.br, e em orientações do Banco Central. Os seis módulos vão do mais simples ao mais exigente e priorizam princípios, não mensagens de golpe datadas, porque os golpes mudam o tempo todo. Não exige nenhum pré-requisito.",
+  "objectives": [
+   "Reconhecer sinais de engenharia social e aplicar a pausa desconfiar, informar-se e verificar.",
+   "Identificar phishing, falsa central, falso parente, vozes e vídeos falsos e golpes de pagamento e compras online.",
+   "Criar senhas fortes e únicas, ativar a verificação em duas etapas e preparar a recuperação de contas.",
+   "Manter computador e celular protegidos com atualizações, antimalware, firewall, bloqueio de tela e backup.",
+   "Configurar o Wi-Fi de casa e usar redes públicas com cuidado.",
+   "Proteger a privacidade e seguir um plano de resposta depois de um golpe, incluindo ferramentas oficiais para proteger o CPF."
+  ],
+  "how": [
+   "Leia uma lição por vez (de 5 a 10 minutos) e faça a verificação logo em seguida.",
+   "Se errar, releia o trecho indicado na explicação antes de avançar.",
+   "Aplique de verdade uma ação do checklist da lição 1.3 a cada módulo concluído, no seu celular e nas suas contas.",
+   "Ao final de cada módulo, faça a prova do capítulo sem consulta e use o resultado para decidir o que revisar.",
+   "Consulte os links oficiais para ver a edição mais recente das orientações, já que golpes e recursos dos aparelhos mudam."
+  ],
+  "exam": [
+   {
+    "label": "Natureza",
+    "value": "curso livre introdutório, sem exame oficial e sem certificação"
+   },
+   {
+    "label": "Fontes principais",
+    "value": "fascículos da Cartilha de Segurança para Internet (CERT.br/NIC.br), guia do MED do Banco Central e página do BC Protege+ no gov.br"
+   },
+   {
+    "label": "Conferência das fontes",
+    "value": "26/12/2026"
+   },
+   {
+    "label": "Pré-requisitos",
+    "value": "nenhum"
+   }
+  ],
+  "plan": [
+   "Comece pelo módulo 1 e aplique o checklist de 5 itens ainda hoje.",
+   "Estude os módulos 2 e 3 em seguida: golpes e contas são onde está o maior risco no dia a dia.",
+   "Passe aos módulos 4 e 5 com o celular e o computador em mãos, ajustando as configurações enquanto lê.",
+   "Feche com o módulo 6 e monte seu plano pessoal de resposta.",
+   "Revise o curso a cada alguns meses nas fontes oficiais, porque os golpes e as regras mudam."
+  ]
+ },
+ "links": [
+  {
+   "group": "Cartilha de Segurança para Internet (CERT.br/NIC.br)",
+   "title": "Golpes: Não se Deixe Enganar",
+   "url": "https://cartilha.cert.br/fasciculos/golpes/fasciculo-golpes.pdf",
+   "desc": "Fascículo de março de 2026 sobre sinais de golpe, manipulação emocional e deepfakes."
+  },
+  {
+   "group": "Cartilha de Segurança para Internet (CERT.br/NIC.br)",
+   "title": "Golpes: Evite Fraudes",
+   "url": "https://cartilha.cert.br/fasciculos/golpes-evite-fraudes/fasciculo-golpes-evite-fraudes.pdf",
+   "desc": "Medidas práticas contra links, sites, QR Codes e pagamentos fraudulentos."
+  },
+  {
+   "group": "Cartilha de Segurança para Internet (CERT.br/NIC.br)",
+   "title": "Golpes: Caiu? Veja o que fazer",
+   "url": "https://cartilha.cert.br/fasciculos/golpes-o-que-fazer/fasciculo-golpes-o-que-fazer.pdf",
+   "desc": "Passo a passo para agir depois de cair em um golpe."
+  },
+  {
+   "group": "Cartilha de Segurança para Internet (CERT.br/NIC.br)",
+   "title": "Autenticação",
+   "url": "https://cartilha.cert.br/guardiao/fasciculo-autenticacao-egc.pdf",
+   "desc": "Senhas, verificação em duas etapas, códigos de backup e recuperação de contas."
+  },
+  {
+   "group": "Cartilha de Segurança para Internet (CERT.br/NIC.br)",
+   "title": "Celulares e Tablets",
+   "url": "https://cartilha.cert.br/guardiao/fasciculo-celulares-e-tablets-egc.pdf",
+   "desc": "Boas práticas de configuração e uso do celular."
+  },
+  {
+   "group": "Cartilha de Segurança para Internet (CERT.br/NIC.br)",
+   "title": "Redes",
+   "url": "https://cartilha.cert.br/guardiao/fasciculo-redes-egc.pdf",
+   "desc": "Segurança do roteador e do Wi-Fi doméstico."
+  },
+  {
+   "group": "Cartilha de Segurança para Internet (CERT.br/NIC.br)",
+   "title": "Computadores",
+   "url": "https://cartilha.cert.br/guardiao/fasciculo-computadores-egc.pdf",
+   "desc": "Atualizações, antimalware, backup e contas de usuário."
+  },
+  {
+   "group": "Cartilha de Segurança para Internet (CERT.br/NIC.br)",
+   "title": "Furto de Celular",
+   "url": "https://cartilha.cert.br/fasciculos/furto-de-celular/fasciculo-furto-de-celular.pdf",
+   "desc": "Prevenção e o que fazer se o celular for furtado."
+  },
+  {
+   "group": "Cartilha de Segurança para Internet (CERT.br/NIC.br)",
+   "title": "Livro completo da Cartilha (2012)",
+   "url": "https://cartilha.cert.br/livro/cartilha-seguranca-internet.pdf",
+   "desc": "Versão 4.0 da Cartilha, com capítulos detalhados; edição antiga, use junto com os fascículos recentes."
+  },
+  {
+   "group": "Banco Central e governo",
+   "title": "BC Protege+ (gov.br)",
+   "url": "https://www.gov.br/pt-br/servicos/proteger-se-com-o-bc-protege",
+   "desc": "Página do serviço gratuito que impede a abertura de contas em seu nome."
+  },
+  {
+   "group": "Banco Central e governo",
+   "title": "Guia do MED do Pix (Banco Central)",
+   "url": "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf",
+   "desc": "Regras do Mecanismo Especial de Devolução, em linguagem técnica."
+  }
+ ]
+}

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="stylesheet" href="../estudos.css?v=20261226a">
+<link rel="stylesheet" href="../estudos.css?v=20261226b">
 <style>
 .doc{max-width:60rem;overflow-wrap:anywhere}
 .doc h2{margin-top:2.2rem}
@@ -122,6 +122,8 @@ Navegador (SPA estática, GitHub Pages)
 <h2 id="catalogo">6. Catálogo, inscrições e capas</h2>
 <ul>
 <li>O catálogo é a união dos cursos originais (<code>BASE</code>) com os documentos da coleção <code>catalog</code>, que podem renomear, reordenar, trocar a capa, ocultar ou acrescentar cursos.</li>
+<li><strong>Categorias:</strong> cada curso tem uma categoria (campo <code>g</code> em <code>catalog/&lt;id&gt;</code>; sem ele vale a categoria padrão do curso em <code>BASE</code>, ou "Outros cursos"). A home e o catálogo agrupam os cursos por categoria. No painel, os campos "Categoria" (catálogo, criação de curso e editor) aceitam escolher uma existente ou digitar um nome novo, que passa a existir junto com o curso.</li>
+<li><strong>Visibilidade:</strong> os cursos originais (TRT-23, CCNA, AZ-900, AZ-104 e Inglês) nascem restritos (<code>dh</code> em <code>BASE</code>): sem documento no catálogo ficam ocultos, e só quem tem permissão de cursos os vê (com a marca "Oculto"). Somente o super admin altera <code>h</code> (as regras recusam a alteração por outros papéis); cursos criados por editores nascem ocultos até o super admin liberar.</li>
 <li>Os cursos disponíveis aparecem numa lista; a pessoa se inscreve e o curso passa a Meus cursos. Contas com progresso anterior contam como inscritas por padrão.</li>
 <li>A inscrição é guardada em <code>enr</code> dentro do pseudo-curso <code>_g</code>, com data, e sincroniza como o resto do progresso. Cancelar a inscrição exige dois cliques e não apaga o progresso.</li>
 <li>Capas: oito imagens SVG em <code>img/capas</code> (trt23, ccna, az900, az104, ingles, livre1 a livre4).</li>
@@ -147,7 +149,7 @@ Navegador (SPA estática, GitHub Pages)
 <tr><td><code>admins/&lt;uid&gt;</code></td><td><code>role</code>: super, admin, users, editor ou analyst; <code>e</code>, <code>n</code> e <code>u</code> (informativos)</td><td>A própria pessoa; funções com acesso a usuários</td><td>Só o super admin, nunca em si mesmo</td></tr>
 <tr><td><code>blocked/&lt;uid&gt;</code></td><td><code>u</code> data do bloqueio</td><td>A própria conta (consulta se está bloqueada); funções com acesso a usuários</td><td>Funções com acesso a usuários. Só o super admin bloqueia quem tem função administrativa.</td></tr>
 <tr><td><code>config/notice</code></td><td><code>on</code>, <code>k</code> tipo, <code>t</code> texto (até 300), <code>l</code> link https (até 300), <code>u</code></td><td>Qualquer conta logada</td><td>Super admin e administrador</td></tr>
-<tr><td><code>catalog/&lt;id&gt;</code></td><td><code>t</code> título, <code>s</code> subtítulo, <code>a</code> abreviação, <code>k</code> tipo, <code>o</code> ordem, <code>h</code> oculto, <code>c</code> capa, <code>n</code> curso novo, <code>u</code></td><td>Qualquer conta logada</td><td>Super admin, administrador e editor de cursos</td></tr>
+<tr><td><code>catalog/&lt;id&gt;</code></td><td><code>t</code> título, <code>s</code> subtítulo, <code>a</code> abreviação, <code>k</code> tipo, <code>o</code> ordem, <code>h</code> oculto, <code>g</code> categoria, <code>c</code> capa, <code>n</code> curso novo, <code>u</code></td><td>Qualquer conta logada</td><td>Super admin, administrador e editor de cursos</td></tr>
 <tr><td><code>courses/&lt;id&gt;</code></td><td><code>j</code> curso em JSON (menos de 900000), <code>u</code></td><td>Qualquer conta logada</td><td>Super admin, administrador e editor de cursos</td></tr>
 <tr><td><code>stats/g</code>, <code>stats/t_&lt;curso&gt;</code></td><td>Contadores <code>users</code>, <code>views</code>, <code>enr</code>, <code>units</code>, <code>done</code></td><td>Super admin, administrador e analista</td><td>Qualquer conta soma 1 a um contador por vez; zerar é do super admin e do administrador</td></tr>
 <tr><td><code>usernames/*</code></td><td>Legado (nomes de usuário não são mais usados)</td><td>Ninguém</td><td>Só apagar o próprio registro</td></tr>
@@ -204,7 +206,7 @@ Navegador (SPA estática, GitHub Pages)
 <h3>Publicar o site</h3>
 <ol>
 <li>As mudanças entram por pull request na branch <code>main</code>; o GitHub Pages publica sozinho, em cerca de um minuto.</li>
-<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261226a</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
+<li>Para forçar o navegador a carregar a versão nova, a mesma marca de versão (por exemplo <code>20261226b</code>) é trocada em <code>estudos.js</code> (variável <code>VER</code>), em <code>index.html</code> (parâmetros <code>?v=</code>) e em <code>sw.js</code> (nome do cache). Os três precisam mudar juntos.</li>
 <li>Depois do merge, a pessoa atualiza com Ctrl+F5.</li>
 </ol>
 <h3>Publicar as regras do Firestore</h3>

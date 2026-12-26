@@ -1,0 +1,1014 @@
+{
+ "m1u1": {
+  "alt": "Do problema do cliente à ideia avaliada, antes de abrir a empresa",
+  "strip": [
+   {
+    "i": "people",
+    "t": "Necessidade do cliente"
+   },
+   {
+    "i": "bulb",
+    "t": "Ideia de produto ou serviço"
+   },
+   {
+    "i": "check",
+    "t": "Viabilidade avaliada",
+    "hl": true
+   },
+   {
+    "i": "doc",
+    "t": "Formalização depois"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Necessidade de clientes",
+    "Organizar recursos",
+    "Oferecer produto ou serviço",
+    {
+     "t": "Receber pagamento",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m1u2": {
+  "alt": "Riscos de quem empreende e como reduzi-los testando em pequena escala",
+  "strip": [
+   {
+    "i": "money",
+    "t": "Risco financeiro"
+   },
+   {
+    "i": "people",
+    "t": "Risco de demanda"
+   },
+   {
+    "i": "folder",
+    "t": "Risco de organização"
+   },
+   {
+    "i": "clock",
+    "t": "Risco de tempo"
+   },
+   {
+    "i": "check",
+    "t": "Teste em pequena escala",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Risco",
+     "Exemplo"
+    ],
+    "r": [
+     [
+      "Financeiro",
+      "Dinheiro não voltar"
+     ],
+     [
+      "Demanda",
+      "Ninguém comprar"
+     ],
+     [
+      "Organização",
+      "Misturar contas"
+     ],
+     [
+      "Tempo",
+      "Mais horas que o previsto"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m1u3": {
+  "alt": "Mapa do curso: da ideia ao MEI e aos primeiros passos",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "Ideia e cliente"
+   },
+   {
+    "i": "doc",
+    "t": "Plano de negócio"
+   },
+   {
+    "i": "money",
+    "t": "Custos e preço"
+   },
+   {
+    "i": "flag",
+    "t": "MEI",
+    "hl": true
+   },
+   {
+    "i": "globe",
+    "t": "Apoio e primeiros passos"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "1. Introdução",
+    "2. Ideia e cliente",
+    "3. Plano",
+    "4. Custos e caixa",
+    {
+     "t": "5. MEI",
+     "hl": true
+    },
+    "6. Primeiros passos"
+   ]
+  }
+ },
+ "m2u1": {
+  "alt": "Roteiro para avaliar se uma ideia é uma oportunidade",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "Ideia"
+   },
+   {
+    "i": "people",
+    "t": "Clientes dispostos a pagar"
+   },
+   {
+    "i": "chart",
+    "t": "Pesquisa de mercado",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Oportunidade"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Análise estratégica",
+    "Produto e demanda",
+    "Clientes",
+    "Concorrência",
+    {
+     "t": "Investimento",
+     "hl": true
+    },
+    "Plano de negócio"
+   ]
+  }
+ },
+ "m2u2": {
+  "alt": "Como conhecer o cliente: público-alvo, objetivo e perguntas",
+  "strip": [
+   {
+    "i": "flag",
+    "t": "Objetivo da pesquisa"
+   },
+   {
+    "i": "people",
+    "t": "Público-alvo"
+   },
+   {
+    "i": "speech",
+    "t": "Perguntas ao cliente",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Respostas reais"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Pergunta",
+     "O que revela"
+    ],
+    "r": [
+     [
+      "Como resolve hoje?",
+      "Concorrentes e hábitos"
+     ],
+     [
+      "Quanto gasta hoje?",
+      "Faixa de preço"
+     ],
+     [
+      "Compraria?",
+      "Interesse real"
+     ]
+    ],
+    "hl": [
+     [
+      2,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m2u3": {
+  "alt": "Concorrentes diretos e indiretos e como achar um diferencial",
+  "strip": [
+   {
+    "i": "people",
+    "t": "Concorrente direto"
+   },
+   {
+    "i": "swap",
+    "t": "Concorrente indireto"
+   },
+   {
+    "i": "scale",
+    "t": "Pontos fortes e fracos"
+   },
+   {
+    "i": "bulb",
+    "t": "Diferencial",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Item",
+     "Concorrente A",
+     "Concorrente B",
+     "Eu"
+    ],
+    "r": [
+     [
+      "Preço",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Ponto forte",
+      "",
+      "",
+      ""
+     ],
+     [
+      "Ponto fraco",
+      "",
+      "",
+      ""
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m2u4": {
+  "alt": "Validar a ideia com testes baratos e decidir seguir, ajustar ou desistir",
+  "strip": [
+   {
+    "i": "people",
+    "t": "Testar com pessoas"
+   },
+   {
+    "i": "tag",
+    "t": "Testar o preço"
+   },
+   {
+    "i": "cube",
+    "t": "Versão mínima (MVP)"
+   },
+   {
+    "i": "flag",
+    "t": "Seguir, ajustar ou desistir",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Perguntar a desconhecidos",
+    "Testar o preço",
+    "Testar nome e logotipo",
+    "Definir o mínimo (MVP)",
+    {
+     "t": "Decidir com os dados",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m3u1": {
+  "alt": "Os cinco passos do plano de negócio segundo o Sebrae",
+  "strip": [
+   {
+    "i": "folder",
+    "t": "Organização"
+   },
+   {
+    "i": "chart",
+    "t": "Análise de mercado"
+   },
+   {
+    "i": "speech",
+    "t": "Marketing"
+   },
+   {
+    "i": "gear",
+    "t": "Operacional"
+   },
+   {
+    "i": "money",
+    "t": "Financeiro",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Organização",
+    "Análise de mercado",
+    "Plano de marketing",
+    "Plano operacional",
+    {
+     "t": "Plano financeiro",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m3u2": {
+  "alt": "Canvas: nove blocos que descrevem o negócio em uma página",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "Proposta de valor",
+    "hl": true
+   },
+   {
+    "i": "people",
+    "t": "Segmento de mercado"
+   },
+   {
+    "i": "swap",
+    "t": "Canais"
+   },
+   {
+    "i": "money",
+    "t": "Fontes de renda"
+   },
+   {
+    "i": "tag",
+    "t": "Estrutura de custos"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Bloco",
+     "Pergunta"
+    ],
+    "r": [
+     [
+      "Proposta de valor",
+      "O que oferece de único?"
+     ],
+     [
+      "Segmento de mercado",
+      "Quem são os clientes?"
+     ],
+     [
+      "Canais",
+      "Como alcanço o cliente?"
+     ],
+     [
+      "Fontes de renda",
+      "Como gera receita?"
+     ],
+     [
+      "Estrutura de custos",
+      "Quais custos tem?"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ },
+ "m3u3": {
+  "alt": "Os 4Ps do marketing e a ordem do plano operacional",
+  "strip": [
+   {
+    "i": "tag",
+    "t": "Produto"
+   },
+   {
+    "i": "money",
+    "t": "Preço"
+   },
+   {
+    "i": "globe",
+    "t": "Praça"
+   },
+   {
+    "i": "speech",
+    "t": "Promoção",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Espaço físico",
+    "Capacidade instalada",
+    "Processos",
+    {
+     "t": "Equipe por último",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m4u1": {
+  "alt": "Custos fixos e variáveis somados no custo por unidade",
+  "strip": [
+   {
+    "i": "calendar",
+    "t": "Custo fixo: todo mês"
+   },
+   {
+    "i": "cube",
+    "t": "Custo variável"
+   },
+   {
+    "i": "tag",
+    "t": "Impostos e despesas"
+   },
+   {
+    "i": "money",
+    "t": "Custo por unidade",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Item do bolo",
+     "Tipo",
+     "Valor"
+    ],
+    "r": [
+     [
+      "Ingredientes",
+      "Variável",
+      "R$ 18,00"
+     ],
+     [
+      "Embalagem",
+      "Variável",
+      "R$ 3,00"
+     ],
+     [
+      "Entrega",
+      "Variável",
+      "R$ 4,00"
+     ],
+     [
+      "Gás e energia do mês",
+      "Fixo",
+      "R$ 200,00"
+     ]
+    ],
+    "hl": [
+     [
+      3,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m4u2": {
+  "alt": "Do custo ao preço de venda pelo markup, comparado com o mercado",
+  "strip": [
+   {
+    "i": "table",
+    "t": "Levantar custos"
+   },
+   {
+    "i": "calendar",
+    "t": "Custo por unidade"
+   },
+   {
+    "i": "scale",
+    "t": "Markup ou margem"
+   },
+   {
+    "i": "tag",
+    "t": "Preço de venda",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Levantar despesas e impostos",
+    "Calcular custo por unidade",
+    "Pesquisar a concorrência",
+    "Escolher o modelo",
+    {
+     "t": "Preço = custo x markup",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m4u3": {
+  "alt": "Ponto de equilíbrio: prejuízo, empate e lucro conforme as vendas",
+  "strip": [
+   {
+    "i": "money",
+    "t": "Faturamento"
+   },
+   {
+    "i": "cross",
+    "t": "Prejuízo"
+   },
+   {
+    "i": "scale",
+    "t": "Ponto de equilíbrio",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Lucro"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Vendas no mês",
+     "Margem total",
+     "Resultado"
+    ],
+    "r": [
+     [
+      "30 unidades",
+      "R$ 1.050",
+      "Prejuízo de R$ 350"
+     ],
+     [
+      "40 unidades",
+      "R$ 1.400",
+      "Empate"
+     ],
+     [
+      "60 unidades",
+      "R$ 2.100",
+      "Lucro de R$ 700"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "m4u4": {
+  "alt": "Fluxo de caixa, capital de giro e retirada segura do lucro",
+  "strip": [
+   {
+    "i": "swap",
+    "t": "Entradas e saídas"
+   },
+   {
+    "i": "clock",
+    "t": "Capital de giro"
+   },
+   {
+    "i": "money",
+    "t": "Lucro menos giro"
+   },
+   {
+    "i": "user",
+    "t": "Retirada fixa",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Semana",
+     "Entradas",
+     "Saídas",
+     "Saldo"
+    ],
+    "r": [
+     [
+      "1",
+      "R$ 600",
+      "R$ 900",
+      "- R$ 300"
+     ],
+     [
+      "2",
+      "R$ 800",
+      "R$ 300",
+      "R$ 500"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      3
+     ]
+    ]
+   }
+  }
+ },
+ "m5u1": {
+  "alt": "O que é o MEI: empresa individual com CNPJ e condições para ser MEI",
+  "strip": [
+   {
+    "i": "user",
+    "t": "Empresa individual"
+   },
+   {
+    "i": "doc",
+    "t": "CNPJ e nota fiscal"
+   },
+   {
+    "i": "check",
+    "t": "Atividade permitida"
+   },
+   {
+    "i": "cross",
+    "t": "Sem sócios",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Pode",
+     "Não pode"
+    ],
+    "r": [
+     [
+      "Ter CNPJ",
+      "Ter sócios"
+     ],
+     [
+      "Emitir nota fiscal",
+      "Ter filial"
+     ],
+     [
+      "Atividade da lista",
+      "Atividade fora da lista"
+     ],
+     [
+      "Trabalhar por conta própria",
+      "Ser servidor público federal ativo"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u2": {
+  "alt": "Atividade do MEI: lista oficial, CNAE e dispensa de alvará",
+  "strip": [
+   {
+    "i": "table",
+    "t": "Lista do Anexo XI"
+   },
+   {
+    "i": "tag",
+    "t": "Código CNAE"
+   },
+   {
+    "i": "pencil",
+    "t": "Atividade principal e secundárias"
+   },
+   {
+    "i": "doc",
+    "t": "Alvará dispensado",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Pergunta",
+     "Onde conferir"
+    ],
+    "r": [
+     [
+      "Ocupação permitida?",
+      "Anexo XI / Portal"
+     ],
+     [
+      "Preciso de alvará?",
+      "Regras do município"
+     ],
+     [
+      "Posso mudar a atividade?",
+      "Portal do Empreendedor"
+     ]
+    ],
+    "hl": [
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u3": {
+  "alt": "Limite de faturamento do MEI e o que muda com a LC 238/2026",
+  "strip": [
+   {
+    "i": "money",
+    "t": "Receita bruta anual"
+   },
+   {
+    "i": "flag",
+    "t": "Teto em lei"
+   },
+   {
+    "i": "cross",
+    "t": "Desenquadramento"
+   },
+   {
+    "i": "calendar",
+    "t": "LC 238/2026: 2027 e 2028",
+    "hl": true
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Ano",
+     "Limite anual"
+    ],
+    "r": [
+     [
+      "Até 2026",
+      "R$ 81.000"
+     ],
+     [
+      "2027",
+      "R$ 110.000"
+     ],
+     [
+      "A partir de 2028",
+      "R$ 140.000"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u4": {
+  "alt": "DAS: valor fixo mensal que dá acesso a benefícios da Previdência",
+  "strip": [
+   {
+    "i": "calendar",
+    "t": "DAS fixo todo mês"
+   },
+   {
+    "i": "money",
+    "t": "INSS mais ICMS ou ISS"
+   },
+   {
+    "i": "check",
+    "t": "Pagar em dia",
+    "hl": true
+   },
+   {
+    "i": "shield",
+    "t": "Benefícios previdenciários"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Atividade",
+     "DAS em 2026"
+    ],
+    "r": [
+     [
+      "Comércio e indústria",
+      "R$ 82,05"
+     ],
+     [
+      "Serviços",
+      "R$ 86,05"
+     ],
+     [
+      "Comércio e serviços",
+      "R$ 87,05"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u5": {
+  "alt": "Obrigações do MEI: nota fiscal, controle de receitas e declaração anual",
+  "strip": [
+   {
+    "i": "doc",
+    "t": "Nota fiscal para empresas"
+   },
+   {
+    "i": "table",
+    "t": "Controle de receitas"
+   },
+   {
+    "i": "mail",
+    "t": "Declaração anual",
+    "hl": true
+   },
+   {
+    "i": "people",
+    "t": "Empregado: FGTS, eSocial"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Cliente",
+     "Nota fiscal"
+    ],
+    "r": [
+     [
+      "Pessoa física",
+      "Dispensada"
+     ],
+     [
+      "Pessoa jurídica",
+      "Em regra, emitir"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m5u6": {
+  "alt": "Registro do MEI no portal, CCMEI, atualização e baixa",
+  "strip": [
+   {
+    "i": "globe",
+    "t": "Portal do Empreendedor"
+   },
+   {
+    "i": "key",
+    "t": "Login gov.br"
+   },
+   {
+    "i": "doc",
+    "t": "CCMEI",
+    "hl": true
+   },
+   {
+    "i": "cross",
+    "t": "Baixa quando encerrar"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Quero ser MEI",
+    "Login gov.br",
+    "Preencher o formulário",
+    "Finalizar",
+    {
+     "t": "Receber o CCMEI",
+     "hl": true
+    }
+   ]
+  }
+ },
+ "m6u1": {
+  "alt": "Como evitar cobranças indevidas e onde buscar apoio oficial",
+  "strip": [
+   {
+    "i": "mail",
+    "t": "Boleto não solicitado"
+   },
+   {
+    "i": "shield",
+    "t": "Confirmar em canal oficial",
+    "hl": true
+   },
+   {
+    "i": "globe",
+    "t": "Portal do Empreendedor"
+   },
+   {
+    "i": "book",
+    "t": "Cursos grátis do Sebrae"
+   }
+  ],
+  "extra": {
+   "grid": {
+    "h": [
+     "Apoio",
+     "O que oferece"
+    ],
+    "r": [
+     [
+      "Portal do Empreendedor",
+      "Serviços do MEI"
+     ],
+     [
+      "Sebrae",
+      "Cursos online gratuitos"
+     ],
+     [
+      "Rede MEI",
+      "Orientações e oficinas"
+     ]
+    ],
+    "hl": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "m6u2": {
+  "alt": "Roteiro de seis etapas da ideia ao registro e à rotina do MEI",
+  "strip": [
+   {
+    "i": "bulb",
+    "t": "Descrever a ideia"
+   },
+   {
+    "i": "chart",
+    "t": "Validar e planejar"
+   },
+   {
+    "i": "money",
+    "t": "Custos e preço"
+   },
+   {
+    "i": "flag",
+    "t": "Conferir o MEI",
+    "hl": true
+   },
+   {
+    "i": "check",
+    "t": "Registrar e organizar"
+   }
+  ],
+  "extra": {
+   "flow": [
+    "Descrever a ideia",
+    "Validar",
+    "Plano enxuto e Canvas",
+    "Custos, preço e equilíbrio",
+    {
+     "t": "Conferir se o MEI se encaixa",
+     "hl": true
+    },
+    "Registrar e organizar a rotina"
+   ]
+  }
+ }
+}

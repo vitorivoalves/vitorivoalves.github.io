@@ -1,0 +1,2269 @@
+{
+ "id": "python-intro",
+ "title": "Introdução à programação com Python",
+ "subtitle": "Lógica de programação e algoritmos e, depois, os fundamentos de Python: variáveis, decisões, repetições, funções, erros e arquivos.",
+ "kind": "livre",
+ "lang": "pt-BR",
+ "exam": {
+  "name": "Introdução à programação com Python",
+  "questions": null,
+  "minutes": null,
+  "passPercent": null,
+  "note": "Curso livre introdutório, sem prova oficial: não há questões, tempo nem nota de aprovação a verificar. Fontes conferidas em 26/12/2026: tutorial oficial do Python em português, documentação 3.15.3 (capítulos 1 a 8, 10 e 15), página de funções embutidas e página sobre Python no Windows; materiais de lógica de programação da UDESC e da UFU (Prof. André Backes) para os conceitos de algoritmo, fluxograma, pseudocódigo e teste de mesa. Os exemplos de código foram executados com Python 3.13 e as saídas mostradas são as reais. Não verificado e deixado de fora: instalação em macOS e Linux passo a passo, métodos de string além de strip e join, alternativas de interpretador online e o tempo de suporte de cada versão do Python. Rever a cada nova versão anual do Python.",
+  "sourceUrl": "https://docs.python.org/pt-br/3/tutorial/index.html"
+ },
+ "modules": [
+  {
+   "id": "m1",
+   "title": "Introdução: o que é programar e como começar",
+   "summary": "O que é programar, para que serve, o que é Python, como instalá-lo e como estudar este curso.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m1u1",
+     "title": "O que é programar e para que serve",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Instruções escritas em linguagem de programação rodam no computador e entregam um resultado\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Instruções escritas</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#f3e8ff\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,17 L11,24 L18,31 M30,17 L37,24 L30,31 M26,15 L22,33\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Linguagem de programação</text><g transform=\"translate(406.3,8) scale(1.3)\"><rect x=\"7\" y=\"9\" width=\"34\" height=\"23\" rx=\"2\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M3,38 H45 L41,32 H7 Z\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Computador executa</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"6\" y=\"9\" width=\"36\" height=\"25\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,41 H30 M24,34 V41\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Resultado na tela</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Tarefa do tutorial</th><th>Ideia central</th></tr><tr><td>Buscar e substituir em arquivos</td><td class=\"hl\">Mesma regra em todos</td></tr><tr><td>Renomear fotos</td><td>Regra escrita uma vez</td></tr><tr><td>Banco de dados pequeno</td><td>Dados do seu jeito</td></tr><tr><td>Aplicação ou jogo simples</td><td>Ferramenta sob medida</td></tr></table></div><p><b>Objetivo:</b> entender o que é um programa, o que é uma linguagem de programação e que tipo de tarefa vale a pena entregar ao computador.</p><h4>Um programa é uma lista de instruções</h4><p>Um <b>programa</b> é uma sequência de instruções escritas em uma <b>linguagem de programação</b>. Para ser executado, ele precisa ficar guardado na memória do computador. A linguagem de programação usa símbolos, convenções e palavras reservadas para expressar ao computador o raciocínio de quem escreveu o programa.</p><p>Pense em uma receita de cozinha: ela lista passos em ordem, e quem cozinha os executa um a um. Um programa faz o mesmo, só que quem executa é o computador, e ele só entende instruções escritas dentro das regras da linguagem.</p><h4>Para que serve programar</h4><p>O tutorial oficial do Python começa pela motivação: quem usa muito o computador logo percebe tarefas que gostaria de automatizar. Os exemplos que ele cita:</p><table><thead><tr><th>Tarefa citada no tutorial</th><th>Por que automatizar</th></tr></thead><tbody><tr><td>Buscar e substituir um termo em muitos arquivos de texto</td><td>a mesma regra é aplicada a todos os arquivos, sem cansaço e sem esquecer nenhum</td></tr><tr><td>Renomear e reorganizar um conjunto de fotos de maneira complexa</td><td>a regra de nomes é escrita uma vez e vale para todas as fotos</td></tr><tr><td>Criar um pequeno banco de dados personalizado</td><td>os dados ficam organizados do jeito que você precisa</td></tr><tr><td>Criar uma aplicação com janelas ou um jogo simples</td><td>o programa passa a ser uma ferramenta sua, feita sob medida</td></tr></tbody></table><p>A coluna da direita é uma explicação deste curso: o ganho vem de transformar uma tarefa repetitiva em regras que o computador repete com exatidão.</p><h4>Seu primeiro programa</h4><p>Veja um programa de três linhas. Cada linha é uma instrução, e o computador as executa de cima para baixo.</p><pre><code>nome = \"Ana\"\nprint(\"Olá,\", nome)\nprint(\"Bem-vinda ao curso!\")</code></pre><p><i>Saída:</i></p><pre><code>Olá, Ana\nBem-vinda ao curso!</code></pre><p>A primeira linha guarda o texto \"Ana\" sob o nome <code>nome</code>. As outras duas mostram mensagens na tela com <code>print</code>. A ordem dos passos importa: o material de lógica da UDESC destaca que a ordem das instruções deve ser precisamente determinada.</p><h4>O que levar desta lição</h4><ul><li>Programa: instruções escritas em uma linguagem de programação, guardadas na memória para serem executadas.</li><li>Programar vale a pena quando a tarefa é repetitiva, tem regras claras e o computador pode executá-la por você.</li><li>Você ainda não precisa instalar nada: a próxima lição apresenta o Python e a seguinte mostra como abri-lo.</li></ul>",
+     "basis": "Definição de programa e de linguagem de programação conforme o material da UDESC; exemplos de tarefas automatizáveis conforme o capítulo 1 do tutorial oficial do Python (documentação 3.15.3); o exemplo de código foi executado para conferir a saída.",
+     "sources": [
+      {
+       "title": "UDESC: Fundamentos para Construção de Algoritmos (material de Introdução à Programação)",
+       "url": "https://www.udesc.br/arquivos/ceplan/id_cpmenu/2159/02__Introducao_a_Programacao_17490558546324_2159.pdf"
+      },
+      {
+       "title": "Tutorial do Python, cap. 1: Abrindo seu apetite",
+       "url": "https://docs.python.org/pt-br/3/tutorial/appetite.html"
+      }
+     ]
+    },
+    {
+     "id": "m1u2",
+     "title": "O que é Python e por que começar por ele",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Características do Python: interpretada, interativa, blocos por indentação e biblioteca extensa\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"51.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"5\" y=\"9\" width=\"38\" height=\"30\" rx=\"3\" fill=\"#111827\" stroke=\"#1f2937\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12,19 L19,24 L12,29\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M23,30 H33\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Interpretador interativo</text><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#f3e8ff\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,17 L11,24 L18,31 M30,17 L37,24 L30,31 M26,15 L22,33\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Blocos por indentação</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M24,5 L42,14 V33 L24,43 L6,33 V14 Z\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6,14 L24,23 L42,14 M24,23 V43\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Módulos reutilizáveis</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M24,12 Q14,8 6,11 V37 Q14,34 24,38 Q34,34 42,37 V11 Q34,8 24,12 Z\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,12 V38\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Biblioteca extensa</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Opção</th><th>Segundo o tutorial</th></tr><tr><td>Shell e batch</td><td>Sem janelas ou jogos</td></tr><tr><td>C, C++ e Java</td><td>Rascunho demorado</td></tr><tr><td>Python</td><td class=\"hl\">Mais simples e rápido</td></tr></table></div><p><b>Objetivo:</b> saber o que é a linguagem Python, quais são suas principais características e por que ela é uma boa porta de entrada para a programação.</p><h4>O que é Python</h4><p>Python é uma linguagem de programação que, segundo o tutorial oficial, é fácil de usar e, ao mesmo tempo, uma linguagem de programação de verdade. Ela funciona em Windows, macOS e Unix. O nome vem do programa de TV <i>Monty Python's Flying Circus</i> e não tem relação com répteis.</p><h4>Características que ajudam quem está começando</h4><ul><li><b>Interpretada</b>: não é preciso compilar nem ligar o programa antes de rodá-lo, o que economiza tempo de desenvolvimento.</li><li><b>Interpretador interativo</b>: você digita uma instrução e vê o resultado na hora. O tutorial o compara a uma útil calculadora de mesa.</li><li><b>Tipos de alto nível</b>: listas flexíveis e dicionários já vêm prontos na linguagem.</li><li><b>Indentação</b>: os blocos de código são definidos pelo recuo das linhas, e não por marcadores de início e fim.</li><li><b>Sem declarar variáveis</b>: não é preciso declarar variáveis nem parâmetros formais.</li><li><b>Modular</b>, com <b>biblioteca extensa</b>: programas podem ser divididos em módulos reutilizáveis, e a biblioteca padrão traz módulos para arquivos, sockets e interfaces gráficas como o Tk.</li></ul><p>Como exemplo da calculadora de mesa, estas duas linhas produzem os mesmos resultados que o tutorial mostra no interpretador:</p><pre><code>print(2 + 2)\nprint((50 - 5 * 6) / 4)</code></pre><p><i>Saída:</i></p><pre><code>4\n5.0</code></pre><h4>Python comparado a outras opções</h4><table><thead><tr><th>Opção</th><th>O que o tutorial diz</th></tr></thead><tbody><tr><td>Scripts shell do Unix e arquivos batch do Windows</td><td>bons para mover arquivos e alterar dados de texto, mas não adequados para aplicações com janelas ou jogos</td></tr><tr><td>C, C++ e Java</td><td>podem exigir muito tempo de desenvolvimento até para um primeiro rascunho</td></tr><tr><td>Python</td><td>mais simples de usar, disponível em Windows, macOS e Unix, e ajuda a terminar o trabalho mais rapidamente</td></tr></tbody></table><div><p><b>Dado conferido em 26/12/2026:</b> a documentação oficial em português do Python que serviu de base a este curso é a da versão 3.15.3 (título da página do tutorial). Os exemplos do curso foram executados em Python 3.13 e usam apenas recursos de versões 3 recentes. A cada nova versão da linguagem, vale rever o curso contra a documentação.</p></div><h4>Por que isso importa para você</h4><p>O motivo principal para começar por Python é prático: segundo o tutorial, os programas tendem a ser mais curtos que os equivalentes em C, C++ ou Java, e o interpretador interativo deixa você testar cada ideia na hora. Isso encurta o ciclo de tentar, errar e corrigir, que é como se aprende a programar.</p>",
+     "basis": "Capítulo 1 do tutorial oficial do Python em português (documentação 3.15.3), consultado em 26/12/2026; a comparação com outras opções e a lista de características seguem esse capítulo, e o código foi executado para conferir a saída.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 1: Abrindo seu apetite",
+       "url": "https://docs.python.org/pt-br/3/tutorial/appetite.html"
+      },
+      {
+       "title": "O tutorial do Python (documentação oficial, Python 3.15.3)",
+       "url": "https://docs.python.org/pt-br/3/tutorial/index.html"
+      }
+     ]
+    },
+    {
+     "id": "m1u3",
+     "title": "Por onde começar: instalar, abrir e estudar",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Do download ao primeiro programa: instalar, abrir o interpretador, executar um arquivo\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"12\" width=\"36\" height=\"24\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"24\" r=\"7\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"24\" r=\"2\" fill=\"#047857\"/><circle cx=\"36\" cy=\"30\" r=\"1.8\" fill=\"#047857\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Instalar o Python</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"5\" y=\"9\" width=\"38\" height=\"30\" rx=\"3\" fill=\"#111827\" stroke=\"#1f2937\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12,19 L19,24 L12,29\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M23,30 H33\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Abrir o interpretador</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Salvar arquivo .py</text><g transform=\"translate(581.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Executar com python</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Ler a lição</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Digitar os exemplos</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Mudar um valor e prever</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Provocar um erro de propósito</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Fazer as questões</span></div></div><p><b>Objetivo:</b> saber como obter o Python, abrir o interpretador, executar um arquivo de programa e organizar seus estudos neste curso.</p><h4>Talvez você já tenha o Python</h4><p>A página de iniciantes do python.org informa que muitas distribuições Linux e Unix já incluem uma versão recente do Python e que alguns computadores com Windows, em especial certos modelos da HP, vêm com ele instalado. Vale verificar antes de baixar qualquer coisa.</p><h4>Instalando no Windows</h4><p>A documentação oficial para Windows recomenda o gerenciador de instalação do Python. Há duas formas indicadas: procurar o aplicativo na Microsoft Store e clicar em Instalar, ou baixar o arquivo MSIX no site python.org/downloads e dar duplo clique nele. Depois de instalado, devem estar disponíveis os comandos <code>python</code>, <code>py</code> e <code>pymanager</code>.</p><div><p><b>Dado conferido em 26/12/2026:</b> as instruções acima vêm da página \"Utilizando Python no Windows\" da documentação 3.15.3. Essa página informa ainda que o instalador completo do python.org está descontinuado desde a versão 3.14. Passos de instalação mudam com o tempo: confira a página oficial antes de instalar.</p></div><p>Este curso não cobre macOS e Linux passo a passo, porque as páginas de instalação desses sistemas não foram conferidas na preparação do curso. Consulte a documentação oficial do seu sistema.</p><h4>Abrindo o interpretador</h4><p>No terminal, digite o nome do comando do Python. A documentação observa que, em Unix, o Python 3 não é instalado por padrão com o nome <code>python</code>, justamente para não conflitar com o Python 2; por isso os sistemas costumam oferecer <code>python3</code> ou um nome com a versão, como <code>python3.15</code>. No Windows, com o <code>py.exe</code> instalado, o comando <code>py</code> também funciona.</p><p>O interpretador mostra o prompt <code>&gt;&gt;&gt;</code>. Quando uma instrução continua na linha seguinte, ele mostra <code>...</code>. Para sair, digite <code>quit()</code> ou pressione Ctrl-D (Unix) ou Ctrl-Z (Windows).</p><p><i>Exemplo de sessão no terminal (Unix):</i></p><pre><code>$ python3\n&gt;&gt;&gt; 2 + 2\n4\n&gt;&gt;&gt; quit()</code></pre><h4>Executando um arquivo</h4><p>Guarde o programa em um arquivo de texto com final <code>.py</code> e passe o nome do arquivo ao interpretador. Por exemplo, o arquivo <code>ola.py</code> abaixo:</p><pre><code>nome = input(\"Qual é o seu nome? \")\nprint(\"Olá,\", nome)</code></pre><p><i>Execução (o usuário digitou Marta):</i></p><pre><code>Qual é o seu nome? Marta\nOlá, Marta</code></pre><p><i>Comandos para executar o arquivo:</i></p><pre><code>python ola.py      (Windows e onde \"python\" existe)\npython3 ola.py     (Unix)\npy ola.py          (Windows, com o py.exe)</code></pre><p>Por padrão, o Python trata os arquivos de código como UTF-8, o que permite acentos em textos e comentários.</p><h4>Como estudar este curso</h4><p>O tutorial oficial propõe aprender usando o interpretador enquanto se lê. Seguindo essa ideia, uma rotina simples para cada lição:</p><ol><li>Leia a lição sem pressa.</li><li>Digite os exemplos no interpretador ou em um arquivo, em vez de só copiar.</li><li>Mude um valor ou uma linha e preveja o resultado antes de executar.</li><li>Provoque um erro de propósito para reconhecer as mensagens do Python.</li><li>Faça as questões da lição e releia o que errou.</li></ol><table><thead><tr><th>Módulo</th><th>O que você consegue fazer ao final</th></tr></thead><tbody><tr><td>1. Introdução</td><td>saber o que é programar e abrir o Python</td></tr><tr><td>2. Lógica e algoritmos</td><td>descrever um problema em passos, fluxograma e pseudocódigo</td></tr><tr><td>3. Primeiros passos em Python</td><td>usar números, textos, variáveis e entrada de dados</td></tr><tr><td>4. Decisões e repetições</td><td>fazer o programa escolher caminhos e repetir tarefas</td></tr><tr><td>5. Estruturas de dados e funções</td><td>organizar dados e reaproveitar código</td></tr><tr><td>6. Módulos, erros, arquivos e projeto</td><td>tratar erros, ler e gravar arquivos e montar um programa completo</td></tr></tbody></table>",
+     "basis": "Instalação no Windows conforme a página \"Utilizando Python no Windows\" da documentação 3.15.3; abertura do interpretador, saída e codificação UTF-8 conforme o capítulo 2 do tutorial oficial; disponibilidade prévia do Python conforme a página de iniciantes do python.org; o programa ola.py foi executado para conferir a saída.",
+     "sources": [
+      {
+       "title": "Python: Utilizando Python no Windows",
+       "url": "https://docs.python.org/pt-br/3/using/windows.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 2: Utilizando o interpretador Python",
+       "url": "https://docs.python.org/pt-br/3/tutorial/interpreter.html"
+      },
+      {
+       "title": "python.org: Python For Beginners",
+       "url": "https://www.python.org/about/gettingstarted/"
+      },
+      {
+       "title": "Tutorial do Python, cap. 1: Abrindo seu apetite",
+       "url": "https://docs.python.org/pt-br/3/tutorial/appetite.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m2",
+   "title": "Lógica de programação e algoritmos",
+   "summary": "Algoritmo, entrada e saída, fluxograma, pseudocódigo, as três estruturas básicas e o teste de mesa.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m2u1",
+     "title": "Algoritmo: passos finitos e sem ambiguidade",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Entrada, processamento e saída no cálculo da média de duas notas\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Entrada: N1 e N2</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"none\" stroke=\"#374151\" stroke-width=\"7\" stroke-dasharray=\"4.7 4.7\"/><circle cx=\"24\" cy=\"24\" r=\"13\" fill=\"#e5e7eb\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Soma e divide por 2</text><g transform=\"translate(552.1,8) scale(1.3)\"><rect x=\"6\" y=\"9\" width=\"36\" height=\"25\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,41 H30 M24,34 V41\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Saída: a média</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Qualidade</th><th>Significa</th></tr><tr><td>Finito</td><td>A sequência tem fim</td></tr><tr><td class=\"hl\">Não ambíguo</td><td>Um único significado</td></tr></table></div><p><b>Objetivo:</b> definir o que é um algoritmo, reconhecer suas qualidades (finito e sem ambiguidade) e separar um problema em entrada, processamento e saída.</p><h4>Algoritmo: um caminho em passos</h4><p>Um <b>algoritmo</b> é uma sequência finita de passos para resolver um problema. O material de lógica da UDESC lembra que pode haver vários caminhos válidos para chegar à mesma solução. Já o material do professor André Backes (UFU) o descreve como uma sequência simples e objetiva de instruções, em que cada instrução indica ao computador uma ação elementar.</p><p>Exemplo do cotidiano usado pela UDESC: trocar um pneu furado, em sete passos.</p><ol><li>Afrouxar as porcas.</li><li>Suspender o carro.</li><li>Retirar o pneu furado.</li><li>Colocar o pneu reserva.</li><li>Apertar as porcas.</li><li>Abaixar o carro.</li><li>Dar o aperto final nas porcas.</li></ol><p>Repare que a ordem importa: se você abaixasse o carro antes de apertar as porcas, o resultado seria outro.</p><h4>Duas qualidades de um bom algoritmo</h4><table><thead><tr><th>Qualidade</th><th>O que significa</th><th>Exemplo de instrução ruim</th></tr></thead><tbody><tr><td>Finito</td><td>a sequência de instruções tem fim</td><td>\"Continue misturando\" (sem dizer até quando)</td></tr><tr><td>Não ambíguo</td><td>cada instrução tem um único significado</td><td>\"Coloque um pouco de sal\" (quanto é um pouco?)</td></tr></tbody></table><p>Os dois exemplos ruins da tabela são ilustrações deste curso. As duas qualidades vêm do material da UFU. Um computador não adivinha o que você quis dizer: por isso as instruções precisam ser claras.</p><h4>Entrada, processamento e saída</h4><p>A maioria dos problemas pode ser organizada em três partes, como mostra o material da UFU:</p><table><thead><tr><th>Parte</th><th>O que é</th><th>Exemplo: média de duas notas</th></tr></thead><tbody><tr><td>Entrada</td><td>dados informados pelo usuário</td><td>as notas N1 e N2</td></tr><tr><td>Processamento</td><td>procedimentos que levam ao resultado a partir da entrada</td><td>somar as duas notas e dividir por 2</td></tr><tr><td>Saída</td><td>dados processados mostrados ao usuário</td><td>a média na tela</td></tr></tbody></table><p>O mesmo algoritmo escrito em Python, com notas fixas para simplificar:</p><pre><code>n1 = 7.0\nn2 = 8.5\nmedia = (n1 + n2) / 2\nprint(media)</code></pre><p><i>Saída:</i></p><pre><code>7.75</code></pre><p>Antes de programar, vale responder por escrito: quais são as entradas? o que preciso calcular? o que deve aparecer no final? Muitos erros de programa nascem de um problema mal descrito, e não de um comando errado.</p>",
+     "basis": "Definição de algoritmo e exemplo do pneu conforme o material da UDESC; qualidades (finito, não ambíguo) e divisão em entrada, processamento e saída conforme o material da UFU (Prof. André Backes); o código foi executado para conferir a saída.",
+     "sources": [
+      {
+       "title": "UDESC: Fundamentos para Construção de Algoritmos (material de Introdução à Programação)",
+       "url": "https://www.udesc.br/arquivos/ceplan/id_cpmenu/2159/02__Introducao_a_Programacao_17490558546324_2159.pdf"
+      },
+      {
+       "title": "UFU (Prof. André Backes): Aula 02, Algoritmos e Fluxogramas",
+       "url": "https://www.facom.ufu.br/~backes/gci007/Aula02-AlgoritmosFluxogramas.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m2u2",
+     "title": "Formas de representar um algoritmo",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Três formas de representar um algoritmo: texto, fluxograma e pseudocódigo\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Descrição narrativa</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"14\" cy=\"10\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"38\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"20\" r=\"5\" fill=\"#fde9a8\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,15 V33 M14,28 C14,20 36,30 36,25\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Fluxograma</text><g transform=\"translate(552.1,8) scale(1.3)\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#f3e8ff\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,17 L11,24 L18,31 M30,17 L37,24 L30,31 M26,15 L22,33\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Pseudocódigo</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Símbolo</th><th>Significado</th></tr><tr><td>Círculo ou oval</td><td>Início e fim</td></tr><tr><td>Retângulo</td><td>Processo ou operação</td></tr><tr><td>Losango</td><td class=\"hl\">Decisão sim ou não</td></tr><tr><td>Setas</td><td>Fluxo e ordem</td></tr></table></div><p><b>Objetivo:</b> conhecer as três formas clássicas de representar um algoritmo (texto, fluxograma e pseudocódigo) e ler um pseudocódigo simples.</p><h4>Três maneiras de escrever o mesmo algoritmo</h4><table><thead><tr><th>Forma</th><th>Como é</th><th>Quando ajuda</th></tr></thead><tbody><tr><td>Descrição narrativa</td><td>texto em linguagem natural, como uma receita</td><td>explicar a ideia a qualquer pessoa</td></tr><tr><td>Fluxograma</td><td>diagrama gráfico que mostra o algoritmo visualmente</td><td>enxergar caminhos e decisões</td></tr><tr><td>Pseudocódigo</td><td>linguagem intermediária entre a natural e a de programação, com sintaxe menos rígida</td><td>preparar o código sem se preocupar com a sintaxe de uma linguagem</td></tr></tbody></table><p>As três formas e suas descrições vêm do material da UFU. A coluna \"Quando ajuda\" é uma interpretação deste curso.</p><h4>Símbolos do fluxograma</h4><table><thead><tr><th>Símbolo</th><th>Significado</th></tr></thead><tbody><tr><td>Círculo ou oval</td><td>início e fim</td></tr><tr><td>Retângulo</td><td>processo ou operação (um cálculo, por exemplo)</td></tr><tr><td>Losango</td><td>decisão, com teste do tipo sim ou não (verdadeiro ou falso)</td></tr><tr><td>Setas</td><td>indicam o fluxo e a ordem das operações</td></tr></tbody></table><p>O material da UDESC acrescenta símbolos específicos para entrada de dados, saída de dados e atribuição. Os formatos variam entre materiais, então siga o que seu professor ou sua equipe adotar.</p><h4>Pseudocódigo na prática</h4><p>O material da UDESC usa um pseudocódigo em português (o chamado Portugol) com comandos como <code>leia</code>, <code>se</code>, <code>senao</code> e <code>imprima</code>. Veja um exemplo no mesmo estilo, com um critério fictício de aprovação:</p><p><i>Pseudocódigo (não é executável em um computador):</i></p><pre><code>leia N1\nleia N2\nmedia = (N1 + N2) / 2\nse media &gt;= 7\n    imprima \"Aprovado\"\nsenao\n    imprima \"Em recuperação\"</code></pre><p>Agora o mesmo algoritmo em Python. Compare linha a linha: <code>leia</code> virou <code>input</code>, <code>imprima</code> virou <code>print</code>, e <code>senao</code> virou <code>else</code>.</p><pre><code>n1 = float(input(\"N1: \"))\nn2 = float(input(\"N2: \"))\nmedia = (n1 + n2) / 2\nif media &gt;= 7:\n    print(\"Aprovado\")\nelse:\n    print(\"Em recuperação\")</code></pre><p><i>Execução (digitando 6.5 e 8):</i></p><pre><code>N1: 6.5\nN2: 8\nAprovado</code></pre><p>Não se preocupe com <code>float</code> e <code>if</code> agora: eles são assunto dos módulos 3 e 4. O ponto aqui é ver que o raciocínio do pseudocódigo se traduz quase diretamente para a linguagem.</p>",
+     "basis": "Formas de representação e símbolos do fluxograma conforme o material da UFU (Prof. André Backes); pseudocódigo em Portugol com leia, se, senao e imprima conforme o material da UDESC; o código Python foi executado para conferir a saída.",
+     "sources": [
+      {
+       "title": "UFU (Prof. André Backes): Aula 02, Algoritmos e Fluxogramas",
+       "url": "https://www.facom.ufu.br/~backes/gci007/Aula02-AlgoritmosFluxogramas.pdf"
+      },
+      {
+       "title": "UDESC: Fundamentos para Construção de Algoritmos (material de Introdução à Programação)",
+       "url": "https://www.udesc.br/arquivos/ceplan/id_cpmenu/2159/02__Introducao_a_Programacao_17490558546324_2159.pdf"
+      }
+     ]
+    },
+    {
+     "id": "m2u3",
+     "title": "Sequência, decisão, repetição e teste de mesa",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Três estruturas básicas: sequência, decisão e repetição, conferidas pelo teste de mesa\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"4\" y=\"16\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#fde9a8\" stroke=\"#be185d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"18\" y=\"16\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#fce7f3\" stroke=\"#be185d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"32\" y=\"16\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#fce7f3\" stroke=\"#be185d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Sequência: ordem</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"14\" cy=\"10\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"38\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"20\" r=\"5\" fill=\"#fde9a8\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,15 V33 M14,28 C14,20 36,30 36,25\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Decisão: if e else</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Repetição: while</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Teste de mesa</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Passo</th><th>n</th><th>soma</th></tr><tr><td>início</td><td>1</td><td>0</td></tr><tr><td>volta 1</td><td>2</td><td>1</td></tr><tr><td>volta 3</td><td>4</td><td>6</td></tr><tr><td>volta 5</td><td>6</td><td class=\"hl\">15</td></tr></table></div><p><b>Objetivo:</b> reconhecer as três estruturas básicas de um algoritmo (sequência, decisão e repetição) e conferir um algoritmo com o teste de mesa.</p><h4>Sequência: a ordem importa</h4><p>Na estrutura <b>sequencial</b>, as instruções são executadas na ordem em que aparecem. Trocar a ordem muda o resultado:</p><pre><code>x = 10\nx = x * 2\nx = x + 1\nprint(x)\n\ny = 10\ny = y + 1\ny = y * 2\nprint(y)</code></pre><p><i>Saída:</i></p><pre><code>21\n22</code></pre><p>Em Python, <code>x = x * 2</code> significa: calcule <code>x * 2</code> com o valor atual e guarde o resultado de volta em <code>x</code>.</p><h4>Decisão: seguir um caminho ou outro</h4><p>Na estrutura <b>condicional</b>, o algoritmo testa uma condição e escolhe o caminho. No fluxograma, isso é o losango. No pseudocódigo, é o <code>se ... senao</code>. Em Python:</p><pre><code>idade = 17\nif idade &gt;= 18:\n    print(\"Pode tirar a carteira\")\nelse:\n    print(\"Ainda não pode\")</code></pre><p><i>Saída:</i></p><pre><code>Ainda não pode</code></pre><h4>Repetição: fazer de novo enquanto valer a condição</h4><p>Na <b>repetição</b>, um bloco de instruções roda várias vezes. No Python, a instrução <code>while</code> repete o bloco enquanto a condição for verdadeira. O corpo do laço fica recuado (indentado).</p><pre><code>soma = 0\nn = 1\nwhile n &lt;= 5:\n    soma = soma + n\n    n = n + 1\nprint(soma)</code></pre><p><i>Saída:</i></p><pre><code>15</code></pre><h4>Teste de mesa: conferindo no papel</h4><p>O <b>teste de mesa</b>, descrito no material da UFU, consiste em seguir as instruções passo a passo com um caso de resultado conhecido, usando uma tabela em que cada coluna é uma variável. Aplicando ao laço acima:</p><table><thead><tr><th>Passo</th><th>n</th><th>soma</th><th>n <= 5?</th></tr></thead><tbody><tr><td>início</td><td>1</td><td>0</td><td>sim</td></tr><tr><td>volta 1</td><td>2</td><td>1</td><td>sim</td></tr><tr><td>volta 2</td><td>3</td><td>3</td><td>sim</td></tr><tr><td>volta 3</td><td>4</td><td>6</td><td>sim</td></tr><tr><td>volta 4</td><td>5</td><td>10</td><td>sim</td></tr><tr><td>volta 5</td><td>6</td><td>15</td><td>não, o laço termina</td></tr></tbody></table><p>A tabela mostra que o resultado final é 15, igual ao que o programa imprimiu. Quando a tabela e o programa discordam, há um erro de lógica para investigar.</p><ul><li>Sequência: ordem das instruções.</li><li>Decisão: <code>if</code> e <code>else</code> escolhem o caminho.</li><li>Repetição: <code>while</code> repete enquanto a condição for verdadeira.</li><li>Teste de mesa: tabela com uma coluna por variável, para conferir o algoritmo antes de confiar nele.</li></ul>",
+     "basis": "Estruturas sequencial e condicional conforme o material da UDESC; teste de mesa conforme o material da UFU (Prof. André Backes); if/else e while conforme os capítulos 3 e 4 do tutorial oficial do Python; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "UDESC: Fundamentos para Construção de Algoritmos (material de Introdução à Programação)",
+       "url": "https://www.udesc.br/arquivos/ceplan/id_cpmenu/2159/02__Introducao_a_Programacao_17490558546324_2159.pdf"
+      },
+      {
+       "title": "UFU (Prof. André Backes): Aula 02, Algoritmos e Fluxogramas",
+       "url": "https://www.facom.ufu.br/~backes/gci007/Aula02-AlgoritmosFluxogramas.pdf"
+      },
+      {
+       "title": "Tutorial do Python, cap. 3: Uma introdução informal ao Python",
+       "url": "https://docs.python.org/pt-br/3/tutorial/introduction.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 4: Mais ferramentas de controle de fluxo",
+       "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m3",
+   "title": "Primeiros passos em Python",
+   "summary": "print, comentários, números, variáveis, textos, entrada de dados e formatação.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m3u1",
+     "title": "Primeiro programa: print e comentários",
+     "minutes": 7,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"print mostra valores; comentário com # é ignorado; arquivo só mostra o que passa por print\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"80.7\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(85.5,8) scale(1.3)\"><rect x=\"5\" y=\"9\" width=\"38\" height=\"30\" rx=\"3\" fill=\"#111827\" stroke=\"#1f2937\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12,19 L19,24 L12,29\" fill=\"none\" stroke=\"#4ade80\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M23,30 H33\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">print mostra na tela</text><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\"># comentário é ignorado</text><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Arquivo: só o que o print mostra</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Parâmetro</th><th>Efeito</th></tr><tr><td>sep</td><td class=\"hl\">Separador entre valores</td></tr><tr><td>end</td><td>Final no lugar da quebra</td></tr></table></div><p><b>Objetivo:</b> mostrar resultados na tela com <code>print</code>, escrever comentários e saber a diferença entre digitar no interpretador e executar um arquivo.</p><h4>A função print</h4><p><code>print()</code> escreve na tela os valores que você passa a ela. A documentação explica que cada valor é convertido em texto, que os valores são separados por um espaço e que, ao final, o <code>print</code> muda de linha. Dois parâmetros nomeados mudam esse comportamento: <code>sep</code> (o separador) e <code>end</code> (o que vai no final).</p><pre><code>print(\"Olá, mundo\")\nprint(\"Total:\", 3, \"itens\")\nprint(\"a\", \"b\", \"c\", sep=\"-\")\nprint(\"sem quebra\", end=\" \")\nprint(\"de linha\")</code></pre><p><i>Saída:</i></p><pre><code>Olá, mundo\nTotal: 3 itens\na-b-c\nsem quebra de linha</code></pre><p>Repare no segundo comando: o texto e o número 3 vêm separados por vírgula, e o <code>print</code> coloca um espaço entre eles. Textos vão sempre entre aspas; números não.</p><h4>Comentários</h4><p>Um comentário começa com <code>#</code> e vai até o fim da linha. O Python o ignora; ele serve para explicar o código a quem o ler (inclusive você mesmo, daqui a um mês). O <code>#</code> dentro de um texto entre aspas é apenas um caractere, e não um comentário.</p><pre><code># este comentário ocupa uma linha inteira\nvalor = 10  # este vem depois de um código\ntexto = \"# isto não é um comentário\"\nprint(valor)\nprint(texto)</code></pre><p><i>Saída:</i></p><pre><code>10\n# isto não é um comentário</code></pre><h4>Interpretador interativo e arquivo de script</h4><p>No interpretador interativo, o resultado de uma expressão aparece sozinho logo abaixo do prompt <code>&gt;&gt;&gt;</code>. É assim que o tutorial oficial mostra seus exemplos. Em um arquivo de script, nada é mostrado sozinho: o que você quer ver na tela precisa passar por <code>print</code>.</p><pre><code>2 + 2\nprint(2 + 2)</code></pre><p><i>Saída:</i></p><pre><code>4</code></pre><p>A primeira linha calcula 4, mas o arquivo só mostra o que o <code>print</code> da segunda linha manda mostrar. Em geral, use o interpretador para experimentar e os arquivos para guardar programas.</p>",
+     "basis": "Parâmetros sep e end e a conversão para texto conforme a página de funções embutidas; comentários com # e exemplos de print conforme o capítulo 3 do tutorial oficial do Python (documentação 3.15.3); os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Python: Funções embutidas",
+       "url": "https://docs.python.org/pt-br/3/builtins/functions.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 3: Uma introdução informal ao Python",
+       "url": "https://docs.python.org/pt-br/3/tutorial/introduction.html"
+      }
+     ]
+    },
+    {
+     "id": "m3u2",
+     "title": "Números e operações",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Operadores aritméticos do Python e a limitação dos números decimais\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"none\" stroke=\"#374151\" stroke-width=\"7\" stroke-dasharray=\"4.7 4.7\"/><circle cx=\"24\" cy=\"24\" r=\"13\" fill=\"#e5e7eb\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Operadores + - * / // % **</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">/ sempre dá float</text><g transform=\"translate(552.1,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">math.isclose para comparar</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Conta</th><th>Resultado</th></tr><tr><td>17 / 3</td><td>5.666666666666667</td></tr><tr><td>17 // 3</td><td class=\"hl\">5</td></tr><tr><td>17 % 3</td><td>2</td></tr><tr><td>2 ** 7</td><td>128</td></tr></table></div><p><b>Objetivo:</b> usar o Python como calculadora, diferenciar <code>int</code> de <code>float</code> e conhecer a limitação dos números decimais no computador.</p><h4>Operadores aritméticos</h4><table><thead><tr><th>Operador</th><th>Operação</th><th>Exemplo</th><th>Resultado</th></tr></thead><tbody><tr><td>+</td><td>soma</td><td>2 + 2</td><td>4</td></tr><tr><td>-</td><td>subtração</td><td>50 - 5*6</td><td>20</td></tr><tr><td>*</td><td>multiplicação</td><td>4 * 3</td><td>12</td></tr><tr><td>/</td><td>divisão (sempre resulta em float)</td><td>17 / 3</td><td>5.666666666666667</td></tr><tr><td>//</td><td>divisão inteira (descarta a parte fracionária)</td><td>17 // 3</td><td>5</td></tr><tr><td>%</td><td>resto da divisão</td><td>17 % 3</td><td>2</td></tr><tr><td>**</td><td>potência</td><td>2 ** 7</td><td>128</td></tr></tbody></table><pre><code>print(2 + 2)\nprint(50 - 5 * 6)\nprint((50 - 5 * 6) / 4)\nprint(8 / 2)\nprint(17 // 3)\nprint(17 % 3)\nprint(2 ** 7)\nprint(4 * 3.75 - 1)</code></pre><p><i>Saída:</i></p><pre><code>4\n20\n5.0\n4.0\n5\n2\n128\n14.0</code></pre><p>Observe três coisas. Parênteses agrupam, como na matemática. A divisão <code>/</code> devolve sempre um <code>float</code>, mesmo quando é exata (<code>8 / 2</code> dá <code>4.0</code>). E, quando um <code>int</code> e um <code>float</code> aparecem juntos, o resultado é <code>float</code>.</p><p>Números inteiros, como <code>2</code> e <code>20</code>, são do tipo <code>int</code>; os que têm parte fracionária, como <code>1.6</code>, são do tipo <code>float</code>. Cuidado com a precedência: a potência é calculada antes do sinal de menos.</p><pre><code>print(-3 ** 2)\nprint((-3) ** 2)</code></pre><p><i>Saída:</i></p><pre><code>-9\n9</code></pre><h4>Decimais no computador não são exatos</h4><p>O computador guarda os números <code>float</code> em binário, e muitas frações decimais, como 0,1, não têm representação exata nesse sistema. A documentação mostra o efeito: somar 0,1 três vezes não dá exatamente 0,3. Para comparar números assim, use <code>math.isclose</code>. Para mostrar um valor com duas casas, use o formato <code>.2f</code>.</p><pre><code>import math\nprint(0.1 + 0.1 + 0.1 == 0.3)\nprint(math.isclose(0.1 + 0.1 + 0.1, 0.3))\nprint(format(math.pi, \".2f\"))</code></pre><p><i>Saída:</i></p><pre><code>False\nTrue\n3.14</code></pre><p>Para cálculos que exigem representação decimal exata, como contabilidade, a documentação indica o módulo <code>decimal</code>. Neste curso, usaremos <code>float</code> e mostraremos os valores com <code>.2f</code>.</p><h4>Arredondamento</h4><p>A função <code>round</code> arredonda para o inteiro mais próximo. Quando o valor está exatamente no meio, a documentação diz que ela escolhe o resultado par:</p><pre><code>print(round(0.5), round(1.5), round(2.5))\nprint(round(3.14159, 2))</code></pre><p><i>Saída:</i></p><pre><code>0 2 2\n3.14</code></pre><div><p><b>Dado conferido em 26/12/2026:</b> na documentação de funções embutidas (3.15.3), <code>round(0.5)</code> e <code>round(-0.5)</code> dão <code>0</code> e <code>round(1.5)</code> dá <code>2</code>, e a página avisa que <code>round(2.675, 2)</code> resulta em <code>2.67</code>, e não em <code>2.68</code>, por causa da representação de números de ponto flutuante. O comportamento é regra da versão atual e deve ser reconferido a cada nova versão do Python.</p></div>",
+     "basis": "Operadores, divisão, int e float conforme o capítulo 3 do tutorial oficial do Python (3.15.3); limitações de ponto flutuante, math.isclose, format .2f e módulo decimal conforme o capítulo 15 do tutorial; round conforme a página de funções embutidas; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 3: Uma introdução informal ao Python",
+       "url": "https://docs.python.org/pt-br/3/tutorial/introduction.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 15: Aritmética de ponto flutuante",
+       "url": "https://docs.python.org/pt-br/3.15/tutorial/floatingpoint.html"
+      },
+      {
+       "title": "Python: Funções embutidas",
+       "url": "https://docs.python.org/pt-br/3/builtins/functions.html"
+      }
+     ]
+    },
+    {
+     "id": "m3u3",
+     "title": "Variáveis, atribuição e tipos",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Uma variável guarda um valor; o lado direito do = é calculado primeiro; tipos básicos\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M6,24 L24,6 H40 V22 L22,40 Z\" fill=\"#ccfbf1\" stroke=\"#0f766e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"14\" r=\"2.6\" fill=\"#0f766e\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Nome da variável</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">= guarda o valor</text><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,5 L42,14 V33 L24,43 L6,33 V14 Z\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M6,14 L24,23 L42,14 M24,23 V43\" fill=\"none\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Tipo do valor</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Tipo</th><th>Exemplo</th></tr><tr><td>int</td><td>10</td></tr><tr><td>float</td><td>2.5</td></tr><tr><td>str</td><td class=\"hl\">&quot;oi&quot;</td></tr><tr><td>bool</td><td>True</td></tr></table></div><p><b>Objetivo:</b> guardar valores em variáveis, reatribuí-los e reconhecer os tipos básicos <code>int</code>, <code>float</code>, <code>str</code> e <code>bool</code>.</p><h4>Variável: um nome para um valor</h4><p>Uma <b>variável</b> é um nome que aponta para um valor guardado pelo programa. Em Python, você cria a variável simplesmente atribuindo um valor com o sinal <code>=</code>, sem declará-la antes. A atribuição em si não mostra nada na tela.</p><pre><code>largura = 20\naltura = 5 * 9\nprint(largura * altura)</code></pre><p><i>Saída:</i></p><pre><code>900</code></pre><p>O lado direito do <code>=</code> é calculado primeiro, e o resultado fica guardado sob o nome do lado esquerdo. Isso explica linhas como esta, em que a variável usa o próprio valor antigo:</p><pre><code>contador = 1\ncontador = contador + 1\nprint(contador)</code></pre><p><i>Saída:</i></p><pre><code>2</code></pre><h4>Usar um nome que não existe</h4><p>Se você usar um nome ao qual nunca atribuiu valor, o Python acusa um erro do tipo <code>NameError</code>:</p><pre><code>print(n)</code></pre><p><i>Resultado:</i></p><pre><code>NameError: name 'n' is not defined</code></pre><h4>Atribuição múltipla e troca de valores</h4><p>O tutorial usa a atribuição múltipla na sequência de Fibonacci: <code>a, b = 0, 1</code>. Todas as expressões do lado direito são calculadas, da esquerda para a direita, antes de qualquer atribuição. Por isso é possível trocar dois valores sem variável auxiliar:</p><pre><code>a, b = 1, 2\na, b = b, a\nprint(a, b)</code></pre><p><i>Saída:</i></p><pre><code>2 1</code></pre><h4>Tipos de valores</h4><p>Cada valor tem um tipo. A função <code>type()</code> mostra o tipo de um valor:</p><pre><code>print(type(10))\nprint(type(2.5))\nprint(type(\"oi\"))\nprint(type(True))</code></pre><p><i>Saída:</i></p><pre><code>&lt;class 'int'&gt;\n&lt;class 'float'&gt;\n&lt;class 'str'&gt;\n&lt;class 'bool'&gt;</code></pre><table><thead><tr><th>Tipo</th><th>O que guarda</th><th>Exemplo</th></tr></thead><tbody><tr><td>int</td><td>números inteiros</td><td>10</td></tr><tr><td>float</td><td>números com parte fracionária</td><td>2.5</td></tr><tr><td>str</td><td>texto</td><td>\"oi\"</td></tr><tr><td>bool</td><td>verdadeiro ou falso (<code>True</code> ou <code>False</code>)</td><td>True</td></tr></tbody></table><p>Sobre nomes: o tutorial recomenda, para funções, o estilo em minúsculas com sublinhado (<code>minusculo_com_sublinhado</code>). Adotar o mesmo estilo nas variáveis (<code>preco_total</code>) é uma convenção prática deste curso. Prefira nomes que digam o que o valor representa.</p>",
+     "basis": "Variáveis, NameError e atribuição múltipla conforme o capítulo 3 do tutorial oficial do Python (3.15.3); função type() conforme a página de funções embutidas; convenção de nomes conforme a seção de estilo (PEP 8) do capítulo 4; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 3: Uma introdução informal ao Python",
+       "url": "https://docs.python.org/pt-br/3/tutorial/introduction.html"
+      },
+      {
+       "title": "Python: Funções embutidas",
+       "url": "https://docs.python.org/pt-br/3/builtins/functions.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 4: Mais ferramentas de controle de fluxo",
+       "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html"
+      }
+     ]
+    },
+    {
+     "id": "m3u4",
+     "title": "Textos (strings)",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Textos: posições começam em 0, fatia inclui o início e exclui o fim, texto não muda no lugar\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Texto entre aspas</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Posição a partir de 0</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Fatia [início:fim]</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Imutável</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Expressão em Python</th><th>Resultado</th></tr><tr><td>palavra[0]</td><td>P</td></tr><tr><td>palavra[-1]</td><td>n</td></tr><tr><td>palavra[0:2]</td><td>Py</td></tr><tr><td>palavra[2:5]</td><td class=\"hl\">tho</td></tr></table></div><p><b>Objetivo:</b> escrever, juntar e fatiar textos (<code>str</code>) e entender por que um texto não pode ser alterado no lugar.</p><h4>Escrevendo textos</h4><p>Textos podem ficar entre aspas simples ou duplas, com o mesmo resultado. Para usar uma aspa dentro do texto, escolha o outro tipo de aspa ou escape a aspa com <code>\\</code>. A sequência <code>\\n</code> representa uma nova linha. Textos entre aspas triplas podem ocupar várias linhas.</p><pre><code>print(\"d'água\")\nprint('\"Sim\", disseram.')\nprint(\"Primeira linha.\\nSegunda linha.\")\nprint(\"\"\"Linha 1\nLinha 2\"\"\")</code></pre><p><i>Saída:</i></p><pre><code>d'água\n\"Sim\", disseram.\nPrimeira linha.\nSegunda linha.\nLinha 1\nLinha 2</code></pre><h4>Juntar, repetir e medir</h4><pre><code>print(\"Py\" + \"thon\")\nprint(3 * \"un\" + \"ium\")\nprint(len(\"Python\"))</code></pre><p><i>Saída:</i></p><pre><code>Python\nunununium\n6</code></pre><p>O <code>+</code> junta textos, o <code>*</code> repete e <code>len()</code> informa quantos caracteres há. Misturar texto com número gera erro; você verá como converter na lição sobre entrada de dados.</p><h4>Posições e fatias</h4><p>Cada caractere tem uma posição, contada a partir do zero. Posições negativas contam a partir do fim. Uma fatia <code>[inicio:fim]</code> inclui o início e exclui o fim.</p><table><thead><tr><th>Letra</th><th>P</th><th>y</th><th>t</th><th>h</th><th>o</th><th>n</th></tr></thead><tbody><tr><td>Posição</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><td>Posição negativa</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr></tbody></table><pre><code>palavra = \"Python\"\nprint(palavra[0])\nprint(palavra[-1])\nprint(palavra[0:2])\nprint(palavra[2:5])\nprint(palavra[:2])\nprint(palavra[4:])\nprint(palavra[:2] + palavra[2:])</code></pre><p><i>Saída:</i></p><pre><code>P\nn\nPy\ntho\nPy\non\nPython</code></pre><p>Se você omite o início, vale 0; se omite o fim, vale o tamanho do texto. Pedir uma posição que não existe, como <code>palavra[42]</code>, causa um <code>IndexError</code>, mas uma fatia fora dos limites é ajustada sem erro.</p><h4>Textos não mudam no lugar</h4><p>Textos são imutáveis: não é possível trocar uma letra atribuindo a uma posição. Para obter outro texto, construa um novo.</p><pre><code>palavra = \"Python\"\npalavra[0] = \"J\"</code></pre><p><i>Resultado:</i></p><pre><code>TypeError: 'str' object does not support item assignment</code></pre><pre><code>palavra = \"Python\"\nprint(\"J\" + palavra[1:])</code></pre><p><i>Saída:</i></p><pre><code>Jython</code></pre>",
+     "basis": "Aspas, escape, concatenação, repetição, len, índices, fatias e imutabilidade conforme a seção sobre strings do capítulo 3 do tutorial oficial do Python (3.15.3); os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 3: Uma introdução informal ao Python",
+       "url": "https://docs.python.org/pt-br/3/tutorial/introduction.html"
+      }
+     ]
+    },
+    {
+     "id": "m3u5",
+     "title": "Entrada de dados, conversão e f-strings",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"input devolve texto, int ou float convertem, f-string monta a mensagem\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Usuário digita</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">input devolve str</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">int() ou float()</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"6\" y=\"9\" width=\"36\" height=\"25\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,41 H30 M24,34 V41\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">f-string na tela</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">nome = input()</span><span class=\"fa\">&#9654;</span><span class=\"fb\">qtd = int(input())</span><span class=\"fa\">&#9654;</span><span class=\"fb\">preco = float(input())</span><span class=\"fa\">&#9654;</span><span class=\"fb\">total = qtd * preco</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">print(f&quot;... {total:.2f}&quot;)</span></div></div><p><b>Objetivo:</b> ler dados digitados pelo usuário, converter textos em números e formatar a saída com f-strings.</p><h4>input devolve texto</h4><p>A função <code>input()</code> mostra uma mensagem, espera o usuário digitar uma linha e devolve o que foi digitado como <b>texto</b> (<code>str</code>), sem a quebra de linha final. Mesmo que o usuário digite <code>10</code>, o que chega ao programa é o texto <code>\"10\"</code>.</p><p>Misturar texto e número em uma conta causa erro, como mostra o tutorial:</p><pre><code>print(\"2\" + 2)</code></pre><p><i>Resultado:</i></p><pre><code>TypeError: can only concatenate str (not \"int\") to str</code></pre><h4>Convertendo: int e float</h4><p>Use <code>int()</code> para transformar texto em inteiro e <code>float()</code> para transformar em número com parte fracionária. A função <code>int()</code> aplicada a um <code>float</code> descarta a parte fracionária (trunca em direção a zero).</p><pre><code>print(int(\"12\") + 1)\nprint(float(\"2.5\") * 2)\nprint(int(123.45))</code></pre><p><i>Saída:</i></p><pre><code>13\n5.0\n123</code></pre><h4>f-strings: montando a mensagem</h4><p>Um texto com <code>f</code> antes das aspas aceita expressões entre chaves. Depois de <code>:</code> vem a formatação: <code>.2f</code> mostra duas casas decimais e <code>:10</code> reserva uma largura mínima de 10 caracteres.</p><pre><code>nome = input(\"Produto: \")\nqtd = int(input(\"Quantidade: \"))\npreco = float(input(\"Preço unitário: \"))\ntotal = qtd * preco\nprint(f\"{nome}: {qtd} x {preco:.2f} = {total:.2f}\")</code></pre><p><i>Execução (digitando Caneta, 3 e 2.5):</i></p><pre><code>Produto: Caneta\nQuantidade: 3\nPreço unitário: 2.5\nCaneta: 3 x 2.50 = 7.50</code></pre><p>O programa converte <code>qtd</code> com <code>int</code> e <code>preco</code> com <code>float</code> antes de multiplicar. Sem a conversão, a multiplicação do texto <code>\"3\"</code> por <code>\"2.5\"</code> falharia.</p><p>A largura mínima ajuda a alinhar colunas; a barra vertical abaixo só deixa visível onde cada campo termina:</p><pre><code>nome = \"Caneta\"\nprint(f\"{nome:10}|\")\nprint(f\"{4127:10d}|\")</code></pre><p><i>Saída:</i></p><pre><code>Caneta    |\n      4127|</code></pre><p>E se o usuário digitar algo que não é número? A conversão com <code>int()</code> ou <code>float()</code> gera um erro do tipo <code>ValueError</code>. Você aprenderá a tratar isso no módulo 6.</p>",
+     "basis": "input, int, float e comportamento de truncar conforme a página de funções embutidas; f-strings e formatação conforme o capítulo 7 do tutorial oficial do Python (3.15.3); erro de texto mais número conforme o capítulo 8; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Python: Funções embutidas",
+       "url": "https://docs.python.org/pt-br/3/builtins/functions.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 7: Entrada e saída",
+       "url": "https://docs.python.org/pt-br/3/tutorial/inputoutput.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 8: Erros e exceções",
+       "url": "https://docs.python.org/pt-br/3/tutorial/errors.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Decisões e repetições",
+   "summary": "Comparações, condições com if, elif e else, e repetições com while e for.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m4u1",
+     "title": "Comparações e valores lógicos",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Comparações resultam em True ou False e podem ser combinadas com not, and e or\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M24,8 V40 M12,40 H36 M9,14 H39 M9,14 L4,26 H14 Z M39,14 L34,26 H44 Z\" fill=\"#fef3c7\" stroke=\"#92400e\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Comparação</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">True ou False</text><g transform=\"translate(552.1,8) scale(1.3)\"><circle cx=\"14\" cy=\"10\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"38\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"20\" r=\"5\" fill=\"#fde9a8\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,15 V33 M14,28 C14,20 36,30 36,25\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">and, or, not</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Valor</th><th>bool</th></tr><tr><td>0</td><td class=\"hl\">False</td></tr><tr><td>5</td><td>True</td></tr><tr><td>texto vazio</td><td>False</td></tr><tr><td>lista com item</td><td>True</td></tr></table></div><p><b>Objetivo:</b> comparar valores, combinar condições com <code>and</code>, <code>or</code> e <code>not</code> e entender o que o Python considera verdadeiro ou falso.</p><h4>Comparações resultam em True ou False</h4><table><thead><tr><th>Operador</th><th>Significa</th></tr></thead><tbody><tr><td><</td><td>menor que</td></tr><tr><td>></td><td>maior que</td></tr><tr><td><=</td><td>menor ou igual</td></tr><tr><td>>=</td><td>maior ou igual</td></tr><tr><td>==</td><td>igual a</td></tr><tr><td>!=</td><td>diferente de</td></tr></tbody></table><p>Atenção à diferença: <code>=</code> guarda um valor em uma variável, e <code>==</code> compara dois valores. O resultado de uma comparação é um valor do tipo <code>bool</code>: <code>True</code> ou <code>False</code>.</p><pre><code>idade = 20\nprint(idade &gt;= 18)\nprint(idade == 18)\nprint(idade != 18)\nprint(1 &lt; idade &lt; 30)</code></pre><p><i>Saída:</i></p><pre><code>True\nFalse\nTrue\nTrue</code></pre><p>A última linha usa uma comparação encadeada, que o tutorial descreve: <code>a &lt; b == c</code> testa <code>a &lt; b</code> e também <code>b == c</code>.</p><h4>Combinando condições</h4><p>Use <code>and</code> (as duas precisam ser verdadeiras), <code>or</code> (basta uma) e <code>not</code> (inverte o valor). A precedência, segundo o tutorial, é: <code>not</code> primeiro, depois <code>and</code>, depois <code>or</code>.</p><pre><code>idade = 20\nprint(idade &gt;= 18 and idade &lt; 65)\nprint(idade &lt; 18 or idade &gt;= 65)\nprint(not idade &gt;= 18)\nprint(True or False and False)</code></pre><p><i>Saída:</i></p><pre><code>True\nFalse\nFalse\nTrue</code></pre><p>Na última linha, o <code>and</code> é resolvido antes do <code>or</code>, então a conta é <code>True or (False and False)</code>, que dá <code>True</code>. Na dúvida, use parênteses.</p><p>Também há o teste de pertencimento com <code>in</code>. Os colchetes abaixo formam uma lista, uma sequência de itens que é assunto do módulo 5:</p><pre><code>print(\"ana\" in [\"ana\", \"bia\"])\nprint(\"z\" in \"banana\")</code></pre><p><i>Saída:</i></p><pre><code>True\nFalse</code></pre><h4>O que conta como verdadeiro</h4><p>Em testes, o Python trata qualquer número diferente de zero como verdadeiro e o zero como falso. Textos e listas não vazios são verdadeiros; vazios, falsos. A função <code>bool()</code> mostra essa regra:</p><pre><code>print(bool(0), bool(5))\nprint(bool(\"\"), bool(\"a\"))\nprint(bool([]), bool([1]))</code></pre><p><i>Saída:</i></p><pre><code>False True\nFalse True\nFalse True</code></pre><p>Os operadores <code>and</code> e <code>or</code> também devolvem um dos próprios operandos. O tutorial mostra isso para escolher o primeiro valor não vazio:</p><pre><code>apelido = \"\"\nnome = \"Visitante\"\nprint(apelido or nome)</code></pre><p><i>Saída:</i></p><pre><code>Visitante</code></pre>",
+     "basis": "Operadores de comparação, bool, regra de verdadeiro e falso e comparações encadeadas conforme o capítulo 3 do tutorial oficial do Python (3.15.3); and, or, not, in, precedência e short-circuit conforme o capítulo 5 (seção Mais sobre condições); bool() conforme a página de funções embutidas; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 3: Uma introdução informal ao Python",
+       "url": "https://docs.python.org/pt-br/3/tutorial/introduction.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 5: Estruturas de dados",
+       "url": "https://docs.python.org/pt-br/3/tutorial/datastructures.html"
+      },
+      {
+       "title": "Python: Funções embutidas",
+       "url": "https://docs.python.org/pt-br/3/builtins/functions.html"
+      }
+     ]
+    },
+    {
+     "id": "m4u2",
+     "title": "Decisões com if, elif e else",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"if testa a condição, elif testa outras, else cobre o restante; só um bloco roda\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"80.7\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(85.5,8) scale(1.3)\"><circle cx=\"14\" cy=\"10\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"38\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"20\" r=\"5\" fill=\"#fde9a8\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,15 V33 M14,28 C14,20 36,30 36,25\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">if: primeira condição</text><g transform=\"translate(318.8,8) scale(1.3)\"><circle cx=\"14\" cy=\"10\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"38\" r=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"36\" cy=\"20\" r=\"5\" fill=\"#fde9a8\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14,15 V33 M14,28 C14,20 36,30 36,25\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">elif: outra condição</text><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">else: o restante</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>nota</th><th>Resultado</th></tr><tr><td>7.5</td><td>Aprovado</td></tr><tr><td>6</td><td class=\"hl\">Recuperação</td></tr><tr><td>4</td><td>Reprovado</td></tr></table></div><p><b>Objetivo:</b> fazer o programa escolher caminhos com <code>if</code>, <code>elif</code> e <code>else</code>, respeitando a indentação.</p><h4>A estrutura do if</h4><p>O <code>if</code> executa um bloco somente se a condição for verdadeira. Depois da condição vem dois-pontos, e o bloco fica recuado. O tutorial e o guia de estilo (PEP 8) recomendam 4 espaços de recuo, sem tabulações. O <code>else</code> cobre o caso contrário, e <code>elif</code> (abreviação de \"else if\") acrescenta condições intermediárias.</p><pre><code>nota = 7.5\nif nota &gt;= 7:\n    print(\"Aprovado\")\nelif nota &gt;= 5:\n    print(\"Recuperação\")\nelse:\n    print(\"Reprovado\")</code></pre><p><i>Saída:</i></p><pre><code>Aprovado</code></pre><p>As condições são testadas de cima para baixo, e só o primeiro bloco verdadeiro é executado. Se <code>nota</code> fosse 6, o programa mostraria \"Recuperação\" sem olhar o <code>else</code>. Pode haver zero ou mais <code>elif</code>, e o <code>else</code> é opcional.</p><h4>Um exemplo com entrada de dados</h4><p>O tutorial usa este formato para classificar um número digitado. Aqui, traduzido e executado com o valor 42:</p><pre><code>x = int(input(\"Insira um número inteiro: \"))\nif x &lt; 0:\n    print(\"Negativo\")\nelif x == 0:\n    print(\"Zero\")\nelif x == 1:\n    print(\"Um\")\nelse:\n    print(\"Mais\")</code></pre><p><i>Execução (digitando 42):</i></p><pre><code>Insira um número inteiro: 42\nMais</code></pre><h4>Decisões dentro de decisões</h4><p>Um bloco pode conter outro <code>if</code>. O recuo mostra a quem cada bloco pertence:</p><pre><code>idade = 70\nbilhete = \"comum\"\nif idade &gt;= 18:\n    if idade &gt;= 65:\n        bilhete = \"idoso\"\n    else:\n        bilhete = \"adulto\"\nprint(bilhete)</code></pre><p><i>Saída:</i></p><pre><code>idoso</code></pre><h4>Outra opção: match</h4><p>Quando você compara um valor com várias constantes, o tutorial apresenta a instrução <code>match</code>, que testa padrões em blocos <code>case</code>; só o primeiro que combinar é executado, e <code>_</code> serve de caso padrão. O caractere <code>|</code> junta alternativas.</p><pre><code>def classificar(codigo):\n    match codigo:\n        case 200:\n            return \"OK\"\n        case 401 | 403 | 404:\n            return \"Não permitido ou não encontrado\"\n        case _:\n            return \"Outro código\"\n\nprint(classificar(200))\nprint(classificar(404))\nprint(classificar(500))</code></pre><p><i>Saída:</i></p><pre><code>OK\nNão permitido ou não encontrado\nOutro código</code></pre><p>A palavra <code>def</code> define uma função, assunto do módulo 5. O <code>match</code> existe nas versões atuais do Python, e o exemplo foi testado em 3.13. Se você usar uma versão antiga, prefira <code>if</code> e <code>elif</code>.</p>",
+     "basis": "if, elif, else e match conforme o capítulo 4 do tutorial oficial do Python (3.15.3); recuo de 4 espaços conforme a seção de estilo (PEP 8) do mesmo capítulo; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 4: Mais ferramentas de controle de fluxo",
+       "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html"
+      }
+     ]
+    },
+    {
+     "id": "m4u3",
+     "title": "Repetição com while",
+     "minutes": 8,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"O while testa a condição, executa o bloco e volta a testar até a condição ser falsa\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Testa a condição</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#f3e8ff\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,17 L11,24 L18,31 M30,17 L37,24 L30,31 M26,15 L22,33\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Executa o bloco</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Volta a testar</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Falsa: sai do laço</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">contador = 1</span><span class=\"fa\">&#9654;</span><span class=\"fb\">while contador &lt;= 3</span><span class=\"fa\">&#9654;</span><span class=\"fb\">print(&quot;Volta&quot;, contador)</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">contador = contador + 1</span><span class=\"fa\">&#9654;</span><span class=\"fb\">volta ao teste</span><span class=\"fa\">&#9654;</span><span class=\"fb\">print(&quot;Fim&quot;)</span></div></div><p><b>Objetivo:</b> repetir instruções com <code>while</code>, evitar laços infinitos e sair de um laço com <code>break</code>.</p><h4>while: repetir enquanto a condição for verdadeira</h4><p>O <code>while</code> testa a condição antes de cada volta. Se for verdadeira, executa o bloco recuado e testa de novo. Quando for falsa, o laço termina e o programa segue.</p><pre><code>contador = 1\nwhile contador &lt;= 3:\n    print(\"Volta\", contador)\n    contador = contador + 1\nprint(\"Fim\")</code></pre><p><i>Saída:</i></p><pre><code>Volta 1\nVolta 2\nVolta 3\nFim</code></pre><p>A variável <code>contador</code> precisa mudar dentro do laço. Se a linha <code>contador = contador + 1</code> fosse esquecida, a condição nunca ficaria falsa e o programa não terminaria: um <b>laço infinito</b>. O tutorial mostra <code>while True:</code> como exemplo de programa que fica ocupado até receber uma interrupção pelo teclado, Ctrl+C.</p><h4>Acumulando valores</h4><p>Um padrão muito comum é somar a cada volta. Este programa soma os números digitados até o usuário digitar 0, e usa <code>break</code> para sair do laço imediatamente:</p><pre><code>soma = 0\nwhile True:\n    valor = int(input(\"Número (0 para sair): \"))\n    if valor == 0:\n        break\n    soma = soma + valor\nprint(\"Soma:\", soma)</code></pre><p><i>Execução (digitando 4, 6 e 0):</i></p><pre><code>Número (0 para sair): 4\nNúmero (0 para sair): 6\nNúmero (0 para sair): 0\nSoma: 10</code></pre><h4>A sequência de Fibonacci</h4><p>O tutorial usa o <code>while</code> para gerar a sequência de Fibonacci, em que cada número é a soma dos dois anteriores. Aqui os valores ficam em uma linha, graças ao <code>end</code>:</p><pre><code>a, b = 0, 1\nwhile a &lt; 100:\n    print(a, end=\" \")\n    a, b = b, a + b\nprint()</code></pre><p><i>Saída:</i></p><pre><code>0 1 1 2 3 5 8 13 21 34 55 89 </code></pre><p>Dica de teste de mesa: acompanhe <code>a</code> e <code>b</code> em uma tabela. Começam em 0 e 1; depois ficam 1 e 1; depois 1 e 2; depois 2 e 3, e assim por diante.</p><ul><li>O corpo do <code>while</code> fica recuado.</li><li>Algo dentro do laço deve mudar a condição, ou o laço será infinito.</li><li><code>break</code> encerra o laço mais interno na hora.</li></ul>",
+     "basis": "while, break e Fibonacci conforme os capítulos 3 e 4 do tutorial oficial do Python (3.15.3); while True e interrupção por Ctrl+C conforme a seção sobre pass do capítulo 4; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 3: Uma introdução informal ao Python",
+       "url": "https://docs.python.org/pt-br/3/tutorial/introduction.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 4: Mais ferramentas de controle de fluxo",
+       "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html"
+      }
+     ]
+    },
+    {
+     "id": "m4u4",
+     "title": "Repetição com for e range",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 132\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"for percorre itens, range gera números sem incluir o final, break e continue controlam o laço\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"4\" y=\"16\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#fde9a8\" stroke=\"#be185d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"18\" y=\"16\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#fce7f3\" stroke=\"#be185d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"32\" y=\"16\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#fce7f3\" stroke=\"#be185d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">for percorre os itens</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><rect x=\"7\" y=\"10\" width=\"34\" height=\"30\" rx=\"3\" fill=\"#ffe4e6\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7,19 H41 M16,6 V13 M32,6 V13\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,26 H19 M22,26 H26 M29,26 H33 M15,32 H19 M22,32 H26\" fill=\"none\" stroke=\"#be123c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">range(início, parada,</text><text x=\"262.5\" y=\"102\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">passo)</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">break encerra</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">continue pula</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Chamada</th><th>Resultado</th></tr><tr><td>range(5)</td><td class=\"hl\">0 a 4</td></tr><tr><td>range(5, 10)</td><td>5 a 9</td></tr><tr><td>range(0, 10, 3)</td><td>0, 3, 6, 9</td></tr></table></div><p><b>Objetivo:</b> percorrer coleções com <code>for</code>, gerar sequências com <code>range</code> e controlar o laço com <code>break</code>, <code>continue</code> e <code>else</code>.</p><h4>for percorre os itens de uma sequência</h4><p>Diferente de linguagens em que o <code>for</code> conta números, o <code>for</code> do Python percorre os itens de uma sequência, na ordem em que aparecem. Pode ser uma lista (itens entre colchetes, tema do módulo 5), um texto e outras coleções.</p><pre><code>palavras = [\"gato\", \"janela\", \"defenestrar\"]\nfor p in palavras:\n    print(p, len(p))</code></pre><p><i>Saída:</i></p><pre><code>gato 4\njanela 6\ndefenestrar 11</code></pre><h4>range: uma sequência de números</h4><p>A função <code>range</code> gera uma progressão de números. O valor final <b>nunca</b> é incluído. Ela aceita <code>range(parada)</code>, <code>range(início, parada)</code> e <code>range(início, parada, passo)</code>. O <code>range</code> não guarda uma lista na memória; use <code>list()</code> para ver os valores.</p><pre><code>for i in range(3):\n    print(i)\nprint(list(range(5, 10)))\nprint(list(range(0, 10, 3)))\nprint(list(range(-10, -100, -30)))\nprint(sum(range(4)))</code></pre><p><i>Saída:</i></p><pre><code>0\n1\n2\n[5, 6, 7, 8, 9]\n[0, 3, 6, 9]\n[-10, -40, -70]\n6</code></pre><h4>break, continue e else</h4><p><code>break</code> encerra o laço. <code>continue</code> pula para a próxima volta. E o <code>else</code> de um laço roda quando o laço termina sem ter sido interrompido por <code>break</code>. O tutorial usa isso para procurar números primos:</p><pre><code>for n in range(2, 10):\n    for x in range(2, n):\n        if n % x == 0:\n            print(n, \"igual a\", x, \"*\", n // x)\n            break\n    else:\n        print(n, \"é um número primo\")</code></pre><p><i>Saída:</i></p><pre><code>2 é um número primo\n3 é um número primo\n4 igual a 2 * 2\n5 é um número primo\n6 igual a 2 * 3\n7 é um número primo\n8 igual a 2 * 4\n9 igual a 3 * 3</code></pre><p>O <code>else</code> pertence ao <code>for</code> interno, e não ao <code>if</code>. Ele só roda quando nenhum divisor foi encontrado, ou seja, quando não houve <code>break</code>.</p><pre><code>for num in range(2, 8):\n    if num % 2 == 0:\n        print(\"par\", num)\n        continue\n    print(\"ímpar\", num)</code></pre><p><i>Saída:</i></p><pre><code>par 2\nímpar 3\npar 4\nímpar 5\npar 6\nímpar 7</code></pre><h4>enumerate: posição e valor juntos</h4><p>Para obter a posição e o item ao mesmo tempo, o tutorial recomenda <code>enumerate()</code> na maioria dos casos, em vez de percorrer <code>range(len(lista))</code>:</p><pre><code>for i, v in enumerate([\"jogo\", \"da\", \"velha\"]):\n    print(i, v)</code></pre><p><i>Saída:</i></p><pre><code>0 jogo\n1 da\n2 velha</code></pre><table><thead><tr><th>Use</th><th>Quando</th></tr></thead><tbody><tr><td>for</td><td>você sabe o que percorrer: uma coleção ou um intervalo</td></tr><tr><td>while</td><td>você não sabe quantas voltas serão necessárias, só quando parar</td></tr></tbody></table><p>A tabela acima é uma orientação didática deste curso.</p>",
+     "basis": "for, range, break, continue, else em laços, primos e enumerate conforme o capítulo 4 do tutorial oficial do Python (3.15.3) e a seção de técnicas de laço do capítulo 5; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 4: Mais ferramentas de controle de fluxo",
+       "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 5: Estruturas de dados",
+       "url": "https://docs.python.org/pt-br/3/tutorial/datastructures.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "Estruturas de dados e funções",
+   "summary": "Listas, dicionários, tuplas, conjuntos e funções.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m5u1",
+     "title": "Listas",
+     "minutes": 10,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Listas são mutáveis; atribuir não copia; fatia ou copy() criam uma cópia\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"6\" y=\"8\" width=\"36\" height=\"32\" rx=\"2\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"8\" width=\"36\" height=\"8\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"6\" y1=\"26\" x2=\"42\" y2=\"26\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"40\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Lista entre colchetes</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M9,39 L11,30 L32,9 L39,16 L18,37 Z M28,13 L35,20\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Mutável: append, pop</text><g transform=\"translate(406.3,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">b = a não copia</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M6,13 H19 L23,18 H42 V38 H6 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">rgba[:] copia</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Método</th><th>O que faz</th></tr><tr><td>append(x)</td><td>Adiciona ao final</td></tr><tr><td>pop()</td><td>Remove e devolve o último</td></tr><tr><td>sort()</td><td>Ordena a própria lista</td></tr><tr><td>sorted(lista)</td><td class=\"hl\">Devolve nova lista</td></tr></table></div><p><b>Objetivo:</b> criar e alterar listas, usar seus métodos principais e entender a diferença entre apontar para a mesma lista e copiá-la.</p><h4>Criando e acessando</h4><p>Uma <b>lista</b> guarda vários valores, separados por vírgula e entre colchetes. Os itens podem ser de tipos diferentes. Índices e fatias funcionam como nos textos, e uma fatia devolve uma nova lista.</p><pre><code>quadrados = [1, 4, 9, 16, 25]\nprint(quadrados[0])\nprint(quadrados[-1])\nprint(quadrados[-3:])\nprint(len(quadrados))\nprint(quadrados + [36, 49])</code></pre><p><i>Saída:</i></p><pre><code>1\n25\n[9, 16, 25]\n5\n[1, 4, 9, 16, 25, 36, 49]</code></pre><h4>Listas podem ser alteradas</h4><p>Ao contrário dos textos, as listas são <b>mutáveis</b>: dá para trocar itens e acrescentar novos.</p><pre><code>cubos = [1, 8, 27, 65, 125]\ncubos[3] = 64\ncubos.append(216)\nprint(cubos)</code></pre><p><i>Saída:</i></p><pre><code>[1, 8, 27, 64, 125, 216]</code></pre><h4>Métodos mais usados</h4><table><thead><tr><th>Método</th><th>O que faz</th></tr></thead><tbody><tr><td>append(x)</td><td>adiciona x ao final</td></tr><tr><td>extend(iterável)</td><td>adiciona todos os itens de outra sequência ao final</td></tr><tr><td>insert(i, x)</td><td>insere x antes da posição i</td></tr><tr><td>remove(x)</td><td>remove o primeiro item igual a x (erro <code>ValueError</code> se não existir)</td></tr><tr><td>pop(i)</td><td>remove e devolve o item da posição i; sem argumento, o último</td></tr><tr><td>index(x)</td><td>posição do primeiro item igual a x</td></tr><tr><td>count(x)</td><td>quantas vezes x aparece</td></tr><tr><td>sort()</td><td>ordena a própria lista</td></tr><tr><td>reverse()</td><td>inverte a própria lista</td></tr><tr><td>copy()</td><td>devolve uma cópia (superficial) da lista</td></tr></tbody></table><pre><code>frutas = [\"laranja\", \"maçã\", \"pera\", \"banana\", \"maçã\"]\nprint(frutas.count(\"maçã\"))\nprint(frutas.index(\"banana\"))\nfrutas.sort()\nprint(frutas)\nprint(frutas.pop())\nprint(frutas)</code></pre><p><i>Saída:</i></p><pre><code>2\n3\n['banana', 'laranja', 'maçã', 'maçã', 'pera']\npera\n['banana', 'laranja', 'maçã', 'maçã']</code></pre><p>Métodos como <code>sort</code>, <code>insert</code> e <code>remove</code> alteram a lista e devolvem <code>None</code>. Já a função <code>sorted(lista)</code> devolve uma nova lista ordenada e deixa a original como está.</p><pre><code>numeros = [3, 1, 2]\nprint(sorted(numeros))\nprint(numeros)</code></pre><p><i>Saída:</i></p><pre><code>[1, 2, 3]\n[3, 1, 2]</code></pre><h4>Atribuir não copia</h4><p>Escrever <code>b = a</code> faz as duas variáveis apontarem para a mesma lista. Para ter uma lista independente, use uma fatia completa ou o método <code>copy()</code>.</p><pre><code>rgb = [\"Red\", \"Green\", \"Blue\"]\nrgba = rgb\nrgba.append(\"Alph\")\nprint(rgb)\nindependente = rgb[:]\nindependente[-1] = \"Alpha\"\nprint(independente)\nprint(rgb)</code></pre><p><i>Saída:</i></p><pre><code>['Red', 'Green', 'Blue', 'Alph']\n['Red', 'Green', 'Blue', 'Alpha']\n['Red', 'Green', 'Blue', 'Alph']</code></pre><h4>Listas por compreensão</h4><p>Uma forma compacta de criar listas a partir de um laço:</p><pre><code>print([x ** 2 for x in range(10)])\nprint([x for x in [-4, -2, 0, 2, 4] if x &gt;= 0])</code></pre><p><i>Saída:</i></p><pre><code>[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]\n[0, 2, 4]</code></pre>",
+     "basis": "Listas, fatias, mutabilidade, métodos, cópia e compreensões conforme os capítulos 3 e 5 do tutorial oficial do Python (3.15.3); sorted conforme a página de funções embutidas; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 3: Uma introdução informal ao Python",
+       "url": "https://docs.python.org/pt-br/3/tutorial/introduction.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 5: Estruturas de dados",
+       "url": "https://docs.python.org/pt-br/3/tutorial/datastructures.html"
+      },
+      {
+       "title": "Python: Funções embutidas",
+       "url": "https://docs.python.org/pt-br/3/builtins/functions.html"
+      }
+     ]
+    },
+    {
+     "id": "m5u2",
+     "title": "Dicionários, tuplas e conjuntos",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Dicionário, tupla e conjunto: o que cada estrutura guarda e se pode mudar\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><rect x=\"80.7\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M9,12 V36 C9,42 39,42 39,36 V12\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"12\" rx=\"15\" ry=\"6\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9,24 C9,30 39,30 39,24\" fill=\"none\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Dicionário: chave e valor</text><g transform=\"translate(318.8,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Tupla: não muda</text><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,5 L42,14 V33 L24,43 L6,33 V14 Z\" fill=\"#e0e7ff\" stroke=\"#4338ca\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Conjunto: sem repetidos</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Estrutura</th><th>Mutável?</th><th>Característica</th></tr><tr><td>lista</td><td>sim</td><td>Sequência ordenada</td></tr><tr><td>tupla</td><td class=\"hl\">não</td><td>Não muda</td></tr><tr><td>conjunto</td><td>sim</td><td>Sem repetidos</td></tr><tr><td>dicionário</td><td>sim</td><td>Chave e valor</td></tr></table></div><p><b>Objetivo:</b> escolher entre dicionário, tupla e conjunto e usá-los em exemplos simples.</p><h4>Dicionários: chave e valor</h4><p>Um <b>dicionário</b> associa chaves a valores, como uma agenda associa nomes a telefones. As chaves devem ser imutáveis (textos, números ou tuplas de valores imutáveis), e uma lista não pode ser chave. Atribuir a uma chave que já existe substitui o valor antigo.</p><pre><code>tel = {\"jack\": 4098, \"sape\": 4139}\ntel[\"guido\"] = 4127\nprint(tel)\nprint(tel[\"jack\"])\nprint(tel.get(\"irv\"))\ndel tel[\"sape\"]\nprint(list(tel))\nprint(\"guido\" in tel)</code></pre><p><i>Saída:</i></p><pre><code>{'jack': 4098, 'sape': 4139, 'guido': 4127}\n4098\nNone\n['jack', 'guido']\nTrue</code></pre><p>Acessar uma chave que não existe, como <code>tel[\"irv\"]</code>, gera <code>KeyError</code>. O método <code>get</code> devolve <code>None</code> nesse caso. Para percorrer chaves e valores juntos, use <code>items()</code>:</p><pre><code>cavaleiros = {\"gallahad\": \"o puro\", \"robin\": \"o bravo\"}\nfor k, v in cavaleiros.items():\n    print(k, v)</code></pre><p><i>Saída:</i></p><pre><code>gallahad o puro\nrobin o bravo</code></pre><h4>Tuplas: sequências que não mudam</h4><p>Uma <b>tupla</b> é uma sequência imutável, escrita com vírgulas (e, em geral, parênteses). Dá para desempacotá-la em variáveis. Uma tupla de um só item precisa de vírgula no final.</p><pre><code>t = (12345, 54321, \"olá!\")\nprint(t[0])\nx, y, z = t\nprint(z)\num_item = (\"olá\",)\nprint(len(um_item))\nt[0] = 88888</code></pre><p><i>Saída:</i></p><pre><code>12345\nolá!\n1\nTypeError: 'tuple' object does not support item assignment</code></pre><h4>Conjuntos: itens sem repetição</h4><p>Um <b>conjunto</b> (<code>set</code>) guarda itens sem repetição e permite testar pertencimento e fazer operações como união, interseção e diferença. A ordem dos itens não é a de inserção. Para criar um conjunto vazio, use <code>set()</code>, porque <code>{}</code> cria um dicionário vazio.</p><pre><code>cesta = {\"maçã\", \"laranja\", \"maçã\", \"pera\", \"laranja\", \"banana\"}\nprint(len(cesta))\nprint(\"laranja\" in cesta)\na = set(\"abracadabra\")\nb = set(\"alacazam\")\nprint(sorted(a - b))\nprint(sorted(a | b))\nprint(sorted(a &amp; b))</code></pre><p><i>Saída:</i></p><pre><code>4\nTrue\n['b', 'd', 'r']\n['a', 'b', 'c', 'd', 'l', 'm', 'r', 'z']\n['a', 'c']</code></pre><table><thead><tr><th>Estrutura</th><th>Mutável?</th><th>Característica</th></tr></thead><tbody><tr><td>lista</td><td>sim</td><td>sequência ordenada, aceita repetidos</td></tr><tr><td>tupla</td><td>não</td><td>sequência de itens que não muda</td></tr><tr><td>conjunto</td><td>sim</td><td>sem itens repetidos; ordem não é a de inserção</td></tr><tr><td>dicionário</td><td>sim</td><td>pares chave e valor; chaves imutáveis</td></tr></tbody></table>",
+     "basis": "Dicionários, tuplas, conjuntos e a tabela de comparação conforme o capítulo 5 do tutorial oficial do Python (3.15.3), seções sobre tuplas, conjuntos e dicionários; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 5: Estruturas de dados",
+       "url": "https://docs.python.org/pt-br/3/tutorial/datastructures.html"
+      }
+     ]
+    },
+    {
+     "id": "m5u3",
+     "title": "Funções",
+     "minutes": 10,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Função definida com def recebe parâmetros e devolve um valor com return\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#f3e8ff\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,17 L11,24 L18,31 M30,17 L37,24 L30,31 M26,15 L22,33\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">def define a função</text><g transform=\"translate(231.3,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Parâmetros entram</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">return devolve</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"6\" y=\"9\" width=\"36\" height=\"25\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,41 H30 M24,34 V41\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">print apenas mostra</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Item</th><th>Quem usa</th></tr><tr><td>print</td><td>Mostra na tela</td></tr><tr><td>return</td><td class=\"hl\">Entrega ao chamador</td></tr><tr><td>Sem return</td><td>Devolve None</td></tr></table></div><p><b>Objetivo:</b> criar funções com <code>def</code>, usar parâmetros e valores padrão e diferenciar <code>return</code> de <code>print</code>.</p><h4>Por que criar funções</h4><p>Uma <b>função</b> é um bloco de código com nome, que você escreve uma vez e usa quantas vezes quiser. Isso evita repetição e deixa o programa mais legível. Você já usou funções prontas, como <code>print</code>, <code>len</code> e <code>input</code>.</p><h4>Definindo e chamando</h4><p>A definição começa com <code>def</code>, o nome e os parâmetros entre parênteses; o corpo fica recuado. A primeira linha do corpo pode ser um texto entre aspas triplas chamado <b>docstring</b>, que documenta a função. Com <code>return</code>, a função devolve um valor.</p><pre><code>def total_com_desconto(preco, quantidade, desconto=0):\n    \"\"\"Calcula o total de uma compra, com desconto opcional em reais.\"\"\"\n    return preco * quantidade - desconto\n\nprint(total_com_desconto(2.5, 4))\nprint(total_com_desconto(2.5, 4, desconto=1))</code></pre><p><i>Saída:</i></p><pre><code>10.0\n9.0</code></pre><p>O parâmetro <code>desconto</code> tem valor padrão 0, então pode ser omitido na chamada. Na segunda chamada ele foi passado pelo nome, como argumento nomeado.</p><h4>return e print são coisas diferentes</h4><p><code>print</code> mostra um valor na tela; <code>return</code> entrega um valor a quem chamou a função, para que ele seja guardado ou usado em outra conta. Uma função sem <code>return</code> devolve <code>None</code>.</p><pre><code>def mostra(n):\n    print(n * 2)\n\ndef devolve(n):\n    return n * 2\n\nr1 = mostra(4)\nr2 = devolve(4)\nprint(r1)\nprint(r2 + 1)</code></pre><p><i>Saída:</i></p><pre><code>8\nNone\n9</code></pre><h4>Variáveis locais</h4><p>Variáveis criadas dentro de uma função são locais: existem só durante a chamada.</p><pre><code>def f():\n    interna = 10\n    return interna\n\nprint(f())\nprint(interna)</code></pre><p><i>Saída:</i></p><pre><code>10\nNameError: name 'interna' is not defined</code></pre><h4>Uma armadilha: valor padrão mutável</h4><p>O valor padrão é calculado uma única vez, na definição da função. Com listas, isso faz as chamadas compartilharem a mesma lista. O tutorial mostra a solução com <code>None</code>:</p><pre><code>def errada(a, L=[]):\n    L.append(a)\n    return L\n\ndef certa(a, L=None):\n    if L is None:\n        L = []\n    L.append(a)\n    return L\n\nprint(errada(1))\nprint(errada(2))\nprint(errada(3))\nprint(certa(1))\nprint(certa(2))\nprint(certa(3))</code></pre><p><i>Saída:</i></p><pre><code>[1]\n[1, 2]\n[1, 2, 3]\n[1]\n[2]\n[3]</code></pre><p>Por fim, o guia de estilo do tutorial recomenda nomes de funções em minúsculas com sublinhado e docstrings em todas as funções.</p>",
+     "basis": "def, return, docstring, valores padrão, argumentos nomeados, escopo local e a armadilha do padrão mutável conforme o capítulo 4 do tutorial oficial do Python (3.15.3); os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 4: Mais ferramentas de controle de fluxo",
+       "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "Módulos, erros, arquivos e projeto",
+   "summary": "Biblioteca padrão, tratamento de exceções, arquivos, JSON e um projeto final pequeno.",
+   "weight": "",
+   "units": [
+    {
+     "id": "m6u1",
+     "title": "Módulos e a biblioteca padrão",
+     "minutes": 9,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Módulos importados trazem funções prontas; o teste de __main__ separa execução direta e importação\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M6,13 H19 L23,18 H42 V38 H6 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Arquivo .py = módulo</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M8,17 H36 M30,10 L37,17 L30,24 M40,32 H12 M18,25 L11,32 L18,39\" fill=\"none\" stroke=\"#0369a1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">import traz o módulo</text><g transform=\"translate(552.1,8) scale(1.3)\"><path d=\"M24,12 Q14,8 6,11 V37 Q14,34 24,38 Q34,34 42,37 V11 Q34,8 24,12 Z\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M24,12 V38\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Biblioteca padrão</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Módulo</th><th>Serve para</th></tr><tr><td>math</td><td>Funções matemáticas</td></tr><tr><td>random</td><td>Sorteios</td></tr><tr><td>statistics</td><td class=\"hl\">Média e mediana</td></tr><tr><td>datetime</td><td>Datas</td></tr></table></div><p><b>Objetivo:</b> reaproveitar código com <code>import</code>, conhecer alguns módulos da biblioteca padrão e entender o papel de <code>if __name__ == \"__main__\"</code>.</p><h4>Módulos e import</h4><p>Um <b>módulo</b> é um arquivo <code>.py</code> com definições e instruções que podem ser usadas por outros programas. Para usar um módulo, importe-o. Existem algumas formas:</p><table><thead><tr><th>Forma</th><th>Como usar o nome</th></tr></thead><tbody><tr><td><code>import math</code></td><td><code>math.pi</code></td></tr><tr><td><code>from math import pi</code></td><td><code>pi</code></td></tr><tr><td><code>import statistics as st</code></td><td><code>st.mean(...)</code></td></tr></tbody></table><p>O tutorial desaconselha <code>from modulo import *</code>. Cada módulo é importado uma única vez por sessão do interpretador.</p><h4>Um passeio pela biblioteca padrão</h4><p>A biblioteca padrão já vem com o Python, sem instalação extra. Alguns módulos que o tutorial apresenta:</p><pre><code>import math\nimport random\nimport statistics\nimport datetime as dt\n\nprint(math.log(1024, 2))\n\ndados = [2.75, 1.75, 1.25, 0.25, 0.5, 1.25, 3.5]\nprint(statistics.mean(dados))\nprint(statistics.median(dados))\n\nprint(random.choice([\"maçã\"]))\nprint(0 &lt;= random.random() &lt; 1)\nprint(len(random.sample(range(100), 10)))\n\ninicio = dt.date(2026, 1, 1)\nhoje = dt.date(2026, 12, 26)\nprint((hoje - inicio).days)\nprint(hoje.strftime(\"%d/%m/%Y\"))</code></pre><p><i>Saída:</i></p><pre><code>10.0\n1.6071428571428572\n1.25\nmaçã\nTrue\n10\n359\n26/12/2026</code></pre><table><thead><tr><th>Módulo</th><th>Serve para</th></tr></thead><tbody><tr><td>math</td><td>funções matemáticas, como logaritmos e a constante pi</td></tr><tr><td>random</td><td>escolhas e sorteios aleatórios (<code>choice</code>, <code>sample</code>, <code>random</code>, <code>randrange</code>)</td></tr><tr><td>statistics</td><td>estatísticas básicas, como média (<code>mean</code>), mediana (<code>median</code>) e variância</td></tr><tr><td>datetime</td><td>datas e cálculos de calendário</td></tr><tr><td>os e sys</td><td>sistema operacional e argumentos da linha de comando (<code>sys.argv</code>)</td></tr></tbody></table><p>Os sorteios do módulo <code>random</code> mudam a cada execução, por isso o exemplo acima imprime apenas verificações que dão sempre o mesmo resultado.</p><h4>Seus próprios módulos</h4><p>Qualquer arquivo seu pode ser um módulo. Código no nível principal do arquivo roda quando ele é importado. Para separar o que deve rodar só quando o arquivo é executado diretamente, use este teste:</p><pre><code>def dobro(x):\n    return x * 2\n\nif __name__ == \"__main__\":\n    print(\"executado direto:\", dobro(21))</code></pre><p><i>Saída:</i></p><pre><code>executado direto: 42</code></pre><p>Quando outro arquivo faz <code>import</code> desse módulo, a linha com <code>print</code> não é executada, mas a função <code>dobro</code> fica disponível. Há ainda um cuidado: o Python procura o módulo primeiro na pasta do seu script, antes da biblioteca padrão. Se você criar um arquivo chamado <code>random.py</code>, ele esconde o módulo <code>random</code> oficial. Evite nomes iguais aos da biblioteca padrão.</p>",
+     "basis": "import, formas de importar, if __name__, caminho de busca e sombreamento conforme o capítulo 6 do tutorial oficial do Python (3.15.3); math, random, statistics e datetime conforme o capítulo 10 do tutorial; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 6: Módulos",
+       "url": "https://docs.python.org/pt-br/3/tutorial/modules.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 10: Um breve passeio pela biblioteca padrão",
+       "url": "https://docs.python.org/pt-br/3.15/tutorial/stdlib.html"
+      }
+     ]
+    },
+    {
+     "id": "m6u2",
+     "title": "Erros e exceções",
+     "minutes": 10,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"try tenta, except trata a exceção, else roda sem erro e finally roda sempre\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><rect x=\"4\" y=\"8\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#f3e8ff\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M18,17 L11,24 L18,31 M30,17 L37,24 L30,31 M26,15 L22,33\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">try tenta</text><rect x=\"226.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">except trata o erro</text><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M16,25 L22,31 L33,18\" fill=\"none\" stroke=\"#15803d\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">else: sem erro</text><g transform=\"translate(581.3,8) scale(1.3)\"><path d=\"M12,42 V8 M12,9 H36 L31,17 L36,25 H12\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">finally: sempre</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Cláusula</th><th>Quando roda</th></tr><tr><td>except</td><td>Ocorreu a exceção</td></tr><tr><td>else</td><td>Nenhuma exceção</td></tr><tr><td>finally</td><td class=\"hl\">Sempre</td></tr></table></div><p><b>Objetivo:</b> reconhecer erros comuns e tratá-los com <code>try</code>, <code>except</code>, <code>else</code> e <code>finally</code>, sem deixar o programa quebrar.</p><h4>Erro de sintaxe e exceção</h4><p>O tutorial distingue dois tipos de erro. O <b>erro de sintaxe</b> é detectado antes de o programa rodar, porque o código está escrito fora das regras da linguagem. A <b>exceção</b> acontece durante a execução, mesmo com o código bem escrito, e não é necessariamente fatal: dá para tratá-la. Exemplos de exceções:</p><pre><code>print(10 * (1 / 0))</code></pre><p><i>Resultado:</i></p><pre><code>ZeroDivisionError: division by zero</code></pre><pre><code>print(4 + spam * 3)</code></pre><p><i>Resultado:</i></p><pre><code>NameError: name 'spam' is not defined</code></pre><pre><code>print(\"2\" + 2)</code></pre><p><i>Resultado:</i></p><pre><code>TypeError: can only concatenate str (not \"int\") to str</code></pre><p>A última linha da mensagem traz o tipo da exceção (<code>ZeroDivisionError</code>, <code>NameError</code>, <code>TypeError</code>) e um detalhe. Ler essa linha é o primeiro passo para corrigir o erro.</p><h4>try e except</h4><p>Coloque o código arriscado no <code>try</code> e diga no <code>except</code> o que fazer se o tipo de exceção indicado acontecer. O exemplo clássico: repetir a pergunta até o usuário digitar um número válido.</p><pre><code>while True:\n    try:\n        x = int(input(\"Insira um número: \"))\n        break\n    except ValueError:\n        print(\"Ops! Esse não é um número válido. Tente novamente...\")\nprint(\"Você digitou\", x)</code></pre><p><i>Execução (digitando abc, 4.5 e 12):</i></p><pre><code>Insira um número: abc\nOps! Esse não é um número válido. Tente novamente...\nInsira um número: 4.5\nOps! Esse não é um número válido. Tente novamente...\nInsira um número: 12\nVocê digitou 12</code></pre><p>Se a exceção ocorrer, o resto do <code>try</code> é pulado e o <code>except</code> correspondente roda. Prefira indicar o tipo exato: capturar tudo esconde erros inesperados. Para vários tipos, use uma tupla entre parênteses, como <code>except (OSError, ValueError):</code>.</p><h4>else e finally</h4><table><thead><tr><th>Cláusula</th><th>Quando roda</th></tr></thead><tbody><tr><td>try</td><td>sempre começa por aqui</td></tr><tr><td>except</td><td>se ocorrer a exceção indicada</td></tr><tr><td>else</td><td>só se nenhuma exceção ocorreu</td></tr><tr><td>finally</td><td>sempre, ocorrendo erro ou não</td></tr></tbody></table><pre><code>def divide(x, y):\n    try:\n        resultado = x / y\n    except ZeroDivisionError:\n        print(\"divisão por zero!\")\n    else:\n        print(\"resultado:\", resultado)\n    finally:\n        print(\"executando finally\")\n\ndivide(2, 1)\ndivide(2, 0)</code></pre><p><i>Saída:</i></p><pre><code>resultado: 2.0\nexecutando finally\ndivisão por zero!\nexecutando finally</code></pre><p>Uma exceção de tipo não previsto no <code>except</code> não é capturada: o <code>finally</code> roda e depois o erro continua.</p><pre><code>def divide(x, y):\n    try:\n        return x / y\n    except ZeroDivisionError:\n        print(\"divisão por zero!\")\n    finally:\n        print(\"executando finally\")\n\ndivide(\"2\", \"1\")</code></pre><p><i>Resultado:</i></p><pre><code>executando finally\nTypeError: unsupported operand type(s) for /: 'str' and 'str'</code></pre><h4>raise: levantando a sua própria exceção</h4><p>Você mesmo pode sinalizar um problema com <code>raise</code>. Isso é útil em funções que recebem valores inválidos:</p><pre><code>def dividir_conta(total, pessoas):\n    if pessoas &lt;= 0:\n        raise ValueError(\"o número de pessoas deve ser positivo\")\n    return total / pessoas\n\ntry:\n    print(dividir_conta(100, 4))\n    print(dividir_conta(100, 0))\nexcept ValueError as erro:\n    print(\"Erro:\", erro)</code></pre><p><i>Saída:</i></p><pre><code>25.0\nErro: o número de pessoas deve ser positivo</code></pre>",
+     "basis": "Erros de sintaxe e exceções, try, except, else, finally, raise e tupla de exceções conforme o capítulo 8 do tutorial oficial do Python (3.15.3); os códigos foram executados para conferir as saídas e os tipos de erro.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 8: Erros e exceções",
+       "url": "https://docs.python.org/pt-br/3/tutorial/errors.html"
+      }
+     ]
+    },
+    {
+     "id": "m6u3",
+     "title": "Arquivos e JSON",
+     "minutes": 10,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"open abre o arquivo, with o fecha sozinho; os modos r, w e a definem leitura, escrita e acréscimo\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"156.7\" y1=\"38\" x2=\"310.0\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"390.0\" y1=\"38\" x2=\"543.3\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(85.5,8) scale(1.3)\"><path d=\"M6,13 H19 L23,18 H42 V38 H6 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"116.7\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">open abre o arquivo</text><rect x=\"314.0\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(318.8,8) scale(1.3)\"><path d=\"M11,5 H29 L38,14 V43 H11 Z\" fill=\"#fef9c3\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M29,5 V14 H38\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"23\" x2=\"33\" y2=\"23\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"30\" x2=\"33\" y2=\"30\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><line x1=\"16\" y1=\"37\" x2=\"27\" y2=\"37\" stroke=\"#a16207\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"350.0\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">read ou write</text><g transform=\"translate(552.1,8) scale(1.3)\"><rect x=\"9\" y=\"21\" width=\"30\" height=\"21\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15,21 V15 C15,4 33,4 33,15 V21\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"31\" r=\"3\" fill=\"#b91c1c\"/></g><text x=\"583.3\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">with fecha sozinho</text></svg></div><div class=\"fig\" data-g=\"1\"><table class=\"grid\"><tr><th>Modo</th><th>Efeito</th></tr><tr><td>&quot;r&quot;</td><td>Ler (padrão)</td></tr><tr><td>&quot;w&quot;</td><td class=\"hl\">Escrever e apagar o anterior</td></tr><tr><td>&quot;a&quot;</td><td>Acrescentar ao final</td></tr></table></div><p><b>Objetivo:</b> gravar e ler arquivos de texto com <code>open</code> e <code>with</code>, e guardar dados simples em JSON.</p><h4>open e with</h4><p>A função <code>open(nome, modo)</code> abre um arquivo. Os modos principais são <code>\"r\"</code> (ler, o padrão), <code>\"w\"</code> (escrever, apagando o conteúdo anterior) e <code>\"a\"</code> (acrescentar ao final). A forma recomendada é com <code>with</code>, que fecha o arquivo sozinho ao final do bloco, mesmo se ocorrer um erro. O tutorial avisa que, sem <code>with</code> ou <code>close()</code>, os dados escritos podem não chegar por inteiro ao disco.</p><pre><code>with open(\"compras.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"arroz\\n\")\n    f.write(\"feijão\\n\")\n\nwith open(\"compras.txt\", encoding=\"utf-8\") as f:\n    for linha in f:\n        print(linha, end=\"\")\n\nwith open(\"compras.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"café\\n\")\n\nwith open(\"compras.txt\", encoding=\"utf-8\") as f:\n    itens = [l.strip() for l in f]\nprint(itens)\nprint(f.closed)</code></pre><p><i>Saída:</i></p><pre><code>arroz\nfeijão\n['arroz', 'feijão', 'café']\nTrue</code></pre><p>Repare em três detalhes. O <code>\\n</code> marca o fim de cada linha escrita. Percorrer o arquivo com <code>for</code> entrega uma linha por vez, já com o <code>\\n</code> no final (por isso o <code>end=\"\"</code>). E <code>f.closed</code> é <code>True</code> depois do bloco <code>with</code>.</p><div><p><b>Dado conferido em 26/12/2026:</b> a documentação 3.15.3 diz que, em modo texto, o arquivo usa UTF-8 quando nenhuma codificação é indicada. Mesmo assim, o exemplo acima escreve <code>encoding=\"utf-8\"</code> de forma explícita, para o código se comportar igual em qualquer computador e versão. Confira esse padrão na documentação da sua versão.</p></div><h4>Lendo de outras formas</h4><table><thead><tr><th>Chamada</th><th>Resultado</th></tr></thead><tbody><tr><td><code>f.read()</code></td><td>todo o conteúdo como um texto; devolve <code>\"\"</code> no fim do arquivo</td></tr><tr><td><code>f.readline()</code></td><td>uma linha, com o <code>\\n</code> no final; devolve <code>\"\"</code> apenas no fim do arquivo</td></tr><tr><td><code>for linha in f</code></td><td>uma linha por volta, de forma eficiente</td></tr><tr><td><code>list(f)</code> ou <code>f.readlines()</code></td><td>todas as linhas em uma lista</td></tr></tbody></table><p>O método <code>write</code> aceita apenas texto: converta números com <code>str()</code> ou use uma f-string antes de gravar.</p><h4>JSON para guardar dados</h4><p>O formato JSON representa listas, dicionários, textos e números em texto, e o módulo <code>json</code> do Python faz a conversão. <code>json.dump</code> grava em um arquivo e <code>json.load</code> lê de volta. O tutorial indica que arquivos JSON devem ser UTF-8.</p><pre><code>import json\n\nprint(json.dumps([1, \"lista\", \"simples\"]))\n\ndados = {\"item\": \"arroz\", \"qtd\": 2}\nwith open(\"dados.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(dados, f)\nwith open(\"dados.json\", encoding=\"utf-8\") as f:\n    print(json.load(f))</code></pre><p><i>Saída:</i></p><pre><code>[1, \"lista\", \"simples\"]\n{'item': 'arroz', 'qtd': 2}</code></pre><h4>Combinando com o tratamento de erros</h4><p>Abrir um arquivo pode falhar, por exemplo se ele não existe. O tutorial captura <code>OSError</code> em volta de <code>open</code>:</p><pre><code>try:\n    with open(\"nao_existe.txt\", encoding=\"utf-8\") as f:\n        print(f.read())\nexcept OSError as err:\n    print(\"Não foi possível abrir o arquivo.\")</code></pre><p><i>Saída:</i></p><pre><code>Não foi possível abrir o arquivo.</code></pre>",
+     "basis": "open, modos, with, read, readline, write e json conforme o capítulo 7 do tutorial oficial do Python (3.15.3); captura de OSError em torno de open conforme o capítulo 8; os códigos foram executados para conferir as saídas.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 7: Entrada e saída",
+       "url": "https://docs.python.org/pt-br/3/tutorial/inputoutput.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 8: Erros e exceções",
+       "url": "https://docs.python.org/pt-br/3/tutorial/errors.html"
+      }
+     ]
+    },
+    {
+     "id": "m6u4",
+     "title": "Projeto: calculadora de gastos",
+     "minutes": 10,
+     "html": "<div class=\"fig\" data-g=\"1\"><svg viewBox=\"0 0 700 118\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"DejaVu Sans, sans-serif\" role=\"img\" aria-label=\"Projeto: ler gastos, validar, somar, achar o maior e gravar em arquivo\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#1f5fa8\"/></marker></defs><line x1=\"127.5\" y1=\"38\" x2=\"222.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"302.5\" y1=\"38\" x2=\"397.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><line x1=\"477.5\" y1=\"38\" x2=\"572.5\" y2=\"38\" stroke=\"#1f5fa8\" stroke-width=\"1.8\" marker-end=\"url(#ah)\"/><g transform=\"translate(56.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M8,43 C8,30 40,30 40,43 Z\" fill=\"#e8defa\" stroke=\"#6b46c1\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"87.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Lê nome e valor</text><g transform=\"translate(231.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"16\" fill=\"#fee2e2\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M17,17 L31,31 M31,17 L17,31\" fill=\"none\" stroke=\"#b91c1c\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"262.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Valida a entrada</text><rect x=\"401.5\" y=\"2\" width=\"72\" height=\"72\" rx=\"12\" fill=\"#fde9a8\" stroke=\"#c99a1a\"/><g transform=\"translate(406.3,8) scale(1.3)\"><circle cx=\"24\" cy=\"24\" r=\"12\" fill=\"none\" stroke=\"#374151\" stroke-width=\"7\" stroke-dasharray=\"4.7 4.7\"/><circle cx=\"24\" cy=\"24\" r=\"13\" fill=\"#e5e7eb\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"white\" stroke=\"#374151\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/></g><text x=\"437.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Soma e acha o maior</text><g transform=\"translate(581.3,8) scale(1.3)\"><rect x=\"6\" y=\"12\" width=\"36\" height=\"24\" rx=\"4\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"24\" r=\"7\" fill=\"white\" stroke=\"#047857\" stroke-width=\"1.8\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"20\" cy=\"24\" r=\"2\" fill=\"#047857\"/><circle cx=\"36\" cy=\"30\" r=\"1.8\" fill=\"#047857\"/></g><text x=\"612.5\" y=\"88\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#1b2a3a\">Grava no arquivo</text></svg></div><div class=\"fig\" data-g=\"1\"><div class=\"flow\"><span class=\"fb\">Ler nome do gasto</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Ler valor com try/except</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Guardar no dicionário</span><span class=\"fa\">&#9654;</span><span class=\"fb\">Somar e achar o maior</span><span class=\"fa\">&#9654;</span><span class=\"fb hl\">Gravar gastos.txt</span></div></div><p><b>Objetivo:</b> juntar tudo o que você aprendeu em um programa pequeno: uma calculadora de gastos que lê dados, valida a entrada, calcula o total e grava um arquivo.</p><h4>O problema</h4><p>Queremos um programa que pergunte nomes e valores de gastos de um mês (valores fictícios, só para estudo), repita a pergunta se o valor for inválido, mostre o total e o maior gasto, e grave tudo em um arquivo. Antes de programar, vamos descrever o algoritmo:</p><table><thead><tr><th>Parte</th><th>No nosso programa</th></tr></thead><tbody><tr><td>Entrada</td><td>nome e valor de cada gasto, até o usuário deixar o nome em branco</td></tr><tr><td>Processamento</td><td>somar os valores e achar o maior</td></tr><tr><td>Saída</td><td>total e maior gasto na tela; um arquivo com os gastos</td></tr></tbody></table><h4>O programa</h4><pre><code>def ler_valor(texto):\n    \"\"\"Pede um número até receber um valor válido.\"\"\"\n    while True:\n        try:\n            return float(input(texto))\n        except ValueError:\n            print(\"Valor inválido, tente de novo.\")\n\ndef salvar(gastos, arquivo):\n    \"\"\"Grava um gasto por linha, no formato nome;valor.\"\"\"\n    with open(arquivo, \"w\", encoding=\"utf-8\") as f:\n        for nome, valor in gastos.items():\n            f.write(f\"{nome};{valor:.2f}\\n\")\n\ngastos = {}\nwhile True:\n    nome = input(\"Nome do gasto (vazio para terminar): \")\n    if nome == \"\":\n        break\n    gastos[nome] = ler_valor(\"Valor: \")\n\ntotal = 0\nfor nome, valor in gastos.items():\n    total = total + valor\nprint(f\"Total: {total:.2f}\")\nif gastos:\n    maior = max(gastos, key=gastos.get)\n    print(\"Maior gasto:\", maior)\nsalvar(gastos, \"gastos.txt\")\n\nwith open(\"gastos.txt\", encoding=\"utf-8\") as f:\n    print(f.read(), end=\"\")</code></pre><p><i>Execução (digitando Aluguel, 1200, Mercado, abc, 450.5, Luz, 180 e Enter em branco):</i></p><pre><code>Nome do gasto (vazio para terminar): Aluguel\nValor: 1200\nNome do gasto (vazio para terminar): Mercado\nValor: abc\nValor inválido, tente de novo.\nValor: 450.5\nNome do gasto (vazio para terminar): Luz\nValor: 180\nNome do gasto (vazio para terminar): \nTotal: 1830.50\nMaior gasto: Aluguel\nAluguel;1200.00\nMercado;450.50\nLuz;180.00</code></pre><h4>O que cada parte usa</h4><table><thead><tr><th>Trecho</th><th>Conceito</th><th>Lição</th></tr></thead><tbody><tr><td><code>ler_valor</code>, <code>salvar</code></td><td>funções</td><td>Funções</td></tr><tr><td><code>try</code> / <code>except ValueError</code></td><td>tratamento de erro</td><td>Erros e exceções</td></tr><tr><td><code>gastos = {}</code></td><td>dicionário</td><td>Dicionários, tuplas e conjuntos</td></tr><tr><td><code>while True</code> e <code>break</code></td><td>repetição</td><td>Repetição com while</td></tr><tr><td><code>for nome, valor in gastos.items()</code></td><td>repetição sobre pares</td><td>Dicionários e for</td></tr><tr><td><code>open(...)</code> e <code>with</code></td><td>arquivos</td><td>Arquivos e JSON</td></tr><tr><td><code>f\"{total:.2f}\"</code></td><td>f-strings</td><td>Entrada de dados e f-strings</td></tr></tbody></table><h4>Cuidados e melhorias</h4><ul><li>Para dinheiro, <code>float</code> é suficiente neste exercício de estudo. A documentação indica o módulo <code>decimal</code> quando é preciso representação decimal exata, como em contabilidade.</li><li>O arquivo guarda um gasto por linha, no formato <code>nome;valor</code>. Se o nome contiver <code>;</code>, o formato quebra. Pense em como evitar isso ou use <code>json</code>.</li><li>Desafio 1: mostrar também a média dos gastos.</li><li>Desafio 2: ler o arquivo de volta ao iniciar, para continuar do ponto em que parou.</li><li>Desafio 3: guardar os dados com <code>json</code> em vez de <code>nome;valor</code>.</li><li>Desafio 4: impedir valores negativos com <code>raise ValueError</code> dentro de <code>ler_valor</code>.</li></ul><p>Para criar o hábito de revisar, faça um teste de mesa do programa com os três gastos do exemplo e confira se o total bate com 1830.50.</p>",
+     "basis": "Projeto autoral que combina funções, laços, dicionários, tratamento de exceções, arquivos e f-strings, apoiado nos capítulos 4, 5, 7 e 8 do tutorial oficial do Python (3.15.3) e na indicação do módulo decimal do capítulo 15; o programa foi executado com os dados do exemplo para conferir a saída.",
+     "sources": [
+      {
+       "title": "Tutorial do Python, cap. 4: Mais ferramentas de controle de fluxo",
+       "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 5: Estruturas de dados",
+       "url": "https://docs.python.org/pt-br/3/tutorial/datastructures.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 7: Entrada e saída",
+       "url": "https://docs.python.org/pt-br/3/tutorial/inputoutput.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 8: Erros e exceções",
+       "url": "https://docs.python.org/pt-br/3/tutorial/errors.html"
+      },
+      {
+       "title": "Tutorial do Python, cap. 15: Aritmética de ponto flutuante",
+       "url": "https://docs.python.org/pt-br/3.15/tutorial/floatingpoint.html"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "python-intro-001",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Segundo o material de introdução à programação usado nesta lição, o que é um programa?",
+   "options": [
+    "Um aparelho que executa tarefas sozinho",
+    "Um arquivo de texto qualquer guardado no disco",
+    "O nome da tela onde os resultados aparecem",
+    "Uma sequência de instruções codificadas em uma linguagem de programação"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Programa é uma sequência de instruções escritas em uma linguagem de programação e guardadas na memória para execução."
+  },
+  {
+   "id": "python-intro-002",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Qual destas tarefas o tutorial oficial do Python cita como exemplo de algo que vale a pena automatizar?",
+   "options": [
+    "Escolher a cor do monitor",
+    "Renomear e reorganizar um conjunto de fotos de maneira complexa",
+    "Trocar o cabo de energia do computador",
+    "Instalar o sistema operacional"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O tutorial cita buscar e substituir em muitos arquivos de texto e renomear e reorganizar fotos como tarefas típicas de automação."
+  },
+  {
+   "id": "python-intro-003",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "No programa de três linhas desta lição, em que ordem o computador executa as instruções?",
+   "options": [
+    "De baixo para cima",
+    "Em ordem aleatória",
+    "De cima para baixo, uma após a outra",
+    "Primeiro as linhas com print, depois as outras"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "As instruções são executadas em sequência, de cima para baixo, o que torna a ordem dos passos importante."
+  },
+  {
+   "id": "python-intro-004",
+   "unit": "m1u1",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Qual característica torna uma tarefa boa candidata à automação por programa?",
+   "options": [
+    "Ser repetitiva e ter regras claras",
+    "Ser feita uma única vez, sem regras",
+    "Depender apenas da opinião de quem a faz",
+    "Não ter nenhum dado de entrada"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Regras claras e repetição permitem escrever a regra uma vez e deixar o computador repeti-la com exatidão."
+  },
+  {
+   "id": "python-intro-005",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "O que significa dizer que Python é uma linguagem interpretada, segundo o tutorial?",
+   "options": [
+    "O programa precisa ser compilado e ligado antes de rodar",
+    "Só funciona dentro de um navegador",
+    "Não há necessidade de compilação e ligação antes de executar o programa",
+    "Só roda em um sistema operacional"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O tutorial explica que, por ser interpretada, a linguagem dispensa as etapas de compilação e ligação, o que economiza tempo."
+  },
+  {
+   "id": "python-intro-006",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Em Python, como os blocos de código são delimitados?",
+   "options": [
+    "Por chaves e ponto e vírgula",
+    "Por palavras como BEGIN e END",
+    "Por números de linha",
+    "Pela indentação (recuo) das linhas"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O tutorial destaca que os blocos são definidos por indentação, e não por marcadores de início e fim."
+  },
+  {
+   "id": "python-intro-007",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "De onde vem o nome da linguagem Python, conforme o tutorial?",
+   "options": [
+    "De uma espécie de serpente",
+    "Do programa de TV Monty Python's Flying Circus",
+    "Da sigla de uma universidade",
+    "Do nome do criador, Python Silva"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O nome vem do programa da BBC Monty Python's Flying Circus e não tem relação com répteis."
+  },
+  {
+   "id": "python-intro-008",
+   "unit": "m1u2",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Qual comparação feita pelo tutorial está correta?",
+   "options": [
+    "Scripts shell e arquivos batch servem bem para mover arquivos e alterar texto, mas não para aplicações com janelas ou jogos",
+    "Scripts shell são ideais para jogos e aplicações com janelas",
+    "C, C++ e Java sempre dão o primeiro rascunho mais rápido que Python",
+    "Python só roda em Unix"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Segundo o tutorial, shell e batch são bons para mover arquivos e alterar texto, mas não para aplicações com janelas ou jogos."
+  },
+  {
+   "id": "python-intro-009",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "O que aparece no interpretador interativo do Python como prompt principal?",
+   "options": [
+    "$",
+    "...",
+    "C:\\",
+    ">>>"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O prompt primário é >>> e o secundário, usado em linhas de continuação, é ..."
+  },
+  {
+   "id": "python-intro-010",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 1,
+   "q": "Como sair do interpretador interativo, segundo a documentação?",
+   "options": [
+    "Só desligando o computador",
+    "Digitando exit.py",
+    "Digitando quit() ou usando Ctrl-D (Unix) ou Ctrl-Z (Windows)",
+    "Apertando Esc três vezes"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A documentação indica Ctrl-D em Unix e Ctrl-Z no Windows e, se não funcionar, quit()."
+  },
+  {
+   "id": "python-intro-011",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Por que, em sistemas Unix, o Python 3 costuma ser chamado de python3 e não só de python?",
+   "options": [
+    "Para não conflitar com um Python 2.x instalado com o nome python",
+    "Porque python é uma palavra proibida",
+    "Porque só funciona com o número 3 no final",
+    "Porque o terminal exige números nos comandos"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A documentação explica que o Python 3.x não é instalado por padrão com o nome python, justamente para evitar conflito com o Python 2.x."
+  },
+  {
+   "id": "python-intro-012",
+   "unit": "m1u3",
+   "module": "m1",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é a forma indicada pela documentação para executar um arquivo de programa chamado ola.py no Windows?",
+   "options": [
+    "Digitar ola.py > python",
+    "python ola.py ou py ola.py",
+    "Abrir o arquivo no Bloco de Notas e fechá-lo",
+    "Digitar >>> ola.py no terminal"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A documentação mostra python meu-script.py e py meu-script.py como formas de executar um script no Windows."
+  },
+  {
+   "id": "python-intro-013",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual definição se aproxima mais da de algoritmo nos materiais de referência desta lição?",
+   "options": [
+    "Um aparelho que resolve problemas sozinho",
+    "Qualquer texto escrito em Python",
+    "Uma sequência finita de passos para resolver um problema",
+    "Uma lista de desejos do usuário"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Os materiais definem algoritmo como sequência finita (e objetiva) de instruções para resolver um problema."
+  },
+  {
+   "id": "python-intro-014",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "O que significa dizer que um algoritmo é finito?",
+   "options": [
+    "A sequência de instruções tem um fim",
+    "Só pode ter 10 instruções",
+    "Só pode ser usado uma vez",
+    "Só funciona com números inteiros"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Finito quer dizer que a sequência de instruções termina."
+  },
+  {
+   "id": "python-intro-015",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Qual instrução abaixo é ambígua, ou seja, pode ser entendida de mais de um jeito?",
+   "options": [
+    "Misture 200 g de farinha com 2 ovos",
+    "Asse por 40 minutos",
+    "Desligue o forno ao final",
+    "Coloque um pouco de sal"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "\"Um pouco\" não define a quantidade, então a instrução admite vários significados. Algoritmos devem ser não ambíguos."
+  },
+  {
+   "id": "python-intro-016",
+   "unit": "m2u1",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "No problema \"calcular a média de duas notas\", qual é a etapa de processamento?",
+   "options": [
+    "Digitar as duas notas",
+    "Somar as notas e dividir por 2",
+    "Mostrar a média na tela",
+    "Escolher o nome do aluno"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Processamento é o procedimento que leva da entrada ao resultado: somar as notas e dividir por 2."
+  },
+  {
+   "id": "python-intro-017",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual forma de representar um algoritmo usa um diagrama gráfico?",
+   "options": [
+    "Descrição narrativa",
+    "Fluxograma",
+    "Pseudocódigo",
+    "Comentário"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O fluxograma é o diagrama gráfico que representa o algoritmo visualmente."
+  },
+  {
+   "id": "python-intro-018",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "No fluxograma, o losango representa:",
+   "options": [
+    "Início e fim",
+    "Um processo ou cálculo",
+    "O sentido do fluxo",
+    "Uma decisão com teste sim ou não"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O losango indica decisão ou condição, com teste do tipo sim/não ou verdadeiro/falso."
+  },
+  {
+   "id": "python-intro-019",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Como o material da UFU descreve o pseudocódigo?",
+   "options": [
+    "Um programa pronto para executar em qualquer computador",
+    "Um desenho feito apenas com setas",
+    "Uma linguagem intermediária entre a linguagem natural e a de programação, com sintaxe menos rígida",
+    "Uma lista de erros do programa"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Pseudocódigo fica entre a linguagem natural e a de programação e é menos rígido na sintaxe."
+  },
+  {
+   "id": "python-intro-020",
+   "unit": "m2u2",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "No pseudocódigo da lição, qual comando mostra um resultado ao usuário?",
+   "options": [
+    "imprima",
+    "leia",
+    "se",
+    "senao"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "imprima exibe o resultado, e corresponde ao print do Python. leia recebe dados."
+  },
+  {
+   "id": "python-intro-021",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a saída do programa x = 10; x = x + 1; x = x * 2; print(x)?",
+   "options": [
+    "21",
+    "20",
+    "22",
+    "12"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "10 + 1 = 11 e 11 * 2 = 22. Na ordem inversa, o resultado seria 21."
+  },
+  {
+   "id": "python-intro-022",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 1,
+   "q": "Qual estrutura repete um bloco de instruções enquanto uma condição for verdadeira?",
+   "options": [
+    "Sequência",
+    "Decisão",
+    "Comentário",
+    "Repetição"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "A repetição executa o bloco várias vezes. Em Python, o while faz isso enquanto a condição for verdadeira."
+  },
+  {
+   "id": "python-intro-023",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "Segundo o material da UFU, o que é o teste de mesa?",
+   "options": [
+    "Seguir o algoritmo passo a passo, com um caso de resultado conhecido, usando uma tabela com uma coluna por variável",
+    "Uma prova final do curso",
+    "Uma tabela de preços",
+    "Um tipo de fluxograma sem setas"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O teste de mesa simula a execução em uma tabela, com as variáveis nas colunas."
+  },
+  {
+   "id": "python-intro-024",
+   "unit": "m2u3",
+   "module": "m2",
+   "type": "single",
+   "level": 2,
+   "q": "No teste de mesa do laço da lição, quanto vale soma ao final?",
+   "options": [
+    "10",
+    "15",
+    "5",
+    "21"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "A soma de 1 a 5 é 15, valor que aparece na última linha da tabela e na saída do programa."
+  },
+  {
+   "id": "python-intro-025",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a saída de print(\"a\", \"b\", \"c\", sep=\"-\")?",
+   "options": [
+    "a b c",
+    "abc",
+    "a,b,c",
+    "a-b-c"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O parâmetro sep define o separador entre os valores; aqui, o hífen."
+  },
+  {
+   "id": "python-intro-026",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Como se escreve um comentário em Python?",
+   "options": [
+    "// comentário",
+    "# comentário",
+    "/* comentário */",
+    "-- comentário"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O comentário começa com # e vai até o fim da linha."
+  },
+  {
+   "id": "python-intro-027",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "O que faz o parâmetro end=\" \" em print(\"oi\", end=\" \")?",
+   "options": [
+    "Termina o programa",
+    "Apaga o texto",
+    "Troca a quebra de linha final por um espaço",
+    "Coloca o texto em maiúsculas"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Por padrão o print muda de linha ao final; end troca esse final por outro texto, aqui um espaço."
+  },
+  {
+   "id": "python-intro-028",
+   "unit": "m3u1",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Em um arquivo de script contendo só a linha 2 + 2, o que aparece ao executá-lo?",
+   "options": [
+    "Nada, porque o resultado não é impresso",
+    "4",
+    "Um erro de sintaxe",
+    "2 + 2"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "Fora do interpretador interativo, o valor de uma expressão não é mostrado sozinho. É preciso usar print()."
+  },
+  {
+   "id": "python-intro-029",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o resultado de 17 // 3 em Python?",
+   "options": [
+    "5.67",
+    "2",
+    "6",
+    "5"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "// é a divisão inteira e descarta a parte fracionária: 17 // 3 = 5. O resto, obtido com %, é 2."
+  },
+  {
+   "id": "python-intro-030",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o resultado de 8 / 2?",
+   "options": [
+    "4",
+    "16",
+    "4.0",
+    "3.0"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A divisão com / sempre devolve um float, mesmo quando é exata."
+  },
+  {
+   "id": "python-intro-031",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é o valor de 2 ** 3?",
+   "options": [
+    "8",
+    "6",
+    "5",
+    "9"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "** é a potência: 2 elevado a 3 é 8."
+  },
+  {
+   "id": "python-intro-032",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Por que 0.1 + 0.1 + 0.1 == 0.3 resulta em False?",
+   "options": [
+    "Porque Python não sabe somar decimais",
+    "Porque 0.1 não tem representação binária exata e o resultado é uma aproximação",
+    "Porque o operador == só compara textos",
+    "Porque faltam parênteses"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Muitos decimais, como 0.1, não são representáveis exatamente em binário, então a soma difere ligeiramente de 0.3."
+  },
+  {
+   "id": "python-intro-033",
+   "unit": "m3u2",
+   "module": "m3",
+   "type": "single",
+   "level": 3,
+   "q": "Qual é a saída de print(-3 ** 2)?",
+   "options": [
+    "9",
+    "6",
+    "-9",
+    "Um erro"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A potência é calculada antes do sinal de menos, então o cálculo é -(3 ** 2) = -9. Para obter 9, use (-3) ** 2."
+  },
+  {
+   "id": "python-intro-034",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a saída de x = 5; x = x + 2; print(x)?",
+   "options": [
+    "7",
+    "5",
+    "2",
+    "52"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O lado direito (5 + 2) é calculado e o resultado, 7, é guardado de volta em x."
+  },
+  {
+   "id": "python-intro-035",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Que tipo de erro o Python mostra ao usar uma variável que nunca recebeu valor?",
+   "options": [
+    "TypeError",
+    "ZeroDivisionError",
+    "IndexError",
+    "NameError"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Usar um nome não definido gera NameError: name 'n' is not defined."
+  },
+  {
+   "id": "python-intro-036",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Depois de a, b = 3, 4 e a, b = b, a, quais são os valores de a e b?",
+   "options": [
+    "a = 3 e b = 4",
+    "a = 4 e b = 3",
+    "a = 4 e b = 4",
+    "a = 3 e b = 3"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O lado direito é calculado antes das atribuições, então os valores trocam de lugar."
+  },
+  {
+   "id": "python-intro-037",
+   "unit": "m3u3",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é o tipo do valor \"10\" (com aspas)?",
+   "options": [
+    "int",
+    "str",
+    "float",
+    "bool"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Qualquer coisa entre aspas é texto (str), mesmo que pareça um número."
+  },
+  {
+   "id": "python-intro-038",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a saída de print(3 * \"ab\")?",
+   "options": [
+    "ababab",
+    "3ab",
+    "ab3",
+    "Um erro"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O * repete o texto: 3 vezes \"ab\" resulta em \"ababab\"."
+  },
+  {
+   "id": "python-intro-039",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o valor de len(\"Python\")?",
+   "options": [
+    "5",
+    "7",
+    "6",
+    "0"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A palavra Python tem 6 caracteres."
+  },
+  {
+   "id": "python-intro-040",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Se palavra = \"Python\", qual é o valor de palavra[-1]?",
+   "options": [
+    "P",
+    "o",
+    "Um erro",
+    "n"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O índice -1 é o último caractere."
+  },
+  {
+   "id": "python-intro-041",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Se palavra = \"Python\", qual é o valor de palavra[2:5]?",
+   "options": [
+    "yth",
+    "thon",
+    "tho",
+    "ytho"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A fatia começa na posição 2 (incluída) e termina na 5 (excluída): t, h, o."
+  },
+  {
+   "id": "python-intro-042",
+   "unit": "m3u4",
+   "module": "m3",
+   "type": "single",
+   "level": 3,
+   "q": "O que acontece ao executar palavra[0] = \"J\" com palavra = \"Python\"?",
+   "options": [
+    "A palavra vira \"Jython\"",
+    "Ocorre um erro, porque textos não podem ser alterados por posição",
+    "A palavra vira \"J\"",
+    "Nada acontece"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Strings são imutáveis, e a atribuição por posição gera TypeError. O correto é montar um novo texto, como \"J\" + palavra[1:]."
+  },
+  {
+   "id": "python-intro-043",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Que tipo de valor a função input() devolve?",
+   "options": [
+    "str",
+    "int",
+    "float",
+    "bool"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "input() sempre devolve texto, mesmo que o usuário digite um número."
+  },
+  {
+   "id": "python-intro-044",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 1,
+   "q": "Qual função transforma o texto \"12\" no número inteiro 12?",
+   "options": [
+    "str()",
+    "len()",
+    "print()",
+    "int()"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "int(\"12\") converte o texto em inteiro."
+  },
+  {
+   "id": "python-intro-045",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é o valor de int(123.45)?",
+   "options": [
+    "123",
+    "124",
+    "123.0",
+    "12345"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "int() aplicado a um float descarta a parte fracionária, truncando em direção a zero."
+  },
+  {
+   "id": "python-intro-046",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 2,
+   "q": "Com preco = 2.5, o que f\"{preco:.2f}\" produz?",
+   "options": [
+    "2.5",
+    "2",
+    "02.5",
+    "2.50"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O formato .2f mostra o número com duas casas decimais."
+  },
+  {
+   "id": "python-intro-047",
+   "unit": "m3u5",
+   "module": "m3",
+   "type": "single",
+   "level": 3,
+   "q": "Por que \"2\" + 2 gera erro?",
+   "options": [
+    "Porque + só serve para números",
+    "Porque misturar texto com número na soma é um TypeError, sem conversão",
+    "Porque faltam aspas no 2 final",
+    "Porque o resultado seria negativo"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Em Python, somar str e int gera TypeError: can only concatenate str (not \"int\") to str. É preciso converter um dos lados."
+  },
+  {
+   "id": "python-intro-048",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Qual operador compara se dois valores são iguais?",
+   "options": [
+    "=",
+    "=>",
+    "==",
+    "!="
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "== compara; = é a atribuição."
+  },
+  {
+   "id": "python-intro-049",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o valor de 5 != 3?",
+   "options": [
+    "False",
+    "2",
+    "True",
+    "Um erro"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "!= significa diferente de, e 5 é diferente de 3."
+  },
+  {
+   "id": "python-intro-050",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é o valor de True or False and False?",
+   "options": [
+    "False",
+    "True",
+    "Um erro",
+    "None"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "and tem precedência sobre or: False and False é False, e True or False é True."
+  },
+  {
+   "id": "python-intro-051",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Qual das expressões é considerada falsa pelo Python?",
+   "options": [
+    "\"a\"",
+    "[1]",
+    "5",
+    "\"\""
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Texto vazio é falso. Textos e listas não vazios e números diferentes de zero são verdadeiros."
+  },
+  {
+   "id": "python-intro-052",
+   "unit": "m4u1",
+   "module": "m4",
+   "type": "single",
+   "level": 3,
+   "q": "Qual é o resultado de \"\" or \"Visitante\"?",
+   "options": [
+    "\"Visitante\"",
+    "\"\"",
+    "True",
+    "False"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "or devolve o primeiro operando verdadeiro; como \"\" é falso, devolve \"Visitante\"."
+  },
+  {
+   "id": "python-intro-053",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "O que acontece com o bloco do if quando a condição é falsa?",
+   "options": [
+    "É executado mesmo assim",
+    "É ignorado",
+    "Causa um erro",
+    "É executado duas vezes"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O bloco do if só roda quando a condição é verdadeira."
+  },
+  {
+   "id": "python-intro-054",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Qual sinal vem ao final da linha do if, antes do bloco recuado?",
+   "options": [
+    "Ponto e vírgula",
+    "Ponto final",
+    "Dois-pontos",
+    "Vírgula"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A linha do if, do elif e do else termina com dois-pontos."
+  },
+  {
+   "id": "python-intro-055",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Com nota = 6 no programa da lição (if nota >= 7 / elif nota >= 5 / else), o que é mostrado?",
+   "options": [
+    "Recuperação",
+    "Aprovado",
+    "Reprovado",
+    "Nada"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "6 não é >= 7, mas é >= 5, então executa o bloco do elif e ignora o else."
+  },
+  {
+   "id": "python-intro-056",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Quantos espaços de recuo o tutorial e o guia PEP 8 recomendam?",
+   "options": [
+    "1",
+    "2",
+    "8",
+    "4"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O guia de estilo recomenda 4 espaços por nível, sem tabulações."
+  },
+  {
+   "id": "python-intro-057",
+   "unit": "m4u2",
+   "module": "m4",
+   "type": "single",
+   "level": 3,
+   "q": "Em um match, o que faz case _ ?",
+   "options": [
+    "Gera um erro",
+    "Compara com o texto \"_\"",
+    "Encerra o programa",
+    "Serve como caso padrão, que sempre combina"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O _ é um curinga que sempre combina, útil como último caso."
+  },
+  {
+   "id": "python-intro-058",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "Quando o while termina?",
+   "options": [
+    "Após exatamente 10 voltas",
+    "Quando a condição se torna falsa",
+    "Quando o programa é salvo",
+    "Nunca termina"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O while repete enquanto a condição for verdadeira e termina quando ela se torna falsa."
+  },
+  {
+   "id": "python-intro-059",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "O que acontece neste programa? n = 1 / while n <= 3: / print(n)",
+   "options": [
+    "Imprime 1, 2, 3",
+    "Imprime 1 uma vez",
+    "Imprime 1 indefinidamente (laço infinito)",
+    "Gera erro de sintaxe"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Como n nunca muda dentro do laço, a condição continua verdadeira e o programa não termina até ser interrompido."
+  },
+  {
+   "id": "python-intro-060",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "O que faz o break dentro de um while?",
+   "options": [
+    "Encerra o laço imediatamente",
+    "Pula só a volta atual",
+    "Reinicia o programa",
+    "Pede uma nova entrada"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "break sai imediatamente do laço mais interno."
+  },
+  {
+   "id": "python-intro-061",
+   "unit": "m4u3",
+   "module": "m4",
+   "type": "single",
+   "level": 3,
+   "q": "Quais valores a sequência do programa de Fibonacci mostra antes de passar de 10? (a, b = 0, 1; while a < 10)",
+   "options": [
+    "0 1 2 3 4 5 6 7 8 9",
+    "0 1 1 2 3 5 8",
+    "1 2 3 5 8 13",
+    "0 2 4 6 8"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Cada número é a soma dos dois anteriores: 0, 1, 1, 2, 3, 5, 8. O próximo, 13, já passa de 10."
+  },
+  {
+   "id": "python-intro-062",
+   "unit": "m4u4",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "O que list(range(5)) produz?",
+   "options": [
+    "[1, 2, 3, 4, 5]",
+    "[0, 1, 2, 3, 4, 5]",
+    "[0, 1, 2, 3, 4]",
+    "[5]"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "range(5) começa em 0 e vai até 4: o valor final nunca é incluído."
+  },
+  {
+   "id": "python-intro-063",
+   "unit": "m4u4",
+   "module": "m4",
+   "type": "single",
+   "level": 1,
+   "q": "O que list(range(0, 10, 3)) produz?",
+   "options": [
+    "[3, 6, 9]",
+    "[0, 3, 6]",
+    "[0, 10, 3]",
+    "[0, 3, 6, 9]"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O terceiro argumento é o passo: 0, 3, 6, 9 (12 passaria de 10)."
+  },
+  {
+   "id": "python-intro-064",
+   "unit": "m4u4",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "O que faz o continue dentro de um for?",
+   "options": [
+    "Pula para a próxima volta",
+    "Encerra o laço",
+    "Repete a mesma volta",
+    "Reinicia a lista"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "continue ignora o restante do bloco e segue para a próxima volta."
+  },
+  {
+   "id": "python-intro-065",
+   "unit": "m4u4",
+   "module": "m4",
+   "type": "single",
+   "level": 2,
+   "q": "Quando o else de um laço for é executado?",
+   "options": [
+    "Sempre, no final",
+    "Quando o laço termina sem ter sido interrompido por break",
+    "Somente quando ocorre um erro",
+    "Quando a lista está vazia apenas"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O else do laço roda se não houve break, o que o torna útil em buscas."
+  },
+  {
+   "id": "python-intro-066",
+   "unit": "m4u4",
+   "module": "m4",
+   "type": "single",
+   "level": 3,
+   "q": "Qual é o valor de sum(range(4))?",
+   "options": [
+    "10",
+    "4",
+    "3",
+    "6"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "range(4) gera 0, 1, 2, 3, e a soma é 6."
+  },
+  {
+   "id": "python-intro-067",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é o valor de [10, 20, 30][1]?",
+   "options": [
+    "10",
+    "30",
+    "20",
+    "Um erro"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Os índices começam em zero, então a posição 1 é o segundo item: 20."
+  },
+  {
+   "id": "python-intro-068",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Qual método adiciona um item ao final de uma lista?",
+   "options": [
+    "append()",
+    "add()",
+    "push_end()",
+    "insertEnd()"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "list.append(x) adiciona x ao final da lista."
+  },
+  {
+   "id": "python-intro-069",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Depois de a = [1, 2]; b = a; b.append(3), qual é o valor de a?",
+   "options": [
+    "[1, 2]",
+    "[3]",
+    "Um erro",
+    "[1, 2, 3]"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "b = a não copia: as duas variáveis apontam para a mesma lista."
+  },
+  {
+   "id": "python-intro-070",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é a diferença entre lista.sort() e sorted(lista)?",
+   "options": [
+    "sort() altera a própria lista; sorted() devolve uma nova lista ordenada",
+    "Nenhuma",
+    "sorted() altera a lista e sort() cria outra",
+    "sort() só funciona com textos"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "sort() ordena no lugar e devolve None; sorted() devolve uma nova lista."
+  },
+  {
+   "id": "python-intro-071",
+   "unit": "m5u1",
+   "module": "m5",
+   "type": "single",
+   "level": 3,
+   "q": "O que [x * 2 for x in [1, 2, 3]] produz?",
+   "options": [
+    "[1, 2, 3]",
+    "[1, 4, 9]",
+    "[2, 4, 6]",
+    "[3, 6, 9]"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "A compreensão calcula x * 2 para cada item: 2, 4 e 6."
+  },
+  {
+   "id": "python-intro-072",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "O que um dicionário associa?",
+   "options": [
+    "Posições a letras",
+    "Chaves a valores",
+    "Listas a tuplas",
+    "Textos a números apenas"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Dicionários guardam pares chave e valor."
+  },
+  {
+   "id": "python-intro-073",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Qual estrutura não permite itens repetidos?",
+   "options": [
+    "Lista",
+    "Tupla",
+    "Conjunto (set)",
+    "Texto"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Um set guarda cada item uma única vez."
+  },
+  {
+   "id": "python-intro-074",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "O que acontece ao executar t[0] = 5 com t = (1, 2, 3)?",
+   "options": [
+    "A tupla vira (5, 2, 3)",
+    "Ocorre um TypeError, porque tuplas são imutáveis",
+    "A tupla vira (5,)",
+    "Nada acontece"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Tuplas não aceitam atribuição por posição."
+  },
+  {
+   "id": "python-intro-075",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Como criar um conjunto vazio?",
+   "options": [
+    "{}",
+    "[]",
+    "()",
+    "set()"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "{} cria um dicionário vazio. Para conjunto vazio, use set()."
+  },
+  {
+   "id": "python-intro-076",
+   "unit": "m5u2",
+   "module": "m5",
+   "type": "single",
+   "level": 3,
+   "q": "Com tel = {\"a\": 1}, o que tel.get(\"z\") devolve?",
+   "options": [
+    "None",
+    "Um KeyError",
+    "0",
+    "\"z\""
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "get devolve None quando a chave não existe, enquanto tel[\"z\"] gera KeyError."
+  },
+  {
+   "id": "python-intro-077",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "Qual palavra inicia a definição de uma função em Python?",
+   "options": [
+    "func",
+    "def",
+    "function",
+    "define"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Funções são definidas com def, seguido do nome e dos parâmetros."
+  },
+  {
+   "id": "python-intro-078",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 1,
+   "q": "O que uma função sem return devolve?",
+   "options": [
+    "0",
+    "Uma string vazia",
+    "Um erro",
+    "None"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Chegar ao fim da função sem return faz com que ela devolva None."
+  },
+  {
+   "id": "python-intro-079",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Dada def d(n): return n * 2, qual é o valor de d(d(3))?",
+   "options": [
+    "6",
+    "9",
+    "12",
+    "18"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "d(3) = 6 e d(6) = 12."
+  },
+  {
+   "id": "python-intro-080",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 2,
+   "q": "Qual é a diferença principal entre print e return?",
+   "options": [
+    "print mostra na tela; return entrega o valor a quem chamou a função",
+    "Nenhuma",
+    "return mostra na tela; print entrega o valor",
+    "print só funciona dentro de funções"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "return devolve o valor para uso no programa; print apenas o exibe."
+  },
+  {
+   "id": "python-intro-081",
+   "unit": "m5u3",
+   "module": "m5",
+   "type": "single",
+   "level": 3,
+   "q": "Por que usar L=None em vez de L=[] como valor padrão?",
+   "options": [
+    "Porque [] é proibido",
+    "Porque None é mais rápido sempre",
+    "Porque o padrão é avaliado uma vez, e a mesma lista seria compartilhada entre chamadas",
+    "Porque a lista seria apagada ao final do programa"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O valor padrão é calculado uma só vez, na definição, e uma lista mutável acumularia itens entre chamadas."
+  },
+  {
+   "id": "python-intro-082",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "O que é um módulo em Python?",
+   "options": [
+    "Uma mensagem de erro",
+    "Um arquivo .py com definições e instruções reutilizáveis",
+    "Um tipo de número",
+    "Um comando do sistema operacional"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "Módulo é um arquivo .py cujo conteúdo pode ser importado por outros programas."
+  },
+  {
+   "id": "python-intro-083",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual linha permite usar math.pi?",
+   "options": [
+    "include math",
+    "using math",
+    "load math",
+    "import math"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Módulos são importados com import."
+  },
+  {
+   "id": "python-intro-084",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Para que serve if __name__ == \"__main__\": em um arquivo?",
+   "options": [
+    "Para rodar um trecho só quando o arquivo é executado diretamente, e não quando importado",
+    "Para impedir que o arquivo seja executado",
+    "Para importar o módulo main",
+    "Para apagar variáveis"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "O teste isola o código que deve rodar apenas na execução direta do arquivo."
+  },
+  {
+   "id": "python-intro-085",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Qual módulo oferece mean e median?",
+   "options": [
+    "math",
+    "statistics",
+    "random",
+    "datetime"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "statistics fornece mean, median e variance, entre outras."
+  },
+  {
+   "id": "python-intro-086",
+   "unit": "m6u1",
+   "module": "m6",
+   "type": "single",
+   "level": 3,
+   "q": "Por que criar um arquivo chamado random.py na pasta do seu script pode causar problemas?",
+   "options": [
+    "Porque a pasta do script vem antes da biblioteca padrão na busca e esconderia o módulo random oficial",
+    "Porque o nome é proibido",
+    "Porque o random.py é apagado ao executar",
+    "Porque só pode haver um arquivo por pasta"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "A pasta do script é consultada antes da biblioteca padrão, então o arquivo local esconde o módulo oficial de mesmo nome."
+  },
+  {
+   "id": "python-intro-087",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual exceção ocorre em 10 / 0?",
+   "options": [
+    "NameError",
+    "TypeError",
+    "ZeroDivisionError",
+    "ValueError"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "Dividir por zero levanta ZeroDivisionError."
+  },
+  {
+   "id": "python-intro-088",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual palavra-chave define o bloco que trata uma exceção?",
+   "options": [
+    "catch",
+    "rescue",
+    "handle",
+    "except"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "O bloco de tratamento é o except, que acompanha o try."
+  },
+  {
+   "id": "python-intro-089",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Quando roda o bloco finally?",
+   "options": [
+    "Sempre, ocorrendo erro ou não",
+    "Somente se houver erro",
+    "Somente se não houver erro",
+    "Nunca"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "finally sempre é executado, e por isso serve para tarefas de limpeza."
+  },
+  {
+   "id": "python-intro-090",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Qual exceção int(\"abc\") levanta?",
+   "options": [
+    "NameError",
+    "IndexError",
+    "ValueError",
+    "KeyError"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "O texto \"abc\" não pode ser convertido em inteiro, o que gera ValueError."
+  },
+  {
+   "id": "python-intro-091",
+   "unit": "m6u2",
+   "module": "m6",
+   "type": "single",
+   "level": 3,
+   "q": "No try/except/else, quando roda o else?",
+   "options": [
+    "Quando ocorre uma exceção",
+    "Só quando nenhuma exceção ocorreu no try",
+    "Sempre",
+    "Só no final do programa"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "O else roda apenas se o try terminou sem exceção."
+  },
+  {
+   "id": "python-intro-092",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual modo de open apaga o conteúdo anterior do arquivo e escreve do zero?",
+   "options": [
+    "\"r\"",
+    "\"a\"",
+    "\"x\"",
+    "\"w\""
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "\"w\" escreve e trunca o arquivo existente. \"a\" acrescenta ao final e \"r\" apenas lê."
+  },
+  {
+   "id": "python-intro-093",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "Qual é a vantagem da instrução with ao abrir arquivos?",
+   "options": [
+    "O arquivo fica mais rápido",
+    "O arquivo é criptografado",
+    "Não precisa de nome",
+    "O arquivo é fechado automaticamente ao final do bloco"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "with fecha o arquivo ao sair do bloco, mesmo em caso de erro."
+  },
+  {
+   "id": "python-intro-094",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "O que faz o modo \"a\" em open(\"lista.txt\", \"a\")?",
+   "options": [
+    "Acrescenta texto ao final do arquivo",
+    "Apaga o arquivo",
+    "Apenas lê",
+    "Abre o arquivo em outra pasta"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "\"a\" é o modo de acréscimo (append)."
+  },
+  {
+   "id": "python-intro-095",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "O que o método write espera receber?",
+   "options": [
+    "Qualquer tipo, convertendo sozinho",
+    "Texto (str)",
+    "Somente listas",
+    "Somente números"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "write aceita texto; outros tipos devem ser convertidos com str()."
+  },
+  {
+   "id": "python-intro-096",
+   "unit": "m6u3",
+   "module": "m6",
+   "type": "single",
+   "level": 3,
+   "q": "Para que serve json.load?",
+   "options": [
+    "Gravar dados em um arquivo JSON",
+    "Apagar um arquivo",
+    "Ler um arquivo JSON e recuperar os dados em Python",
+    "Executar um programa externo"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "json.load lê o arquivo e devolve os dados. json.dump é o que grava."
+  },
+  {
+   "id": "python-intro-097",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 1,
+   "q": "No projeto, qual é a função de ler_valor?",
+   "options": [
+    "Pedir um número e repetir a pergunta até receber um valor válido",
+    "Gravar o arquivo",
+    "Calcular o total",
+    "Fechar o programa"
+   ],
+   "answer": [
+    0
+   ],
+   "explain": "ler_valor usa while True com try/except ValueError para insistir até obter um número."
+  },
+  {
+   "id": "python-intro-098",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "Por que o programa usa um dicionário para guardar os gastos?",
+   "options": [
+    "Porque dicionários são mais rápidos que tudo",
+    "Porque listas não existem em Python",
+    "Porque o arquivo exige dicionário",
+    "Para associar cada nome de gasto ao seu valor"
+   ],
+   "answer": [
+    3
+   ],
+   "explain": "Um dicionário associa chave (nome) a valor (quantia)."
+  },
+  {
+   "id": "python-intro-099",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 2,
+   "q": "No exemplo da lição, qual é o total mostrado?",
+   "options": [
+    "1200.00",
+    "1630.50",
+    "1830.50",
+    "1850.50"
+   ],
+   "answer": [
+    2
+   ],
+   "explain": "1200 + 450.5 + 180 = 1830.5, mostrado como 1830.50 pelo formato .2f."
+  },
+  {
+   "id": "python-intro-100",
+   "unit": "m6u4",
+   "module": "m6",
+   "type": "single",
+   "level": 3,
+   "q": "Qual é a vantagem de gravar com \"with open(...)\" no projeto?",
+   "options": [
+    "O arquivo fica protegido por senha",
+    "O arquivo é fechado automaticamente ao final do bloco",
+    "O programa roda mais rápido",
+    "Não é preciso escrever o nome do arquivo"
+   ],
+   "answer": [
+    1
+   ],
+   "explain": "with fecha o arquivo ao fim do bloco, garantindo que os dados gravados sejam finalizados."
+  }
+ ]
+}

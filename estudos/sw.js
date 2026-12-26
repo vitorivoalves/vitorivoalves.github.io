@@ -1,7 +1,7 @@
 /* Service worker do Estudos: abre o app sem internet depois da primeira visita.
    Arquivos com ?v= (versionados) e o SDK do Firebase usam cache primeiro; o resto usa rede primeiro.
    Não intercepta chamadas ao Firestore/Auth (API) nem guarda dados de conta. */
-var V = 'estudos-20261226a';
+var V = 'estudos-20261226b';
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(V).then(function (c) { return c.addAll(['./', 'privacidade.html', 'icon-192.png']).catch(function () { }); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf('estudos-') === 0 && k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
