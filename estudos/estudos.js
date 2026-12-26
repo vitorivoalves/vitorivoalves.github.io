@@ -10,11 +10,11 @@
     { id: 'az900', file: 'data/az900.json', g: 'Certificações de TI', dh: true },
     { id: 'az104', file: 'data/az104.json', g: 'Certificações de TI', dh: true },
     { id: 'ingles', file: 'data/ingles.json', g: 'Idiomas', dh: true },
-    { id: 'seguranca-digital', nm: 'Segurança digital', file: 'data/seguranca-digital.json', g: 'Segurança e cidadania digital', cv: 'livre1' },
-    { id: 'lgpd-cidadao', nm: 'LGPD', file: 'data/lgpd-cidadao.json', g: 'Segurança e cidadania digital', cv: 'livre2' },
-    { id: 'educacao-financeira', nm: 'Educação financeira', file: 'data/educacao-financeira.json', g: 'Finanças e negócios', cv: 'livre3' },
-    { id: 'empreendedorismo-mei', nm: 'Empreendedorismo e MEI', file: 'data/empreendedorismo-mei.json', g: 'Finanças e negócios', cv: 'livre4' },
-    { id: 'python-intro', nm: 'Python', file: 'data/python-intro.json', g: 'Programação e dados', cv: 'livre2' }
+    { id: 'seguranca-digital', nm: 'Segurança digital', file: 'data/seguranca-digital.json', g: 'Segurança e cidadania digital', cv: 'livre5' },
+    { id: 'lgpd-cidadao', nm: 'LGPD', file: 'data/lgpd-cidadao.json', g: 'Segurança e cidadania digital', cv: 'livre6' },
+    { id: 'educacao-financeira', nm: 'Educação financeira', file: 'data/educacao-financeira.json', g: 'Finanças e negócios', cv: 'livre7' },
+    { id: 'empreendedorismo-mei', nm: 'Empreendedorismo e MEI', file: 'data/empreendedorismo-mei.json', g: 'Finanças e negócios', cv: 'livre9' },
+    { id: 'python-intro', nm: 'Python', file: 'data/python-intro.json', g: 'Programação e dados', cv: 'livre8' }
   ];
   function baseOf(id) { return BASE.filter(function (b) { return b.id === id; })[0]; }
   function catOf(id) { var c = CAT[id], b = baseOf(id); return (c && c.g) || (b && b.g) || 'Outros cursos'; }
@@ -23,7 +23,7 @@
   function categories() { var seen = {}, out = []; ALL.forEach(function (t) { var g = catOf(t.id); if (!seen[g]) { seen[g] = 1; out.push(g); } }); return out; }
   /* TRACKS = cursos listados; ALL = todos (inclui ocultos e rascunhos); CAT = ajustes do catálogo (Firestore) */
   var TRACKS = BASE.slice(), ALL = BASE.slice(), CAT = {};
-  var COVERS = ['trt23', 'ccna', 'az900', 'az104', 'ingles', 'livre1', 'livre2', 'livre3', 'livre4'];
+  var COVERS = ['trt23', 'ccna', 'az900', 'az104', 'ingles', 'livre1', 'livre2', 'livre3', 'livre4', 'livre5', 'livre6', 'livre7', 'livre8', 'livre9'];
   function over(d) { d.cat = catOf(d.id); var c = CAT[d.id]; if (!c) return d; if (!d.o0) d.o0 = { title: d.title, subtitle: d.subtitle, kind: d.kind, short: d.short }; d.title = c.t || d.o0.title; d.subtitle = c.s != null && c.s !== '' ? c.s : d.o0.subtitle; d.kind = c.k || d.o0.kind; d.short = c.a || d.o0.short; return d; }
   function applyCatalog(docs) {
     CAT = {}; (docs || []).forEach(function (c) { CAT[c.id] = c; });
@@ -42,7 +42,7 @@
   function enroll(id, on) { genr()[id] = { e: on ? 1 : 0, t: Date.now() }; save(); if (on) stat('t_' + id, 'enr'); }
   function mine() { return TRACKS.filter(function (t) { return enrolled(t.id); }); }
   function stat(doc, key) { try { if (window.Admin) window.Admin.count(doc, key); } catch (e) { /* estatística é opcional */ } }
-  var KEY = 'estudos:v1', VER = '20261226c';
+  var KEY = 'estudos:v1', VER = '20261226d';
   var cache = {};     // id -> track json (ou null se indisponível)
   var meta = {};      // id -> índices (unidades, questões)
   var app = document.getElementById('app');
