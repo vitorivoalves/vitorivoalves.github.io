@@ -1,0 +1,4 @@
+Contact: mailto:vitorivo2000@gmail.com
+Expires: 2027-12-28T00:00:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://vitorivoalves.github.io/.well-known/security.txt
