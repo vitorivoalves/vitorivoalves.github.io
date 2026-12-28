@@ -87,6 +87,12 @@ window.I18N_EN = {
     'proj.p2.b3': 'Technical compliance review of the bids received.',
     'proj.tag.tr': 'Terms of Reference',
     'proj.tag.lic': 'Public procurement',
+    'proj.p3.t': 'Cursário: subscription-based course platform',
+    'proj.p3.d': 'Web platform for courses, practice tests and certificates, live at cursario.com.br, designed, built and operated by me, with subscription billing.',
+    'proj.p3.b1': 'Real payments through Mercado Pago: card with automatic renewal, Pix and one-time payment, with handling of declines, refunds and signed payment notifications.',
+    'proj.p3.b2': 'API on Cloudflare Workers (TypeScript) and Firebase for sign-in and data, with plan-based access and protected delivery of paid courses.',
+    'proj.p3.b3': 'Automated tests on every change: Worker business rules, Firestore rules and a browser run with accessibility checks.',
+    'proj.p3.b4': 'Terms of use and privacy policy based on the LGPD, plus technical and operational documentation.',
 
     /* Formação */
     'edu.title': 'Education and certificates',

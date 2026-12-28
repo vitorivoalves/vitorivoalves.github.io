@@ -33,6 +33,7 @@ Este arquivo resume o currículo para leitores automáticos (ATS e ferramentas d
 
 - Automação de laboratórios de informática: script em PowerShell que padroniza estações Windows 10 Pro (instalação silenciosa de software, restrições de usuário, otimizações e tarefas agendadas).
 - Termo de Referência para outsourcing de impressão: especificações técnicas para contratação de multifunções em pregão eletrônico (equipamentos A4 e A3, bilhetagem, liberação segura de impressão, LGPD, análise técnica das propostas).
+- Cursário (cursario.com.br): plataforma de cursos por assinatura em produção, projetada, desenvolvida e operada por Vitor; pagamentos pelo Mercado Pago (cartão com renovação automática, Pix e à vista), API em Cloudflare Workers (TypeScript) e Firebase, testes automatizados e termos e política de privacidade com base na LGPD.
 
 ## Formação e certificados
 
